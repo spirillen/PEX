@@ -1,0 +1,20 @@
+listen:
+  hostname: 'localhost'
+  port: 3234
+
+webserver:
+  https: false
+  hostname: 'localhost'
+  port: 3234
+
+elastic_search:
+  hostname: 'localhost'
+  port: 9200
+  indexes:
+    videos: 'peertube-index-videos'
+
+log:
+  level: 'debug' # debug/info/warning/error
+
+instances-index:
+  url: 'https://instances.joinpeertube.org'
