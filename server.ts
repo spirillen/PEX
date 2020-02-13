@@ -10,6 +10,8 @@ import * as morgan from 'morgan'
 import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG } from './server/initializers/constants'
+import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
+import { initVideosIndex } from './server/helpers/elastic-search'
 
 const app = express()
 
@@ -51,6 +53,16 @@ app.use(function (err, req, res, next) {
 
 // ----------- Run -----------
 
-app.listen(CONFIG.LISTEN.PORT, () => {
+app.listen(CONFIG.LISTEN.PORT, async () => {
   logger.info('Server listening on port %d', CONFIG.LISTEN.PORT)
+
+  try {
+    await initVideosIndex()
+  } catch (err) {
+    logger.error('Cannot init videos index.', { err })
+    process.exit(-1)
+  }
+
+  VideosIndexer.Instance.enable()
+  VideosIndexer.Instance.execute()
 })
