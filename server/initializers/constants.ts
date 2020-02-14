@@ -23,6 +23,7 @@ const CONFIG = {
 }
 
 const SORTABLE_COLUMNS = {
+  VIDEOS_SEARCH: [ 'name', 'duration', 'createdAt', 'publishedAt', 'views', 'likes', 'match' ]
 }
 
 const PAGINATION_COUNT_DEFAULT = 20

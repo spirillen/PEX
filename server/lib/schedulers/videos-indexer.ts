@@ -3,12 +3,15 @@ import { CONFIG, INDEXER_COUNT, SCHEDULER_INTERVALS_MS } from '../../initializer
 import { doRequest } from '../../helpers/requests'
 import { logger } from '../../helpers/logger'
 import { ResultList } from '../../../PeerTube/shared/models/result-list.model'
-import { Video } from '../../../PeerTube/shared/models/videos/video.model'
+import { Video, VideoDetails } from '../../../PeerTube/shared/models/videos/video.model'
 import { indexVideos, listIndexInstances, refreshVideosIndex } from '../elastic-search-videos'
-import { IndexableVideo } from '../../types/video.model'
+import { IndexableVideo, IndexableDoc } from '../../types/video.model'
 import { inspect } from 'util'
 import { getRemovedHosts, listIndexInstancesHost } from '../instances-index'
 import { elasticSearch } from '../../helpers/elastic-search'
+import { AsyncQueue, queue } from 'async'
+
+type GetVideoQueueParam = { host: string, uuid: string }
 
 export class VideosIndexer extends AbstractScheduler {
 
@@ -16,41 +19,57 @@ export class VideosIndexer extends AbstractScheduler {
 
   protected schedulerIntervalMs = SCHEDULER_INTERVALS_MS.videosIndexer
 
+  private readonly getVideoQueue: AsyncQueue<GetVideoQueueParam>
+
   private constructor () {
     super()
+
+    this.getVideoQueue = queue<GetVideoQueueParam, Error>((task, cb) => {
+      this.indexSpecificVideo(task.host, task.uuid)
+        .then(() => cb())
+        .catch(err => {
+          logger.error('Error in index specific video.', { err: inspect(err) })
+          cb()
+        })
+    })
   }
 
   protected async internalExecute () {
-    return this.indexVideos()
+    return this.runVideosIndexer()
   }
 
-  private async indexVideos () {
+  private async runVideosIndexer () {
     const dbHosts = await listIndexInstances()
     const indexHosts = (await listIndexInstancesHost()).filter(h => h === 'peertube.cpy.re')
 
     const hostsToRemove = getRemovedHosts(dbHosts, indexHosts)
     await this.removeVideosFromHosts(hostsToRemove)
 
-    for (const instance of indexHosts) {
+    for (const host of indexHosts) {
       try {
         let videos: IndexableVideo[] = []
         let start = 0
 
         do {
-          videos = await this.getVideos(instance, start)
+          videos = await this.getVideos(host, start)
           start += videos.length
 
-          logger.debug('Getting %d results from %s (from = %d).', videos.length, instance, start)
+          logger.debug('Getting %d results from %s (from = %d).', videos.length, host, start)
 
           if (videos.length !== 0) {
-            await indexVideos(videos)
+            const { created } = await indexVideos(videos)
+
+            // Fetch complete video foreach created video (to get tags)
+            for (const c of created) {
+              this.getVideoQueue.push({ uuid: c, host })
+            }
           }
         } while (videos.length === INDEXER_COUNT.VIDEOS && start < 500)
 
-        logger.info('Added video data from %s.', instance)
+        logger.info('Added video data from %s.', host)
       } catch (err) {
         console.error(inspect(err, { depth: 10 }))
-        logger.warn('Cannot index videos from %s.', instance, { err })
+        logger.warn('Cannot index videos from %s.', host, { err })
       }
     }
 
@@ -71,7 +90,18 @@ export class VideosIndexer extends AbstractScheduler {
       json: true
     })
 
-    return res.body.data.map(v => Object.assign(v, { elasticSearchId: host + v.id, host }))
+    return res.body.data.map(v => this.prepareVideoForDB(v, host))
+  }
+
+  private async getVideo (host: string, uuid: string): Promise<IndexableVideo> {
+    const url = 'https://' + host + '/api/v1/videos/' + uuid
+
+    const res = await doRequest<VideoDetails>({
+      uri: url,
+      json: true
+    })
+
+    return this.prepareVideoForDB(res.body, host)
   }
 
   private removeVideosFromHosts (hosts: string[]) {
@@ -79,18 +109,32 @@ export class VideosIndexer extends AbstractScheduler {
 
     logger.info('Will remove videos from hosts.', { hosts })
 
-    const should = hosts.map(host => ({ term: { host } }))
-
     return elasticSearch.delete_by_query({
       index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
       body: {
         query: {
           bool: {
-            should
+            filter: {
+              terms: {
+                host: hosts
+              }
+            }
           }
         }
       }
     })
+  }
+
+  private async indexSpecificVideo (host: string, uuid: string) {
+    const video = await this.getVideo(host, uuid)
+
+    logger.info('Indexing specific video %s of %s.', uuid, host)
+
+    await indexVideos([ video ])
+  }
+
+  private prepareVideoForDB <T extends Video> (video: T, host: string): T & IndexableDoc {
+    return Object.assign(video, { elasticSearchId: host + video.id, host })
   }
 
   static get Instance () {

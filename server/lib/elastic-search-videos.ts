@@ -1,8 +1,10 @@
 import { CONFIG } from '../initializers/constants'
-import { IndexableVideo } from '../types/video.model'
+import { DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
 import { flatMap } from 'lodash'
 import { Avatar } from '@shared/models'
-import { elasticSearch } from '../helpers/elastic-search'
+import { buildSort, elasticSearch } from '../helpers/elastic-search'
+import { VideosSearchQuery } from '../types/video-search.model'
+import { inspect } from 'util'
 
 function initVideosIndex () {
   return elasticSearch.indices.create({
@@ -23,7 +25,13 @@ function initVideosIndex () {
   })
 }
 
-function indexVideos (videos: IndexableVideo[]) {
+async function indexVideos (videos: IndexableVideo[]) {
+  const elIdIndex: { [elId: string]: string } = {}
+
+  for (const video of videos) {
+    elIdIndex[video.elasticSearchId] = video.uuid
+  }
+
   const body = flatMap(videos, v => {
     return [
       {
@@ -39,10 +47,17 @@ function indexVideos (videos: IndexableVideo[]) {
     ]
   })
 
-  return elasticSearch.bulk({
+  const result = await elasticSearch.bulk({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
     body
   })
+
+  const created: string[] = result.body.items
+                                  .map(i => i.update)
+                                  .filter(i => i.result === 'created')
+                                  .map(i => elIdIndex[i._id])
+
+  return { created }
 }
 
 function refreshVideosIndex () {
@@ -67,15 +82,148 @@ async function listIndexInstances () {
   return res.body.aggregations.hosts.buckets.map(b => b.key)
 }
 
-async function queryVideos (query: any) {
+async function queryVideos (search: VideosSearchQuery) {
+  const bool: any = {}
+  const filter: any[] = []
+
+  if (search.search) {
+    Object.assign(bool, {
+      must: [
+        {
+          multi_match: {
+            query: search.search,
+            fields: [ 'name', 'description' ]
+          }
+        }
+      ]
+    })
+  }
+
+  if (search.startDate) {
+    filter.push({
+      range: {
+        publishedAt: {
+          gte: search.startDate
+        }
+      }
+    })
+  }
+
+  if (search.endDate) {
+    filter.push({
+      range: {
+        publishedAt: {
+          lte: search.endDate
+        }
+      }
+    })
+  }
+
+  if (search.originallyPublishedStartDate) {
+    filter.push({
+      range: {
+        originallyPublishedAt: {
+          gte: search.startDate
+        }
+      }
+    })
+  }
+
+  if (search.originallyPublishedEndDate) {
+    filter.push({
+      range: {
+        originallyPublishedAt: {
+          lte: search.endDate
+        }
+      }
+    })
+  }
+
+  if (search.nsfw) {
+    filter.push({
+      term: {
+        nsfw: search.nsfw
+      }
+    })
+  }
+
+  if (search.categoryOneOf) {
+    filter.push({
+      terms: {
+        category: search.categoryOneOf
+      }
+    })
+  }
+
+  if (search.licenceOneOf) {
+    filter.push({
+      terms: {
+        licence: search.licenceOneOf
+      }
+    })
+  }
+
+  if (search.languageOneOf) {
+    filter.push({
+      terms: {
+        language: search.languageOneOf
+      }
+    })
+  }
+
+  // FIXME: rework
+  if (search.tagsOneOf) {
+    filter.push({
+      terms: {
+        tags: search.tagsOneOf,
+        minimum_should_match: 1
+      }
+    })
+  }
+
+  if (search.tagsAllOf) {
+    filter.push({
+      terms: {
+        tags: search.tagsOneOf,
+        minimum_should_match: 1
+      }
+    })
+  }
+
+  if (search.durationMin) {
+    filter.push({
+      range: {
+        duration: {
+          gte: search.durationMin
+        }
+      }
+    })
+  }
+
+  if (search.durationMax) {
+    filter.push({
+      range: {
+        duration: {
+          lte: search.durationMax
+        }
+      }
+    })
+  }
+
+  Object.assign(bool, { filter })
+
   const res = await elasticSearch.search({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
     body: {
-      query
+      from: search.start,
+      size: search.count,
+      sort: buildVideosSort(search.sort),
+      query: { bool }
     }
   })
 
-  return res.body.hits.hits
+  const hits = res.body.hits
+  return { total: hits.total.value, data: hits.hits.map(h => h._source) }
 }
 
 export {
@@ -88,8 +236,23 @@ export {
 
 // ############################################################################
 
-function formatVideo (v: IndexableVideo) {
+function buildVideosSort (sort: string) {
+  const { direction, field: sortField } = buildSort(sort)
+
+  const field = sortField === 'match'
+    ? '_score'
+    : sortField
+
+  return [
+    {
+      [field]: { order: direction }
+    }
+  ]
+}
+
+function formatVideo (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails {
   return {
+    id: v.id,
     uuid: v.uuid,
 
     indexedAt: new Date(),
@@ -129,7 +292,10 @@ function formatVideo (v: IndexableVideo) {
     nsfw: v.nsfw,
     host: v.host,
 
+    tags: (v as any).tags ? (v as any).tags : [],
+
     account: {
+      id: v.account.id,
       name: v.account.name,
       displayName: v.account.displayName,
       url: v.account.url,
@@ -139,6 +305,7 @@ function formatVideo (v: IndexableVideo) {
     },
 
     channel: {
+      id: v.channel.id,
       name: v.channel.name,
       displayName: v.channel.displayName,
       url: v.channel.url,
@@ -161,6 +328,10 @@ function formatAvatar (obj: { avatar?: Avatar }) {
 
 function buildChannelOrAccountMapping () {
   return {
+    id: {
+      type: 'long'
+    },
+
     name: {
       type: 'text',
       fields: {
@@ -197,6 +368,10 @@ function buildChannelOrAccountMapping () {
 
 function buildVideosMapping () {
   return {
+    id: {
+      type: 'long'
+    },
+
     uuid: {
       type: 'keyword'
     },
@@ -266,6 +441,16 @@ function buildVideosMapping () {
 
     description: {
       type: 'text'
+    },
+
+    tags: {
+      type: 'text',
+
+      fields: {
+        raw: {
+          type: 'keyword'
+        }
+      }
     },
 
     duration: {
