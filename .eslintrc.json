@@ -82,8 +82,7 @@
   ],
   "parserOptions": {
     "project": [
-      "./tsconfig.json",
-      "./server/tools/tsconfig.json"
+      "./tsconfig.json"
     ]
   }
 }

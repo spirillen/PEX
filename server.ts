@@ -11,7 +11,7 @@ import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG } from './server/initializers/constants'
 import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
-import { initVideosIndex } from './server/helpers/elastic-search'
+import { initVideosIndex } from './server/lib/elastic-search-videos'
 
 const app = express()
 

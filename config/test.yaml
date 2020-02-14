@@ -1,4 +1,3 @@
 elastic_search:
   indexes:
     videos: 'peertube-index-videos-test1'
-    instances: 'peertube-index-instances-test1'

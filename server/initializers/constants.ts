@@ -17,7 +17,7 @@ const CONFIG = {
   LOG: {
     LEVEL: config.get<string>('log.level')
   },
-  INSTANCES_URL: {
+  INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url')
   }
 }
@@ -32,7 +32,7 @@ const SCHEDULER_INTERVALS_MS = {
 }
 
 const INDEXER_COUNT = {
-  VIDEOS: 1
+  VIDEOS: 10
 }
 
 if (isTestInstance()) {
