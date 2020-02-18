@@ -7,12 +7,7 @@ $ git submodule update --init --recursive
 $ yarn install --pure-lockfile
 ```
 
-Initialize the database:
-
-```terminal
-$ sudo -u postgres createuser -P peertube
-$ sudo -u postgres createdb -O peertube peertube_search_index
-```
+The database (Elastic Search) is automatically created by PeerTube on startup.
 
 Then run simultaneously (for example with 2 terminals):
 

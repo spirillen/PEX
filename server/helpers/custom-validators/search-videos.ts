@@ -1,7 +1,8 @@
 import { isArray } from './misc'
+import { isInt } from 'validator'
 
 function isNumberArray (value: any) {
-  return isArray(value) && value.every(v => validator.isInt('' + v))
+  return isArray(value) && value.every(v => isInt('' + v))
 }
 
 function isStringArray (value: any) {

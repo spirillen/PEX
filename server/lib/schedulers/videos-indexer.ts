@@ -34,6 +34,10 @@ export class VideosIndexer extends AbstractScheduler {
     })
   }
 
+  scheduleVideoIndexation (host: string, uuid: string) {
+    this.getVideoQueue.push({ uuid, host })
+  }
+
   protected async internalExecute () {
     return this.runVideosIndexer()
   }
@@ -61,7 +65,7 @@ export class VideosIndexer extends AbstractScheduler {
 
             // Fetch complete video foreach created video (to get tags)
             for (const c of created) {
-              this.getVideoQueue.push({ uuid: c, host })
+              this.scheduleVideoIndexation(host, c)
             }
           }
         } while (videos.length === INDEXER_COUNT.VIDEOS && start < 500)
@@ -130,7 +134,7 @@ export class VideosIndexer extends AbstractScheduler {
 
     logger.info('Indexing specific video %s of %s.', uuid, host)
 
-    await indexVideos([ video ])
+    await indexVideos([ video ], true)
   }
 
   private prepareVideoForDB <T extends Video> (video: T, host: string): T & IndexableDoc {
