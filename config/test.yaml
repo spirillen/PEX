@@ -1,3 +1,4 @@
 elastic_search:
   indexes:
     videos: 'peertube-index-videos-test1'
+    channels: 'peertube-index-channels-test1'

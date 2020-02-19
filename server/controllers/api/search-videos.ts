@@ -7,9 +7,9 @@ import { videosSearchSortValidator } from '../../middlewares/validators/sort'
 import { commonVideosFiltersValidator, videosSearchValidator } from '../../middlewares/validators/search'
 import { setDefaultSearchSort } from '../../middlewares/sort'
 
-const searchRouter = express.Router()
+const searchVideosRouter = express.Router()
 
-searchRouter.get('/search/videos',
+searchVideosRouter.get('/search/videos',
   paginationValidator,
   setDefaultPagination,
   videosSearchSortValidator,
@@ -21,7 +21,7 @@ searchRouter.get('/search/videos',
 
 // ---------------------------------------------------------------------------
 
-export { searchRouter }
+export { searchVideosRouter }
 
 // ---------------------------------------------------------------------------
 

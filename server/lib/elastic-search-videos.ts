@@ -1,100 +1,47 @@
 import { CONFIG } from '../initializers/constants'
 import { DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
-import { flatMap } from 'lodash'
-import { Avatar, Video } from '@shared/models'
-import { buildSort, elasticSearch } from '../helpers/elastic-search'
+import { Video } from '@shared/models'
+import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { VideosSearchQuery } from '../types/video-search.model'
 import { logger } from '../helpers/logger'
+import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
 
 function initVideosIndex () {
-  logger.info('Initialize %s Elastic Search index.', CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS)
-
-  return elasticSearch.indices.create({
-    index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
-    body: {
-      settings: {
-        number_of_shards: 1,
-        number_of_replicas: 1
-      },
-      mappings: {
-        properties: buildVideosMapping()
-      }
-    }
-  }).catch(err => {
-    if (err.name === 'ResponseError' && err.meta?.body?.error.root_cause[0]?.type === 'resource_already_exists_exception') return
-
-    throw err
-  })
+  return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS, buildVideosMapping())
 }
 
 async function indexVideos (videos: IndexableVideo[], replace = false) {
-  const elIdIndex: { [elId: string]: string } = {}
-
-  for (const video of videos) {
-    elIdIndex[video.elasticSearchId] = video.uuid
-  }
-
-  const method = replace ? 'index' : 'update'
-
-  const body = flatMap(videos, v => {
-    const doc = formatVideoForDB(v)
-
-    const options = replace
-      ? doc
-      : { doc, doc_as_upsert: true }
-
-    return [
-      {
-        [method]: {
-          _id: v.elasticSearchId,
-          _index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS
-        }
-      },
-      options
-    ]
+  return indexDocuments({
+    objects: videos,
+    formatter: v => formatVideoForDB(v),
+    replace,
+    index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS
   })
-
-  const result = await elasticSearch.bulk({
-    index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
-    body
-  })
-
-  const resultBody = result.body
-
-  if (resultBody.errors === true) {
-    const msg = 'Cannot insert data in elastic search.'
-    logger.error(msg, { err: resultBody })
-    throw new Error(msg)
-  }
-
-  const created: string[] = result.body.items
-                                  .map(i => i[method])
-                                  .filter(i => i.result === 'created')
-                                  .map(i => elIdIndex[i._id])
-
-  return { created }
 }
 
 function refreshVideosIndex () {
   return elasticSearch.indices.refresh({ index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS })
 }
 
-async function listIndexInstances () {
-  const res = await elasticSearch.search({
+function removeVideosFromHosts (hosts: string[]) {
+  if (hosts.length === 0) return
+
+  logger.info('Will remove videos from hosts.', { hosts })
+
+  return elasticSearch.delete_by_query({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
     body: {
-      size: 0,
-      aggs: {
-        hosts: {
-          terms: {
-            field: 'host'
+      query: {
+        bool: {
+          filter: {
+            terms: {
+              host: hosts
+            }
           }
         }
       }
     }
   })
-
-  return res.body.aggregations.hosts.buckets.map(b => b.key)
 }
 
 async function queryVideos (search: VideosSearchQuery) {
@@ -230,7 +177,7 @@ async function queryVideos (search: VideosSearchQuery) {
   const body = {
     from: search.start,
     size: search.count,
-    sort: buildVideosSort(search.sort),
+    sort: buildSort(search.sort),
     query: { bool }
   }
 
@@ -241,34 +188,19 @@ async function queryVideos (search: VideosSearchQuery) {
     body
   })
 
-  const hits = res.body.hits
-  return { total: hits.total.value, data: hits.hits.map(h => h._source) }
+  return extractQueryResult(res)
 }
 
 export {
   indexVideos,
   queryVideos,
   refreshVideosIndex,
+  removeVideosFromHosts,
   initVideosIndex,
-  listIndexInstances,
   formatVideoForAPI
 }
 
 // ############################################################################
-
-function buildVideosSort (sort: string) {
-  const { direction, field: sortField } = buildSort(sort)
-
-  const field = sortField === 'match'
-    ? '_score'
-    : sortField
-
-  return [
-    {
-      [field]: { order: direction }
-    }
-  ]
-}
 
 function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails {
   return {
@@ -336,16 +268,6 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
   }
 }
 
-function formatAvatarForDB (obj: { avatar?: Avatar }) {
-  if (!obj.avatar) return null
-
-  return {
-    path: obj.avatar.path,
-    createdAt: obj.avatar.createdAt,
-    updatedAt: obj.avatar.updatedAt
-  }
-}
-
 function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
   return {
     id: v.id,
@@ -409,16 +331,6 @@ function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
   }
 }
 
-function formatAvatarForAPI (obj: { avatar?: Avatar }) {
-  if (!obj.avatar) return null
-
-  return {
-    path: obj.avatar.path,
-    createdAt: obj.avatar.createdAt,
-    updatedAt: obj.avatar.updatedAt
-  }
-}
-
 function buildChannelOrAccountMapping () {
   return {
     id: {
@@ -444,19 +356,7 @@ function buildChannelOrAccountMapping () {
     },
 
     avatar: {
-      properties: {
-        path: {
-          type: 'keyword'
-        },
-        createdAt: {
-          type: 'date',
-          format: 'date_optional_time'
-        },
-        updatedAt: {
-          type: 'date',
-          format: 'date_optional_time'
-        }
-      }
+      properties: buildAvatarMapping()
     }
   }
 }

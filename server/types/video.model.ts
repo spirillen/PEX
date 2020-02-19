@@ -1,9 +1,5 @@
 import { Video, VideoDetails } from '@shared/models/videos/video.model'
-
-export interface IndexableDoc {
-  elasticSearchId: string
-  host: string
-}
+import { IndexableDoc } from './elastic-search.model'
 
 export interface IndexableVideo extends Video, IndexableDoc {
 }

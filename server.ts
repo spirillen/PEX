@@ -1,8 +1,4 @@
 import { isTestInstance } from './server/helpers/core-utils'
-if (isTestInstance()) {
-  require('source-map-support').install()
-}
-
 import * as bodyParser from 'body-parser'
 import * as express from 'express'
 import * as cors from 'cors'
@@ -12,6 +8,11 @@ import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG } from './server/initializers/constants'
 import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
 import { initVideosIndex } from './server/lib/elastic-search-videos'
+import { initChannelsIndex } from './server/lib/elastic-search-channels'
+
+if (isTestInstance()) {
+  require('source-map-support').install()
+}
 
 const app = express()
 
@@ -57,7 +58,10 @@ app.listen(CONFIG.LISTEN.PORT, async () => {
   logger.info('Server listening on port %d', CONFIG.LISTEN.PORT)
 
   try {
-    await initVideosIndex()
+    await Promise.all([
+      initVideosIndex(),
+      initChannelsIndex()
+    ])
   } catch (err) {
     logger.error('Cannot init videos index.', { err })
     process.exit(-1)
@@ -65,4 +69,5 @@ app.listen(CONFIG.LISTEN.PORT, async () => {
 
   VideosIndexer.Instance.enable()
   VideosIndexer.Instance.execute()
+    .catch(err => logger.error('Cannot run video indexer', { err }))
 })

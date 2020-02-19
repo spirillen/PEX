@@ -12,6 +12,7 @@ elastic_search:
   port: 9200
   indexes:
     videos: 'peertube-index-videos'
+    channels: 'peertube-index-channels'
 
 log:
   level: 'debug' # debug/info/warning/error

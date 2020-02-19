@@ -11,7 +11,8 @@ const CONFIG = {
     HOSTNAME: config.get<string>('elastic_search.hostname'),
     PORT: config.get<number>('elastic_search.port'),
     INDEXES: {
-      VIDEOS: config.get<string>('elastic_search.indexes.videos')
+      VIDEOS: config.get<string>('elastic_search.indexes.videos'),
+      CHANNELS: config.get<string>('elastic_search.indexes.channels')
     }
   },
   LOG: {
@@ -23,7 +24,8 @@ const CONFIG = {
 }
 
 const SORTABLE_COLUMNS = {
-  VIDEOS_SEARCH: [ 'name', 'duration', 'createdAt', 'publishedAt', 'views', 'likes', 'match' ]
+  VIDEOS_SEARCH: [ 'name', 'duration', 'createdAt', 'publishedAt', 'views', 'likes', 'match' ],
+  CHANNELS_SEARCH: [ 'match', 'displayName', 'createdAt' ]
 }
 
 const PAGINATION_COUNT_DEFAULT = 20

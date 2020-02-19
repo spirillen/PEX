@@ -1,10 +1,12 @@
 import * as express from 'express'
 import { badRequest } from '../../helpers/utils'
-import { searchRouter } from './search-videos'
+import { searchVideosRouter } from './search-videos'
+import { searchChannelsRouter } from './search-channels'
 
 const apiRouter = express.Router()
 
-apiRouter.use('/', searchRouter)
+apiRouter.use('/', searchVideosRouter)
+apiRouter.use('/', searchChannelsRouter)
 apiRouter.use('/ping', pong)
 apiRouter.use('/*', badRequest)
 
