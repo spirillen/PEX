@@ -1,13 +1,13 @@
 import { AbstractScheduler } from './abstract-scheduler'
 import { INDEXER_COUNT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
 import { logger } from '../../helpers/logger'
-import { indexVideos, refreshVideosIndex, removeVideosFromHosts } from '../elastic-search-videos'
+import { indexVideos, refreshVideosIndex, removeNotExistingVideos, removeVideosFromHosts } from '../elastic-search-videos'
 import { IndexableVideo } from '../../types/video.model'
 import { inspect } from 'util'
 import { AsyncQueue, queue } from 'async'
 import { buildInstanceHosts } from '../elastic-search-instances'
 import { getChannel, getVideo, getVideos } from '../peertube-instance'
-import { indexChannels, refreshChannelsIndex } from '../elastic-search-channels'
+import { indexChannels, refreshChannelsIndex, removeNotExistingChannels } from '../elastic-search-channels'
 
 type GetVideoQueueParam = { host: string, uuid: string }
 type GetChannelQueueParam = { host: string, name: string }
@@ -63,6 +63,8 @@ export class VideosIndexer extends AbstractScheduler {
   private async runVideosIndexer () {
     const { indexHosts, removedHosts } = await buildInstanceHosts()
     const channelsToSync = new Set<string>()
+    const channelsId = new Set<number>()
+    const videosId = new Set<number>()
 
     await removeVideosFromHosts(removedHosts)
 
@@ -84,20 +86,30 @@ export class VideosIndexer extends AbstractScheduler {
             for (const c of created) {
               this.scheduleVideoIndexation(host, c.uuid)
             }
+          }
 
-            videos.forEach(v => channelsToSync.add(v.channel.name))
+          for (const video of videos) {
+            channelsToSync.add(video.channel.name)
+            channelsId.add(video.channel.id)
+            videosId.add(video.id)
           }
         } while (videos.length === INDEXER_COUNT.VIDEOS && start < 500)
 
         logger.info('Added video data from %s.', host)
 
-        channelsToSync.forEach(c => this.scheduleChannelIndexation(host, c))
+        for (const c of channelsToSync) {
+          this.scheduleChannelIndexation(host, c)
+        }
+
+        await removeNotExistingChannels(host, channelsId)
+        await removeNotExistingVideos(host, videosId)
       } catch (err) {
         console.error(inspect(err, { depth: 10 }))
         logger.warn('Cannot index videos from %s.', host, { err })
       }
     }
 
+    await refreshChannelsIndex()
     await refreshVideosIndex()
   }
 

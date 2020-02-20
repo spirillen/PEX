@@ -5,6 +5,8 @@ import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocument
 import { VideosSearchQuery } from '../types/video-search.model'
 import { logger } from '../helpers/logger'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
+import { difference } from 'lodash'
+import { getChannelIdsOf } from './elastic-search-channels'
 
 function initVideosIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS, buildVideosMapping())
@@ -42,6 +44,65 @@ function removeVideosFromHosts (hosts: string[]) {
       }
     }
   })
+}
+
+async function removeNotExistingVideos (host: string, existingVideos: Set<number>) {
+  const idsFromDB = await getVideoIdsOf(host)
+
+  const idsToRemove = difference(idsFromDB, Array.from(existingVideos))
+
+  logger.info('Will remove %d videos from %s.', idsToRemove.length, host, { idsToRemove })
+
+  return elasticSearch.delete_by_query({
+    index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
+    body: {
+      query: {
+        bool: {
+          filter: [
+            {
+              terms: {
+                id: idsToRemove
+              }
+            },
+            {
+              term: {
+                host
+              }
+            }
+          ]
+        }
+      }
+    }
+  })
+}
+
+async function getVideoIdsOf (host: string) {
+  const res = await elasticSearch.search({
+    index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
+    body: {
+      size: 0,
+      aggs: {
+        ids: {
+          terms: {
+            field: 'id'
+          }
+        }
+      },
+      query: {
+        bool: {
+          filter: [
+            {
+              term: {
+                host
+              }
+            }
+          ]
+        }
+      }
+    }
+  })
+
+  return res.body.aggregations.ids.buckets.map(b => b.key)
 }
 
 async function queryVideos (search: VideosSearchQuery) {
@@ -193,6 +254,7 @@ async function queryVideos (search: VideosSearchQuery) {
 
 export {
   indexVideos,
+  removeNotExistingVideos,
   queryVideos,
   refreshVideosIndex,
   removeVideosFromHosts,

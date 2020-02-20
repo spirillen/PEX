@@ -5,6 +5,7 @@ import { logger } from '../helpers/logger'
 import { DBChannel, IndexableChannel } from '../types/channel.model'
 import { ChannelsSearchQuery } from '../types/channel-search.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
+import { difference } from 'lodash'
 
 function initChannelsIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS, buildChannelsMapping())
@@ -21,6 +22,36 @@ async function indexChannels (channels: IndexableChannel[], replace = false) {
 
 function refreshChannelsIndex () {
   return elasticSearch.indices.refresh({ index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS })
+}
+
+async function removeNotExistingChannels (host: string, existingChannels: Set<number>) {
+  const idsFromDB = await getChannelIdsOf(host)
+
+  const idsToRemove = difference(idsFromDB, Array.from(existingChannels))
+
+  logger.info('Will remove %d channels from %s.', idsToRemove.length, host, { idsToRemove })
+
+  return elasticSearch.delete_by_query({
+    index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS,
+    body: {
+      query: {
+        bool: {
+          filter: [
+            {
+              terms: {
+                id: idsToRemove
+              }
+            },
+            {
+              term: {
+                host
+              }
+            }
+          ]
+        }
+      }
+    }
+  })
 }
 
 async function queryChannels (search: ChannelsSearchQuery) {
@@ -57,12 +88,43 @@ async function queryChannels (search: ChannelsSearchQuery) {
   return extractQueryResult(res)
 }
 
+async function getChannelIdsOf (host: string) {
+  const res = await elasticSearch.search({
+    index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS,
+    body: {
+      size: 0,
+      aggs: {
+        ids: {
+          terms: {
+            field: 'id'
+          }
+        }
+      },
+      query: {
+        bool: {
+          filter: [
+            {
+              term: {
+                host
+              }
+            }
+          ]
+        }
+      }
+    }
+  })
+
+  return res.body.aggregations.ids.buckets.map(b => b.key)
+}
+
 export {
   initChannelsIndex,
   indexChannels,
   refreshChannelsIndex,
   formatChannelForAPI,
-  queryChannels
+  queryChannels,
+  getChannelIdsOf,
+  removeNotExistingChannels
 }
 
 // ############################################################################
