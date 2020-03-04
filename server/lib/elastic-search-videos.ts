@@ -6,7 +6,6 @@ import { VideosSearchQuery } from '../types/video-search.model'
 import { logger } from '../helpers/logger'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
 import { difference } from 'lodash'
-import { getChannelIdsOf } from './elastic-search-channels'
 
 function initVideosIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS, buildVideosMapping())

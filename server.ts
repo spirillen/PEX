@@ -1,4 +1,9 @@
 import { isTestInstance } from './server/helpers/core-utils'
+
+if (isTestInstance()) {
+  require('source-map-support').install()
+}
+
 import * as bodyParser from 'body-parser'
 import * as express from 'express'
 import * as cors from 'cors'
@@ -9,10 +14,6 @@ import { API_VERSION, CONFIG } from './server/initializers/constants'
 import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
 import { initVideosIndex } from './server/lib/elastic-search-videos'
 import { initChannelsIndex } from './server/lib/elastic-search-channels'
-
-if (isTestInstance()) {
-  require('source-map-support').install()
-}
 
 const app = express()
 

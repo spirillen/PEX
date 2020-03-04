@@ -21,7 +21,17 @@ async function listIndexInstances () {
 }
 
 async function buildInstanceHosts () {
-  const indexHosts = (await listIndexInstancesHost()).filter(h => h === 'peertube.cpy.re')
+  const whitelist = [
+    'peertube.cpy.re',
+    'peertube2.cpy.re',
+    'peertube3.cpy.re',
+    'framatube.org',
+    'aperi.tube',
+    'peertube.datagueule.tv',
+    'thinkerview.video'
+  ]
+
+  const indexHosts = (await listIndexInstancesHost()).filter(h => whitelist.includes(h))
 
   const dbHosts = await listIndexInstances()
   const removedHosts = getRemovedHosts(dbHosts, indexHosts)

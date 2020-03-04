@@ -1,5 +1,6 @@
 import * as Bluebird from 'bluebird'
 import * as request from 'request'
+import { waitMs } from './core-utils'
 
 function doRequest <T> (
   requestOptions: request.CoreOptions & request.UriOptions
@@ -12,6 +13,27 @@ function doRequest <T> (
   })
 }
 
+async function doRequestWithRetries<T> (
+  requestOptions: request.CoreOptions & request.UriOptions,
+  maxRetries: number,
+  msToWait: number,
+  currentRetry = 0
+): Promise<{ response: request.RequestResponse, body: T }> {
+  const res = await doRequest<T>(requestOptions)
+
+  if (res.response.statusCode === 429) {
+    if (currentRetry < maxRetries) {
+      await waitMs(msToWait)
+      return doRequestWithRetries(requestOptions, maxRetries, msToWait, currentRetry + 1)
+    }
+
+    throw new Error('Exceeded max retries for request ' + requestOptions.uri)
+  }
+
+  return res
+}
+
 export {
-  doRequest
+  doRequest,
+  doRequestWithRetries
 }

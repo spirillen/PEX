@@ -1,5 +1,5 @@
 import { AbstractScheduler } from './abstract-scheduler'
-import { INDEXER_COUNT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
+import { INDEXER_CONCURRENCY, INDEXER_COUNT, INDEXER_QUEUE_CONCURRENCY, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
 import { logger } from '../../helpers/logger'
 import { indexVideos, refreshVideosIndex, removeNotExistingVideos, removeVideosFromHosts } from '../elastic-search-videos'
 import { IndexableVideo } from '../../types/video.model'
@@ -8,6 +8,7 @@ import { AsyncQueue, queue } from 'async'
 import { buildInstanceHosts } from '../elastic-search-instances'
 import { getChannel, getVideo, getVideos } from '../peertube-instance'
 import { indexChannels, refreshChannelsIndex, removeNotExistingChannels } from '../elastic-search-channels'
+import * as Bluebird from 'bluebird'
 
 type GetVideoQueueParam = { host: string, uuid: string }
 type GetChannelQueueParam = { host: string, name: string }
@@ -28,19 +29,19 @@ export class VideosIndexer extends AbstractScheduler {
       this.indexSpecificVideo(task.host, task.uuid)
         .then(() => cb())
         .catch(err => {
-          logger.error('Error in index specific video.', { err: inspect(err) })
+          logger.error('Error in index specific video %s of %s.', task.uuid, task.host, { err: inspect(err) })
           cb()
         })
-    })
+    }, INDEXER_QUEUE_CONCURRENCY)
 
     this.indexChannelQueue = queue<GetChannelQueueParam, Error>((task, cb) => {
       this.indexSpecificChannel(task.host, task.name)
           .then(() => cb())
           .catch(err => {
-            logger.error('Error in index specific channel.', { err: inspect(err) })
+            logger.error('Error in index specific channel %s@%s.', task.name, task.host, { err: inspect(err) })
             cb()
           })
-    })
+    }, INDEXER_QUEUE_CONCURRENCY)
 
     this.indexChannelQueue.drain(async () => {
       logger.info('Refresh channels index.')
@@ -61,56 +62,62 @@ export class VideosIndexer extends AbstractScheduler {
   }
 
   private async runVideosIndexer () {
-    const { indexHosts, removedHosts } = await buildInstanceHosts()
-    const channelsToSync = new Set<string>()
-    const channelsId = new Set<number>()
-    const videosId = new Set<number>()
+    logger.info('Running videos indexer.')
 
+    const { indexHosts, removedHosts } = await buildInstanceHosts()
     await removeVideosFromHosts(removedHosts)
 
-    for (const host of indexHosts) {
+    await Bluebird.map(indexHosts, async host => {
       try {
-        let videos: IndexableVideo[] = []
-        let start = 0
-
-        do {
-          videos = await getVideos(host, start)
-          start += videos.length
-
-          logger.debug('Getting %d results from %s (from = %d).', videos.length, host, start)
-
-          if (videos.length !== 0) {
-            const { created } = await indexVideos(videos)
-
-            // Fetch complete video foreach created video (to get tags)
-            for (const c of created) {
-              this.scheduleVideoIndexation(host, c.uuid)
-            }
-          }
-
-          for (const video of videos) {
-            channelsToSync.add(video.channel.name)
-            channelsId.add(video.channel.id)
-            videosId.add(video.id)
-          }
-        } while (videos.length === INDEXER_COUNT.VIDEOS && start < 500)
-
-        logger.info('Added video data from %s.', host)
-
-        for (const c of channelsToSync) {
-          this.scheduleChannelIndexation(host, c)
-        }
-
-        await removeNotExistingChannels(host, channelsId)
-        await removeNotExistingVideos(host, videosId)
+        await this.indexHost(host)
       } catch (err) {
         console.error(inspect(err, { depth: 10 }))
         logger.warn('Cannot index videos from %s.', host, { err })
       }
-    }
+    }, { concurrency: INDEXER_CONCURRENCY })
 
     await refreshChannelsIndex()
     await refreshVideosIndex()
+  }
+
+  private async indexHost (host: string) {
+    const channelsToSync = new Set<string>()
+    const channelsId = new Set<number>()
+    const videosId = new Set<number>()
+
+    let videos: IndexableVideo[] = []
+    let start = 0
+
+    do {
+      videos = await getVideos(host, start)
+      start += videos.length
+
+      logger.debug('Getting %d results from %s (from = %d).', videos.length, host, start)
+
+      if (videos.length !== 0) {
+        const { created } = await indexVideos(videos)
+
+        // Fetch complete video foreach created video (to get tags)
+        for (const c of created) {
+          this.scheduleVideoIndexation(host, c.uuid)
+        }
+      }
+
+      for (const video of videos) {
+        channelsToSync.add(video.channel.name)
+        channelsId.add(video.channel.id)
+        videosId.add(video.id)
+      }
+    } while (videos.length === INDEXER_COUNT.VIDEOS && start < 500)
+
+    logger.info('Added video data from %s.', host)
+
+    for (const c of channelsToSync) {
+      this.scheduleChannelIndexation(host, c)
+    }
+
+    await removeNotExistingChannels(host, channelsId)
+    await removeNotExistingVideos(host, videosId)
   }
 
   private async indexSpecificVideo (host: string, uuid: string) {
