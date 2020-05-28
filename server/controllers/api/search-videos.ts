@@ -4,8 +4,9 @@ import { setDefaultPagination } from '../../middlewares/pagination'
 import { asyncMiddleware } from '../../middlewares/async'
 import { formatVideoForAPI, queryVideos } from '../../lib/elastic-search-videos'
 import { videosSearchSortValidator } from '../../middlewares/validators/sort'
-import { commonVideosFiltersValidator, videosSearchValidator } from '../../middlewares/validators/search'
+import { commonVideosFiltersValidator, videosSearchValidator, commonFiltersValidators } from '../../middlewares/validators/search'
 import { setDefaultSearchSort } from '../../middlewares/sort'
+import { VideosSearchQuery } from 'server/types/video-search.model'
 
 const searchVideosRouter = express.Router()
 
@@ -14,6 +15,7 @@ searchVideosRouter.get('/search/videos',
   setDefaultPagination,
   videosSearchSortValidator,
   setDefaultSearchSort,
+  commonFiltersValidators,
   commonVideosFiltersValidator,
   videosSearchValidator,
   asyncMiddleware(searchVideos)
@@ -26,10 +28,12 @@ export { searchVideosRouter }
 // ---------------------------------------------------------------------------
 
 async function searchVideos (req: express.Request, res: express.Response) {
-  const resultList = await queryVideos(req.query)
+  const query = req.query as VideosSearchQuery
+
+  const resultList = await queryVideos(query)
 
   return res.json({
     total: resultList.total,
-    data: resultList.data.map(v => formatVideoForAPI(v, req.query.fromHost as string))
+    data: resultList.data.map(v => formatVideoForAPI(v, query.fromHost))
   })
 }

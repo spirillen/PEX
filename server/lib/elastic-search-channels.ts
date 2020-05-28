@@ -29,7 +29,7 @@ async function removeNotExistingChannels (host: string, existingChannels: Set<nu
 
   const idsToRemove = difference(idsFromDB, Array.from(existingChannels))
 
-  logger.info('Will remove %d channels from %s.', idsToRemove.length, host, { idsToRemove })
+  logger.info({ idsToRemove }, 'Will remove %d channels from %s.', idsToRemove.length, host)
 
   return elasticSearch.delete_by_query({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS,
@@ -56,6 +56,7 @@ async function removeNotExistingChannels (host: string, existingChannels: Set<nu
 
 async function queryChannels (search: ChannelsSearchQuery) {
   const bool: any = {}
+  const mustNot: any[] = []
 
   if (search.search) {
     Object.assign(bool, {
@@ -71,6 +72,26 @@ async function queryChannels (search: ChannelsSearchQuery) {
     })
   }
 
+  if (search.blockedAccounts) {
+    mustNot.push({
+      terms: {
+        'ownerAccount.handle': search.blockedAccounts
+      }
+    })
+  }
+
+  if (search.blockedHosts) {
+    mustNot.push({
+      terms: {
+        host: search.blockedHosts
+      }
+    })
+  }
+
+  if (mustNot.length !== 0) {
+    Object.assign(bool, { must_not: mustNot })
+  }
+
   const body = {
     from: search.start,
     size: search.count,
@@ -78,7 +99,7 @@ async function queryChannels (search: ChannelsSearchQuery) {
     query: { bool }
   }
 
-  logger.debug('Will query Elastic Search for channels.', { body })
+  logger.debug({ body }, 'Will query Elastic Search for channels.')
 
   const res = await elasticSearch.search({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS,
@@ -151,6 +172,8 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
     description: c.description,
     support: c.support,
 
+    handle: `${c.name}@${c.host}`,
+
     ownerAccount: {
       id: c.ownerAccount.id,
       url: c.ownerAccount.url,
@@ -163,6 +186,8 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
       followersCount: c.ownerAccount.followersCount,
       createdAt: c.ownerAccount.createdAt,
       updatedAt: c.ownerAccount.updatedAt,
+
+      handle: `${c.ownerAccount.name}@${c.ownerAccount.host}`,
 
       avatar: formatAvatarForDB(c.ownerAccount)
     }
@@ -225,6 +250,10 @@ function buildChannelOrAccountCommonMapping () {
     },
 
     host: {
+      type: 'keyword'
+    },
+
+    handle: {
       type: 'keyword'
     },
 

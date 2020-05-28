@@ -93,7 +93,7 @@ async function indexDocuments <T extends IndexableDoc> (options: {
 
   if (resultBody.errors === true) {
     const msg = 'Cannot insert data in elastic search.'
-    logger.error(msg, { err: resultBody })
+    logger.error({ err: resultBody }, msg)
     throw new Error(msg)
   }
 

@@ -5,6 +5,25 @@ import { isNSFWQueryValid, isNumberArray, isStringArray } from '../../helpers/cu
 import { logger } from '../../helpers/logger'
 import { areValidationErrors } from './utils'
 
+const commonFiltersValidators = [
+  query('blockedAccounts')
+    .optional()
+    .customSanitizer(toArray)
+    .custom(isStringArray).withMessage('Should have a valid blockedAccounts array'),
+  query('blockedHosts')
+    .optional()
+    .customSanitizer(toArray)
+    .custom(isStringArray).withMessage('Should have a valid hosts array'),
+
+  (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    logger.debug({ parameters: req.query }, 'Checking commons filters query')
+
+    if (areValidationErrors(req, res)) return
+
+    return next()
+  }
+]
+
 const commonVideosFiltersValidator = [
   query('categoryOneOf')
     .optional()
@@ -31,7 +50,7 @@ const commonVideosFiltersValidator = [
     .custom(isNSFWQueryValid).withMessage('Should have a valid NSFW attribute'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug('Checking commons video filters query', { parameters: req.query })
+    logger.debug({ parameters: req.query }, 'Checking commons video filters query')
 
     if (areValidationErrors(req, res)) return
 
@@ -52,7 +71,7 @@ const videosSearchValidator = [
   query('durationMax').optional().isInt().withMessage('Should have a valid max duration'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug('Checking videos search query', { parameters: req.query })
+    logger.debug({ parameters: req.query }, 'Checking videos search query')
 
     if (areValidationErrors(req, res)) return
 
@@ -64,7 +83,7 @@ const videoChannelsSearchValidator = [
   query('search').not().isEmpty().withMessage('Should have a valid search'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug('Checking video channels search query', { parameters: req.query })
+    logger.debug({ parameters: req.query }, 'Checking video channels search query')
 
     if (areValidationErrors(req, res)) return
 
@@ -76,6 +95,7 @@ const videoChannelsSearchValidator = [
 
 export {
   videoChannelsSearchValidator,
+  commonFiltersValidators,
   commonVideosFiltersValidator,
   videosSearchValidator
 }

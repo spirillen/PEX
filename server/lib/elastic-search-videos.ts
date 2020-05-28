@@ -27,7 +27,7 @@ function refreshVideosIndex () {
 function removeVideosFromHosts (hosts: string[]) {
   if (hosts.length === 0) return
 
-  logger.info('Will remove videos from hosts.', { hosts })
+  logger.info({ hosts }, 'Will remove videos from hosts.')
 
   return elasticSearch.delete_by_query({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
@@ -50,7 +50,7 @@ async function removeNotExistingVideos (host: string, existingVideos: Set<number
 
   const idsToRemove = difference(idsFromDB, Array.from(existingVideos))
 
-  logger.info('Will remove %d videos from %s.', idsToRemove.length, host, { idsToRemove })
+  logger.info({ idsToRemove }, 'Will remove %d videos from %s.', idsToRemove.length, host)
 
   return elasticSearch.delete_by_query({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
@@ -107,6 +107,7 @@ async function getVideoIdsOf (host: string) {
 async function queryVideos (search: VideosSearchQuery) {
   const bool: any = {}
   const filter: any[] = []
+  const mustNot: any[] = []
 
   if (search.search) {
     Object.assign(bool, {
@@ -119,6 +120,22 @@ async function queryVideos (search: VideosSearchQuery) {
           }
         }
       ]
+    })
+  }
+
+  if (search.blockedAccounts) {
+    mustNot.push({
+      terms: {
+        'account.handle': search.blockedAccounts
+      }
+    })
+  }
+
+  if (search.blockedHosts) {
+    mustNot.push({
+      terms: {
+        host: search.blockedHosts
+      }
     })
   }
 
@@ -234,6 +251,10 @@ async function queryVideos (search: VideosSearchQuery) {
 
   Object.assign(bool, { filter })
 
+  if (mustNot.length !== 0) {
+    Object.assign(bool, { must_not: mustNot })
+  }
+
   const body = {
     from: search.start,
     size: search.count,
@@ -241,7 +262,7 @@ async function queryVideos (search: VideosSearchQuery) {
     query: { bool }
   }
 
-  logger.debug('Will query Elastic Search for videos.', { body })
+  logger.debug({ body }, 'Will query Elastic Search for videos.')
 
   const res = await elasticSearch.search({
     index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
@@ -314,6 +335,8 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
       url: v.account.url,
       host: v.account.host,
 
+      handle: `${v.account.name}@${v.account.host}`,
+
       avatar: formatAvatarForDB(v.account)
     },
 
@@ -323,6 +346,8 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
       displayName: v.channel.displayName,
       url: v.channel.url,
       host: v.channel.host,
+
+      handle: `${v.channel.name}@${v.channel.host}`,
 
       avatar: formatAvatarForDB(v.channel)
     }
@@ -413,6 +438,9 @@ function buildChannelOrAccountMapping () {
       type: 'keyword'
     },
     host: {
+      type: 'keyword'
+    },
+    handle: {
       type: 'keyword'
     },
 

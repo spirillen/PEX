@@ -5,7 +5,7 @@ import { asyncMiddleware } from '../../middlewares/async'
 import { setDefaultPagination } from '../../middlewares/pagination'
 import { setDefaultSearchSort } from '../../middlewares/sort'
 import { paginationValidator } from '../../middlewares/validators/pagination'
-import { videoChannelsSearchValidator } from '../../middlewares/validators/search'
+import { videoChannelsSearchValidator, commonFiltersValidators } from '../../middlewares/validators/search'
 import { channelsSearchSortValidator } from '../../middlewares/validators/sort'
 
 const searchChannelsRouter = express.Router()
@@ -15,6 +15,7 @@ searchChannelsRouter.get('/search/video-channels',
   setDefaultPagination,
   channelsSearchSortValidator,
   setDefaultSearchSort,
+  commonFiltersValidators,
   videoChannelsSearchValidator,
   asyncMiddleware(searchChannels)
 )

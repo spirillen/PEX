@@ -29,7 +29,7 @@ export class VideosIndexer extends AbstractScheduler {
       this.indexSpecificVideo(task.host, task.uuid)
         .then(() => cb())
         .catch(err => {
-          logger.error('Error in index specific video %s of %s.', task.uuid, task.host, { err: inspect(err) })
+          logger.error({ err: inspect(err) }, 'Error in index specific video %s of %s.', task.uuid, task.host)
           cb()
         })
     }, INDEXER_QUEUE_CONCURRENCY)
@@ -38,7 +38,7 @@ export class VideosIndexer extends AbstractScheduler {
       this.indexSpecificChannel(task.host, task.name)
           .then(() => cb())
           .catch(err => {
-            logger.error('Error in index specific channel %s@%s.', task.name, task.host, { err: inspect(err) })
+            logger.error({ err: inspect(err) }, 'Error in index specific channel %s@%s.', task.name, task.host)
             cb()
           })
     }, INDEXER_QUEUE_CONCURRENCY)
@@ -72,7 +72,7 @@ export class VideosIndexer extends AbstractScheduler {
         await this.indexHost(host)
       } catch (err) {
         console.error(inspect(err, { depth: 10 }))
-        logger.warn('Cannot index videos from %s.', host, { err })
+        logger.warn({ err: inspect(err) }, 'Cannot index videos from %s.', host)
       }
     }, { concurrency: INDEXER_CONCURRENCY })
 
