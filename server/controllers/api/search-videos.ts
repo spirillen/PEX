@@ -30,6 +30,6 @@ async function searchVideos (req: express.Request, res: express.Response) {
 
   return res.json({
     total: resultList.total,
-    data: resultList.data.map(v => formatVideoForAPI(v, req.query.fromHost))
+    data: resultList.data.map(v => formatVideoForAPI(v, req.query.fromHost as string))
   })
 }

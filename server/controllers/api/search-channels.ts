@@ -1,11 +1,12 @@
 import * as express from 'express'
-import { paginationValidator } from '../../middlewares/validators/pagination'
-import { setDefaultPagination } from '../../middlewares/pagination'
-import { asyncMiddleware } from '../../middlewares/async'
-import { channelsSearchSortValidator } from '../../middlewares/validators/sort'
-import { videoChannelsSearchValidator } from '../../middlewares/validators/search'
-import { setDefaultSearchSort } from '../../middlewares/sort'
+import { ChannelsSearchQuery } from 'server/types/channel-search.model'
 import { formatChannelForAPI, queryChannels } from '../../lib/elastic-search-channels'
+import { asyncMiddleware } from '../../middlewares/async'
+import { setDefaultPagination } from '../../middlewares/pagination'
+import { setDefaultSearchSort } from '../../middlewares/sort'
+import { paginationValidator } from '../../middlewares/validators/pagination'
+import { videoChannelsSearchValidator } from '../../middlewares/validators/search'
+import { channelsSearchSortValidator } from '../../middlewares/validators/sort'
 
 const searchChannelsRouter = express.Router()
 
@@ -25,10 +26,11 @@ export { searchChannelsRouter }
 // ---------------------------------------------------------------------------
 
 async function searchChannels (req: express.Request, res: express.Response) {
-  const resultList = await queryChannels(req.query)
+  const query = req.query as ChannelsSearchQuery
+  const resultList = await queryChannels(query)
 
   return res.json({
     total: resultList.total,
-    data: resultList.data.map(v => formatChannelForAPI(v, req.query.fromHost))
+    data: resultList.data.map(v => formatChannelForAPI(v, query.fromHost))
   })
 }
