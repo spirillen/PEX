@@ -20,6 +20,10 @@ const CONFIG = {
   },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url')
+  },
+  WHITELIST: {
+    ENABLED: config.get<boolean>('whitelist.enabled'),
+    HOSTS: config.get<string[]>('whitelist.hosts')
   }
 }
 

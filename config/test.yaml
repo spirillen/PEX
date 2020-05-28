@@ -2,3 +2,14 @@ elastic_search:
   indexes:
     videos: 'peertube-index-videos-test1'
     channels: 'peertube-index-channels-test1'
+
+whitelist:
+  enabled: true
+  hosts:
+    - 'peertube.cpy.re'
+    - 'peertube2.cpy.re'
+    - 'peertube3.cpy.re'
+    - 'framatube.org'
+    - 'aperi.tube'
+    - 'peertube.datagueule.tv'
+    - 'thinkerview.video'

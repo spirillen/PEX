@@ -18,4 +18,10 @@ log:
   level: 'debug' # debug/info/warning/error
 
 instances-index:
-  url: 'https://instances.joinpeertube.org'
+  # Contains PeerTube instance hosts the indexer will index
+  # Must answer the following format: https://framagit.org/framasoft/peertube/instances-peertube#peertube-auto-follow-global-search
+  url: 'https://instances.joinpeertube.org/api/v1/instances/hosts'
+
+whitelist:
+  enabled: false
+  hosts: null
