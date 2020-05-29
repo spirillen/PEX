@@ -1,11 +1,11 @@
-import { CONFIG } from '../initializers/constants'
-import { DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
-import { Video } from '@shared/models'
-import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
-import { VideosSearchQuery } from '../types/video-search.model'
-import { logger } from '../helpers/logger'
-import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
 import { difference } from 'lodash'
+import { buildUrl } from '../helpers/utils'
+import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
+import { logger } from '../helpers/logger'
+import { CONFIG } from '../initializers/constants'
+import { VideosSearchQuery } from '../types/video-search.model'
+import { DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
+import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
 
 function initVideosIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS, buildVideosMapping())
@@ -354,7 +354,7 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
   }
 }
 
-function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
+function formatVideoForAPI (v: DBVideo, fromHost?: string): any {
   return {
     id: v.id,
     uuid: v.uuid,
@@ -384,9 +384,16 @@ function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
     name: v.name,
     description: v.description,
     duration: v.duration,
+
     thumbnailPath: v.thumbnailPath,
+    thumbnailUrl: buildUrl(v.host, v.thumbnailPath),
+
     previewPath: v.previewPath,
+    previewUrl: buildUrl(v.host, v.previewPath),
+
     embedPath: v.embedPath,
+    embedUrl: buildUrl(v.host, v.embedPath),
+
     isLocal: fromHost && fromHost === v.host,
 
     views: v.views,

@@ -1,4 +1,5 @@
 import { Avatar } from '@shared/models'
+import { buildUrl } from '../helpers/utils'
 
 function formatAvatarForAPI (obj: { avatar?: Avatar }) {
   if (!obj.avatar) return null
@@ -10,10 +11,11 @@ function formatAvatarForAPI (obj: { avatar?: Avatar }) {
   }
 }
 
-function formatAvatarForDB (obj: { avatar?: Avatar }) {
+function formatAvatarForDB (obj: { avatar?: Avatar, host: string }) {
   if (!obj.avatar) return null
 
   return {
+    url: buildUrl(obj.host, obj.avatar.path),
     path: obj.avatar.path,
     createdAt: obj.avatar.createdAt,
     updatedAt: obj.avatar.updatedAt

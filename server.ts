@@ -23,7 +23,7 @@ app.use(morgan('combined', {
 
 app.use(bodyParser.json({
   type: [ 'application/json', 'application/*+json' ],
-  limit: '500kb'
+  limit: '5mb'
 }))
 app.use(bodyParser.urlencoded({ extended: false }))
 
@@ -38,8 +38,8 @@ app.use(apiRoute, apiRouter)
 
 // Catch 404 and forward to error handler
 app.use(function (req, res, next) {
-  const err = new Error('Not Found')
-  err['status'] = 404
+  const err = new Error('Not Found') as any
+  err.status = 404
   next(err)
 })
 

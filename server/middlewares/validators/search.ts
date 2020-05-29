@@ -16,7 +16,7 @@ const commonFiltersValidators = [
     .custom(isStringArray).withMessage('Should have a valid hosts array'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug({ parameters: req.query }, 'Checking commons filters query')
+    logger.debug({ query: req.query, body: req.body }, 'Checking commons filters query')
 
     if (areValidationErrors(req, res)) return
 
@@ -50,8 +50,6 @@ const commonVideosFiltersValidator = [
     .custom(isNSFWQueryValid).withMessage('Should have a valid NSFW attribute'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug({ parameters: req.query }, 'Checking commons video filters query')
-
     if (areValidationErrors(req, res)) return
 
     return next()
@@ -71,7 +69,7 @@ const videosSearchValidator = [
   check('durationMax').optional().isInt().withMessage('Should have a valid max duration'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug({ parameters: req.query }, 'Checking videos search query')
+    logger.debug({ query: req.query, body: req.body }, 'Checking videos search query')
 
     if (areValidationErrors(req, res)) return
 
@@ -83,7 +81,7 @@ const videoChannelsSearchValidator = [
   check('search').not().isEmpty().withMessage('Should have a valid search'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
-    logger.debug({ parameters: req.query }, 'Checking video channels search query')
+    logger.debug({ query: req.query, body: req.body }, 'Checking video channels search query')
 
     if (areValidationErrors(req, res)) return
 

@@ -22,9 +22,14 @@ function getFormattedObjects<U, T extends FormattableToJSON> (objects: T[], obje
   } as ResultList<U>
 }
 
+function buildUrl (host: string, path: string) {
+  return 'https://' + host + path
+}
+
 // ---------------------------------------------------------------------------
 
 export {
   badRequest,
-  getFormattedObjects
+  getFormattedObjects,
+  buildUrl
 }

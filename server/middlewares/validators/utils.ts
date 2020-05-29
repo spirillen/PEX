@@ -20,8 +20,6 @@ function checkSort (sortableColumns: string[]) {
     check('sort').optional().isIn(sortableColumns).withMessage('Should have correct sortable column'),
 
     (req: express.Request, res: express.Response, next: express.NextFunction) => {
-      logger.debug({ parameters: req.query }, 'Checking sort parameters')
-
       if (areValidationErrors(req, res)) return
 
       return next()
