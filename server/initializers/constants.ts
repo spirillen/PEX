@@ -28,7 +28,7 @@ const CONFIG = {
 }
 
 const SORTABLE_COLUMNS = {
-  VIDEOS_SEARCH: [ 'name', 'duration', 'createdAt', 'publishedAt', 'views', 'likes', 'match' ],
+  VIDEOS_SEARCH: [ 'name', 'duration', 'createdAt', 'publishedAt', 'originallyPublishedAt', 'views', 'likes', 'match' ],
   CHANNELS_SEARCH: [ 'match', 'displayName', 'createdAt' ]
 }
 
