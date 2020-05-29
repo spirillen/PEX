@@ -28,7 +28,7 @@ export { searchVideosRouter }
 // ---------------------------------------------------------------------------
 
 async function searchVideos (req: express.Request, res: express.Response) {
-  const query = req.query as VideosSearchQuery
+  const query = (req.query || req.body) as VideosSearchQuery
 
   const resultList = await queryVideos(query)
 

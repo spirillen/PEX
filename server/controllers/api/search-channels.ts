@@ -27,7 +27,7 @@ export { searchChannelsRouter }
 // ---------------------------------------------------------------------------
 
 async function searchChannels (req: express.Request, res: express.Response) {
-  const query = req.query as ChannelsSearchQuery
+  const query = (req.query || req.body) as ChannelsSearchQuery
   const resultList = await queryChannels(query)
 
   return res.json({

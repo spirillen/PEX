@@ -1,5 +1,5 @@
 import * as express from 'express'
-import { query, validationResult } from 'express-validator'
+import { check, validationResult } from 'express-validator'
 import { logger } from '../../helpers/logger'
 
 function areValidationErrors (req: express.Request, res: express.Response) {
@@ -17,7 +17,7 @@ function areValidationErrors (req: express.Request, res: express.Response) {
 
 function checkSort (sortableColumns: string[]) {
   return [
-    query('sort').optional().isIn(sortableColumns).withMessage('Should have correct sortable column'),
+    check('sort').optional().isIn(sortableColumns).withMessage('Should have correct sortable column'),
 
     (req: express.Request, res: express.Response, next: express.NextFunction) => {
       logger.debug({ parameters: req.query }, 'Checking sort parameters')
