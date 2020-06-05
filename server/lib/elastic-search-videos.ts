@@ -325,6 +325,7 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
 
     nsfw: v.nsfw,
     host: v.host,
+    url: v.url,
 
     tags: (v as IndexableVideoDetails).tags ? (v as IndexableVideoDetails).tags : undefined,
 
@@ -393,6 +394,8 @@ function formatVideoForAPI (v: DBVideo, fromHost?: string): any {
 
     embedPath: v.embedPath,
     embedUrl: buildUrl(v.host, v.embedPath),
+
+    url: v.url,
 
     isLocal: fromHost && fromHost === v.host,
 
@@ -560,6 +563,10 @@ function buildVideosMapping () {
       type: 'keyword'
     },
     embedPath: {
+      type: 'keyword'
+    },
+
+    url: {
       type: 'keyword'
     },
 

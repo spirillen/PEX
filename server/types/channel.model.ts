@@ -11,6 +11,7 @@ export interface IndexableChannel extends VideoChannel, IndexableDoc {
 export interface DBChannel extends Omit<VideoChannel, 'isLocal'> {
   indexedAt: Date
   handle: string
+  url: string
 
   ownerAccount?: Account & { handle: string }
 }

@@ -154,9 +154,9 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
   return {
     id: c.id,
 
-    url: c.url,
     name: c.name,
     host: c.host,
+    url: c.url,
 
     avatar: formatAvatarForDB(c),
 

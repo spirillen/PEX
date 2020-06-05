@@ -20,6 +20,7 @@ export interface DBVideoDetails extends Omit<VideoDetails, 'isLocal'> {
 export interface DBVideo extends Omit<Video, 'isLocal'> {
   indexedAt: Date
   host: string
+  url: string
 
   account: AccountSummary & { handle: string }
   channel: VideoChannelSummary & { handle: string }

@@ -45,11 +45,19 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
 }
 
 function prepareVideoForDB <T extends Video> (video: T, host: string): T & IndexableDoc {
-  return Object.assign(video, { elasticSearchId: host + video.id, host })
+  return Object.assign(video, {
+    elasticSearchId: host + video.id,
+    host,
+    url: 'https://' + host + '/videos/watch/' + video.uuid
+  })
 }
 
 function prepareChannelForDB <T extends VideoChannel> (channel: T, host: string): T & IndexableDoc {
-  return Object.assign(channel, { elasticSearchId: host + channel.id, host })
+  return Object.assign(channel, {
+    elasticSearchId: host + channel.id,
+    host,
+    url: 'https://' + host + '/video-channels/' + channel.name
+  })
 }
 
 export {
