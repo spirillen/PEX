@@ -7,6 +7,11 @@ const CONFIG = {
   LISTEN: {
     PORT: config.get<number>('listen.port')
   },
+  WEBSERVER: {
+    SCHEME: config.get<boolean>('webserver.https') === true ? 'https' : 'http',
+    HOSTNAME: config.get<string>('webserver.hostname'),
+    PORT: config.get<number>('webserver.port')
+  },
   ELASTIC_SEARCH: {
     HOSTNAME: config.get<string>('elastic_search.hostname'),
     PORT: config.get<number>('elastic_search.port'),
