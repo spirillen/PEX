@@ -1,7 +1,7 @@
 import * as Bluebird from 'bluebird'
 import * as request from 'request'
 import { waitMs } from './core-utils'
-import { CONFIG } from 'server/initializers/constants'
+import { CONFIG } from '../initializers/constants'
 
 function doRequest <T> (
   requestOptions: request.CoreOptions & request.UriOptions
