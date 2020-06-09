@@ -194,7 +194,7 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
   }
 }
 
-function formatChannelForAPI (c: DBChannel, fromHost?: string): VideoChannel {
+function formatChannelForAPI (c: DBChannel, fromHost?: string): any {
   return {
     id: c.id,
 

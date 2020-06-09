@@ -1,10 +1,12 @@
+
 import { Avatar } from '@shared/models'
 import { buildUrl } from '../helpers/utils'
 
-function formatAvatarForAPI (obj: { avatar?: Avatar }) {
+function formatAvatarForAPI (obj: { avatar?: Avatar & { url: string } }) {
   if (!obj.avatar) return null
 
   return {
+    url: obj.avatar.url,
     path: obj.avatar.path,
     createdAt: obj.avatar.createdAt,
     updatedAt: obj.avatar.updatedAt

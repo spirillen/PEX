@@ -16,7 +16,7 @@
     "tsc": "tsc",
     "eslint": "eslint",
     "lint": "eslint --ext .ts \"server/**/*.ts\"",
-    "build": "tsc",
+    "build": "rm -r dist && tsc",
     "start": "node dist/server.js"
   },
   "dependencies": {

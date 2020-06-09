@@ -2,6 +2,12 @@ import { VideoChannel, VideoChannelSummary } from '@shared/models/videos/channel
 import { Account, AccountSummary } from '@shared/models/actors/account.model'
 import { Video, VideoDetails } from '@shared/models/videos/video.model'
 import { IndexableDoc } from './elastic-search.model'
+import { Avatar } from '@shared/models'
+
+type ActorExtended = {
+  handle: string
+  avatar: Avatar & { url: string }
+}
 
 export interface IndexableVideo extends Video, IndexableDoc {
 }
@@ -13,8 +19,8 @@ export interface DBVideoDetails extends Omit<VideoDetails, 'isLocal'> {
   indexedAt: Date
   host: string
 
-  account: Account & { handle: string }
-  channel: VideoChannel & { handle: string }
+  account: Account & ActorExtended
+  channel: VideoChannel & ActorExtended
 }
 
 export interface DBVideo extends Omit<Video, 'isLocal'> {
@@ -22,6 +28,6 @@ export interface DBVideo extends Omit<Video, 'isLocal'> {
   host: string
   url: string
 
-  account: AccountSummary & { handle: string }
-  channel: VideoChannelSummary & { handle: string }
+  account: AccountSummary & ActorExtended
+  channel: VideoChannelSummary & ActorExtended
 }
