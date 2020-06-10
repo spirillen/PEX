@@ -6,6 +6,7 @@ import { CONFIG } from '../initializers/constants'
 import { VideosSearchQuery } from '../types/video-search.model'
 import { DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
+import { Video } from '../../PeerTube/shared/models'
 
 function initVideosIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS, buildVideosMapping())
@@ -355,7 +356,7 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
   }
 }
 
-function formatVideoForAPI (v: DBVideo, fromHost?: string): any {
+function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
   return {
     id: v.id,
     uuid: v.uuid,

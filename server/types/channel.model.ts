@@ -2,10 +2,8 @@ import { IndexableDoc } from './elastic-search.model'
 import { VideoChannel, VideoChannelSummary, Avatar } from '@shared/models'
 import { Account } from '@shared/models/actors/account.model'
 
-export interface IndexableChannelSummary extends VideoChannelSummary, IndexableDoc {
-}
-
 export interface IndexableChannel extends VideoChannel, IndexableDoc {
+  url: string
 }
 
 export interface DBChannel extends Omit<VideoChannel, 'isLocal'> {
