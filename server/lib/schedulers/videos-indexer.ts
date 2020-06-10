@@ -108,7 +108,7 @@ export class VideosIndexer extends AbstractScheduler {
         channelsId.add(video.channel.id)
         videosId.add(video.id)
       }
-    } while (videos.length === INDEXER_COUNT.VIDEOS && start < 500)
+    } while (videos.length === INDEXER_COUNT.VIDEOS && start < 100000)
 
     logger.info('Added video data from %s.', host)
 
