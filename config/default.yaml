@@ -22,6 +22,12 @@ instances-index:
   # Must answer the following format: https://framagit.org/framasoft/peertube/instances-peertube#peertube-auto-follow-global-search
   url: 'https://instances.joinpeertube.org/api/v1/instances/hosts'
 
-whitelist:
-  enabled: false
-  hosts: null
+  # Useful to do tests
+  whitelist:
+    enabled: false
+    hosts: null
+
+api:
+  blacklist:
+    enabled: false
+    hosts: null

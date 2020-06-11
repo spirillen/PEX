@@ -7,6 +7,7 @@ import { videosSearchSortValidator } from '../../middlewares/validators/sort'
 import { commonVideosFiltersValidator, videosSearchValidator, commonFiltersValidators } from '../../middlewares/validators/search'
 import { setDefaultSearchSort } from '../../middlewares/sort'
 import { VideosSearchQuery } from 'server/types/video-search.model'
+import { CONFIG } from '../../initializers/constants'
 
 const searchVideosRouter = express.Router()
 
@@ -29,6 +30,14 @@ export { searchVideosRouter }
 
 async function searchVideos (req: express.Request, res: express.Response) {
   const query = Object.assign(req.query || {}, req.body || {}) as VideosSearchQuery
+
+  if (!Array.isArray(query.blockedHosts)) {
+    query.blockedHosts = []
+  }
+
+  if (CONFIG.API.BLACKLIST.ENABLED && Array.isArray(CONFIG.API.BLACKLIST.HOSTS)) {
+    query.blockedHosts = query.blockedHosts.concat(CONFIG.API.BLACKLIST.HOSTS)
+  }
 
   const resultList = await queryVideos(query)
 

@@ -7,6 +7,7 @@ import { setDefaultSearchSort } from '../../middlewares/sort'
 import { paginationValidator } from '../../middlewares/validators/pagination'
 import { videoChannelsSearchValidator, commonFiltersValidators } from '../../middlewares/validators/search'
 import { channelsSearchSortValidator } from '../../middlewares/validators/sort'
+import { CONFIG } from '../../initializers/constants'
 
 const searchChannelsRouter = express.Router()
 
@@ -28,6 +29,15 @@ export { searchChannelsRouter }
 
 async function searchChannels (req: express.Request, res: express.Response) {
   const query = Object.assign(req.query || {}, req.body || {}) as ChannelsSearchQuery
+
+  if (!Array.isArray(query.blockedHosts)) {
+    query.blockedHosts = []
+  }
+
+  if (CONFIG.API.BLACKLIST.ENABLED && Array.isArray(CONFIG.API.BLACKLIST.HOSTS)) {
+    query.blockedHosts = query.blockedHosts.concat(CONFIG.API.BLACKLIST.HOSTS)
+  }
+
   const resultList = await queryChannels(query)
 
   return res.json({

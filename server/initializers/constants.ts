@@ -24,11 +24,17 @@ const CONFIG = {
     LEVEL: config.get<string>('log.level')
   },
   INSTANCES_INDEX: {
-    URL: config.get<string>('instances-index.url')
+    URL: config.get<string>('instances-index.url'),
+    WHITELIST: {
+      ENABLED: config.get<boolean>('instances-index.whitelist.enabled'),
+      HOSTS: config.get<string[]>('instances-index.whitelist.hosts')
+    }
   },
-  WHITELIST: {
-    ENABLED: config.get<boolean>('whitelist.enabled'),
-    HOSTS: config.get<string[]>('whitelist.hosts')
+  API: {
+    BLACKLIST: {
+      ENABLED: config.get<boolean>('api.blacklist.enabled'),
+      HOSTS: config.get<string[]>('api.blacklist.hosts')
+    }
   }
 }
 

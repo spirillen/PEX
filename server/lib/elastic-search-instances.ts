@@ -23,8 +23,8 @@ async function listIndexInstances () {
 async function buildInstanceHosts () {
   let indexHosts = await listIndexInstancesHost()
 
-  if (CONFIG.WHITELIST.ENABLED) {
-    const whitelistHosts = Array.isArray(CONFIG.WHITELIST.HOSTS) ? CONFIG.WHITELIST.HOSTS : []
+  if (CONFIG.INSTANCES_INDEX.WHITELIST.ENABLED) {
+    const whitelistHosts = Array.isArray(CONFIG.INSTANCES_INDEX.WHITELIST.HOSTS) ? CONFIG.INSTANCES_INDEX.WHITELIST.HOSTS : []
 
     indexHosts = indexHosts.filter(h => whitelistHosts.includes(h))
   }
