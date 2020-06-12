@@ -35,6 +35,7 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
     qs: {
       start,
       filter: 'local',
+      nsfw: 'both',
       skipCount: true,
       count: INDEXER_COUNT.VIDEOS
     },
