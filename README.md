@@ -9,7 +9,7 @@ $ yarn install --pure-lockfile
 
 The database (Elastic Search) is automatically created by PeerTube on startup.
 
-Then run simultaneously (for example with 2 terminals):
+Run simultaneously (for example with 2 terminals):
 
 ```terminal
 $ tsc -w
