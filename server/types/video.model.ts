@@ -1,8 +1,6 @@
-import { VideoChannel, VideoChannelSummary } from '@shared/models/videos/channel/video-channel.model'
-import { Account, AccountSummary } from '@shared/models/actors/account.model'
-import { Video, VideoDetails } from '@shared/models/videos/video.model'
+
+import { Account, AccountSummary, Avatar, Video, VideoChannel, VideoChannelSummary, VideoDetails } from '../../PeerTube/shared/models'
 import { IndexableDoc } from './elastic-search.model'
-import { Avatar } from '@shared/models'
 
 type ActorExtended = {
   handle: string
@@ -21,6 +19,8 @@ export interface DBVideoDetails extends Omit<VideoDetails, 'isLocal'> {
 
   account: Account & ActorExtended
   channel: VideoChannel & ActorExtended
+
+  score?: number
 }
 
 export interface DBVideo extends Omit<Video, 'isLocal'> {
@@ -30,4 +30,11 @@ export interface DBVideo extends Omit<Video, 'isLocal'> {
 
   account: AccountSummary & ActorExtended
   channel: VideoChannelSummary & ActorExtended
+}
+
+// Results from the search API
+export interface EnhancedVideo extends Video {
+  tags: VideoDetails['tags']
+
+  score: number
 }

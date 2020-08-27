@@ -15,9 +15,11 @@ type GetChannelQueueParam = { host: string, name: string }
 
 export class VideosIndexer extends AbstractScheduler {
 
-  private static instance: AbstractScheduler
+  private static instance: VideosIndexer
 
   protected schedulerIntervalMs = SCHEDULER_INTERVALS_MS.videosIndexer
+
+  private indexedHosts: string[] = []
 
   private readonly indexVideoQueue: AsyncQueue<GetVideoQueueParam>
   private readonly indexChannelQueue: AsyncQueue<GetChannelQueueParam>
@@ -57,6 +59,10 @@ export class VideosIndexer extends AbstractScheduler {
     this.indexChannelQueue.push({ name, host })
   }
 
+  getIndexedHosts () {
+    return this.indexedHosts
+  }
+
   protected async internalExecute () {
     return this.runVideosIndexer()
   }
@@ -65,6 +71,8 @@ export class VideosIndexer extends AbstractScheduler {
     logger.info('Running videos indexer.')
 
     const { indexHosts, removedHosts } = await buildInstanceHosts()
+    this.indexedHosts = indexHosts
+
     await removeVideosFromHosts(removedHosts)
 
     await Bluebird.map(indexHosts, async host => {

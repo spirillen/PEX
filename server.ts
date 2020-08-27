@@ -14,6 +14,7 @@ import { API_VERSION, CONFIG } from './server/initializers/constants'
 import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
 import { initVideosIndex } from './server/lib/elastic-search-videos'
 import { initChannelsIndex } from './server/lib/elastic-search-channels'
+import { join } from 'path'
 
 const app = express()
 
@@ -33,6 +34,15 @@ app.use(cors())
 
 const apiRoute = '/api/' + API_VERSION
 app.use(apiRoute, apiRouter)
+
+// Static client files
+app.use('/js/', express.static(join(__dirname, '../client/dist/js')))
+app.use('/css/', express.static(join(__dirname, '../client/dist/css')))
+app.use('/img/', express.static(join(__dirname, '../client/dist/img')))
+
+app.use('/*', function (req, res) {
+  return res.sendFile(join(__dirname, '../client/dist/index.html'))
+})
 
 // ----------- Errors -----------
 

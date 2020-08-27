@@ -108,7 +108,7 @@ async function indexDocuments <T extends IndexableDoc> (options: {
 function extractQueryResult (result: ApiResponse<any, any>) {
   const hits = result.body.hits
 
-  return { total: hits.total.value, data: hits.hits.map(h => h._source) }
+  return { total: hits.total.value, data: hits.hits.map(h => Object.assign(h._source, { score: h._score })) }
 }
 
 export {

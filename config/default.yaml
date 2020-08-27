@@ -17,6 +17,9 @@ elastic_search:
 log:
   level: 'debug' # debug/info/warning/error
 
+search-instance:
+  name: 'PeerTube Search Index'
+
 instances-index:
   # Contains PeerTube instance hosts the indexer will index
   # Must answer the following format: https://framagit.org/framasoft/peertube/instances-peertube#peertube-auto-follow-global-search
@@ -28,6 +31,8 @@ instances-index:
     hosts: null
 
 api:
+  # Blacklist hosts that will not be returned by the search API
   blacklist:
     enabled: false
+    # Array of hosts
     hosts: null
