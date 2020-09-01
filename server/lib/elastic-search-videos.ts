@@ -1,12 +1,11 @@
 import { difference } from 'lodash'
-import { buildUrl } from '../helpers/utils'
 import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { logger } from '../helpers/logger'
+import { buildUrl } from '../helpers/utils'
 import { CONFIG } from '../initializers/constants'
 import { VideosSearchQuery } from '../types/video-search.model'
-import { DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
+import { DBVideo, DBVideoDetails, EnhancedVideo, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
-import { Video } from '../../PeerTube/shared/models'
 
 function initVideosIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS, buildVideosMapping())
@@ -356,10 +355,12 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
   }
 }
 
-function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
+function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): EnhancedVideo {
   return {
     id: v.id,
     uuid: v.uuid,
+
+    score: v.score,
 
     createdAt: new Date(v.createdAt),
     updatedAt: new Date(v.updatedAt),
@@ -386,6 +387,8 @@ function formatVideoForAPI (v: DBVideo, fromHost?: string): Video {
     name: v.name,
     description: v.description,
     duration: v.duration,
+
+    tags: v.tags,
 
     thumbnailPath: v.thumbnailPath,
     thumbnailUrl: buildUrl(v.host, v.thumbnailPath),

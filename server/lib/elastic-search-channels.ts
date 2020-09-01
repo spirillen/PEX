@@ -2,7 +2,7 @@ import { CONFIG } from '../initializers/constants'
 import { VideoChannel } from '@shared/models'
 import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { logger } from '../helpers/logger'
-import { DBChannel, IndexableChannel } from '../types/channel.model'
+import { DBChannel, IndexableChannel, EnhancedVideoChannel } from '../types/channel.model'
 import { ChannelsSearchQuery } from '../types/channel-search.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
 import { difference } from 'lodash'
@@ -194,9 +194,11 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
   }
 }
 
-function formatChannelForAPI (c: DBChannel, fromHost?: string): VideoChannel {
+function formatChannelForAPI (c: DBChannel, fromHost?: string): EnhancedVideoChannel {
   return {
     id: c.id,
+
+    score: c.score,
 
     url: c.url,
     name: c.name,

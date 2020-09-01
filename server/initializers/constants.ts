@@ -23,6 +23,9 @@ const CONFIG = {
   LOG: {
     LEVEL: config.get<string>('log.level')
   },
+  SEARCH_INSTANCE: {
+    NAME: config.get<string>('search-instance.name')
+  },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url'),
     WHITELIST: {
