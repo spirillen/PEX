@@ -1,0 +1,191 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: easygettext\n"
+"Project-Id-Version: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/views/Search.vue
+msgid "Activism"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Animals"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Art"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Attribution"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Attribution - No Derivatives"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Attribution - Non Commercial"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Attribution - Non Commercial - No Derivatives"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Attribution - Non Commercial - Share Alike"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Attribution - Share Alike"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Català"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Čeština"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Comedy"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Deutsch"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Education"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "English"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Entertainment"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Español"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Esperanto"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Euskara"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Films"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Food"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Français"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Gàidhlig"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Gaming"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "How To"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Italiano"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Kids"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Music"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Nederlands"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "News & Politics"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Occitan"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "People"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Polski"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Português (Portugal)"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Public Domain Dedication"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Science & Technology"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Sports"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "suomi"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "svenska"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Travels"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "Vehicles"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "ελληνικά"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "русский"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "日本語"
+msgstr ""
+
+#: src/views/Search.vue
+msgid "简体中文（中国）"
+msgstr ""

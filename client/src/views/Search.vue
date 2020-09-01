@@ -613,7 +613,7 @@
         this.searchedTerm = this.formSearch
       },
 
-      isVideo (result: EnhancedVideo | EnhancedVideoChannel): result is EnhancedVideo {
+      isVideo (result: EnhancedVideo | EnhancedVideoChannel) {
         if ((result as EnhancedVideo).language) return true
 
         return false

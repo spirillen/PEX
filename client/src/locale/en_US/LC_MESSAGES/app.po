@@ -1,0 +1,191 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: easygettext\n"
+"Project-Id-Version: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/views/Search.vue
+msgid "Activism"
+msgstr "Activism"
+
+#: src/views/Search.vue
+msgid "Animals"
+msgstr "Animals"
+
+#: src/views/Search.vue
+msgid "Art"
+msgstr "Art"
+
+#: src/views/Search.vue
+msgid "Attribution"
+msgstr "Attribution"
+
+#: src/views/Search.vue
+msgid "Attribution - No Derivatives"
+msgstr "Attribution - No Derivatives"
+
+#: src/views/Search.vue
+msgid "Attribution - Non Commercial"
+msgstr "Attribution - Non Commercial"
+
+#: src/views/Search.vue
+msgid "Attribution - Non Commercial - No Derivatives"
+msgstr "Attribution - Non Commercial - No Derivatives"
+
+#: src/views/Search.vue
+msgid "Attribution - Non Commercial - Share Alike"
+msgstr "Attribution - Non Commercial - Share Alike"
+
+#: src/views/Search.vue
+msgid "Attribution - Share Alike"
+msgstr "Attribution - Share Alike"
+
+#: src/views/Search.vue
+msgid "Català"
+msgstr "Català"
+
+#: src/views/Search.vue
+msgid "Čeština"
+msgstr "Čeština"
+
+#: src/views/Search.vue
+msgid "Comedy"
+msgstr "Comedy"
+
+#: src/views/Search.vue
+msgid "Deutsch"
+msgstr "Deutsch"
+
+#: src/views/Search.vue
+msgid "Education"
+msgstr "Education"
+
+#: src/views/Search.vue
+msgid "English"
+msgstr "English"
+
+#: src/views/Search.vue
+msgid "Entertainment"
+msgstr "Entertainment"
+
+#: src/views/Search.vue
+msgid "Español"
+msgstr "Español"
+
+#: src/views/Search.vue
+msgid "Esperanto"
+msgstr "Esperanto"
+
+#: src/views/Search.vue
+msgid "Euskara"
+msgstr "Euskara"
+
+#: src/views/Search.vue
+msgid "Films"
+msgstr "Films"
+
+#: src/views/Search.vue
+msgid "Food"
+msgstr "Food"
+
+#: src/views/Search.vue
+msgid "Français"
+msgstr "Français"
+
+#: src/views/Search.vue
+msgid "Gàidhlig"
+msgstr "Gàidhlig"
+
+#: src/views/Search.vue
+msgid "Gaming"
+msgstr "Gaming"
+
+#: src/views/Search.vue
+msgid "How To"
+msgstr "How To"
+
+#: src/views/Search.vue
+msgid "Italiano"
+msgstr "Italiano"
+
+#: src/views/Search.vue
+msgid "Kids"
+msgstr "Kids"
+
+#: src/views/Search.vue
+msgid "Music"
+msgstr "Music"
+
+#: src/views/Search.vue
+msgid "Nederlands"
+msgstr "Nederlands"
+
+#: src/views/Search.vue
+msgid "News & Politics"
+msgstr "News & Politics"
+
+#: src/views/Search.vue
+msgid "Occitan"
+msgstr "Occitan"
+
+#: src/views/Search.vue
+msgid "People"
+msgstr "People"
+
+#: src/views/Search.vue
+msgid "Polski"
+msgstr "Polski"
+
+#: src/views/Search.vue
+msgid "Português (Portugal)"
+msgstr "Português (Portugal)"
+
+#: src/views/Search.vue
+msgid "Public Domain Dedication"
+msgstr "Public Domain Dedication"
+
+#: src/views/Search.vue
+msgid "Science & Technology"
+msgstr "Science & Technology"
+
+#: src/views/Search.vue
+msgid "Sports"
+msgstr "Sports"
+
+#: src/views/Search.vue
+msgid "suomi"
+msgstr "suomi"
+
+#: src/views/Search.vue
+msgid "svenska"
+msgstr "svenska"
+
+#: src/views/Search.vue
+msgid "Travels"
+msgstr "Travels"
+
+#: src/views/Search.vue
+msgid "Vehicles"
+msgstr "Vehicles"
+
+#: src/views/Search.vue
+msgid "ελληνικά"
+msgstr "ελληνικά"
+
+#: src/views/Search.vue
+msgid "русский"
+msgstr "русский"
+
+#: src/views/Search.vue
+msgid "日本語"
+msgstr "日本語"
+
+#: src/views/Search.vue
+msgid "简体中文（中国）"
+msgstr "简体中文（中国）"
