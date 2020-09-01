@@ -14,8 +14,6 @@
         <a v-translate href="">Install PeerTube</a>
 
         <a v-translate href="">Why should I have my own PeerTube website?</a>
-
-        <a v-translate class="all" href=""><strong>Check all guides >></strong></a>
       </div>
 
       <div>
@@ -24,8 +22,6 @@
         <a v-translate href="">Open an account on a PeerTube website</a>
 
         <a v-translate href="">Create playlists</a>
-
-        <a v-translate class="all" href=""><strong>Check all guides >></strong></a>
       </div>
     </div>
   </footer>

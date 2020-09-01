@@ -14,23 +14,19 @@ msgstr ""
 msgid "({{ countActiveFilters() }} active)"
 msgstr "({{ countActiveFilters() }} active)"
 
-#: src/views/Search.vue:165
-msgid "{{resultsCount}} results found for"
-msgstr "{{resultsCount}} results found for"
-
 #: src/components/ChannelResult.vue:17
 msgid "%{ channel.followersCount } follower"
 msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } follower"
 msgstr[1] "%{channel.followersCount} followers"
 
+#: src/views/Search.vue:165
+msgid "%{resultsCount} results found for"
+msgstr "%{resultsCount} results found for"
+
 #: src/components/SearchWarning.vue:1
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
 msgstr "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
-
-#: src/components/Footer.vue:17 src/components/Footer.vue:27
-msgid "<strong>Check all guides >></strong>"
-msgstr "<strong>Check all guides >></strong>"
 
 #: src/components/Footer.vue:6
 msgid "A free software to take back control of your videos"
@@ -104,11 +100,11 @@ msgstr "Čeština"
 msgid "Comedy"
 msgstr "Comedy"
 
-#: src/components/Footer.vue:21
+#: src/components/Footer.vue:19
 msgid "Create an account to take back control of your videos"
 msgstr "Create an account to take back control of your videos"
 
-#: src/components/Footer.vue:25
+#: src/components/Footer.vue:23
 msgid "Create playlists"
 msgstr "Create playlists"
 
@@ -293,14 +289,14 @@ msgid "Occitan"
 msgstr "Occitan"
 
 #: src/views/Search.vue:167
-msgid "on {{instancesCount}} indexed PeerTube websites"
-msgstr "on {{instancesCount}} indexed PeerTube websites"
+msgid "on %{instancesCount} indexed PeerTube websites"
+msgstr "on %{instancesCount} indexed PeerTube websites"
 
 #: src/views/Search.vue:148
 msgid "One of these tags"
 msgstr "One of these tags"
 
-#: src/components/Footer.vue:23
+#: src/components/Footer.vue:21
 msgid "Open an account on a PeerTube website"
 msgstr "Open an account on a PeerTube website"
 

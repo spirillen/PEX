@@ -126,7 +126,7 @@ function buildTranslationsPromise (defaultLanguage, currentLanguage) {
   if (currentLanguage === defaultLanguage) return Promise.resolve(translations)
 
   // Fetch translations from server
-  const fromRemote = import('../translations/' + currentLanguage + '.json')
+  const fromRemote = import('./translations/' + currentLanguage + '.json')
     .then(module => {
       const remoteTranslations = module.default
       try {

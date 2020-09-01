@@ -163,9 +163,9 @@
 
         <div id="results-anchor" class="results-summary" v-if="(formSearch && resultsCount === 0) || (resultsCount !== null && resultsCount !== 0)">
           <span v-if="formSearch && resultsCount === 0" v-translate>No results found for </span>
-          <span v-if="resultsCount !== null && resultsCount !== 0" v-translate>{{resultsCount}} results found for </span>
-          <strong>{{ searchedTerm }} <span v-if="countActiveFilters() > 0" v-translate>with {{ countActiveFilters() }} active filters</span></strong>
-          <translate>on {{instancesCount}} indexed PeerTube websites</translate>
+          <span v-if="resultsCount !== null && resultsCount !== 0" v-translate="{ resultsCount: resultsCount }">%{resultsCount} results found for </span>
+          <strong>{{ searchedTerm }} <span v-if="countActiveFilters() > 0" v-translate>with {{ countActiveFilters() }} active filters </span></strong>
+          <span v-translate="{ instancesCount: instancesCount }">on %{instancesCount} indexed PeerTube websites</span>
         </div>
 
         <div v-for="result in results" :key="getResultKey(result)">
@@ -394,7 +394,7 @@
         searchDone: false,
 
         indexName: '',
-        instancesCount: null as number,
+        instancesCount: 0,
         results: [] as (EnhancedVideo | EnhancedVideoChannel)[],
 
         resultsCount: null as number,
@@ -442,6 +442,7 @@
         if (!this.searchDone) return
 
         this.loadUrl()
+        this.doSearch()
       },
 
       formSort () {
@@ -650,8 +651,6 @@
 
           this.scrollToResults()
         }
-
-        this.doSearch(false)
       },
 
       buildVideoSearchQuery () {

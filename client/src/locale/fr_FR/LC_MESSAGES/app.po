@@ -17,15 +17,16 @@ msgstr ""
 msgid "({{ countActiveFilters() }} active)"
 msgstr "({{ countActiveFilters() }} actifs)"
 
-#: src/views/Search.vue:165
-msgid "{{resultsCount}} results found for"
-msgstr "{{resultsCount}} résultats trouvés pour"
-
 #: src/components/ChannelResult.vue:17
 msgid "%{ channel.followersCount } follower"
 msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
+
+#: src/views/Search.vue:165
+#, fuzzy
+msgid "%{resultsCount} results found for"
+msgstr "{{resultsCount}} résultats trouvés pour"
 
 #: src/components/SearchWarning.vue:1
 msgid ""
@@ -38,10 +39,6 @@ msgstr ""
 "votre recherche, mais n'est ni l'éditeur, ni le propriétaire. Si vous "
 "constatez le moindre problème sur une vidéo, signalez-la à un administrateur "
 "directement sur le site PeerTube où elle est hébergée."
-
-#: src/components/Footer.vue:17 src/components/Footer.vue:27
-msgid "<strong>Check all guides >></strong>"
-msgstr "<strong>Voir tous les tutos >></strong>"
 
 #: src/components/Footer.vue:6
 msgid "A free software to take back control of your videos"
@@ -120,11 +117,11 @@ msgstr "Tchèque"
 msgid "Comedy"
 msgstr "Humour"
 
-#: src/components/Footer.vue:21
+#: src/components/Footer.vue:19
 msgid "Create an account to take back control of your videos"
 msgstr "Créez un compte pour reprendre le contrôle de vos vidéos"
 
-#: src/components/Footer.vue:25
+#: src/components/Footer.vue:23
 msgid "Create playlists"
 msgstr "Créer des listes de lecture"
 
@@ -309,14 +306,15 @@ msgid "Occitan"
 msgstr "Occitane"
 
 #: src/views/Search.vue:167
-msgid "on {{instancesCount}} indexed PeerTube websites"
+#, fuzzy
+msgid "on %{instancesCount} indexed PeerTube websites"
 msgstr "sur {{instancesCount}} sites web PeerTube indexés"
 
 #: src/views/Search.vue:148
 msgid "One of these tags"
 msgstr "Un seul des mots clés suivants"
 
-#: src/components/Footer.vue:23
+#: src/components/Footer.vue:21
 msgid "Open an account on a PeerTube website"
 msgstr "Ouvrir un compte sur un site web PeerTube"
 
@@ -433,6 +431,9 @@ msgstr "Japonais"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "Chinois simplifié"
+
+#~ msgid "<strong>Check all guides >></strong>"
+#~ msgstr "<strong>Voir tous les tutos >></strong>"
 
 #~ msgid "Publish date"
 #~ msgstr "Date de publication"
