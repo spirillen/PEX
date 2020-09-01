@@ -17,7 +17,8 @@
     "eslint": "eslint",
     "lint": "eslint --ext .ts \"server/**/*.ts\"",
     "build": "rm -r dist && tsc && cd ./client && npm run build",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "i18n:update": "cd client && git fetch weblate && git merge weblate/master && rm -f src/locale/en_US/LC_MESSAGES/app.po && make clean && make makemessages && make translations"
   },
   "dependencies": {
     "@elastic/elasticsearch": "^7.6.0",

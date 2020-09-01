@@ -3,8 +3,8 @@
     <my-header v-bind:indexName="indexName"></my-header>
 
     <main>
-      <h3 v-bind:class="{ 'none-opacity': !instancesCount }" v-translate>
-        Search for your favorite videos and channels on {{instancesCount}} PeerTube websites listed on <strong>{{indexName}}</strong>!
+      <h3 v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexName: indexName }">
+        Search for your favorite videos and channels on %{instancesCount} PeerTube websites listed on <strong>%{indexName}</strong>!
       </h3>
 
       <div id="search-anchor" class="search-container">
@@ -496,23 +496,6 @@
           {
             id: 'long',
             label: this.$gettext('Long (> 10 min)')
-          }
-        ]
-      },
-
-      sorts () {
-        return [
-          {
-            id: '-match',
-            label: this.$gettext('Relevance')
-          },
-          {
-            id: '-publishedAt',
-            label: this.$gettext('Publish date')
-          },
-          {
-            id: '-views',
-            label: this.$gettext('Views')
           }
         ]
       },

@@ -25,8 +25,8 @@ msgstr[0] "%{ channel.followersCount } follower"
 msgstr[1] "%{channel.followersCount} followers"
 
 #: src/components/SearchWarning.vue:1
-msgid "<strong>{{indexName}}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
-msgstr "<strong>{{indexName}}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
+msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
+msgstr "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
 
 #: src/components/Footer.vue:17 src/components/Footer.vue:27
 msgid "<strong>Check all guides >></strong>"
@@ -328,17 +328,9 @@ msgstr "Previous page"
 msgid "Public Domain Dedication"
 msgstr "Public Domain Dedication"
 
-#: src/views/Search.vue
-msgid "Publish date"
-msgstr "Publish date"
-
 #: src/views/Search.vue:69
 msgid "Published date"
 msgstr "Published date"
-
-#: src/views/Search.vue
-msgid "Relevance"
-msgstr "Relevance"
 
 #: src/views/Search.vue:51 src/views/Search.vue:71 src/views/Search.vue:85
 #: src/views/Search.vue:98 src/views/Search.vue:112 src/views/Search.vue:126
@@ -351,8 +343,8 @@ msgid "Science & Technology"
 msgstr "Science & Technology"
 
 #: src/views/Search.vue:5
-msgid "Search for your favorite videos and channels on {{instancesCount}} PeerTube websites listed on <strong>{{indexName}}</strong>!"
-msgstr "Search for your favorite videos and channels on {{instancesCount}} PeerTube websites listed on <strong>{{indexName}}</strong>!"
+msgid "Search for your favorite videos and channels on %{instancesCount} PeerTube websites listed on <strong>%{indexName}</strong>!"
+msgstr "Search for your favorite videos and channels on %{instancesCount} PeerTube websites listed on <strong>%{indexName}</strong>!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
@@ -389,10 +381,6 @@ msgstr "Travels"
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Vehicles"
-
-#: src/views/Search.vue
-msgid "Views"
-msgstr "Views"
 
 #: src/components/VideoResult.vue:43
 msgid "Watch the video on %{host}"

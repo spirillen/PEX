@@ -28,8 +28,9 @@ msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
 #: src/components/SearchWarning.vue:1
+#, fuzzy
 msgid ""
-"<strong>{{indexName}}</strong> displays videos and channels that match your "
+"<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner. If you notice any problems "
 "with a video, report it to the corresponding administrator on the PeerTube "
 "website."
@@ -344,17 +345,9 @@ msgstr "Page précédente"
 msgid "Public Domain Dedication"
 msgstr "Domaine public"
 
-#: src/views/Search.vue
-msgid "Publish date"
-msgstr "Date de publication"
-
 #: src/views/Search.vue:69
 msgid "Published date"
 msgstr "Date de publication"
-
-#: src/views/Search.vue
-msgid "Relevance"
-msgstr "Pertinence"
 
 #: src/views/Search.vue:51 src/views/Search.vue:71 src/views/Search.vue:85
 #: src/views/Search.vue:98 src/views/Search.vue:112 src/views/Search.vue:126
@@ -367,9 +360,10 @@ msgid "Science & Technology"
 msgstr "Science & Technologie"
 
 #: src/views/Search.vue:5
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on {{instancesCount}} PeerTube "
-"websites listed on <strong>{{indexName}}</strong>!"
+"Search for your favorite videos and channels on %{instancesCount} PeerTube "
+"websites listed on <strong>%{indexName}</strong>!"
 msgstr ""
 "Cherchez vos vidéos et chaînes favorites sur {{instancesCount}} sites web "
 "PeerTube listées par <strong>{{indexName}}</strong> !"
@@ -410,10 +404,6 @@ msgstr "Voyages"
 msgid "Vehicles"
 msgstr "Véhicules"
 
-#: src/views/Search.vue
-msgid "Views"
-msgstr "Vues"
-
 #: src/components/VideoResult.vue:43
 msgid "Watch the video on %{host}"
 msgstr "Regarder la vidéo sur %{host}"
@@ -445,3 +435,12 @@ msgstr "Japonais"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "Chinois simplifié"
+
+#~ msgid "Publish date"
+#~ msgstr "Date de publication"
+
+#~ msgid "Relevance"
+#~ msgstr "Pertinence"
+
+#~ msgid "Views"
+#~ msgstr "Vues"

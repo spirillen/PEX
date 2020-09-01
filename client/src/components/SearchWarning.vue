@@ -1,6 +1,6 @@
 <template>
-  <div class="block" v-bind:class="{ highlight: highlight }" v-translate>
-    <strong>{{indexName}}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
+  <div class="block" v-bind:class="{ highlight: highlight }" v-translate="{indexName: indexName}">
+    <strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
     If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website.
   </div>
 </template>
