@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-01 11:53+0000\n"
+"PO-Revision-Date: 2020-09-01 13:53+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -24,9 +24,8 @@ msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
 #: src/views/Search.vue:165
-#, fuzzy
 msgid "%{resultsCount} results found for"
-msgstr "{{resultsCount}} résultats trouvés pour"
+msgstr "%{resultsCount} résultats trouvés pour"
 
 #: src/components/SearchWarning.vue:1
 msgid ""
@@ -306,9 +305,8 @@ msgid "Occitan"
 msgstr "Occitane"
 
 #: src/views/Search.vue:167
-#, fuzzy
 msgid "on %{instancesCount} indexed PeerTube websites"
-msgstr "sur {{instancesCount}} sites web PeerTube indexés"
+msgstr "sur %{instancesCount} sites web PeerTube indexés"
 
 #: src/views/Search.vue:148
 msgid "One of these tags"
