@@ -1,7 +1,9 @@
 <template>
 
   <div class="pagination" v-if="searchDone">
-    <router-link class="previous" v-bind:class="{ 'none-opacity': currentPage === 1 }" :to="{ query: buildPageUrlQuery(currentPage - 1) }">Previous page</router-link>
+    <router-link class="previous" v-bind:class="{ 'none-opacity': currentPage === 1 }" :to="{ query: buildPageUrlQuery(currentPage - 1) }">
+      <translate>Previous page</translate>
+    </router-link>
 
     <div class="pages">
       <template v-for="page in pages">
@@ -15,7 +17,9 @@
       </template>
     </div>
 
-    <router-link class="next" v-bind:class="{ 'none-opacity': currentPage >= maxPage }" :to="{ query: buildPageUrlQuery(+currentPage + 1) }">Next page</router-link>
+    <router-link class="next" v-bind:class="{ 'none-opacity': currentPage >= maxPage }" :to="{ query: buildPageUrlQuery(+currentPage + 1) }">
+      <translate>Next page</translate>
+    </router-link>
   </div>
 
 </template>

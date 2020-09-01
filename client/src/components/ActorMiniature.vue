@@ -64,9 +64,9 @@
 
     computed: {
       linkTitle () {
-        if (this.type === 'channel') return 'Go on this channel page'
+        if (this.type === 'channel') return this.$gettext('Go on this channel page')
 
-        return 'Go on this account page'
+        return this.$gettext('Go on this account page')
       }
     }
   })

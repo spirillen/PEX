@@ -4,28 +4,28 @@
     <div class="header">
       <div class="title">PeerTube</div>
 
-      <div class="description">A free software to take back control of your videos</div>
+      <div v-translate class="description">A free software to take back control of your videos</div>
     </div>
 
     <div class="columns">
       <div>
-        <div class="subtitle">Open your own videos website with PeerTube!</div>
+        <div v-translate class="subtitle">Open your own videos website with PeerTube!</div>
 
-        <a href="">Install PeerTube</a>
+        <a v-translate href="">Install PeerTube</a>
 
-        <a href="">Why should I have my own PeerTube website?</a>
+        <a v-translate href="">Why should I have my own PeerTube website?</a>
 
-        <a  class="all" href=""><strong>Check all guides >></strong></a>
+        <a v-translate class="all" href=""><strong>Check all guides >></strong></a>
       </div>
 
       <div>
-        <div class="subtitle">Create an account to take back control of your videos</div>
+        <div v-translate class="subtitle">Create an account to take back control of your videos</div>
 
-        <a href="">Open an account on a PeerTube website</a>
+        <a v-translate href="">Open an account on a PeerTube website</a>
 
-        <a href="">Create playlists</a>
+        <a v-translate href="">Create playlists</a>
 
-        <a class="all" href=""><strong>Check all guides >></strong></a>
+        <a v-translate class="all" href=""><strong>Check all guides >></strong></a>
       </div>
     </div>
   </footer>

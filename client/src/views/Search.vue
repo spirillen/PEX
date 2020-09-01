@@ -3,20 +3,20 @@
     <my-header v-bind:indexName="indexName"></my-header>
 
     <main>
-      <h3 v-bind:class="{ 'none-opacity': !instancesCount }">
+      <h3 v-bind:class="{ 'none-opacity': !instancesCount }" v-translate>
         Search for your favorite videos and channels on {{instancesCount}} PeerTube websites listed on <strong>{{indexName}}</strong>!
       </h3>
 
       <div id="search-anchor" class="search-container">
-        <input placeholder="Keyword, channel, video, etc." autofocus v-on:keyup.enter="doNewSearch()" type="text" v-model="formSearch" name="search-text" />
+        <input v-bind:placeholder="inputPlaceholder" autofocus v-on:keyup.enter="doNewSearch()" type="text" v-model="formSearch" name="search-text" />
 
         <button v-on:click="doNewSearch()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
 
-          Go!
+          <translate>Go!</translate>
         </button>
       </div>
 
@@ -26,19 +26,19 @@
         <div class="filters" v-if="searchDone && searchedTerm">
           <div class="button-rows">
             <button class="filters-button peertube-button" v-on:click="toggleFilters()">
-              Filters
-              <span v-if="countActiveFilters()">({{ countActiveFilters() }} active)</span>
+              <translate>Filters</translate>
+              <span v-if="countActiveFilters()" v-translate> ({{ countActiveFilters() }} active)</span>
 
               <div class="arrow-down"></div>
             </button>
 
             <div class="sort-select">
-              <label for="sort">Sort by:</label>
+              <label for="sort" v-translate>Sort by:</label>
               <div class="sort-select select-container">
                 <select id="sort" name="sort" v-model="formSort">
-                  <option value="-match">Best match</option>
-                  <option value="-publishedAt">Most recent</option>
-                  <option value="publishedAt">Least recent</option>
+                  <option v-translate value="-match">Best match</option>
+                  <option v-translate value="-publishedAt">Most recent</option>
+                  <option v-translate value="publishedAt">Least recent</option>
                 </select>
               </div>
             </div>
@@ -47,29 +47,29 @@
           <form v-if="displayFilters" class="filters-content">
             <div class="form-group">
               <div class="radio-label label-container">
-                <label>Display sensitive content</label>
+                <label v-translate>Display sensitive content</label>
 
-                <button class="reset-button" v-on:click="resetField('nsfw')" v-if="formNSFW !== undefined">
+                <button v-translate class="reset-button" v-on:click="resetField('nsfw')" v-if="formNSFW !== undefined">
                   Reset
                 </button>
               </div>
 
               <div class="radio-container">
                 <input type="radio" name="sensitiveContent" id="sensitiveContentYes" value="both" v-model="formNSFW">
-                <label for="sensitiveContentYes" class="radio">Yes</label>
+                <label v-translate for="sensitiveContentYes" class="radio">Yes</label>
               </div>
 
               <div class="radio-container">
                 <input type="radio" name="sensitiveContent" id="sensitiveContentNo" value="false" v-model="formNSFW">
-                <label for="sensitiveContentNo" class="radio">No</label>
+                <label v-translate for="sensitiveContentNo" class="radio">No</label>
               </div>
             </div>
 
             <div class="form-group">
               <div class="radio-label label-container">
-                <label>Published date</label>
+                <label v-translate>Published date</label>
 
-                <button class="reset-button" v-on:click="resetField('publishedDateRange')" v-if="formPublishedDateRange !== undefined">
+                <button v-translate class="reset-button" v-on:click="resetField('publishedDateRange')" v-if="formPublishedDateRange !== undefined">
                   Reset
                 </button>
               </div>
@@ -82,8 +82,8 @@
 
             <div class="form-group">
               <div class="radio-label label-container">
-                <label>Duration</label>
-                <button class="reset-button" v-on:click="resetField('durationRange')" v-if="formDurationRange !== undefined">
+                <label v-translate>Duration</label>
+                <button v-translate class="reset-button" v-on:click="resetField('durationRange')" v-if="formDurationRange !== undefined">
                   Reset
                 </button>
               </div>
@@ -95,50 +95,50 @@
             </div>
 
             <div class="form-group">
-              <label for="category">Category</label>
-              <button class="reset-button" v-on:click="resetField('categoryOneOf')" v-if="formCategoryOneOf !== undefined">
+              <label v-translate for="category">Category</label>
+              <button v-translate class="reset-button" v-on:click="resetField('categoryOneOf')" v-if="formCategoryOneOf !== undefined">
                 Reset
               </button>
 
               <div class="select-container">
                 <select id="category" name="category" v-model="formCategoryOneOf">
-                  <option v-bind:value="undefined">Display all categories</option>
+                  <option v-translate v-bind:value="undefined">Display all categories</option>
                   <option v-for="category in videoCategories" v-bind:value="category.id" :key="category.id">{{ category.label }}</option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="licence">Licence</label>
-              <button class="reset-button" v-on:click="resetField('licenceOneOf')" v-if="formLicenceOneOf !== undefined">
+              <label v-translate for="licence">Licence</label>
+              <button v-translate class="reset-button" v-on:click="resetField('licenceOneOf')" v-if="formLicenceOneOf !== undefined">
                 Reset
               </button>
 
               <div class="select-container">
                 <select id="licence" name="licence" v-model="formLicenceOneOf">
-                  <option v-bind:value="undefined">Display all licenses</option>
+                  <option v-translate v-bind:value="undefined">Display all licenses</option>
                   <option v-for="licence in videoLicences" v-bind:value="licence.id" :key="licence.id">{{ licence.label }}</option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="language">Language</label>
-              <button class="reset-button" v-on:click="resetField('languageOneOf')" v-if="formLanguageOneOf !== undefined">
+              <label v-translate for="language">Language</label>
+              <button v-translate class="reset-button" v-on:click="resetField('languageOneOf')" v-if="formLanguageOneOf !== undefined">
                 Reset
               </button>
 
               <div class="select-container">
                 <select id="language" name="language" v-model="formLanguageOneOf">
-                  <option v-bind:value="undefined">Display all languages</option>
+                  <option v-translate v-bind:value="undefined">Display all languages</option>
                   <option v-for="language in videoLanguages" v-bind:value="language.id" :key="language.id">{{ language.label }}</option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="tagsAllOf">All of these tags</label>
-              <button class="reset-button" v-on:click="resetField('tagsAllOf')" v-if="formTagsAllOf.length !== 0">
+              <label v-translate for="tagsAllOf">All of these tags</label>
+              <button v-translate class="reset-button" v-on:click="resetField('tagsAllOf')" v-if="formTagsAllOf.length !== 0">
                 Reset
               </button>
 
@@ -146,8 +146,8 @@
             </div>
 
             <div class="form-group">
-              <label for="tagsOneOf">One of these tags</label>
-              <button class="reset-button" v-on:click="resetField('tagsOneOf')" v-if="formTagsOneOf.length !== 0">
+              <label v-translate for="tagsOneOf">One of these tags</label>
+              <button v-translate class="reset-button" v-on:click="resetField('tagsOneOf')" v-if="formTagsOneOf.length !== 0">
                 Reset
               </button>
 
@@ -155,17 +155,17 @@
             </div>
 
             <div class="button-block">
-              <input class="peertube-button" type="button" value="Apply filters" v-on:click="scrollToResults(); doNewSearch()" />
+              <input class="peertube-button" type="button" v-bind:value="'Apply filters' | translate" v-on:click="scrollToResults(); doNewSearch()" />
             </div>
 
           </form>
         </div>
 
         <div id="results-anchor" class="results-summary" v-if="(formSearch && resultsCount === 0) || (resultsCount !== null && resultsCount !== 0)">
-          <span v-if="formSearch && resultsCount === 0">No results found for </span>
-          <span v-if="resultsCount !== null && resultsCount !== 0">{{resultsCount}} results found for </span>
-          <strong>{{ searchedTerm }} <span v-if="countActiveFilters() > 0">with {{ countActiveFilters() }} active filters</span></strong>
-          on {{instancesCount}} indexed PeerTube websites
+          <span v-if="formSearch && resultsCount === 0" v-translate>No results found for </span>
+          <span v-if="resultsCount !== null && resultsCount !== 0" v-translate>{{resultsCount}} results found for </span>
+          <strong>{{ searchedTerm }} <span v-if="countActiveFilters() > 0" v-translate>with {{ countActiveFilters() }} active filters</span></strong>
+          <translate>on {{instancesCount}} indexed PeerTube websites</translate>
         </div>
 
         <div v-for="result in results" :key="getResultKey(result)">
@@ -450,27 +450,31 @@
     },
 
     computed: {
+      inputPlaceholder () {
+        return this.$gettext('Keyword, channel, video, etc.')
+      },
+
       publishedDateRanges () {
         return  [
           {
             id: 'any_published_date',
-            label: 'Any'
+            label: this.$gettext('Any')
           },
           {
             id: 'today',
-            label: 'Today'
+            label: this.$gettext('Today')
           },
           {
             id: 'last_7days',
-            label: 'Last 7 days'
+            label: this.$gettext('Last 7 days')
           },
           {
             id: 'last_30days',
-            label: 'Last 30 days'
+            label: this.$gettext('Last 30 days')
           },
           {
             id: 'last_365days',
-            label: 'Last 365 days'
+            label: this.$gettext('Last 365 days')
           }
         ]
       },
@@ -479,19 +483,19 @@
         return [
           {
             id: 'any_duration',
-            label: 'Any'
+            label: this.$gettext('Any')
           },
           {
             id: 'short',
-            label: 'Short (< 4 min)'
+            label: this.$gettext('Short (< 4 min)')
           },
           {
             id: 'medium',
-            label: 'Medium (4-10 min)'
+            label: this.$gettext('Medium (4-10 min)')
           },
           {
             id: 'long',
-            label: 'Long (> 10 min)'
+            label: this.$gettext('Long (> 10 min)')
           }
         ]
       },
@@ -500,15 +504,15 @@
         return [
           {
             id: '-match',
-            label: 'Relevance'
+            label: this.$gettext('Relevance')
           },
           {
             id: '-publishedAt',
-            label: 'Publish date'
+            label: this.$gettext('Publish date')
           },
           {
             id: '-views',
-            label: 'Views'
+            label: this.$gettext('Views')
           }
         ]
       },

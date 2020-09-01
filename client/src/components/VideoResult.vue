@@ -16,31 +16,33 @@
 
       <div class="metadatas">
         <div class="by-account">
-          <label>Created by</label>
+          <label v-translate>Created by</label>
           <actor-miniature type="account" v-bind:actor="video.account"></actor-miniature>
         </div>
 
         <div class="by-channel">
-          <label>In</label>
+          <label v-translate>In</label>
 
           <actor-miniature type="channel" v-bind:actor="video.channel"></actor-miniature>
         </div>
 
         <div class="language">
-          <label>Language</label>
+          <label v-translate>Language</label>
 
           <div class="value">{{ video.language.label }}</div>
         </div>
 
         <div class="tags" v-if="video.tags && video.tags.length !== 0">
-          <label>Tags</label>
+          <label v-translate>Tags</label>
 
           <div class="value">{{ video.tags.join(', ') }}</div>
         </div>
       </div>
 
       <div class="button">
-        <a class="button-link" target="_blank" v-bind:href="video.url">Watch the video on {{host}}</a>
+        <a class="button-link" target="_blank" v-bind:href="video.url">
+          <translate :translate-params="{host: host}">Watch the video on %{host}</translate>
+        </a>
       </div>
     </div>
 

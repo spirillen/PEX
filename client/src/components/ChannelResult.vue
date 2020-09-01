@@ -14,13 +14,17 @@
       </div>
 
       <div class="additional-information">
-        <div class="followers-count">{{ channel.followersCount }} followers</div>
+        <div class="followers-count">
+          <translate :translate-n="channel.followersCount" translate-plural="%{channel.followersCount} followers">%{ channel.followersCount } follower</translate>
+        </div>
       </div>
 
       <div class="description">{{ channel.description }}</div>
 
       <div class="button">
-        <a class="button-link" target="_blank" v-bind:href="channel.url">Discover this channel on {{host}}</a>
+        <a class="button-link" target="_blank" v-bind:href="channel.url">
+          <translate :translate-params="{host: host}">Discover this channel on %{host}</translate>
+        </a>
       </div>
     </div>
 

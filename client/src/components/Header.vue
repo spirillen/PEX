@@ -3,7 +3,7 @@
     <header>
       <h1>{{indexName}}</h1>
 
-      <h4>A video index developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></h4>
+      <h4 v-translate>A video index developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></h4>
 
       <img src="/img/search-home.png" alt="">
     </header>
