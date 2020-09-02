@@ -4,4 +4,6 @@ export interface ServerConfig {
   indexedHostsCount: number
 
   indexedInstancesUrl: string
+
+  legalNoticesUrl: string
 }

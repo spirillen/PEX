@@ -19,6 +19,8 @@ log:
 
 search-instance:
   name: 'PeerTube Search Index'
+  description: 'Search for your favorite PeerTube videos and channels!'
+  legal_notices_url: ''
 
 instances-index:
   # Contains PeerTube instance hosts the indexer will index

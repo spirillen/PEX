@@ -24,7 +24,9 @@ const CONFIG = {
     LEVEL: config.get<string>('log.level')
   },
   SEARCH_INSTANCE: {
-    NAME: config.get<string>('search-instance.name')
+    NAME: config.get<string>('search-instance.name'),
+    DESCRIPTION: config.get<string>('search-instance.description'),
+    LEGAL_NOTICES_URL: config.get<string>('search-instance.legal_notices_url')
   },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url'),

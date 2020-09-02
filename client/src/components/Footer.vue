@@ -30,7 +30,9 @@
     </div>
 
     <div class="footer">
-      <a href="https://framagit.org/framasoft/peertube/search-index/" target="_blank">Source code</a>
+      <a v-translate href="https://framagit.org/framasoft/peertube/search-index/" target="_blank">Source code</a>
+
+      <a v-if="legalNoticesUrl" v-translate :href="legalNoticesUrl" target="_blank">Legal notices</a>
     </div>
   </footer>
 </template>
@@ -120,6 +122,7 @@
       a {
         color: $orange;
         font-size: 10px;
+        margin-right: 10px;
       }
     }
 
@@ -147,8 +150,19 @@
 
 <script>
   import Vue from 'vue'
+  import { getConfig } from '../shared/config'
 
   export default Vue.extend({
+    data () {
+      return {
+        legalNoticesUrl: ''
+      }
+    },
 
+    async mounted () {
+      const config = await getConfig()
+
+      this.legalNoticesUrl = config.legalNoticesUrl
+    }
   })
 </script>
