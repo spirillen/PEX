@@ -3,7 +3,11 @@ import Vue from 'vue'
 import GetTextPlugin from 'vue-gettext'
 import VueMatomo from 'vue-matomo'
 import App from './App.vue'
-import router from './router'
+import Router from 'vue-router'
+import Search from './views/Search.vue'
+import VueRouter from 'vue-router'
+
+Vue.use(VueRouter)
 
 Vue.config.productionTip = process.env.NODE_ENV === 'production'
 
@@ -63,6 +67,27 @@ p.catch(err => {
 
   Vue.config.language = currentLanguage
 
+  // Routes
+  let routes = []
+
+  for (const locale of [ '' ].concat(allLocales)) {
+    const base = locale
+      ? '/' + locale + '/'
+      : '/'
+
+    routes = routes.concat([
+      {
+        path: '/' + locale,
+        component: Search
+      }
+    ])
+  }
+
+  const router = new Router({
+    mode: 'history',
+    routes
+  })
+
   // Stats Matomo
   if (!(navigator.doNotTrack === 'yes' ||
     navigator.doNotTrack === '1' ||
@@ -112,10 +137,7 @@ p.catch(err => {
 
   new Vue({
     router,
-    render: h => h(App),
-    components: {
-
-    }
+    render: h => h(App)
   }).$mount('#app')
 })
 

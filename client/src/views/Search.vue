@@ -3,8 +3,8 @@
     <my-header v-bind:indexName="indexName"></my-header>
 
     <main>
-      <h3 v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexName: indexName }">
-        Search for your favorite videos and channels on %{instancesCount} PeerTube websites listed on <strong>%{indexName}</strong>!
+      <h3 v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexName: indexName, indexedInstancesUrl: indexedInstancesUrl }">
+        Search for your favorite videos and channels on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> listed on <strong>%{indexName}</strong>!
       </h3>
 
       <div id="search-anchor" class="search-container">
@@ -155,7 +155,7 @@
             </div>
 
             <div class="button-block">
-              <input class="peertube-button" type="button" v-bind:value="'Apply filters' | translate" v-on:click="scrollToResults(); doNewSearch()" />
+              <input class="peertube-button" type="button" v-bind:value="applyFiltersLabel" v-on:click="scrollToResults(); doNewSearch()" />
             </div>
 
           </form>
@@ -193,6 +193,14 @@
     margin: auto;
     font-weight: normal;
     font-size: 16px;
+
+    a {
+      color: $orange-darken;
+
+      &:hover {
+        color: $orange;
+      }
+    }
 
     @media screen and (max-width: $small-screen) {
       font-size: 14px;
@@ -395,6 +403,7 @@
 
         indexName: '',
         instancesCount: 0,
+        indexedInstancesUrl: '',
         results: [] as (EnhancedVideo | EnhancedVideoChannel)[],
 
         resultsCount: null as number,
@@ -432,6 +441,7 @@
       const config = await getConfig()
 
       this.instancesCount = config.indexedHostsCount
+      this.indexedInstancesUrl = config.indexedInstancesUrl
       this.indexName = config.searchInstanceName
 
       this.loadUrl()
@@ -451,6 +461,10 @@
     },
 
     computed: {
+      applyFiltersLabel () {
+        return this.$gettext('Apply filters')
+      },
+
       inputPlaceholder () {
         return this.$gettext('Keyword, channel, video, etc.')
       },

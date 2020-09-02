@@ -1,11 +1,13 @@
 <template>
   <div>
     <header>
+      <interface-language-dropdown class="interface-language-dropdown"></interface-language-dropdown>
+
       <h1>{{indexName}}</h1>
 
       <h4 v-translate>A video index developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></h4>
 
-      <img src="/img/search-home.png" alt="">
+      <img class="search-home" src="/img/search-home.png" alt="">
     </header>
   </div>
 </template>
@@ -21,7 +23,14 @@
     margin-bottom: 30px;
     font-family: monospace;
 
-    img {
+    .interface-language-dropdown {
+      width: 20px;
+      position: absolute;
+      right: 10px;
+      top: 10px;
+    }
+
+    .search-home {
       width: 300px;
       margin: 30px 0 0 0;
     }
@@ -61,8 +70,12 @@
 
 <script lang="ts">
   import Vue from 'vue'
+  import InterfaceLanguageDropdown from './InterfaceLanguageDropdown.vue'
 
   export default Vue.extend({
+    components: {
+      'interface-language-dropdown': InterfaceLanguageDropdown
+    },
     props: {
       indexName: String
     }

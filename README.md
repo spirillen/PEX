@@ -7,9 +7,9 @@ $ git submodule update --init --recursive
 $ yarn install --pure-lockfile
 ```
 
-The database (Elastic Search) is automatically created by PeerTube on startup.
+The database (Elastic Search) is automatically created by PeerTube at startup.
 
-Run simultaneously (for example with 2 terminals):
+Run simultaneously (for example with 3 terminals):
 
 ```terminal
 $ tsc -w
@@ -19,7 +19,11 @@ $ tsc -w
 $ node dist/server
 ```
 
-Then open http://localhost:3234.
+```
+$ cd client && npm run serve
+```
+
+Then open http://localhost:8080.
 
 ## Production
 

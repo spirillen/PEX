@@ -25,6 +25,10 @@ instances-index:
   # Must answer the following format: https://framagit.org/framasoft/peertube/instances-peertube#peertube-auto-follow-global-search
   url: 'https://instances.joinpeertube.org/api/v1/instances/hosts'
 
+  # A public URL that will be displayed in the search page
+  # So your users can see what instances your search instance indexed
+  public_url: 'https://instances.joinpeertube.org'
+
   # Useful to do tests
   whitelist:
     enabled: false

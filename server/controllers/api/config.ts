@@ -18,6 +18,7 @@ export { configRouter }
 async function getConfig (req: express.Request, res: express.Response) {
   return res.json({
     searchInstanceName: CONFIG.SEARCH_INSTANCE.NAME,
-    indexedHostsCount: VideosIndexer.Instance.getIndexedHosts().length
+    indexedHostsCount: VideosIndexer.Instance.getIndexedHosts().length,
+    indexedInstancesUrl: CONFIG.INSTANCES_INDEX.PUBLIC_URL
   } as ServerConfig)
 }

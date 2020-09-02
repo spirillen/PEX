@@ -28,6 +28,7 @@ const CONFIG = {
   },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url'),
+    PUBLIC_URL: config.get<string>('instances-index.public_url'),
     WHITELIST: {
       ENABLED: config.get<boolean>('instances-index.whitelist.enabled'),
       HOSTS: config.get<string[]>('instances-index.whitelist.hosts')

@@ -2,7 +2,7 @@
   <footer id="main-footer">
 
     <div class="header">
-      <div class="title">PeerTube</div>
+      <img src="/img/bottom-peertube-logo.svg" alt="">
 
       <div v-translate class="description">A free software to take back control of your videos</div>
     </div>
@@ -11,18 +11,22 @@
       <div>
         <div v-translate class="subtitle">Open your own videos website with PeerTube!</div>
 
-        <a v-translate href="">Install PeerTube</a>
+        <a target="_blank" v-translate href="https://docs.joinpeertube.org/#/install-any-os">Install PeerTube</a>
 
-        <a v-translate href="">Why should I have my own PeerTube website?</a>
+        <a target="_blank" v-translate href="https://joinpeertube.org#what-is-peertube">Why should I have my own PeerTube website?</a>
       </div>
 
       <div>
         <div v-translate class="subtitle">Create an account to take back control of your videos</div>
 
-        <a v-translate href="">Open an account on a PeerTube website</a>
+        <a target="_blank" v-translate href="https://joinpeertube.org/instances">Open an account on a PeerTube website</a>
 
-        <a v-translate href="">Create playlists</a>
+        <a target="_blank" v-translate href="https://docs.joinpeertube.org/#/use-library?id=playlist">Create playlists</a>
       </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://joinpeertube.org" target="_blank" v-translate> &gt;&gt; Check all guides on joinpeertube.org &lt;&lt; </a>
     </div>
   </footer>
 </template>
@@ -43,14 +47,17 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-    }
 
-    .title {
-      font-size: 36px;
+      img {
+        width: 100%;
+        max-width: 500px;
+        margin-bottom: 20px;
+      }
     }
 
     .description {
       color: $grey;
+      text-align: center;
     }
 
     .columns {
@@ -89,6 +96,17 @@
       }
     }
 
+    .footer {
+      margin-top: 50px;
+
+      a {
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+        text-align: center;
+      }
+    }
+
     @media screen and (max-width: $container-width) {
       width: 100%;
     }
@@ -101,6 +119,10 @@
       }
 
       .subtitle {
+        font-size: 16px;
+      }
+
+      .footer a {
         font-size: 16px;
       }
     }
