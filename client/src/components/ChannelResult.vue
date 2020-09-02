@@ -1,14 +1,18 @@
 <template>
   <div class="channel root-result">
 
-    <div class="avatar">
+    <a target="_blank" v-bind:href="channel.url" :title="discoverChannelMessage" class="avatar">
       <img v-if="channel.avatar" v-bind:src="channel.avatar.url" alt="">
       <img v-else src="/img/default-avatar.png" alt="">
-    </div>
+    </a>
 
     <div class="information">
       <div class="title-block">
-        <h5 class="title">{{ channel.displayName }}</h5>
+        <h5 class="title">
+          <a target="_blank" v-bind:href="channel.url" :title="discoverChannelMessage">
+            {{ channel.displayName }}
+          </a>
+        </h5>
 
         <span class="handle">{{ channel.name }}@{{ channel.host }}</span>
       </div>
@@ -23,7 +27,7 @@
 
       <div class="button">
         <a class="button-link" target="_blank" v-bind:href="channel.url">
-          <translate :translate-params="{host: host}">Discover this channel on %{host}</translate>
+          {{ discoverChannelMessage }}
         </a>
       </div>
     </div>
@@ -68,6 +72,10 @@
         const url = this.channel.url
 
         return new URL(url as string).host
+      },
+
+      discoverChannelMessage () {
+        return this.$gettextInterpolate('Discover this channel on %{host}', { host: this.host })
       }
     }
   })

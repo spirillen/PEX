@@ -19,8 +19,7 @@ const availableLanguages = {
 }
 const aliasesLanguages = {
   'en': 'en_US',
-  'fr': 'fr_FR',
-  'pt': 'pt_BR'
+  'fr': 'fr_FR'
 }
 const allLocales = Object.keys(availableLanguages).concat(Object.keys(aliasesLanguages))
 
@@ -78,6 +77,10 @@ p.catch(err => {
     routes = routes.concat([
       {
         path: '/' + locale,
+        component: Search
+      },
+      {
+        path: '/search',
         component: Search
       }
     ])

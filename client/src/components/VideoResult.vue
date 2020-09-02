@@ -2,15 +2,17 @@
   <div class="video root-result">
 
     <div class="thumbnail">
-      <div class="img">
+      <a class="img" :title="watchVideoMessage" target="_blank" v-bind:href="video.url">
         <img v-bind:src="getVideoThumbnailUrl()" alt="">
 
         <span class="duration">{{ formattedDuration }}</span>
-      </div>
+      </a>
     </div>
 
     <div class="information">
-      <h5 class="title">{{ video.name }}</h5>
+      <h5 class="title">
+        <a :title="watchVideoMessage" target="_blank" v-bind:href="video.url">{{ video.name }}</a>
+      </h5>
 
       <div class="description">{{ video.description }}</div>
 
@@ -24,6 +26,13 @@
           <label v-translate>In</label>
 
           <actor-miniature type="channel" v-bind:actor="video.channel"></actor-miniature>
+        </div>
+
+        <div class="publishedAt">
+          <label v-translate>On</label>
+
+          <div class="value">{{ publicationDate }}</div>
+
         </div>
 
         <div class="language">
@@ -41,7 +50,7 @@
 
       <div class="button">
         <a class="button-link" target="_blank" v-bind:href="video.url">
-          <translate :translate-params="{host: host}">Watch the video on %{host}</translate>
+          {{ watchVideoMessage }}
         </a>
       </div>
     </div>
@@ -53,6 +62,7 @@
   @import '../scss/_variables';
 
   .video {
+
     .thumbnail {
       margin-right: 20px;
 
@@ -122,6 +132,14 @@
 
       windowWidth () {
         return window.innerWidth
+      },
+
+      publicationDate () {
+        return new Date(this.video.publishedAt).toLocaleDateString()
+      },
+
+      watchVideoMessage () {
+        return this.$gettextInterpolate('Watch the video on %{host}', { host: this.host })
       }
     },
 

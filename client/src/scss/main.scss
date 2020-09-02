@@ -141,6 +141,15 @@ body {
     font-size: 24px;
     font-weight: bold;
     margin: 0 5px 0 0;
+
+    a {
+      color: #000;
+      text-decoration: none;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
   }
 
   .additional-information {
