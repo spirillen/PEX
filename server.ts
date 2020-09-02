@@ -56,7 +56,7 @@ app.use('/*', async function (req, res) {
   const description = CONFIG.SEARCH_INSTANCE.DESCRIPTION
 
   const tags = `
-  <meta name="description" content="${description}"></description>
+  <meta name="description" content="${description}">
 
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${title}">
@@ -69,7 +69,7 @@ app.use('/*', async function (req, res) {
   <meta name="twitter:creator" content="@chocobozzz">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="${url}/img/card-opengraph.jpg">`
+  <meta name="twitter:image" content="${url}/img/card-opengraph.png">`
 
   indexHTML = buffer.toString()
   indexHTML = indexHTML.replace('</head>', tags + '</head>')
