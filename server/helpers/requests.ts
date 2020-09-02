@@ -1,15 +1,14 @@
 import * as Bluebird from 'bluebird'
 import * as request from 'request'
+import { getWebserverUrl } from '../initializers/constants'
 import { waitMs } from './core-utils'
-import { CONFIG } from '../initializers/constants'
 
 function doRequest <T> (
   requestOptions: request.CoreOptions & request.UriOptions
 ): Bluebird<{ response: request.RequestResponse, body: T }> {
   if (!(requestOptions.headers)) requestOptions.headers = {}
 
-  const webserverUrl = CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME + ':' + CONFIG.WEBSERVER.PORT
-  requestOptions.headers['User-Agent'] = `PeerTube search index (+${webserverUrl})`
+  requestOptions.headers['User-Agent'] = `PeerTube search index (+${getWebserverUrl()})`
 
   return new Bluebird<{ response: request.RequestResponse, body: T }>((res, rej) => {
     request(requestOptions, (err, response, body) => err ? rej(err) : res({ response, body }))

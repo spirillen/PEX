@@ -10,7 +10,7 @@ import * as cors from 'cors'
 import * as morgan from 'morgan'
 import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
-import { API_VERSION, CONFIG } from './server/initializers/constants'
+import { API_VERSION, CONFIG, getWebserverUrl } from './server/initializers/constants'
 import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
 import { initVideosIndex } from './server/lib/elastic-search-videos'
 import { initChannelsIndex } from './server/lib/elastic-search-channels'
@@ -51,7 +51,7 @@ app.use('/*', async function (req, res) {
 
   const buffer = await readFile(join(__dirname, '../client/dist/index.html'))
 
-  const url = CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME + ':' + CONFIG.WEBSERVER.PORT
+  const url = getWebserverUrl()
   const title = CONFIG.SEARCH_INSTANCE.NAME
   const description = CONFIG.SEARCH_INSTANCE.DESCRIPTION
 

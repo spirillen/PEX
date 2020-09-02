@@ -68,11 +68,21 @@ const REQUESTS = {
   WAIT: 10000 // 10 seconds
 }
 
+function getWebserverUrl () {
+  if (CONFIG.WEBSERVER.PORT === 80 || CONFIG.WEBSERVER.PORT === 443) {
+    return CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME
+  }
+
+  return CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME + ':' + CONFIG.WEBSERVER.PORT
+}
+
 if (isTestInstance()) {
   SCHEDULER_INTERVALS_MS.videosIndexer = 1000 * 60 * 5 // 5 minutes
 }
 
 export {
+  getWebserverUrl,
+
   CONFIG,
   API_VERSION,
   PAGINATION_COUNT_DEFAULT,
