@@ -14,7 +14,11 @@ msgstr ""
 msgid "({{ countActiveFilters() }} active)"
 msgstr "({{ countActiveFilters() }} active)"
 
-#: src/components/ChannelResult.vue:17
+#: src/components/Footer.vue:28
+msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
+msgstr "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
+
+#: src/components/ChannelResult.vue:21
 msgid "%{ channel.followersCount } follower"
 msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } follower"
@@ -32,7 +36,7 @@ msgstr "<strong>%{indexName}</strong> displays videos and channels that match yo
 msgid "A free software to take back control of your videos"
 msgstr "A free software to take back control of your videos"
 
-#: src/components/Header.vue:5
+#: src/components/Header.vue:7
 msgid "A video index developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
 msgstr "A video index developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
 
@@ -51,6 +55,10 @@ msgstr "Animals"
 #: src/views/Search.vue
 msgid "Any"
 msgstr "Any"
+
+#: src/views/Search.vue
+msgid "Apply filters"
+msgstr "Apply filters"
 
 #: src/views/Search.vue
 msgid "Art"
@@ -96,6 +104,10 @@ msgstr "Category"
 msgid "Čeština"
 msgstr "Čeština"
 
+#: src/components/InterfaceLanguageDropdown.vue
+msgid "Change interface language"
+msgstr "Change interface language"
+
 #: src/views/Search.vue
 msgid "Comedy"
 msgstr "Comedy"
@@ -108,17 +120,13 @@ msgstr "Create an account to take back control of your videos"
 msgid "Create playlists"
 msgstr "Create playlists"
 
-#: src/components/VideoResult.vue:18
+#: src/components/VideoResult.vue:20
 msgid "Created by"
 msgstr "Created by"
 
 #: src/views/Search.vue
 msgid "Deutsch"
 msgstr "Deutsch"
-
-#: src/components/ChannelResult.vue:25
-msgid "Discover this channel on %{host}"
-msgstr "Discover this channel on %{host}"
 
 #: src/views/Search.vue:104
 msgid "Display all categories"
@@ -204,7 +212,7 @@ msgstr "Go!"
 msgid "How To"
 msgstr "How To"
 
-#: src/components/VideoResult.vue:23
+#: src/components/VideoResult.vue:25
 msgid "In"
 msgstr "In"
 
@@ -224,7 +232,7 @@ msgstr "Keyword, channel, video, etc."
 msgid "Kids"
 msgstr "Kids"
 
-#: src/components/VideoResult.vue:29 src/views/Search.vue:125
+#: src/components/VideoResult.vue:38 src/views/Search.vue:125
 msgid "Language"
 msgstr "Language"
 
@@ -288,6 +296,10 @@ msgstr "No results found for"
 msgid "Occitan"
 msgstr "Occitan"
 
+#: src/components/VideoResult.vue:31
+msgid "On"
+msgstr "On"
+
 #: src/views/Search.vue:167
 msgid "on %{instancesCount} indexed PeerTube websites"
 msgstr "on %{instancesCount} indexed PeerTube websites"
@@ -339,8 +351,8 @@ msgid "Science & Technology"
 msgstr "Science & Technology"
 
 #: src/views/Search.vue:5
-msgid "Search for your favorite videos and channels on %{instancesCount} PeerTube websites listed on <strong>%{indexName}</strong>!"
-msgstr "Search for your favorite videos and channels on %{instancesCount} PeerTube websites listed on <strong>%{indexName}</strong>!"
+msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> listed on <strong>%{indexName}</strong>!"
+msgstr "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> listed on <strong>%{indexName}</strong>!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
@@ -362,7 +374,7 @@ msgstr "suomi"
 msgid "svenska"
 msgstr "svenska"
 
-#: src/components/VideoResult.vue:35
+#: src/components/VideoResult.vue:44
 msgid "Tags"
 msgstr "Tags"
 
@@ -377,10 +389,6 @@ msgstr "Travels"
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Vehicles"
-
-#: src/components/VideoResult.vue:43
-msgid "Watch the video on %{host}"
-msgstr "Watch the video on %{host}"
 
 #: src/components/Footer.vue:15
 msgid "Why should I have my own PeerTube website?"
