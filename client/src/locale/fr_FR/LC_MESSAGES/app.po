@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-02 09:12+0000\n"
+"PO-Revision-Date: 2020-09-02 09:20+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -28,9 +28,8 @@ msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
 #: src/views/Search.vue:165
-#, fuzzy
 msgid "%{resultsCount} results found for&nbsp;"
-msgstr "%{resultsCount} résultats trouvés pour"
+msgstr "%{resultsCount} résultats trouvés pour&nbsp;"
 
 #: src/components/SearchWarning.vue:1
 msgid ""
@@ -306,9 +305,8 @@ msgid "No"
 msgstr "Aucun"
 
 #: src/views/Search.vue:164
-#, fuzzy
 msgid "No results found for&nbsp;"
-msgstr "Aucun résultat trouvé pour"
+msgstr "Aucun résultat trouvé pour&nbsp;"
 
 #: src/views/Search.vue
 msgid "Occitan"
@@ -419,9 +417,8 @@ msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
 #: src/views/Search.vue:166
-#, fuzzy
 msgid "with {{ countActiveFilters() }} active filters&nbsp;"
-msgstr "avec {{ countActiveFilters() }} filtres actifs"
+msgstr "avec {{ countActiveFilters() }} filtres actifs&nbsp;"
 
 #: src/views/Search.vue:58
 msgid "Yes"
