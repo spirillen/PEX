@@ -225,6 +225,7 @@
       width: 100%;
       height: 100%;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      color: #000;
       padding: 0 20px;
     }
 
@@ -692,7 +693,7 @@
           startDate,
           endDate,
 
-          nsfw: this.nsfw,
+          nsfw: this.formNSFW || false,
 
           categoryOneOf: this.formCategoryOneOf ? [ this.formCategoryOneOf ] : undefined,
           licenceOneOf: this.formLicenceOneOf ? [ this.formLicenceOneOf ] : undefined,
