@@ -28,7 +28,8 @@ msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
 #: src/views/Search.vue:165
-msgid "%{resultsCount} results found for&nbsp;"
+#, fuzzy
+msgid "%{resultsCount} results found for"
 msgstr "%{resultsCount} résultats trouvés pour&nbsp;"
 
 #: src/components/SearchWarning.vue:1
@@ -143,6 +144,10 @@ msgstr "Créé par"
 #: src/views/Search.vue
 msgid "Deutsch"
 msgstr "Allemand"
+
+#: src/components/ChannelResult.vue
+msgid "Discover this channel on %{host}"
+msgstr "Découvrir cette chaîne sur %{host}"
 
 #: src/views/Search.vue:104
 msgid "Display all categories"
@@ -305,7 +310,8 @@ msgid "No"
 msgstr "Aucun"
 
 #: src/views/Search.vue:164
-msgid "No results found for&nbsp;"
+#, fuzzy
+msgid "No results found for"
 msgstr "Aucun résultat trouvé pour&nbsp;"
 
 #: src/views/Search.vue
@@ -412,12 +418,17 @@ msgstr "Voyages"
 msgid "Vehicles"
 msgstr "Véhicules"
 
+#: src/components/VideoResult.vue
+msgid "Watch the video on %{host}"
+msgstr "Regarder la vidéo sur %{host}"
+
 #: src/components/Footer.vue:15
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
 #: src/views/Search.vue:166
-msgid "with {{ countActiveFilters() }} active filters&nbsp;"
+#, fuzzy
+msgid "with {{ countActiveFilters() }} active filters"
 msgstr "avec {{ countActiveFilters() }} filtres actifs&nbsp;"
 
 #: src/views/Search.vue:58
@@ -439,12 +450,6 @@ msgstr "Japonais"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "Chinois simplifié"
-
-#~ msgid "Discover this channel on %{host}"
-#~ msgstr "Découvrir cette chaîne sur %{host}"
-
-#~ msgid "Watch the video on %{host}"
-#~ msgstr "Regarder la vidéo sur %{host}"
 
 #~ msgid "<strong>Check all guides >></strong>"
 #~ msgstr "<strong>Voir tous les tutos >></strong>"

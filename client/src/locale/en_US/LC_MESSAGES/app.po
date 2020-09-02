@@ -25,8 +25,8 @@ msgstr[0] "%{ channel.followersCount } follower"
 msgstr[1] "%{channel.followersCount} followers"
 
 #: src/views/Search.vue:165
-msgid "%{resultsCount} results found for&nbsp;"
-msgstr "%{resultsCount} results found for&nbsp;"
+msgid "%{resultsCount} results found for"
+msgstr "%{resultsCount} results found for"
 
 #: src/components/SearchWarning.vue:1
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
@@ -127,6 +127,10 @@ msgstr "Created by"
 #: src/views/Search.vue
 msgid "Deutsch"
 msgstr "Deutsch"
+
+#: src/components/ChannelResult.vue
+msgid "Discover this channel on %{host}"
+msgstr "Discover this channel on %{host}"
 
 #: src/views/Search.vue:104
 msgid "Display all categories"
@@ -289,8 +293,8 @@ msgid "No"
 msgstr "No"
 
 #: src/views/Search.vue:164
-msgid "No results found for&nbsp;"
-msgstr "No results found for&nbsp;"
+msgid "No results found for"
+msgstr "No results found for"
 
 #: src/views/Search.vue
 msgid "Occitan"
@@ -390,13 +394,17 @@ msgstr "Travels"
 msgid "Vehicles"
 msgstr "Vehicles"
 
+#: src/components/VideoResult.vue
+msgid "Watch the video on %{host}"
+msgstr "Watch the video on %{host}"
+
 #: src/components/Footer.vue:15
 msgid "Why should I have my own PeerTube website?"
 msgstr "Why should I have my own PeerTube website?"
 
 #: src/views/Search.vue:166
-msgid "with {{ countActiveFilters() }} active filters&nbsp;"
-msgstr "with {{ countActiveFilters() }} active filters&nbsp;"
+msgid "with {{ countActiveFilters() }} active filters"
+msgstr "with {{ countActiveFilters() }} active filters"
 
 #: src/views/Search.vue:58
 msgid "Yes"

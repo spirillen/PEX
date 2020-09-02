@@ -75,7 +75,7 @@
       },
 
       discoverChannelMessage () {
-        return this.$gettextInterpolate('Discover this channel on %{host}', { host: this.host })
+        return this.$gettextInterpolate(this.$gettext('Discover this channel on %{host}'), { host: this.host })
       }
     }
   })

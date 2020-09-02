@@ -162,9 +162,9 @@
         </div>
 
         <div id="results-anchor" class="results-summary" v-if="(searchedTerm && resultsCount === 0) || (resultsCount !== null && resultsCount !== 0)">
-          <span v-if="searchedTerm && resultsCount === 0" v-translate>No results found for&nbsp;</span>
-          <span v-if="resultsCount !== null && resultsCount !== 0" v-translate="{ resultsCount: resultsCount }">%{resultsCount} results found for&nbsp;</span>
-          <strong>{{ searchedTerm }} <span v-if="countActiveFilters() > 0" v-translate>with {{ countActiveFilters() }} active filters&nbsp;</span></strong>
+          <span v-if="searchedTerm && resultsCount === 0" v-translate>No results found for</span>&nbsp;
+          <span v-if="resultsCount !== null && resultsCount !== 0" v-translate="{ resultsCount: resultsCount }">%{resultsCount} results found for</span>&nbsp;
+          <strong>{{ searchedTerm }} <span v-if="countActiveFilters() > 0" v-translate>with {{ countActiveFilters() }} active filters</span>&nbsp;</strong>
           <span v-translate="{ instancesCount: instancesCount }">on %{instancesCount} indexed PeerTube websites</span>
         </div>
 

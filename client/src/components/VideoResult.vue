@@ -139,7 +139,7 @@
       },
 
       watchVideoMessage () {
-        return this.$gettextInterpolate('Watch the video on %{host}', { host: this.host })
+        return this.$gettextInterpolate(this.$gettext('Watch the video on %{host}'), { host: this.host })
       }
     },
 
