@@ -76,11 +76,16 @@ p.catch(err => {
 
     routes = routes.concat([
       {
-        path: '/' + locale,
+        path: base + locale,
         component: Search
       },
       {
-        path: '/search',
+        path: base + 'search',
+        component: Search
+      },
+      {
+        path: '/*',
+        // Don't want to create a 404 page
         component: Search
       }
     ])

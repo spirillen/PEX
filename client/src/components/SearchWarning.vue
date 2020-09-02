@@ -12,7 +12,7 @@
     font-style: italic;
     color: $orange;
 
-    .highlight {
+    &.highlight {
       color: #fff;
       background-color: $orange-darken;
       font-style: normal;
