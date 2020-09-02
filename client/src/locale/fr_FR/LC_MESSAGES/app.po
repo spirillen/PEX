@@ -272,6 +272,10 @@ msgstr "Les 7 derniers jours"
 msgid "Least recent"
 msgstr "Moins récent"
 
+#: src/components/Footer.vue:34
+msgid "Legal notices"
+msgstr ""
+
 #: src/views/Search.vue:111
 msgid "Licence"
 msgstr "Licence"
@@ -387,6 +391,10 @@ msgstr "Courte (< 4 min)"
 #: src/views/Search.vue:35
 msgid "Sort by:"
 msgstr "Trier par :"
+
+#: src/components/Footer.vue:32
+msgid "Source code"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "Sports"
