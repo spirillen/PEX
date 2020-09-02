@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-02 09:10+0000\n"
+"PO-Revision-Date: 2020-09-02 09:12+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -19,7 +19,7 @@ msgstr "({{ countActiveFilters() }} actifs)"
 
 #: src/components/Footer.vue:28
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
-msgstr ""
+msgstr "&gt;&gt; Voir tous les guides sur joinpeertube.org &lt;&lt;"
 
 #: src/components/ChannelResult.vue:21
 msgid "%{ channel.followersCount } follower"
@@ -72,9 +72,8 @@ msgid "Any"
 msgstr "Tous"
 
 #: src/views/Search.vue
-#, fuzzy
 msgid "Apply filters"
-msgstr "Filtre"
+msgstr "Appliquer les filtres"
 
 #: src/views/Search.vue
 msgid "Art"
@@ -123,7 +122,7 @@ msgstr "Tchèque"
 
 #: src/components/InterfaceLanguageDropdown.vue
 msgid "Change interface language"
-msgstr ""
+msgstr "Changer la langue de l'interface"
 
 #: src/views/Search.vue
 msgid "Comedy"
@@ -315,7 +314,7 @@ msgstr "Occitane"
 
 #: src/components/VideoResult.vue:31
 msgid "On"
-msgstr ""
+msgstr "Le"
 
 #: src/views/Search.vue:167
 msgid "on %{instancesCount} indexed PeerTube websites"
@@ -368,14 +367,14 @@ msgid "Science & Technology"
 msgstr "Science & Technologie"
 
 #: src/views/Search.vue:5
-#, fuzzy
 msgid ""
 "Search for your favorite videos and channels on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> listed on <strong>%{indexName}</strong>!"
 msgstr ""
-"Cherchez vos vidéos et chaînes favorites sur %{instancesCount} sites web "
-"PeerTube listées par <strong>%{indexName}</strong> !"
+"Cherchez vos vidéos et chaînes favorites sur <a href=\"%{indexedInstancesUrl}"
+"\" target=\"_blank\">%{instancesCount} sites web PeerTube</a> listées par "
+"<strong>%{indexName}</strong> !"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
