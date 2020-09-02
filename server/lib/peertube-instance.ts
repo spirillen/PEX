@@ -1,9 +1,9 @@
-import { IndexableVideo } from '../types/video.model'
-import { doRequest, doRequestWithRetries } from '../helpers/requests'
 import { ResultList, Video, VideoChannel, VideoDetails } from '@shared/models'
-import { IndexableChannel } from '../types/channel.model'
+import { doRequestWithRetries } from '../helpers/requests'
 import { INDEXER_COUNT, REQUESTS } from '../initializers/constants'
+import { IndexableChannel } from '../types/channel.model'
 import { IndexableDoc } from '../types/elastic-search.model'
+import { IndexableVideo } from '../types/video.model'
 
 async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
   const url = 'https://' + host + '/api/v1/videos/' + uuid

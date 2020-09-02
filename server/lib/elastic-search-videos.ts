@@ -83,6 +83,7 @@ async function getVideoIdsOf (host: string) {
       aggs: {
         ids: {
           terms: {
+            size: 500000,
             field: 'id'
           }
         }
