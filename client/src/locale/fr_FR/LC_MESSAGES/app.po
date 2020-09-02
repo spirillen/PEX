@@ -28,7 +28,8 @@ msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
 #: src/views/Search.vue:165
-msgid "%{resultsCount} results found for"
+#, fuzzy
+msgid "%{resultsCount} results found for&nbsp;"
 msgstr "%{resultsCount} résultats trouvés pour"
 
 #: src/components/SearchWarning.vue:1
@@ -305,7 +306,8 @@ msgid "No"
 msgstr "Aucun"
 
 #: src/views/Search.vue:164
-msgid "No results found for"
+#, fuzzy
+msgid "No results found for&nbsp;"
 msgstr "Aucun résultat trouvé pour"
 
 #: src/views/Search.vue
@@ -417,7 +419,8 @@ msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
 #: src/views/Search.vue:166
-msgid "with {{ countActiveFilters() }} active filters"
+#, fuzzy
+msgid "with {{ countActiveFilters() }} active filters&nbsp;"
 msgstr "avec {{ countActiveFilters() }} filtres actifs"
 
 #: src/views/Search.vue:58

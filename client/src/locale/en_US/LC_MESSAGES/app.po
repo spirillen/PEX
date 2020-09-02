@@ -25,8 +25,8 @@ msgstr[0] "%{ channel.followersCount } follower"
 msgstr[1] "%{channel.followersCount} followers"
 
 #: src/views/Search.vue:165
-msgid "%{resultsCount} results found for"
-msgstr "%{resultsCount} results found for"
+msgid "%{resultsCount} results found for&nbsp;"
+msgstr "%{resultsCount} results found for&nbsp;"
 
 #: src/components/SearchWarning.vue:1
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the corresponding administrator on the PeerTube website."
@@ -289,8 +289,8 @@ msgid "No"
 msgstr "No"
 
 #: src/views/Search.vue:164
-msgid "No results found for"
-msgstr "No results found for"
+msgid "No results found for&nbsp;"
+msgstr "No results found for&nbsp;"
 
 #: src/views/Search.vue
 msgid "Occitan"
@@ -395,8 +395,8 @@ msgid "Why should I have my own PeerTube website?"
 msgstr "Why should I have my own PeerTube website?"
 
 #: src/views/Search.vue:166
-msgid "with {{ countActiveFilters() }} active filters"
-msgstr "with {{ countActiveFilters() }} active filters"
+msgid "with {{ countActiveFilters() }} active filters&nbsp;"
+msgstr "with {{ countActiveFilters() }} active filters&nbsp;"
 
 #: src/views/Search.vue:58
 msgid "Yes"
