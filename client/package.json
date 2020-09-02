@@ -16,6 +16,7 @@
     "@vue/cli-service": "^4.0.5",
     "axios": "^0.20.0",
     "node-sass": "^4.13.0",
+    "nprogress": "^0.2.0",
     "register-service-worker": "^1.0.0",
     "rollup-plugin-commonjs": "^10.1.0",
     "rollup-plugin-vue": "^6.0.0-beta.10",

@@ -387,6 +387,7 @@
   import VueTagsInput from '@johmun/vue-tags-input'
   import Pagination from '../components/Pagination.vue'
   import { VideosSearchQuery, VideoChannelsSearchQuery, ResultList } from '../../../PeerTube/shared/models'
+  import Nprogress from 'nprogress'
 
   export default Vue.extend({
     components: {
@@ -601,29 +602,39 @@
 
         this.results = []
 
-        const [ videosResult, channelsResult ] = await Promise.all([
-          this.searchVideos(),
-          this.searchChannels()
-        ])
+        Nprogress.start()
 
-        this.channelsCount = channelsResult.total
-        this.videosCount = videosResult.total
+        try {
+          const [ videosResult, channelsResult ] = await Promise.all([
+            this.searchVideos(),
+            this.searchChannels()
+          ])
 
-        this.resultsCount = videosResult.total + channelsResult.total
-        this.results = channelsResult.data.concat(videosResult.data)
+          Nprogress.done()
 
-        if (this.formSort === '-match') {
-          this.results.sort((r1, r2) => {
-            if (r1.score < r2.score) return 1
-            else if (r1.score === r2.score) return 0
+          this.channelsCount = channelsResult.total
+          this.videosCount = videosResult.total
 
-            return -1
-          })
+          this.resultsCount = videosResult.total + channelsResult.total
+          this.results = channelsResult.data.concat(videosResult.data)
+
+          if (this.formSort === '-match') {
+            this.results.sort((r1, r2) => {
+              if (r1.score < r2.score) return 1
+              else if (r1.score === r2.score) return 0
+
+              return -1
+            })
+          }
+
+          this.buildPages()
+          this.searchDone = true
+          this.searchedTerm = this.formSearch
+        } catch (err) {
+          console.error('Cannot do search.', err)
+        } finally {
+          Nprogress.done()
         }
-
-        this.buildPages()
-        this.searchDone = true
-        this.searchedTerm = this.formSearch
       },
 
       isVideo (result: EnhancedVideo | EnhancedVideoChannel) {
