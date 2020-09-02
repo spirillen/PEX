@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-02 09:29+0000\n"
+"PO-Revision-Date: 2020-09-02 13:24+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -274,7 +274,7 @@ msgstr "Moins récent"
 
 #: src/components/Footer.vue:34
 msgid "Legal notices"
-msgstr ""
+msgstr "Mentions légales"
 
 #: src/views/Search.vue:111
 msgid "Licence"
@@ -394,7 +394,7 @@ msgstr "Trier par :"
 
 #: src/components/Footer.vue:32
 msgid "Source code"
-msgstr ""
+msgstr "Code source"
 
 #: src/views/Search.vue
 msgid "Sports"
