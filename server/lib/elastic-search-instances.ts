@@ -10,6 +10,7 @@ async function listIndexInstances () {
       aggs: {
         hosts: {
           terms: {
+            size: 5000,
             field: 'host'
           }
         }
