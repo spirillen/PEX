@@ -116,7 +116,7 @@ async function queryVideos (search: VideosSearchQuery) {
         {
           multi_match: {
             query: search.search,
-            fields: [ 'name', 'description', 'tags' ],
+            fields: [ 'name^5', 'description', 'tags^3' ],
             fuzziness: 'AUTO'
           }
         }
