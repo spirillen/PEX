@@ -1,14 +1,14 @@
-import { AbstractScheduler } from './abstract-scheduler'
-import { INDEXER_CONCURRENCY, INDEXER_COUNT, INDEXER_QUEUE_CONCURRENCY, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
-import { logger } from '../../helpers/logger'
-import { indexVideos, refreshVideosIndex, removeNotExistingVideos, removeVideosFromHosts } from '../elastic-search-videos'
-import { IndexableVideo } from '../../types/video.model'
-import { inspect } from 'util'
 import { AsyncQueue, queue } from 'async'
-import { buildInstanceHosts } from '../elastic-search-instances'
-import { getChannel, getVideo, getVideos } from '../peertube-instance'
-import { indexChannels, refreshChannelsIndex, removeNotExistingChannels } from '../elastic-search-channels'
 import * as Bluebird from 'bluebird'
+import { inspect } from 'util'
+import { logger } from '../../helpers/logger'
+import { INDEXER_CONCURRENCY, INDEXER_COUNT, INDEXER_QUEUE_CONCURRENCY, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
+import { IndexableVideo } from '../../types/video.model'
+import { indexChannels, refreshChannelsIndex, removeChannelsFromHosts, removeNotExistingChannels } from '../elastic-search-channels'
+import { buildInstanceHosts } from '../elastic-search-instances'
+import { indexVideos, refreshVideosIndex, removeNotExistingVideos, removeVideosFromHosts } from '../elastic-search-videos'
+import { getChannel, getVideo, getVideos } from '../peertube-instance'
+import { AbstractScheduler } from './abstract-scheduler'
 
 type GetVideoQueueParam = { host: string, uuid: string }
 type GetChannelQueueParam = { host: string, name: string }
@@ -74,6 +74,7 @@ export class VideosIndexer extends AbstractScheduler {
     this.indexedHosts = indexHosts
 
     await removeVideosFromHosts(removedHosts)
+    await removeChannelsFromHosts(removedHosts)
 
     await Bluebird.map(indexHosts, async host => {
       try {

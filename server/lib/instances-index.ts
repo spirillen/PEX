@@ -14,11 +14,6 @@ async function listIndexInstancesHost (): Promise<string[]> {
   return body.data.map(o => o.host as string)
 }
 
-function getRemovedHosts (dbHosts: string[], indexHosts: string[]) {
-  return dbHosts.filter(dbHost => indexHosts.includes(dbHost) === false)
-}
-
 export {
-  getRemovedHosts,
   listIndexInstancesHost
 }

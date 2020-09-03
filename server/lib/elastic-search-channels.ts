@@ -1,11 +1,11 @@
-import { CONFIG } from '../initializers/constants'
-import { VideoChannel } from '@shared/models'
+import { difference } from 'lodash'
+
 import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { logger } from '../helpers/logger'
-import { DBChannel, IndexableChannel, EnhancedVideoChannel } from '../types/channel.model'
+import { CONFIG } from '../initializers/constants'
 import { ChannelsSearchQuery } from '../types/channel-search.model'
+import { DBChannel, EnhancedVideoChannel, IndexableChannel } from '../types/channel.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
-import { difference } from 'lodash'
 
 function initChannelsIndex () {
   return buildIndex(CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS, buildChannelsMapping())
@@ -48,6 +48,27 @@ async function removeNotExistingChannels (host: string, existingChannels: Set<nu
               }
             }
           ]
+        }
+      }
+    }
+  })
+}
+
+function removeChannelsFromHosts (hosts: string[]) {
+  if (hosts.length === 0) return
+
+  logger.info({ hosts }, 'Will remove channels from hosts.')
+
+  return elasticSearch.delete_by_query({
+    index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS,
+    body: {
+      query: {
+        bool: {
+          filter: {
+            terms: {
+              host: hosts
+            }
+          }
         }
       }
     }
@@ -139,6 +160,7 @@ async function getChannelIdsOf (host: string) {
 }
 
 export {
+  removeChannelsFromHosts,
   initChannelsIndex,
   indexChannels,
   refreshChannelsIndex,
