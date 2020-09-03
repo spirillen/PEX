@@ -3,7 +3,7 @@ import { buildApiUrl } from './utils'
 import { ServerConfig } from '../../../shared'
 
 const basePath = '/api/v1/config'
-let serverConfig: ServerConfig
+let serverConfigPromise: Promise<ServerConfig>
 
 function getConfigHttp () {
   return axios.get<ServerConfig>(buildApiUrl(basePath))
@@ -12,15 +12,15 @@ function getConfigHttp () {
 async function loadServerConfig () {
   const res = await getConfigHttp()
 
-  serverConfig = res.data
-
-  return serverConfig
+  return res.data
 }
 
 function getConfig () {
-  if (serverConfig) return Promise.resolve(serverConfig)
+  if (serverConfigPromise) return serverConfigPromise
 
-  return loadServerConfig()
+  serverConfigPromise = loadServerConfig()
+
+  return serverConfigPromise
 }
 
 export {
