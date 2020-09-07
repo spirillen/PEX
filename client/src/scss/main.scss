@@ -142,6 +142,7 @@ body {
     font-size: 24px;
     font-weight: bold;
     margin: 0 5px 0 0;
+    word-break: break-word;
 
     a {
       color: #000;
@@ -161,6 +162,7 @@ body {
 
   .description {
     margin: 10px 0 20px 0;
+    word-break: break-word;
   }
 
   .metadatas {
