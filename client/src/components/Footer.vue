@@ -2,7 +2,7 @@
   <footer id="main-footer">
 
     <div class="header">
-      <img src="/img/bottom-peertube-logo.svg" alt="">
+      <img src="/img/bottom-peertube-logo-v3.svg" alt="">
 
       <div v-translate class="description">A free software to take back control of your videos</div>
     </div>
@@ -73,6 +73,10 @@
         display: flex;
         flex-direction: column;
         text-align: center;
+
+        &:first-child {
+          margin-right: 100px;
+        }
       }
 
       @media screen and (max-width: $container-width) {
@@ -80,6 +84,7 @@
 
         > div {
           margin-top: 50px;
+          margin-right: 0 !important;
         }
       }
     }
