@@ -1,13 +1,16 @@
 <template>
   <div>
-    <my-header v-bind:indexName="indexName"></my-header>
+    <my-header v-if="!searchDone" v-bind:indexName="indexName"></my-header>
+    <div v-else class="header-left-logo">
+      <img src="/img/peertube-logo.svg" alt="">
+    </div>
 
     <main>
-      <h3 v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl }">
+      <h3 v-if="!searchDone" v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl }">
         Search for your favorite videos and channels on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> indexed by this server!
       </h3>
 
-      <div id="search-anchor" class="search-container">
+      <div id="search-anchor" class="search-container" v-bind:class="{ 'search-container-small': !searchDone }">
         <input v-bind:placeholder="inputPlaceholder" autofocus v-on:keyup.enter="doNewSearch()" type="text" v-model="formSearch" name="search-text" />
 
         <button v-on:click="doNewSearch()">
@@ -18,6 +21,8 @@
 
           <translate>Go!</translate>
         </button>
+
+        <div v-if="searchDone" v-translate="{ instancesCount: instancesCount, indexName: indexName }">videos and channels from <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube instances</a> listed on <strong>%{indexName}</strong></div>
       </div>
 
       <search-warning class="search-warning" v-bind:indexName="indexName" v-bind:highlight="!searchDone"></search-warning>
@@ -211,10 +216,9 @@
     background-color: #fff;
     border-radius: 2px;
     position: relative;
-    max-width: 500px;
     height: 45px;
     margin: auto;
-    margin-top: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 
     input[type=text] {
       background-color: transparent;
@@ -224,13 +228,13 @@
       border: 0;
       width: 100%;
       height: 100%;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
       color: #000;
       padding: 0 20px;
     }
 
     button {
-      border-radius: 2px;
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
       cursor: pointer;
       position: absolute;
       right: 0;
@@ -253,6 +257,29 @@
       }
     }
 
+    button + div {
+      margin-top: 10px;
+      font-size: 80%;
+      text-align: right;
+    }
+  }
+
+  .search-container-small {
+    max-width: 500px;
+    margin-top: 30px;
+  }
+
+  .header-left-logo {
+    position: relative;
+    height: 0;
+
+    img {
+      position: absolute;
+      left: -50px;
+      top: 12px;
+      scale: 200%;
+      transform-origin: center left;
+    }
   }
 
   .search-warning {
