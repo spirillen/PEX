@@ -359,8 +359,8 @@ msgid "Science & Technology"
 msgstr "Science & Technology"
 
 #: src/views/Search.vue:5
-msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> listed on <strong>%{indexName}</strong>!"
-msgstr "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> listed on <strong>%{indexName}</strong>!"
+msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by this server!"
+msgstr "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by this server!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
