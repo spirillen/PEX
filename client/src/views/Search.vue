@@ -1,9 +1,9 @@
 <template>
   <div>
     <my-header v-if="!searchDone" v-bind:indexName="indexName"></my-header>
-    <div v-else class="header-left-logo">
+    <router-link v-else class="header-left-logo" :to="{ name: 'home' }" @click.native="simpleFormReset(false)" :title="homeTitleMessage">
       <img src="/img/peertube-logo.svg" alt="">
-    </div>
+    </router-link>
 
     <main>
       <h3 v-if="!searchDone" v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl }">
@@ -269,6 +269,7 @@
 
   .header-left-logo {
     position: relative;
+    display: block;
     height: 0;
 
     img {
@@ -608,6 +609,10 @@
           { id: 'fi', label: this.$gettext('suomi') },
           { id: 'ru', label: this.$gettext('русский') }
         ]
+      },
+
+      homeTitleMessage () {
+        return this.$gettextInterpolate(this.$gettext('Display the video index homepage'))
       }
     },
 
@@ -836,6 +841,11 @@
         else if (field === 'languageOneOf') this.formLanguageOneOf = undefined
         else if (field === 'tagsAllOf') this.formTagsAllOf = []
         else if (field === 'tagsOneOf') this.formTagsOneOf = []
+      },
+
+      simpleFormReset (searchDone = true) {
+        this.formSearch = ''
+        this.searchDone = searchDone
       },
 
       countActiveFilters () {

@@ -41,7 +41,7 @@
     }
 
     a {
-      color: #4285f5;
+      color: $orange;
       text-decoration: none;
 
       &:hover {
