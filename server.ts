@@ -46,12 +46,13 @@ let indexHTML: string
 
 app.use('/opensearch.xml', async function (req, res) {
   return res.send(`<?xml version="1.0" encoding="UTF-8" ?>
-<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
   <ShortName>${CONFIG.SEARCH_INSTANCE.NAME}</ShortName>
   <Description>${CONFIG.SEARCH_INSTANCE.DESCRIPTION}</Description>
   <Image height="64" width="64" type="image/png">${url}/img/favicon.png</Image>
   <Language>*</Language>
-  <Url type="text/html" rel="results" template="${url}/search?search={searchTerms}"/>
+  <Tags>peertube video</Tags>
+  <Url type="text/html" method="get" rel="results" template="${url}/search?search={searchTerms}&amp;page={startPage?}"/>
   <Url type="application/opensearchdescription+xml" rel="self" template="${url}/opensearch.xml"/>
   <Query role="example" searchTerms="peertube"/>
   <SyndicationRight>open</SyndicationRight>
