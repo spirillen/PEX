@@ -14,7 +14,8 @@ msgstr ""
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:32
-msgid "({{ countActiveFilters() }} active)"
+#, fuzzy
+msgid "(%{activeFilters} active)"
 msgstr "({{ countActiveFilters() }} actifs)"
 
 #: src/components/Footer.vue:28

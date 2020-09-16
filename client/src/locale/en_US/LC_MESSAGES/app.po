@@ -11,8 +11,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/views/Search.vue:32
-msgid "({{ countActiveFilters() }} active)"
-msgstr "({{ countActiveFilters() }} active)"
+msgid "(%{activeFilters} active)"
+msgstr "(%{activeFilters} active)"
 
 #: src/components/Footer.vue:28
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
