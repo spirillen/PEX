@@ -13,10 +13,6 @@ msgstr ""
 "X-Generator: Weblate 4.1\n"
 "Generated-By: easygettext\n"
 
-#: src/views/Search.vue:32
-msgid "(%{activeFilters} active)"
-msgstr "(%{activeFilters} actifs)"
-
 #: src/components/Footer.vue:28
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
 msgstr "&gt;&gt; Voir tous les guides sur joinpeertube.org &lt;&lt;"
@@ -27,9 +23,12 @@ msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
-#: src/views/Search.vue:168
-msgid "%{resultsCount} results found for"
-msgstr "%{resultsCount} résultats trouvés pour"
+#: src/views/Search.vue:173
+#, fuzzy
+msgid "%{resultsCount} result found for"
+msgid_plural "%{resultsCount} results found for"
+msgstr[0] "%{resultsCount} résultats trouvés pour"
+msgstr[1] "%{resultsCount} résultats trouvés pour"
 
 #: src/components/SearchWarning.vue:1
 msgid ""
@@ -48,9 +47,11 @@ msgid "A free software to take back control of your videos"
 msgstr "Un logiciel libre pour reprendre le contrôle de vos vidéos"
 
 #: src/components/Header.vue:7
+#, fuzzy
 msgid ""
-"A video index developed by <a href=\"https://framasoft.org\" target=\"_blank"
-"\">Framasoft</a>"
+"A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> videos and channels, developed by <a href=\"https://"
+"framasoft.org\" target=\"_blank\">Framasoft</a>"
 msgstr ""
 "Un index de vidéos développé par <a href=\"https://framasoft.org\" target="
 "\"_blank\">Framasoft</a>"
@@ -59,7 +60,7 @@ msgstr ""
 msgid "Activism"
 msgstr "Militantisme"
 
-#: src/views/Search.vue:142
+#: src/views/Search.vue:143
 msgid "All of these tags"
 msgstr "Tous les mots clés suivants"
 
@@ -104,7 +105,7 @@ msgstr ""
 msgid "Attribution - Share Alike"
 msgstr "Attribution - Partage dans les mêmes conditions"
 
-#: src/views/Search.vue:41
+#: src/views/Search.vue:42
 msgid "Best match"
 msgstr "Pertinence"
 
@@ -112,7 +113,7 @@ msgstr "Pertinence"
 msgid "Català"
 msgstr "Catalan"
 
-#: src/views/Search.vue:100
+#: src/views/Search.vue:101
 msgid "Category"
 msgstr "Catégorie"
 
@@ -148,27 +149,28 @@ msgstr "Allemand"
 msgid "Discover this channel on %{host}"
 msgstr "Découvrir cette chaîne sur %{host}"
 
-#: src/views/Search.vue:107
+#: src/views/Search.vue:108
 msgid "Display all categories"
 msgstr "Afficher toutes les catégories"
 
-#: src/views/Search.vue:135
+#: src/views/Search.vue:136
 msgid "Display all languages"
 msgstr "Afficher tous les langues"
 
-#: src/views/Search.vue:121
+#: src/views/Search.vue:122
 msgid "Display all licenses"
 msgstr "Afficher toutes les licences"
 
-#: src/views/Search.vue:52
+#: src/views/Search.vue
+#, fuzzy
+msgid "Display homepage"
+msgstr "Afficher la page d'accueil"
+
+#: src/views/Search.vue:53
 msgid "Display sensitive content"
 msgstr "Afficher le contenu sensible"
 
-#: src/views/Search.vue
-msgid "Display the video index homepage"
-msgstr "Afficher la page d'accueil"
-
-#: src/views/Search.vue:87
+#: src/views/Search.vue:88
 msgid "Duration"
 msgstr "Durée"
 
@@ -256,7 +258,7 @@ msgstr "Mot-clé, chaîne, vidéo, etc."
 msgid "Kids"
 msgstr "Enfants"
 
-#: src/components/VideoResult.vue:38 src/views/Search.vue:128
+#: src/components/VideoResult.vue:38 src/views/Search.vue:129
 msgid "Language"
 msgstr "Langue"
 
@@ -272,7 +274,7 @@ msgstr "Les 365 derniers jours"
 msgid "Last 7 days"
 msgstr "Les 7 derniers jours"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:44
 msgid "Least recent"
 msgstr "Moins récent"
 
@@ -280,7 +282,7 @@ msgstr "Moins récent"
 msgid "Legal notices"
 msgstr "Mentions légales"
 
-#: src/views/Search.vue:114
+#: src/views/Search.vue:115
 msgid "Licence"
 msgstr "Licence"
 
@@ -292,7 +294,7 @@ msgstr "Longue (> 10 min)"
 msgid "Medium (4-10 min)"
 msgstr "Moyenne (4-10 min)"
 
-#: src/views/Search.vue:42
+#: src/views/Search.vue:43
 msgid "Most recent"
 msgstr "Plus récente"
 
@@ -312,11 +314,11 @@ msgstr "Actualité & Politique"
 msgid "Next page"
 msgstr "Page suivante"
 
-#: src/views/Search.vue:66
+#: src/views/Search.vue:67
 msgid "No"
 msgstr "Aucun"
 
-#: src/views/Search.vue:167
+#: src/views/Search.vue:168
 msgid "No results found for"
 msgstr "Aucun résultat trouvé pour"
 
@@ -328,11 +330,14 @@ msgstr "Occitane"
 msgid "On"
 msgstr "Le"
 
-#: src/views/Search.vue:176
-msgid "on %{instancesCount} indexed PeerTube websites"
-msgstr "sur %{instancesCount} sites web PeerTube indexés"
+#: src/views/Search.vue:188
+#, fuzzy
+msgid "on %{instancesCount} indexed PeerTube website"
+msgid_plural "on %{instancesCount} indexed PeerTube websites"
+msgstr[0] "sur %{instancesCount} sites web PeerTube indexés"
+msgstr[1] "sur %{instancesCount} sites web PeerTube indexés"
 
-#: src/views/Search.vue:151
+#: src/views/Search.vue:152
 msgid "One of these tags"
 msgstr "Un seul des mots clés suivants"
 
@@ -364,13 +369,13 @@ msgstr "Page précédente"
 msgid "Public Domain Dedication"
 msgstr "Domaine public"
 
-#: src/views/Search.vue:72
+#: src/views/Search.vue:73
 msgid "Published date"
 msgstr "Date de publication"
 
-#: src/views/Search.vue:54 src/views/Search.vue:74 src/views/Search.vue:88
-#: src/views/Search.vue:101 src/views/Search.vue:115 src/views/Search.vue:129
-#: src/views/Search.vue:143 src/views/Search.vue:152
+#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:89
+#: src/views/Search.vue:102 src/views/Search.vue:116 src/views/Search.vue:130
+#: src/views/Search.vue:144 src/views/Search.vue:153
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -392,7 +397,7 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr "Courte (< 4 min)"
 
-#: src/views/Search.vue:38
+#: src/views/Search.vue:39
 msgid "Sort by:"
 msgstr "Trier par :"
 
@@ -436,11 +441,14 @@ msgstr "Regarder la vidéo sur %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
-#: src/views/Search.vue:171
-msgid "with %{activeFilters} active filters"
-msgstr "avec %{activeFilters} filtres actifs"
+#: src/views/Search.vue:181
+#, fuzzy
+msgid "with %{activeFilters} active filter"
+msgid_plural "with %{activeFilters} active filters"
+msgstr[0] "avec %{activeFilters} filtres actifs"
+msgstr[1] "avec %{activeFilters} filtres actifs"
 
-#: src/views/Search.vue:61
+#: src/views/Search.vue:62
 msgid "Yes"
 msgstr "Oui"
 
@@ -459,6 +467,9 @@ msgstr "Japonais"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "Chinois simplifié"
+
+#~ msgid "(%{activeFilters} active)"
+#~ msgstr "(%{activeFilters} actifs)"
 
 #~ msgid "<strong>Check all guides >></strong>"
 #~ msgstr "<strong>Voir tous les tutos >></strong>"
