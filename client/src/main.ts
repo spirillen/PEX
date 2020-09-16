@@ -77,7 +77,8 @@ p.catch(err => {
     routes = routes.concat([
       {
         path: base + locale,
-        component: Search
+        component: Search,
+        name: 'home'
       },
       {
         path: base + 'search',
