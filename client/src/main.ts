@@ -76,21 +76,21 @@ p.catch(err => {
 
     routes = routes.concat([
       {
-        path: base + locale,
-        component: Search,
-        name: 'home'
+        path: base,
+        component: Search
       },
       {
         path: base + 'search',
         component: Search
-      },
-      {
-        path: '/*',
-        // Don't want to create a 404 page
-        component: Search
       }
     ])
   }
+
+  routes.push({
+    path: '/*',
+    // Don't want to create a 404 page
+    component: Search
+  })
 
   const router = new Router({
     mode: 'history',

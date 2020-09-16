@@ -1,7 +1,7 @@
 <template>
   <div>
     <my-header v-if="!searchDone" v-bind:indexName="indexName"></my-header>
-    <router-link v-else class="header-left-logo" :to="{ name: 'home' }" @click.native="simpleFormReset(false)" :title="homeTitleMessage">
+    <router-link v-else class="header-left-logo" to="/" @click.native="simpleFormReset(false)" :title="homeTitleMessage">
       <img src="/img/peertube-logo.svg" alt="">
     </router-link>
 
