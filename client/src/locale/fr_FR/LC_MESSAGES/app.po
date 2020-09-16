@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: Weblate 4.1\n"
 "Generated-By: easygettext\n"
 
-#: src/views/Search.vue:29
+#: src/views/Search.vue:32
 msgid "({{ countActiveFilters() }} active)"
 msgstr "({{ countActiveFilters() }} actifs)"
 
@@ -27,16 +27,17 @@ msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } abonné"
 msgstr[1] "%{channel.followersCount} abonnés"
 
-#: src/views/Search.vue:165
+#: src/views/Search.vue:168
 msgid "%{resultsCount} results found for"
 msgstr "%{resultsCount} résultats trouvés pour"
 
 #: src/components/SearchWarning.vue:1
+#, fuzzy
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner. If you notice any problems "
-"with a video, report it to the corresponding administrator on the PeerTube "
-"website."
+"with a video, report it to the administrators on the PeerTube website where "
+"the video is published."
 msgstr ""
 "<strong>%{indexName}</strong> affiche les vidéos et chaînes correspondants à "
 "votre recherche, mais n'est ni l'éditeur, ni le propriétaire. Si vous "
@@ -59,7 +60,7 @@ msgstr ""
 msgid "Activism"
 msgstr "Militantisme"
 
-#: src/views/Search.vue:139
+#: src/views/Search.vue:142
 msgid "All of these tags"
 msgstr "Tous les mots clés suivants"
 
@@ -104,7 +105,7 @@ msgstr ""
 msgid "Attribution - Share Alike"
 msgstr "Attribution - Partage dans les mêmes conditions"
 
-#: src/views/Search.vue:38
+#: src/views/Search.vue:41
 msgid "Best match"
 msgstr "Pertinence"
 
@@ -112,7 +113,7 @@ msgstr "Pertinence"
 msgid "Català"
 msgstr "Catalan"
 
-#: src/views/Search.vue:97
+#: src/views/Search.vue:100
 msgid "Category"
 msgstr "Catégorie"
 
@@ -148,23 +149,27 @@ msgstr "Allemand"
 msgid "Discover this channel on %{host}"
 msgstr "Découvrir cette chaîne sur %{host}"
 
-#: src/views/Search.vue:104
+#: src/views/Search.vue:107
 msgid "Display all categories"
 msgstr "Afficher toutes les catégories"
 
-#: src/views/Search.vue:132
+#: src/views/Search.vue:135
 msgid "Display all languages"
 msgstr "Afficher tous les langues"
 
-#: src/views/Search.vue:118
+#: src/views/Search.vue:121
 msgid "Display all licenses"
 msgstr "Afficher toutes les licences"
 
-#: src/views/Search.vue:49
+#: src/views/Search.vue:52
 msgid "Display sensitive content"
 msgstr "Afficher le contenu sensible"
 
-#: src/views/Search.vue:84
+#: src/views/Search.vue
+msgid "Display the video index homepage"
+msgstr ""
+
+#: src/views/Search.vue:87
 msgid "Duration"
 msgstr "Durée"
 
@@ -196,7 +201,7 @@ msgstr "Basque"
 msgid "Films"
 msgstr "Films"
 
-#: src/views/Search.vue:28
+#: src/views/Search.vue:31
 msgid "Filters"
 msgstr "Filtre"
 
@@ -224,7 +229,7 @@ msgstr "Aller sur la page de ce compte"
 msgid "Go on this channel page"
 msgstr "Aller sur la page de cette chaîne"
 
-#: src/views/Search.vue:18
+#: src/views/Search.vue:21
 msgid "Go!"
 msgstr "Go !"
 
@@ -252,7 +257,7 @@ msgstr "Mot-clé, chaîne, vidéo, etc."
 msgid "Kids"
 msgstr "Enfants"
 
-#: src/components/VideoResult.vue:38 src/views/Search.vue:125
+#: src/components/VideoResult.vue:38 src/views/Search.vue:128
 msgid "Language"
 msgstr "Langue"
 
@@ -268,7 +273,7 @@ msgstr "Les 365 derniers jours"
 msgid "Last 7 days"
 msgstr "Les 7 derniers jours"
 
-#: src/views/Search.vue:40
+#: src/views/Search.vue:43
 msgid "Least recent"
 msgstr "Moins récent"
 
@@ -276,7 +281,7 @@ msgstr "Moins récent"
 msgid "Legal notices"
 msgstr "Mentions légales"
 
-#: src/views/Search.vue:111
+#: src/views/Search.vue:114
 msgid "Licence"
 msgstr "Licence"
 
@@ -288,7 +293,7 @@ msgstr "Longue (> 10 min)"
 msgid "Medium (4-10 min)"
 msgstr "Moyenne (4-10 min)"
 
-#: src/views/Search.vue:39
+#: src/views/Search.vue:42
 msgid "Most recent"
 msgstr "Plus récente"
 
@@ -308,11 +313,11 @@ msgstr "Actualité & Politique"
 msgid "Next page"
 msgstr "Page suivante"
 
-#: src/views/Search.vue:63
+#: src/views/Search.vue:66
 msgid "No"
 msgstr "Aucun"
 
-#: src/views/Search.vue:164
+#: src/views/Search.vue:167
 msgid "No results found for"
 msgstr "Aucun résultat trouvé pour"
 
@@ -324,11 +329,11 @@ msgstr "Occitane"
 msgid "On"
 msgstr "Le"
 
-#: src/views/Search.vue:167
+#: src/views/Search.vue:176
 msgid "on %{instancesCount} indexed PeerTube websites"
 msgstr "sur %{instancesCount} sites web PeerTube indexés"
 
-#: src/views/Search.vue:148
+#: src/views/Search.vue:151
 msgid "One of these tags"
 msgstr "Un seul des mots clés suivants"
 
@@ -360,13 +365,13 @@ msgstr "Page précédente"
 msgid "Public Domain Dedication"
 msgstr "Domaine public"
 
-#: src/views/Search.vue:69
+#: src/views/Search.vue:72
 msgid "Published date"
 msgstr "Date de publication"
 
-#: src/views/Search.vue:51 src/views/Search.vue:71 src/views/Search.vue:85
-#: src/views/Search.vue:98 src/views/Search.vue:112 src/views/Search.vue:126
-#: src/views/Search.vue:140 src/views/Search.vue:149
+#: src/views/Search.vue:54 src/views/Search.vue:74 src/views/Search.vue:88
+#: src/views/Search.vue:101 src/views/Search.vue:115 src/views/Search.vue:129
+#: src/views/Search.vue:143 src/views/Search.vue:152
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -374,7 +379,7 @@ msgstr "Réinitialiser"
 msgid "Science & Technology"
 msgstr "Science & Technologie"
 
-#: src/views/Search.vue:5
+#: src/views/Search.vue:8
 msgid ""
 "Search for your favorite videos and channels on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
@@ -388,7 +393,7 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr "Courte (< 4 min)"
 
-#: src/views/Search.vue:35
+#: src/views/Search.vue:38
 msgid "Sort by:"
 msgstr "Trier par :"
 
@@ -432,11 +437,12 @@ msgstr "Regarder la vidéo sur %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
-#: src/views/Search.vue:166
-msgid "with {{ countActiveFilters() }} active filters"
+#: src/views/Search.vue:171
+#, fuzzy
+msgid "with %{activeFilters} active filters"
 msgstr "avec {{ countActiveFilters() }} filtres actifs"
 
-#: src/views/Search.vue:58
+#: src/views/Search.vue:61
 msgid "Yes"
 msgstr "Oui"
 

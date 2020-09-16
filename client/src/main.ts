@@ -61,7 +61,7 @@ p.catch(err => {
     translations,
     availableLanguages,
     defaultLanguage: 'en_US',
-    silent: false
+    silent: currentLanguage === 'en_US'
   })
 
   Vue.config.language = currentLanguage
