@@ -1,14 +1,14 @@
 <template>
 
   <div class="pagination" v-if="searchDone">
-    <router-link class="previous" v-bind:class="{ 'none-opacity': currentPage === 1 }" :to="{ query: buildPageUrlQuery(currentPage - 1) }">
+    <router-link class="previous" v-bind:class="{ 'none-opacity': value === 1 }" :to="{ query: buildPageUrlQuery(value - 1) }">
       <translate>Previous page</translate>
     </router-link>
 
     <div class="pages">
       <template v-for="page in pages">
 
-        <router-link v-if="page !== currentPage" class="go-to-page" :to="{ query: buildPageUrlQuery(page) }" :key="page">
+        <router-link v-if="page !== value" class="go-to-page" :to="{ query: buildPageUrlQuery(page) }" :key="page">
           {{ page }}
         </router-link>
 
@@ -17,7 +17,7 @@
       </template>
     </div>
 
-    <router-link class="next" v-bind:class="{ 'none-opacity': currentPage >= maxPage }" :to="{ query: buildPageUrlQuery(+currentPage + 1) }">
+    <router-link class="next" v-bind:class="{ 'none-opacity': value >= maxPage }" :to="{ query: buildPageUrlQuery(+value + 1) }">
       <translate>Next page</translate>
     </router-link>
   </div>
@@ -71,7 +71,7 @@
     props: {
       maxPage: Number,
       searchDone: Boolean,
-      currentPage: Number,
+      value: Number,
       pages: Array as () => number[]
     },
 
