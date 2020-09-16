@@ -52,8 +52,8 @@ msgid ""
 "framasoft.org\" target=\"_blank\">Framasoft</a>"
 msgstr ""
 "Un moteur de recherche de vidéos et chaînes <a href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a>, développé par <a href=\"https"
-"://framasoft.org\" target=\"_blank\">Framasoft</a>"
+"org\" target=\"_blank\">PeerTube</a>, développé par <a href=\"https://"
+"framasoft.org\" target=\"_blank\">Framasoft</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
