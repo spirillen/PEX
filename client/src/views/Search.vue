@@ -30,7 +30,8 @@
           <div class="button-rows">
             <button class="filters-button peertube-button" v-on:click="toggleFilters()">
               <translate>Filters</translate>
-              <span v-if="activeFilters" v-translate="{ activeFilters: activeFilters }"> (%{activeFilters} active)</span>
+              &nbsp;
+              <span v-if="activeFilters">({{ activeFilters }})</span>
 
               <div class="arrow-down"></div>
             </button>
@@ -165,16 +166,28 @@
         </div>
 
         <div id="results-anchor" class="results-summary" v-if="(searchedTerm && resultsCount === 0) || (resultsCount !== null && resultsCount !== 0)">
-          <span v-if="searchedTerm && resultsCount === 0" v-translate>No results found for</span>&nbsp;
-          <span v-if="resultsCount !== null && resultsCount !== 0" v-translate="{ resultsCount: resultsCount }">%{resultsCount} results found for</span>&nbsp;
+          <span v-if="searchedTerm && resultsCount === 0" v-translate>No results found for</span>
+
+          &nbsp;
+
+          <span v-if="resultsCount !== null && resultsCount !== 0">
+            <translate :translate-n="resultsCount" translate-plural="%{resultsCount} results found for">%{resultsCount} result found for</translate>
+          </span>
+
+          &nbsp;
+
           <strong>
             {{ searchedTerm }}
-            <span v-if="activeFilters > 0" v-translate="{ activeFilters: activeFilters }">with %{activeFilters} active filters</span>
+            <span v-if="activeFilters > 0">
+              <translate :translate-n="activeFilters" translate-plural="with %{activeFilters} active filters">with %{activeFilters} active filter</translate>
+            </span>
           </strong>
 
           &nbsp;
 
-          <span v-translate="{ instancesCount: instancesCount }">on %{instancesCount} indexed PeerTube websites</span>
+          <span>
+            <translate :translate-n="instancesCount" translate-plural="on %{instancesCount} indexed PeerTube websites">on %{instancesCount} indexed PeerTube website</translate>
+          </span>
         </div>
 
         <div v-for="result in results" :key="getResultKey(result)">
@@ -619,7 +632,7 @@
       },
 
       homeTitleMessage () {
-        return this.$gettextInterpolate(this.$gettext('Display the video index homepage'))
+        return this.$gettext('Display homepage')
       }
     },
 

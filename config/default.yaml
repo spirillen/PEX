@@ -19,7 +19,7 @@ log:
 
 search-instance:
   name: 'PeerTube Search Index'
-  description: 'Search for your favorite PeerTube videos and channels!'
+  description: 'A search engine of PeerTube videos and channels, developed by Framasoft'
   legal_notices_url: ''
 
 instances-index:
