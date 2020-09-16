@@ -381,10 +381,11 @@ msgid "Science & Technology"
 msgstr "Science & Technologie"
 
 #: src/views/Search.vue:8
+#, fuzzy
 msgid ""
 "Search for your favorite videos and channels on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
-"websites</a> indexed by this server!"
+"websites</a> indexed by %{indexName}!"
 msgstr ""
 "Cherchez vos vidéos et chaînes favorites sur <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} sites web "
