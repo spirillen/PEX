@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-16 08:27+0000\n"
+"PO-Revision-Date: 2020-09-16 08:33+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -14,9 +14,8 @@ msgstr ""
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:32
-#, fuzzy
 msgid "(%{activeFilters} active)"
-msgstr "({{ countActiveFilters() }} actifs)"
+msgstr "(%{activeFilters} actifs)"
 
 #: src/components/Footer.vue:28
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
