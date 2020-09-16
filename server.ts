@@ -73,6 +73,7 @@ app.use('/*', async function (req, res) {
   const description = CONFIG.SEARCH_INSTANCE.DESCRIPTION
 
   const tags = `
+  <title>${title}</title>
   <meta name="description" content="${description}">
 
   <meta property="og:url" content="${url}">
