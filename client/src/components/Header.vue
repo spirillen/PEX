@@ -24,7 +24,6 @@
     font-family: monospace;
 
     .interface-language-dropdown {
-      opacity: .5;
       width: 20px;
       position: absolute;
       right: 10px;

@@ -62,6 +62,7 @@ app.use('/opensearch.xml', async function (req, res) {
   <Developer>Framasoft: contact.framasoft.org</Developer>
 </OpenSearchDescription>`).type('application/xml').status(200).end()
 })
+
 app.use('/*', async function (req, res) {
   res.set('Content-Type', 'text/html; charset=UTF-8')
 

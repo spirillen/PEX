@@ -22,6 +22,7 @@
   .interface-language-dropdown {
     img {
       cursor: pointer;
+      opacity: .7;
     }
 
     .menu {
