@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-16 08:59+0000\n"
+"PO-Revision-Date: 2020-09-16 09:02+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -381,15 +381,14 @@ msgid "Science & Technology"
 msgstr "Science & Technologie"
 
 #: src/views/Search.vue:8
-#, fuzzy
 msgid ""
 "Search for your favorite videos and channels on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"Cherchez vos vidéos et chaînes favorites sur <a href="
-"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} sites web "
-"PeerTube</a> listés par ce serveur !"
+"Cherchez vos vidéos et chaînes favorites sur <a href=\"%{indexedInstancesUrl}"
+"\" target=\"_blank\">%{instancesCount} sites web PeerTube</a> listés par "
+"%{indexName} !"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
