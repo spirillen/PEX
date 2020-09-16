@@ -386,9 +386,9 @@ msgid ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"Cherchez vos vidéos et chaînes favorites sur <a href=\"%{indexedInstancesUrl}"
-"\" target=\"_blank\">%{instancesCount} sites web PeerTube</a> listés par "
-"%{indexName} !"
+"Cherchez vos vidéos et chaînes favorites sur <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} sites web "
+"PeerTube</a> listés par %{indexName} !"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
