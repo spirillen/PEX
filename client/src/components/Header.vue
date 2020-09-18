@@ -5,7 +5,11 @@
 
       <h1>{{indexName}}</h1>
 
-      <h4 v-translate>A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels, developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></h4>
+      <h4 v-translate>
+        A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels
+        <br />
+        Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a>
+      </h4>
 
       <img class="search-home" src="/img/search-home.png" alt="">
     </header>
@@ -49,6 +53,7 @@
       font-size: 14px;
       margin: 0;
       text-align: center;
+      line-height: 25px;
 
       a {
         color: #000;

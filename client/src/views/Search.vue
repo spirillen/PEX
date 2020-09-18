@@ -6,10 +6,6 @@
     </router-link>
 
     <main>
-      <h3 v-if="!searchDone" v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl, indexName: indexName }">
-        Search for your favorite videos and channels on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!
-      </h3>
-
       <div id="search-anchor" class="search-container" v-bind:class="{ 'search-container-small': !searchDone }" role="search">
         <input v-bind:placeholder="inputPlaceholder" autofocus v-on:keyup.enter="doNewSearch()" type="text" v-model="formSearch" name="search-text" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="1024" />
 
@@ -22,6 +18,10 @@
           <translate>Go!</translate>
         </button>
       </div>
+
+      <h3 v-if="!searchDone" v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl, indexName: indexName }">
+        Search for your favorite videos and channels on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!
+      </h3>
 
       <search-warning class="search-warning" v-bind:indexName="indexName" v-bind:highlight="!searchDone"></search-warning>
 
@@ -212,7 +212,7 @@
   h3 {
     max-width: 600px;
     text-align: center;
-    margin: auto;
+    margin: 40px auto 100px auto;
     font-weight: normal;
     font-size: 16px;
 
@@ -294,14 +294,9 @@
     img {
       position: absolute;
       left: -50px;
-      top: 12px;
-      scale: 200%;
-      transform-origin: center left;
+      top: 0;
+      width: 32px;
     }
-  }
-
-  .search-warning {
-    margin: 50px 0;
   }
 
   .results-summary,

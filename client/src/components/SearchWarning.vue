@@ -1,22 +1,41 @@
 <template>
-  <div class="block" v-bind:class="{ highlight: highlight }" v-translate="{ indexName: indexName }">
-    <strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
-    If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published.
+  <div class="block-warning" v-bind:class="{ highlight: highlight }" >
+    <img src="/img/sepia-warning.svg" alt="">
+
+    <div v-translate="{ indexName: indexName }">
+      <strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
+      If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published.
+    </div>
   </div>
 </template>
 
 <style lang="scss">
   @import '../scss/_variables';
 
-  .block {
+  .block-warning {
     font-style: italic;
     color: $orange;
+    display: flex;
+    align-items: center;
+    margin: 20px auto;
+
+    img {
+      display: none;
+      margin-right: 20px;
+      height: 70px;
+    }
 
     &.highlight {
-      color: #fff;
-      background-color: $orange-darken;
+      img {
+        display: block;
+      }
+
+      max-width: 800px;
+      color: #5e4f3a;
+      border: 3px solid #f4af81;
+      border-radius: 10px;
       font-style: normal;
-      padding: 20px;
+      padding: 10px 20px;
     }
   }
 
