@@ -9,7 +9,7 @@
         <img class="title-image" v-if="configLoaded && titleImageUrl" v-bind:src="titleImageUrl" v-bind:alt="indexName" />
       </h1>
 
-      <h4 v-translate>
+      <h4>
         <div v-translate>A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels</div>
 
         <div v-translate>Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></div>

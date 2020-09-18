@@ -26,10 +26,6 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} result found for"
 msgstr[1] "%{resultsCount} results found for"
 
-#: src/components/Header.vue:11
-msgid "<div v-translate=\"\">A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels</div> <div v-translate=\"\">Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a></div>"
-msgstr "<div v-translate=\"\">A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels</div> <div v-translate=\"\">Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a></div>"
-
 #: src/components/SearchWarning.vue:4
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
 msgstr "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."

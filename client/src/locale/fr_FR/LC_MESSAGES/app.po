@@ -29,18 +29,6 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} résultat trouvé pour"
 msgstr[1] "%{resultsCount} résultats trouvés pour"
 
-#: src/components/Header.vue:11
-#, fuzzy
-msgid ""
-"<div v-translate=\"\">A search engine of <a href=\"https://joinpeertube.org"
-"\" target=\"_blank\">PeerTube</a> videos and channels</div> <div v-translate="
-"\"\">Developed by <a href=\"https://framasoft.org\" target=\"_blank"
-"\">Framasoft</a></div>"
-msgstr ""
-"Un moteur de recherche de vidéos et chaînes <a href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a><br> Développé par <a href=\"https://"
-"framasoft.org\" target=\"_blank\">Framasoft</a>"
-
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -481,6 +469,17 @@ msgstr "Japonais"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "Chinois simplifié"
+
+#, fuzzy
+#~ msgid ""
+#~ "<div v-translate=\"\">A search engine of <a href=\"https://joinpeertube."
+#~ "org\" target=\"_blank\">PeerTube</a> videos and channels</div> <div v-"
+#~ "translate=\"\">Developed by <a href=\"https://framasoft.org\" target="
+#~ "\"_blank\">Framasoft</a></div>"
+#~ msgstr ""
+#~ "Un moteur de recherche de vidéos et chaînes <a href=\"https://"
+#~ "joinpeertube.org\" target=\"_blank\">PeerTube</a><br> Développé par <a "
+#~ "href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
 
 #~ msgid "(%{activeFilters} active)"
 #~ msgstr "(%{activeFilters} actifs)"
