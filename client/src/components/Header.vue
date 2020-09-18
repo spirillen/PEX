@@ -11,7 +11,7 @@
 
       <h4 v-translate>
         A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels
-        <br />
+        <br>
         Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a>
       </h4>
 
