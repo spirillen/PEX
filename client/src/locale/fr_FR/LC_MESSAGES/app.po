@@ -29,6 +29,18 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} résultat trouvé pour"
 msgstr[1] "%{resultsCount} résultats trouvés pour"
 
+#: src/components/Header.vue:11
+#, fuzzy
+msgid ""
+"<div v-translate=\"\">A search engine of <a href=\"https://joinpeertube.org"
+"\" target=\"_blank\">PeerTube</a> videos and channels</div> <div v-translate="
+"\"\">Developed by <a href=\"https://framasoft.org\" target=\"_blank"
+"\">Framasoft</a></div>"
+msgstr ""
+"Un moteur de recherche de vidéos et chaînes <a href=\"https://joinpeertube."
+"org\" target=\"_blank\">PeerTube</a><br> Développé par <a href=\"https://"
+"framasoft.org\" target=\"_blank\">Framasoft</a>"
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -45,15 +57,15 @@ msgstr ""
 msgid "A free software to take back control of your videos"
 msgstr "Un logiciel libre pour reprendre le contrôle de vos vidéos"
 
-#: src/components/Header.vue:11
+#: src/components/Header.vue:12
+#, fuzzy
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
-"\">PeerTube</a> videos and channels <br> Developed by <a href=\"https://"
-"framasoft.org\" target=\"_blank\">Framasoft</a> </br>"
+"\">PeerTube</a> videos and channels"
 msgstr ""
 "Un moteur de recherche de vidéos et chaînes <a href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a><br> Développé par <a href=\"https"
-"://framasoft.org\" target=\"_blank\">Framasoft</a>"
+"org\" target=\"_blank\">PeerTube</a><br> Développé par <a href=\"https://"
+"framasoft.org\" target=\"_blank\">Framasoft</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
@@ -143,6 +155,12 @@ msgstr "Créé par"
 #: src/views/Search.vue
 msgid "Deutsch"
 msgstr "Allemand"
+
+#: src/components/Header.vue:14
+msgid ""
+"Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
+"a>"
+msgstr ""
 
 #: src/components/ChannelResult.vue
 msgid "Discover this channel on %{host}"
