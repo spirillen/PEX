@@ -147,8 +147,8 @@ msgid ""
 "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
 "a>"
 msgstr ""
-"Développé par <a href=\"https://framasoft.org\" target=\"_blank\""
-">Framasoft</a>"
+"Développé par <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
+"a>"
 
 #: src/components/ChannelResult.vue
 msgid "Discover this channel on %{host}"
