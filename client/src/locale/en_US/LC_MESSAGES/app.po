@@ -26,7 +26,7 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} result found for"
 msgstr[1] "%{resultsCount} results found for"
 
-#: src/components/SearchWarning.vue:1
+#: src/components/SearchWarning.vue:4
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
 msgstr "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
 
@@ -34,9 +34,9 @@ msgstr "<strong>%{indexName}</strong> displays videos and channels that match yo
 msgid "A free software to take back control of your videos"
 msgstr "A free software to take back control of your videos"
 
-#: src/components/Header.vue:7
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels, developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
-msgstr "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels, developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+#: src/components/Header.vue:11
+msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels <br/> Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+msgstr "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels <br/> Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
@@ -210,7 +210,7 @@ msgstr "Go on this account page"
 msgid "Go on this channel page"
 msgstr "Go on this channel page"
 
-#: src/views/Search.vue:21
+#: src/views/Search.vue:17
 msgid "Go!"
 msgstr "Go!"
 
@@ -362,7 +362,7 @@ msgstr "Reset"
 msgid "Science & Technology"
 msgstr "Science & Technology"
 
-#: src/views/Search.vue:8
+#: src/views/Search.vue:21
 msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 
