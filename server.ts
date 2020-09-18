@@ -41,36 +41,51 @@ app.use(apiRoute, apiRouter)
 app.use('/js/', express.static(join(__dirname, '../client/dist/js')))
 app.use('/css/', express.static(join(__dirname, '../client/dist/css')))
 app.use('/img/', express.static(join(__dirname, '../client/dist/img')))
-
-let indexHTML: string
+app.use('/theme/', express.static(join(__dirname, './themes')))
 
 app.use('/opensearch.xml', async function (req, res) {
-  return res.send(`<?xml version="1.0" encoding="UTF-8" ?>
-<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
-  <ShortName>${CONFIG.SEARCH_INSTANCE.NAME}</ShortName>
-  <Description>${CONFIG.SEARCH_INSTANCE.DESCRIPTION}</Description>
-  <Image height="64" width="64" type="image/png">${url}/img/favicon.png</Image>
-  <Language>*</Language>
-  <Tags>peertube video</Tags>
-  <Url type="text/html" method="get" rel="results" template="${url}/search?search={searchTerms}&amp;page={startPage?}"/>
-  <Url type="application/opensearchdescription+xml" rel="self" template="${url}/opensearch.xml"/>
-  <Query role="example" searchTerms="peertube"/>
-  <SyndicationRight>open</SyndicationRight>
-  <AdultContent>true</AdultContent>
-  <InputEncoding>UTF-8</InputEncoding>
-  <OutputEncoding>UTF-8</OutputEncoding>
-  <Developer>Framasoft: contact.framasoft.org</Developer>
-</OpenSearchDescription>`).type('application/xml').status(200).end()
+  const data = `<?xml version="1.0" encoding="UTF-8" ?>
+  <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+    <ShortName>${CONFIG.SEARCH_INSTANCE.NAME}</ShortName>
+    <Description>${CONFIG.SEARCH_INSTANCE.DESCRIPTION}</Description>
+    <Image height="64" width="64" type="image/png">${url}/img/favicon.png</Image>
+    <Language>*</Language>
+    <Tags>peertube video</Tags>
+    <Url type="text/html" method="get" rel="results" template="${url}/search?search={searchTerms}&amp;page={startPage?}"/>
+    <Url type="application/opensearchdescription+xml" rel="self" template="${url}/opensearch.xml"/>
+    <Query role="example" searchTerms="peertube"/>
+    <SyndicationRight>open</SyndicationRight>
+    <AdultContent>true</AdultContent>
+    <InputEncoding>UTF-8</InputEncoding>
+    <OutputEncoding>UTF-8</OutputEncoding>
+    <Developer>Framasoft: contact.framasoft.org</Developer>
+  </OpenSearchDescription>`
+
+  return res.type('application/xml').send(data).end()
 })
+
+let indexHTML: string
 
 app.use('/*', async function (req, res) {
   res.set('Content-Type', 'text/html; charset=UTF-8')
 
   if (indexHTML) return res.send(indexHTML)
 
-  const buffer = await readFile(join(__dirname, '../client/dist/index.html'))
+  let bufferCSS: Buffer
+  if (CONFIG.SEARCH_INSTANCE.THEME !== 'default') {
+
+    try {
+      bufferCSS = await readFile(join(__dirname, 'themes', CONFIG.SEARCH_INSTANCE.THEME, 'index.css'))
+    } catch (err) {
+      logger.error({ err }, 'Cannot fetch CSS theme.')
+    }
+  }
+
   const title = CONFIG.SEARCH_INSTANCE.NAME
   const description = CONFIG.SEARCH_INSTANCE.DESCRIPTION
+  const styleCSS = bufferCSS
+    ? `<style type="text/css">${bufferCSS.toString()}</style>`
+    : ''
 
   const tags = `
   <title>${title}</title>
@@ -89,7 +104,11 @@ app.use('/*', async function (req, res) {
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${url}/img/card-opengraph.png">
 
-  <link rel="search" type="application/opensearchdescription+xml" title="${title}" href="${url}/opensearch.xml" />`
+  <link rel="search" type="application/opensearchdescription+xml" title="${title}" href="${url}/opensearch.xml" />
+
+  ${styleCSS}`
+
+  const buffer = await readFile(join(__dirname, '../client/dist/index.html'))
 
   indexHTML = buffer.toString()
   indexHTML = indexHTML.replace('</head>', tags + '</head>')

@@ -3,7 +3,11 @@
     <header>
       <interface-language-dropdown class="interface-language-dropdown"></interface-language-dropdown>
 
-      <h1>{{indexName}}</h1>
+      <h1>
+        <span v-if="configLoaded && !titleImageUrl">{{indexName}}</span>
+
+        <img class="title-image" v-if="configLoaded && titleImageUrl" v-bind:src="titleImageUrl" v-bind:alt="indexName" />
+      </h1>
 
       <h4 v-translate>
         A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels
@@ -11,7 +15,7 @@
         Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a>
       </h4>
 
-      <img class="search-home" src="/img/search-home.png" alt="">
+      <img class="search-home" v-bind:src="searchImageUrl" alt="">
     </header>
   </div>
 </template>
@@ -48,6 +52,10 @@
       text-align: center;
     }
 
+    .title-image {
+      max-width: 500px;
+    }
+
     h4 {
       font-weight: normal;
       font-size: 14px;
@@ -78,14 +86,39 @@
 
 <script lang="ts">
   import Vue from 'vue'
+  import { getConfig } from '../shared/config'
+  import { buildApiUrl } from '../shared/utils'
   import InterfaceLanguageDropdown from './InterfaceLanguageDropdown.vue'
 
   export default Vue.extend({
     components: {
       'interface-language-dropdown': InterfaceLanguageDropdown
     },
+
+    data () {
+      return {
+        configLoaded: false,
+        titleImageUrl: '',
+        searchImageUrl: ''
+      }
+    },
+
     props: {
       indexName: String
+    },
+
+    async mounted () {
+      const config = await getConfig()
+
+      this.titleImageUrl = config.searchInstanceNameImage
+        ? buildApiUrl(config.searchInstanceNameImage)
+        : ''
+
+      this.searchImageUrl = config.searchInstanceSearchImage
+        ? buildApiUrl(config.searchInstanceSearchImage)
+        : buildApiUrl('/img/search-home.png')
+
+      this.configLoaded = true
     }
   })
 </script>

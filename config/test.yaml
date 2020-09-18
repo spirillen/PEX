@@ -1,7 +1,12 @@
-elastic_search:
+elastic-search:
   indexes:
     videos: 'peertube-index-videos-test1'
     channels: 'peertube-index-channels-test1'
+
+search-instance:
+  name_image: '/theme/framasoft/img/title.svg'
+  search_image: '/theme/framasoft/img/sepia-search.svg'
+  theme: 'framasoft'
 
 instances-index:
   whitelist:

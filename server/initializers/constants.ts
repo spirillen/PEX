@@ -13,11 +13,11 @@ const CONFIG = {
     PORT: config.get<number>('webserver.port')
   },
   ELASTIC_SEARCH: {
-    HOSTNAME: config.get<string>('elastic_search.hostname'),
-    PORT: config.get<number>('elastic_search.port'),
+    HOSTNAME: config.get<string>('elastic-search.hostname'),
+    PORT: config.get<number>('elastic-search.port'),
     INDEXES: {
-      VIDEOS: config.get<string>('elastic_search.indexes.videos'),
-      CHANNELS: config.get<string>('elastic_search.indexes.channels')
+      VIDEOS: config.get<string>('elastic-search.indexes.videos'),
+      CHANNELS: config.get<string>('elastic-search.indexes.channels')
     }
   },
   LOG: {
@@ -25,8 +25,11 @@ const CONFIG = {
   },
   SEARCH_INSTANCE: {
     NAME: config.get<string>('search-instance.name'),
+    NAME_IMAGE: config.get<string>('search-instance.name_image'),
+    SEARCH_IMAGE: config.get<string>('search-instance.search_image'),
     DESCRIPTION: config.get<string>('search-instance.description'),
-    LEGAL_NOTICES_URL: config.get<string>('search-instance.legal_notices_url')
+    LEGAL_NOTICES_URL: config.get<string>('search-instance.legal_notices_url'),
+    THEME: config.get<string>('search-instance.theme')
   },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url'),

@@ -7,7 +7,7 @@ webserver:
   hostname: 'localhost'
   port: 3234
 
-elastic_search:
+elastic-search:
   hostname: 'localhost'
   port: 9200
   indexes:
@@ -19,8 +19,17 @@ log:
 
 search-instance:
   name: 'PeerTube Search Index'
+
+  # Set an image instead of displaying your website title in text at the top of the search page
+  # Must be a relative URL. For example if you use a theme: /theme/mytheme/img/title.svg
+  name_image: ''
+
+  # The image between the title and the search bar
+  search_image: ''
+
   description: 'A search engine of PeerTube videos and channels, developed by Framasoft'
   legal_notices_url: ''
+  theme: 'default'
 
 instances-index:
   # Contains PeerTube instance hosts the indexer will index

@@ -420,7 +420,7 @@
   import ChannelResult from '../components/ChannelResult.vue'
   import { searchVideos, searchVideoChannels } from '../shared/search'
   import { getConfig } from '../shared/config'
-  import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery } from '../shared/utils'
+  import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery, buildApiUrl } from '../shared/utils'
   import { SearchUrl } from '../models'
   import { EnhancedVideo } from '../../../server/types/video.model'
   import { EnhancedVideoChannel } from '../../../server/types/channel.model'

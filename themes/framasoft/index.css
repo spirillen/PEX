@@ -1,0 +1,22 @@
+header {
+  font-family: inherit !important;
+  margin-bottom: 0;
+}
+
+header h4 {
+  font-size: 16px;
+  color: #757575;
+}
+
+header h4 a {
+  color: #757575;
+}
+
+header .search-home {
+  margin: 50px 0 -7px 0 !important;
+  z-index: 100;
+}
+
+.search-container {
+  margin-top: 0;
+}
