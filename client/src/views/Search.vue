@@ -502,6 +502,12 @@
         const scrollToResults = urlPage && parseInt(urlPage) !== this.currentPage
 
         this.loadUrl()
+        if (!this.formSearch) {
+          this.simpleFormReset(false)
+          this.scrollToTop()
+          return
+        }
+
         this.doSearch()
         if (scrollToResults) this.scrollToResults()
       },
@@ -902,6 +908,10 @@
       scrollToResults () {
         const anchor = document.getElementById('results-anchor')
         if (anchor) anchor.scrollIntoView()
+      },
+
+      scrollToTop () {
+        window.scrollTo(0, 0)
       }
     }
   })
