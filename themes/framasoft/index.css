@@ -13,8 +13,16 @@ header h4 a {
 }
 
 header .search-home {
-  margin: 50px 0 -7px 0 !important;
+  margin: 30px 0 -7px 0 !important;
   z-index: 100;
+}
+
+@media screen and (max-width: 500px) {
+  header .search-home {
+    margin-bottom: -4px !important;
+    width: 150px;
+    height: auto;
+  }
 }
 
 .search-container {

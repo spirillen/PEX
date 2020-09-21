@@ -39,6 +39,13 @@
     }
   }
 
+  @media screen and (max-width: $small-screen) {
+    .block-warning img {
+      display: none !important;
+    }
+  }
+
+
 </style>
 
 <script lang="ts">

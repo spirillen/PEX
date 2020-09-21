@@ -58,7 +58,6 @@
 
     h4 {
       font-weight: normal;
-      font-size: 14px;
       margin: 0;
       text-align: center;
       line-height: 25px;
@@ -72,7 +71,18 @@
     @media screen and (max-width: $small-screen) {
       h1 {
         font-size: 30px;
+        margin-top: 20px;
         margin-bottom: 10px;
+        min-height: unset;
+      }
+
+      h4 {
+        font-size: 15px !important;
+        line-height: initial;
+
+        div:first-child {
+          margin-bottom: 5px;
+        }
       }
 
       img {
