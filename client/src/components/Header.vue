@@ -92,6 +92,11 @@
     }
   }
 
+  @media screen and (max-height: 400px) {
+    .search-home {
+      display: none;
+    }
+  }
 </style>
 
 <script lang="ts">
