@@ -62,7 +62,7 @@
     }
 
     .description {
-      color: $grey;
+      color: $brown;
       text-align: center;
     }
 
@@ -103,7 +103,7 @@
     }
 
     .subtitle {
-      color: $grey;
+      color: $brown;
       font-size: 20px;
       margin-bottom: 50px;
     }
