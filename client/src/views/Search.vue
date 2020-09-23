@@ -146,7 +146,7 @@
                 Reset
               </button>
 
-              <vue-tags-input @tags-changed="newTags => formTagsAllOf = newTags" v-model="formTagAllOf" :tags="formTagsAllOf" />
+              <vue-tags-input v-bind:placeholder="tagsPlaceholder" @tags-changed="newTags => formTagsAllOf = newTags" v-model="formTagAllOf" :tags="formTagsAllOf" />
             </div>
 
             <div class="form-group">
@@ -155,7 +155,7 @@
                 Reset
               </button>
 
-              <vue-tags-input @tags-changed="newTags => formTagsOneOf = newTags" v-model="formTagOneOf" :tags="formTagsOneOf" />
+              <vue-tags-input v-bind:placeholder="tagsPlaceholder" @tags-changed="newTags => formTagsOneOf = newTags" v-model="formTagOneOf" :tags="formTagsOneOf" />
             </div>
 
             <div class="button-block">
@@ -525,6 +525,10 @@
 
       inputPlaceholder () {
         return this.$gettext('Keyword, channel, video, etc.')
+      },
+
+      tagsPlaceholder () {
+        return this.$gettext('Add tag')
       },
 
       publishedDateRanges () {

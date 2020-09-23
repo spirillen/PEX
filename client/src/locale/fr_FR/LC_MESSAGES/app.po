@@ -57,6 +57,10 @@ msgstr ""
 msgid "Activism"
 msgstr "Militantisme"
 
+#: src/views/Search.vue
+msgid "Add tag"
+msgstr ""
+
 #: src/views/Search.vue:143
 msgid "All of these tags"
 msgstr "Tous les mots clés suivants"

@@ -42,6 +42,10 @@ msgstr "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\
 msgid "Activism"
 msgstr "Activism"
 
+#: src/views/Search.vue
+msgid "Add tag"
+msgstr "Add tag"
+
 #: src/views/Search.vue:143
 msgid "All of these tags"
 msgstr "All of these tags"
