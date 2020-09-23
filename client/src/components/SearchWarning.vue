@@ -31,7 +31,7 @@
       }
 
       max-width: 800px;
-      color: #5e4f3a;
+      color: $brown;
       border: 3px solid #f4af81;
       border-radius: 10px;
       font-style: normal;
