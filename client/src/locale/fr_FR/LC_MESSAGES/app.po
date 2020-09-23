@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-23 09:23+0000\n"
+"PO-Revision-Date: 2020-09-23 09:25+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -59,7 +59,7 @@ msgstr "Militantisme"
 
 #: src/views/Search.vue
 msgid "Add tag"
-msgstr ""
+msgstr "Ajouter un tag"
 
 #: src/views/Search.vue:143
 msgid "All of these tags"
