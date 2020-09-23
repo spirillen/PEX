@@ -428,7 +428,7 @@
   import Pagination from '../components/Pagination.vue'
   import { VideoChannelsSearchQuery, ResultList } from '../../../PeerTube/shared/models'
   import Nprogress from 'nprogress'
-  import { VideosSearchQuery } from 'server/types/video-search.model'
+  import { VideosSearchQuery } from '../../../server/types/video-search.model'
 
   export default Vue.extend({
     components: {
