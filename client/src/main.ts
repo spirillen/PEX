@@ -15,7 +15,10 @@ Vue.config.productionTip = process.env.NODE_ENV === 'production'
 
 const availableLanguages = {
   'en_US': 'English',
-  'fr_FR': 'Français'
+  'fr_FR': 'Français',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'gl': 'galego'
 }
 const aliasesLanguages = {
   'en': 'en_US',

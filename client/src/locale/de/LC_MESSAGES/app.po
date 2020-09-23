@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2020-09-23 09:23+0000\n"
 "Last-Translator: Arco <marsupilami450@gmail.com>\n"
-"Language-Team: German <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/de/>\n"
+"Language-Team: German <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,7 +30,11 @@ msgstr[0] "%{resultsCount} Ergebnis gefunden für"
 msgstr[1] "%{resultsCount} Ergebnisse gefunden für"
 
 #: src/components/SearchWarning.vue:4
-msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner. If you notice any problems "
+"with a video, report it to the administrators on the PeerTube website where "
+"the video is published."
 msgstr ""
 "<strong>%{indexName}</strong> zeigt Videos und Kanäle an, die Ihrer Suche "
 "entsprechen, ist aber weder der Herausgeber noch der Eigentümer. Wenn Sie "
@@ -39,17 +43,24 @@ msgstr ""
 
 #: src/components/Footer.vue:6
 msgid "A free software to take back control of your videos"
-msgstr "Eine freie Software um die Kontrolle über deine Videos zurückzugewinnen"
+msgstr ""
+"Eine freie Software um die Kontrolle über deine Videos zurückzugewinnen"
 
 #: src/components/Header.vue:12
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels"
+msgid ""
+"A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> videos and channels"
 msgstr ""
-"Eine Suchmaschine von <a href=\"https://joinpeertube.org\" target=\"_blank\""
-">PeerTube</a> Videos und Kanäle"
+"Eine Suchmaschine von <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> Videos und Kanäle"
 
 #: src/views/Search.vue
 msgid "Activism"
 msgstr "Aktivismus"
+
+#: src/views/Search.vue
+msgid "Add tag"
+msgstr ""
 
 #: src/views/Search.vue:143
 msgid "All of these tags"
@@ -138,10 +149,12 @@ msgid "Deutsch"
 msgstr "Deutsch"
 
 #: src/components/Header.vue:14
-msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+msgid ""
+"Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
+"a>"
 msgstr ""
-"Entwickelt von <a href=\"https://framasoft.org\" target=\"_blank\""
-">Framasoft</a>"
+"Entwickelt von <a href=\"https://framasoft.org\" target=\"_blank"
+"\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue
 msgid "Discover this channel on %{host}"
@@ -380,10 +393,13 @@ msgid "Science & Technology"
 msgstr "Wissenschaft und Technologie"
 
 #: src/views/Search.vue:21
-msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+msgid ""
+"Search for your favorite videos and channels on <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
+"websites</a> indexed by %{indexName}!"
 msgstr ""
-"Suchen Sie nach Ihren Lieblingsvideos und Kanälen auf <a href=\""
-"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube-"
+"Suchen Sie nach Ihren Lieblingsvideos und Kanälen auf <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube-"
 "Webseiten</a> von %{indexName} indexiert!"
 
 #: src/views/Search.vue
