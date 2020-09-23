@@ -2,7 +2,7 @@ import { difference } from 'lodash'
 import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { logger } from '../helpers/logger'
 import { buildUrl } from '../helpers/utils'
-import { CONFIG } from '../initializers/constants'
+import { CONFIG, ELASTIC_SEARCH_QUERY } from '../initializers/constants'
 import { VideosSearchQuery } from '../types/video-search.model'
 import { DBVideo, DBVideoDetails, EnhancedVideo, IndexableVideo, IndexableVideoDetails } from '../types/video.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
@@ -117,7 +117,7 @@ async function queryVideos (search: VideosSearchQuery) {
           multi_match: {
             query: search.search,
             fields: [ 'name^5', 'description', 'tags^3' ],
-            fuzziness: 'AUTO'
+            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS
           }
         }
       ]

@@ -1,8 +1,7 @@
 import { difference } from 'lodash'
-
 import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { logger } from '../helpers/logger'
-import { CONFIG } from '../initializers/constants'
+import { CONFIG, ELASTIC_SEARCH_QUERY } from '../initializers/constants'
 import { ChannelsSearchQuery } from '../types/channel-search.model'
 import { DBChannel, EnhancedVideoChannel, IndexableChannel } from '../types/channel.model'
 import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
@@ -86,7 +85,7 @@ async function queryChannels (search: ChannelsSearchQuery) {
           multi_match: {
             query: search.search,
             fields: [ 'name^5', 'displayName^3', 'description' ],
-            fuzziness: 'AUTO'
+            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS
           }
         }
       ]
