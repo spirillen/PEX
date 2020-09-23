@@ -68,6 +68,11 @@ const videosSearchValidator = [
   check('durationMin').optional().isInt().withMessage('Should have a valid min duration'),
   check('durationMax').optional().isInt().withMessage('Should have a valid max duration'),
 
+  check('boostLanguages')
+    .optional()
+    .customSanitizer(toArray)
+    .custom(isStringArray).withMessage('Should have a valid boostLanguages array'),
+
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking videos search query')
 

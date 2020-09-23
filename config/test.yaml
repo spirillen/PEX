@@ -8,6 +8,10 @@ search-instance:
   search_image: '/theme/framasoft/img/sepia-search.svg'
   theme: 'framasoft'
 
+videos-search:
+  boost-languages:
+    enabled: true
+
 instances-index:
   whitelist:
     enabled: true
@@ -19,6 +23,11 @@ instances-index:
       - 'aperi.tube'
       - 'peertube.datagueule.tv'
       - 'thinkerview.video'
+      - 'replay.jres.org'
+      - 'tube.nah.re'
+      - 'peertube.parleur.net'
+      - 'video.passageenseine.fr'
+      - 'peertube.su'
 
 api:
   blacklist:

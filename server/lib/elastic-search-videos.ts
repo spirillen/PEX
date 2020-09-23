@@ -259,8 +259,45 @@ async function queryVideos (search: VideosSearchQuery) {
   const body = {
     from: search.start,
     size: search.count,
-    sort: buildSort(search.sort),
-    query: { bool }
+    sort: buildSort(search.sort)
+  }
+
+  // Allow to boost results depending on query languages
+  if (
+    CONFIG.VIDEOS_SEARCH.BOOST_LANGUAGES.ENABLED &&
+    Array.isArray(search.boostLanguages) &&
+    search.boostLanguages.length !== 0
+  ) {
+    const boostScript = `
+      if (doc['language.id'].size() == 0) {
+        return _score;
+      }
+
+      String language = doc['language.id'].value;
+
+      for (String docLang: params.boostLanguages) {
+        if (docLang == language) return _score * params.boost;
+      }
+
+      return _score;
+    `
+
+    Object.assign(body, {
+      query: {
+        script_score: {
+          query: { bool },
+          script: {
+            source: boostScript,
+            params: {
+              boostLanguages: search.boostLanguages,
+              boost: ELASTIC_SEARCH_QUERY.BOOST_LANGUAGE_VALUE
+            }
+          }
+        }
+      }
+    })
+  } else {
+    Object.assign(body, { query: { bool } })
   }
 
   logger.debug({ body }, 'Will query Elastic Search for videos.')

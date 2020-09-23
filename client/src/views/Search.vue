@@ -426,8 +426,9 @@
   import { EnhancedVideoChannel } from '../../../server/types/channel.model'
   import VueTagsInput from '@johmun/vue-tags-input'
   import Pagination from '../components/Pagination.vue'
-  import { VideosSearchQuery, VideoChannelsSearchQuery, ResultList } from '../../../PeerTube/shared/models'
+  import { VideoChannelsSearchQuery, ResultList } from '../../../PeerTube/shared/models'
   import Nprogress from 'nprogress'
+  import { VideosSearchQuery } from 'server/types/video-search.model'
 
   export default Vue.extend({
     components: {
@@ -632,6 +633,20 @@
         ]
       },
 
+      boostLanguagesQuery () {
+        const languages = new Set<string>()
+
+        for (const completeLanguage of navigator.languages) {
+          const language = completeLanguage.split('-')[0]
+
+          if (this.videoLanguages.find(vl => vl.id === language)) {
+            languages.add(language)
+          }
+        }
+
+        return Array.from(languages)
+      },
+
       homeTitleMessage () {
         return this.$gettext('Display homepage')
       }
@@ -763,6 +778,8 @@
         const { durationMin, durationMax } = durationRangeToAPIParams(this.formDurationRange)
         const { startDate, endDate } = publishedDateRangeToAPIParams(this.formPublishedDateRange)
 
+        const boostLanguages = this.boostLanguagesQuery
+
         return {
           search: this.formSearch,
 
@@ -771,6 +788,8 @@
 
           startDate,
           endDate,
+
+          boostLanguages,
 
           nsfw: this.formNSFW || false,
 

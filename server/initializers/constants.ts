@@ -31,6 +31,11 @@ const CONFIG = {
     LEGAL_NOTICES_URL: config.get<string>('search-instance.legal_notices_url'),
     THEME: config.get<string>('search-instance.theme')
   },
+  VIDEOS_SEARCH: {
+    BOOST_LANGUAGES: {
+      ENABLED: config.get<boolean>('videos-search.boost-languages.enabled')
+    }
+  },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url'),
     PUBLIC_URL: config.get<string>('instances-index.public_url'),
@@ -72,7 +77,8 @@ const REQUESTS = {
 }
 
 const ELASTIC_SEARCH_QUERY = {
-  FUZZINESS: 'AUTO:4,7'
+  FUZZINESS: 'AUTO:4,7',
+  BOOST_LANGUAGE_VALUE: 2
 }
 
 function getWebserverUrl () {

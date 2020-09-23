@@ -45,6 +45,11 @@ instances-index:
     enabled: false
     hosts: null
 
+videos-search:
+  # Allow client to send browser language to boost results score that are in these languages
+  boost-languages:
+    enabled: true
+
 api:
   # Blacklist hosts that will not be returned by the search API
   blacklist:
