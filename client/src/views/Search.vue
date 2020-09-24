@@ -671,6 +671,9 @@
       },
 
       async doSearch () {
+        // First search, scroll to top
+        if (this.searchDone !== true) this.scrollToTop()
+
         this.results = []
 
         Nprogress.start()
