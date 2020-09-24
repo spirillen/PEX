@@ -490,6 +490,9 @@
       this.indexName = config.searchInstanceName
 
       if (Object.keys(this.$route.query).length !== 0) {
+        // Speed up search done variable if the user came directly with a query
+        // So it does not see the homepage for a few ms
+        this.searchDone = true
         this.loadUrl()
         this.doSearch()
       }
