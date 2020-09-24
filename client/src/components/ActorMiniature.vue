@@ -1,5 +1,5 @@
 <template>
-  <a v-bind:href="actor.url" target="_blank" class="actor" v-bind:title="linkTitle">
+  <a v-bind:href="actor.url" rel="nofollow noreferrer noopener" target="_blank" class="actor" v-bind:title="linkTitle">
     <img v-if="actor.avatar" v-bind:src="actor.avatar.url" alt="">
 
     <strong>{{ actor.displayName }}</strong>

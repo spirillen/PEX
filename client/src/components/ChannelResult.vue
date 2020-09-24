@@ -1,7 +1,7 @@
 <template>
   <div class="channel root-result">
 
-    <a target="_blank" v-bind:href="channel.url" :title="discoverChannelMessage" class="avatar">
+    <a target="_blank" rel="nofollow noreferrer noopener" v-bind:href="channel.url" :title="discoverChannelMessage" class="avatar">
       <img v-if="channel.avatar" v-bind:src="channel.avatar.url" alt="">
       <img v-else src="/img/default-avatar.png" alt="">
     </a>
@@ -9,7 +9,7 @@
     <div class="information">
       <div class="title-block">
         <h5 class="title">
-          <a target="_blank" v-bind:href="channel.url" :title="discoverChannelMessage">
+          <a target="_blank" rel="nofollow noreferrer noopener" v-bind:href="channel.url" :title="discoverChannelMessage">
             {{ channel.displayName }}
           </a>
         </h5>
@@ -26,7 +26,7 @@
       <div class="description">{{ channel.description }}</div>
 
       <div class="button">
-        <a class="button-link" target="_blank" v-bind:href="channel.url">
+        <a class="button-link" rel="nofollow noreferrer noopener" target="_blank" v-bind:href="channel.url">
           {{ discoverChannelMessage }}
         </a>
       </div>
