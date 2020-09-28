@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-09-24 08:12+0000\n"
+"PO-Revision-Date: 2020-09-29 14:51+0000\n"
 "Last-Translator: josé m. <correo@xmgz.eu>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -59,7 +59,7 @@ msgstr "Activismo"
 
 #: src/views/Search.vue
 msgid "Add tag"
-msgstr ""
+msgstr "Engadir etiqueta"
 
 #: src/views/Search.vue:143
 msgid "All of these tags"
