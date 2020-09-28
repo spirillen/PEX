@@ -18,7 +18,8 @@ const availableLanguages = {
   'fr_FR': 'Français',
   'de': 'Deutsch',
   'es': 'Español',
-  'gl': 'galego'
+  'gl': 'galego',
+  'ru': 'русский'
 }
 const aliasesLanguages = {
   'en': 'en_US',
