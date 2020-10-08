@@ -1,13 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2020-10-08 21:48+0000\n"
+"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
+"Language-Team: Occitan <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/oc/>\n"
 "Language: oc\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -17,14 +20,14 @@ msgstr ""
 #: src/components/ChannelResult.vue:21
 msgid "%{ channel.followersCount } follower"
 msgid_plural "%{channel.followersCount} followers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{ channel.followersCount } seguidor"
+msgstr[1] "%{channel.followersCount} seguidors"
 
 #: src/views/Search.vue:173
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{resultsCount} resultat trobat per"
+msgstr[1] "%{resultsCount} resultats trobats per"
 
 #: src/components/SearchWarning.vue:4
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
