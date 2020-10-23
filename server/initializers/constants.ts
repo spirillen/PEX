@@ -34,6 +34,48 @@ const CONFIG = {
   VIDEOS_SEARCH: {
     BOOST_LANGUAGES: {
       ENABLED: config.get<boolean>('videos-search.boost-languages.enabled')
+    },
+    SEARCH_FIELDS: {
+      NAME: {
+        FIELD_NAME: 'name',
+        BOOST: config.get<number>('videos-search.search-fields.name.boost')
+      },
+      DESCRIPTION: {
+        FIELD_NAME: 'description',
+        BOOST: config.get<number>('videos-search.search-fields.description.boost')
+      },
+      TAGS: {
+        FIELD_NAME: 'tags',
+        BOOST: config.get<number>('videos-search.search-fields.tags.boost')
+      },
+      ACCOUNT_DISPLAY_NAME: {
+        FIELD_NAME: 'account.displayName',
+        BOOST: config.get<number>('videos-search.search-fields.account-display-name.boost')
+      },
+      CHANNEL_DISPLAY_NAME: {
+        FIELD_NAME: 'channel.displayName',
+        BOOST: config.get<number>('videos-search.search-fields.channel-display-name.boost')
+      }
+    }
+  },
+  CHANNELS_SEARCH: {
+    SEARCH_FIELDS: {
+      NAME: {
+        FIELD_NAME: 'name',
+        BOOST: config.get<number>('channels-search.search-fields.name.boost')
+      },
+      DESCRIPTION: {
+        FIELD_NAME: 'description',
+        BOOST: config.get<number>('channels-search.search-fields.description.boost')
+      },
+      DISPLAY_NAME: {
+        FIELD_NAME: 'displayName',
+        BOOST: config.get<number>('channels-search.search-fields.display-name.boost')
+      },
+      ACCOUNT_DISPLAY_NAME: {
+        FIELD_NAME: 'ownerAccount.displayName',
+        BOOST: config.get<number>('channels-search.search-fields.account-display-name.boost')
+      }
     }
   },
   INSTANCES_INDEX: {
@@ -78,7 +120,9 @@ const REQUESTS = {
 
 const ELASTIC_SEARCH_QUERY = {
   FUZZINESS: 'AUTO:4,7',
-  BOOST_LANGUAGE_VALUE: 2
+  BOOST_LANGUAGE_VALUE: 2,
+  VIDEOS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.VIDEOS_SEARCH.SEARCH_FIELDS),
+  CHANNELS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.CHANNELS_SEARCH.SEARCH_FIELDS)
 }
 
 function getWebserverUrl () {
@@ -87,6 +131,17 @@ function getWebserverUrl () {
   }
 
   return CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME + ':' + CONFIG.WEBSERVER.PORT
+}
+
+function buildMultiMatchFields (fields: { [name: string]: { BOOST: number, FIELD_NAME: string } }) {
+  return Object.keys(fields)
+    .map(id => {
+      const obj = fields[id]
+      if (obj.BOOST <= 0) return ''
+
+      return `${obj.FIELD_NAME}^${obj.BOOST}`
+    })
+    .filter(v => !!v)
 }
 
 if (isTestInstance()) {

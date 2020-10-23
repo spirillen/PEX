@@ -84,7 +84,7 @@ async function queryChannels (search: ChannelsSearchQuery) {
         {
           multi_match: {
             query: search.search,
-            fields: [ 'name^5', 'displayName^3', 'description' ],
+            fields: ELASTIC_SEARCH_QUERY.CHANNELS_MULTI_MATCH_FIELDS,
             fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS
           }
         }

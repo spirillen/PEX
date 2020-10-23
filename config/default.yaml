@@ -50,6 +50,35 @@ videos-search:
   boost-languages:
     enabled: true
 
+  # Add ability to change videos search fields boost value
+  # See https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html for more information
+  # If boost == 0, the field will not be part of the search
+  search-fields:
+    name:
+      boost: 5
+    description:
+      boost: 1
+    tags:
+      boost: 3
+    account-display-name:
+      boost: 2
+    channel-display-name:
+      boost: 2
+
+channels-search:
+  # Add ability to change channels search fields boost value
+  # See https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html for more information
+  # If boost == 0, the field will not be part of the search
+  search-fields:
+    name:
+      boost: 5
+    description:
+      boost: 1
+    display-name:
+      boost: 3
+    account-display-name:
+      boost: 2
+
 api:
   # Blacklist hosts that will not be returned by the search API
   blacklist:
