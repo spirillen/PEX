@@ -20,7 +20,11 @@ export abstract class AbstractScheduler {
   }
 
   async execute () {
-    if (this.isRunning === true) return
+    if (this.isRunning === true) {
+      logger.info('Do not run scheduler %s because the process is already running.', this.constructor.name)
+      return
+    }
+
     this.isRunning = true
 
     try {

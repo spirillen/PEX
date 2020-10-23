@@ -97,6 +97,8 @@ export class VideosIndexer extends AbstractScheduler {
     let videos: IndexableVideo[] = []
     let start = 0
 
+    logger.info('Adding video data from %s.', host)
+
     do {
       videos = await getVideos(host, start)
       start += videos.length
