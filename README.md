@@ -41,3 +41,7 @@ $ cp config/default.yaml config/production.yaml
 $ vim config/production.yaml
 $ node dist/server.js
 ```
+
+## Add locale
+
+Add the locale in `src/main.js` and `Makefile`. Then update translations.

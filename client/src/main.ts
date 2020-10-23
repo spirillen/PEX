@@ -19,7 +19,8 @@ const availableLanguages = {
   'de': 'Deutsch',
   'es': 'Español',
   'gl': 'galego',
-  'ru': 'русский'
+  'ru': 'русский',
+  'oc': 'Occitan'
 }
 const aliasesLanguages = {
   'en': 'en_US',
