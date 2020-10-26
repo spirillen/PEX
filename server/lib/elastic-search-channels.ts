@@ -20,6 +20,8 @@ async function indexChannels (channels: IndexableChannel[], replace = false) {
 }
 
 function refreshChannelsIndex () {
+  logger.info('Refreshing channels index.')
+
   return elasticSearch.indices.refresh({ index: CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS })
 }
 

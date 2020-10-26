@@ -21,6 +21,8 @@ async function indexVideos (videos: IndexableVideo[], replace = false) {
 }
 
 function refreshVideosIndex () {
+  logger.info('Refreshing videos index.')
+
   return elasticSearch.indices.refresh({ index: CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS })
 }
 

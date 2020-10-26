@@ -87,6 +87,8 @@ export class VideosIndexer extends AbstractScheduler {
 
     await refreshChannelsIndex()
     await refreshVideosIndex()
+
+    logger.info('Videos indexer ended.')
   }
 
   private async indexHost (host: string) {
