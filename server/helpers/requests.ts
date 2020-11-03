@@ -21,7 +21,9 @@ async function doRequestWithRetries<T> (
   msToWait: number,
   currentRetry = 0
 ): Promise<{ response: request.RequestResponse, body: T }> {
-  const res = await doRequest<T>(requestOptions)
+  const updatedRequestOptions = Object.assign({}, requestOptions, { timeout: 10000 })
+
+  const res = await doRequest<T>(updatedRequestOptions)
 
   if (res.response.statusCode === 429) {
     if (currentRetry < maxRetries) {

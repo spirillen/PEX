@@ -102,13 +102,17 @@ export class VideosIndexer extends AbstractScheduler {
     logger.info('Adding video data from %s.', host)
 
     do {
+      logger.debug('Getting results from %s (from = %d).', host, start)
+
       videos = await getVideos(host, start)
       start += videos.length
 
-      logger.debug('Getting %d results from %s (from = %d).', videos.length, host, start)
+      logger.debug('Got %d results from %s (from = %d).', videos.length, host, start)
 
       if (videos.length !== 0) {
         const { created } = await indexVideos(videos)
+
+        logger.debug('Indexed %d videos from %s.', videos.length, host)
 
         // Fetch complete video foreach created video (to get tags)
         for (const c of created) {
