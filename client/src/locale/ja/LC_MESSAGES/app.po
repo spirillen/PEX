@@ -1,13 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2020-11-13 06:52+0000\n"
+"Last-Translator: chris@famichiki.tube <weblate@12bi.com>\n"
+"Language-Team: Japanese <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 4.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -50,7 +53,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Animals"
-msgstr ""
+msgstr "動物"
 
 #: src/views/Search.vue
 msgid "Any"
@@ -126,7 +129,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Deutsch"
-msgstr ""
+msgstr "ドイツ語"
 
 #: src/components/Header.vue:14
 msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
@@ -166,15 +169,15 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "English"
-msgstr ""
+msgstr "英語"
 
 #: src/views/Search.vue
 msgid "Entertainment"
-msgstr ""
+msgstr "エンターテイメント"
 
 #: src/views/Search.vue
 msgid "Español"
-msgstr ""
+msgstr "スペイン語"
 
 #: src/views/Search.vue
 msgid "Esperanto"
@@ -186,7 +189,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Films"
-msgstr ""
+msgstr "映画"
 
 #: src/views/Search.vue:31
 msgid "Filters"
@@ -194,11 +197,11 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Food"
-msgstr ""
+msgstr "食べ物"
 
 #: src/views/Search.vue
 msgid "Français"
-msgstr ""
+msgstr "フランス語"
 
 #: src/views/Search.vue
 msgid "Gàidhlig"
@@ -206,7 +209,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Gaming"
-msgstr ""
+msgstr "ゲーム"
 
 #: src/components/ActorMiniature.vue
 msgid "Go on this account page"
@@ -234,7 +237,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Italiano"
-msgstr ""
+msgstr "イタリア語"
 
 #: src/views/Search.vue
 msgid "Keyword, channel, video, etc."
@@ -246,7 +249,7 @@ msgstr ""
 
 #: src/components/VideoResult.vue:38 src/views/Search.vue:129
 msgid "Language"
-msgstr ""
+msgstr "言語"
 
 #: src/views/Search.vue
 msgid "Last 30 days"
@@ -286,7 +289,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Music"
-msgstr ""
+msgstr "音楽"
 
 #: src/views/Search.vue
 msgid "Nederlands"
@@ -377,7 +380,7 @@ msgstr ""
 
 #: src/views/Search.vue:39
 msgid "Sort by:"
-msgstr ""
+msgstr "並べ替え："
 
 #: src/components/Footer.vue:32
 msgid "Source code"
@@ -385,7 +388,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "Sports"
-msgstr ""
+msgstr "スポーツ"
 
 #: src/views/Search.vue
 msgid "suomi"
@@ -397,15 +400,15 @@ msgstr ""
 
 #: src/components/VideoResult.vue:44
 msgid "Tags"
-msgstr ""
+msgstr "タッグ"
 
 #: src/views/Search.vue
 msgid "Today"
-msgstr ""
+msgstr "本日"
 
 #: src/views/Search.vue
 msgid "Travels"
-msgstr ""
+msgstr "旅行"
 
 #: src/views/Search.vue
 msgid "Vehicles"
@@ -438,7 +441,7 @@ msgstr ""
 
 #: src/views/Search.vue
 msgid "日本語"
-msgstr ""
+msgstr "日本語"
 
 #: src/views/Search.vue
 msgid "简体中文（中国）"
