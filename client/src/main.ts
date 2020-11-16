@@ -20,6 +20,7 @@ const availableLanguages = {
   'es': 'Español',
   'gl': 'galego',
   'ru': 'русский',
+  'ja': '日本語',
   'oc': 'Occitan'
 }
 const aliasesLanguages = {
