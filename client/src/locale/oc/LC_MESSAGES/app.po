@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-10-10 14:27+0000\n"
-"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
-"Language-Team: Occitan <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/oc/>\n"
+"PO-Revision-Date: 2020-12-04 06:52+0000\n"
+"Last-Translator: Joan Francés Blanc <joan.frances.blanc@jfblanc.eu>\n"
+"Language-Team: Occitan <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/oc/>\n"
 "Language: oc\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -353,7 +353,7 @@ msgstr "Dobrir un compte sus un site web PeerTube"
 
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
-msgstr ""
+msgstr "Dobrissètz-vos un site de vidèos amb PeerTube!"
 
 #: src/views/Search.vue
 msgid "People"
@@ -395,6 +395,9 @@ msgid ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
+"Cercatz-vos las vidèos e cadenas preferidas sus las <a href=\""
+"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} instàncias de "
+"PeerTube</a> indexadas per %{indexName}!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
@@ -442,7 +445,7 @@ msgstr "Agachar la vidèo sus %{host}"
 
 #: src/components/Footer.vue:15
 msgid "Why should I have my own PeerTube website?"
-msgstr ""
+msgstr "Perqué deuriái aver mon instància de PeerTube?"
 
 #: src/views/Search.vue:181
 msgid "with %{activeFilters} active filter"
