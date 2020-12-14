@@ -44,4 +44,4 @@ $ node dist/server.js
 
 ## Add locale
 
-Add the locale in `src/main.js` and `Makefile`. Then update translations.
+Add the locale in `client/src/main.ts` and `client/Makefile`. Then update translations.
