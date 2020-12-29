@@ -45,7 +45,7 @@ msgstr ""
 msgid "A free software to take back control of your videos"
 msgstr "Un logiciel libre pour reprendre le contrôle de vos vidéos"
 
-#: src/components/Header.vue:12
+#: src/components/Header.vue:13 src/components/Header.vue:2
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos and channels"
@@ -146,7 +146,7 @@ msgstr "Créé par"
 msgid "Deutsch"
 msgstr "Allemand"
 
-#: src/components/Header.vue:14
+#: src/components/Header.vue:15 src/components/Header.vue:4
 msgid ""
 "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
 "a>"

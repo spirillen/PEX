@@ -22,6 +22,7 @@ const availableLanguages = {
   'ru': 'русский',
   'ja': '日本語',
   'sv': 'svenska',
+  'nl': 'Nederlands',
   'oc': 'Occitan'
 }
 const aliasesLanguages = {
