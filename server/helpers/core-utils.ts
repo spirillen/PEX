@@ -3,7 +3,7 @@ function isTestInstance () {
 }
 
 function waitMs (ms: number) {
-  return new Promise(res => {
+  return new Promise<void>(res => {
     setTimeout(() => res(), ms)
   })
 }
