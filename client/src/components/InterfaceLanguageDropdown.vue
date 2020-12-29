@@ -3,7 +3,7 @@
     <img :title="imgTitle" v-on:click="toggleShow()" class="interface-language" src="/img/interface-languages.svg" alt="Change interface language">
 
     <div v-if="showMenu" class="menu">
-      <a v-for="(lang, locale) in $language.available" :key="locale" :href="'/' + locale + '/'" class="menu-item">
+      <a v-for="(lang, locale) in $language.available" :key="locale" :href="buildLanguageRoute(locale)" class="menu-item">
         {{lang}}
       </a>
 
@@ -87,6 +87,15 @@
     methods: {
       toggleShow () {
         this.showMenu = !this.showMenu;
+      },
+      buildLanguageRoute(locale: string) {
+        const paths = this.$route.fullPath.split('/')
+
+        if (paths.length > 0 && this.$language.available.hasOwnProperty(paths[0])) {
+          return "/" + locale + "/" + paths.slice(1).join("/")
+        } else {
+          return "/" + locale + this.$route.fullPath
+        }
       }
     }
   })
