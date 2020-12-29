@@ -8,14 +8,16 @@
 
         <img class="title-image" v-if="configLoaded && titleImageUrl" v-bind:src="titleImageUrl" v-bind:alt="indexName" />
       </h1>
+    
+      <template v-if="!smallFormat">
+        <h4>
+          <div v-translate>A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels</div>
 
-      <h4>
-        <div v-translate>A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels</div>
+          <div v-translate>Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></div>
+        </h4>
 
-        <div v-translate>Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></div>
-      </h4>
-
-      <img class="search-home" v-bind:src="searchImageUrl" alt="">
+        <img class="search-home" v-bind:src="searchImageUrl" alt="">
+      </template>
     </header>
   </div>
 </template>
@@ -119,7 +121,8 @@
     },
 
     props: {
-      indexName: String
+      indexName: String,
+      smallFormat: Boolean,
     },
 
     async mounted () {
