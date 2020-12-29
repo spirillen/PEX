@@ -163,9 +163,18 @@ body {
 
   .description {
     margin: 10px 0 20px 0;
-    border-left: 1px solid;
-    padding-left: 1em;
+    border-left: 1px solid #dee2e6;
+    padding-left: 10px;
     word-break: break-word;
+
+    a {
+      color: #0056b3;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 
   .metadatas {
