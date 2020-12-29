@@ -14,7 +14,7 @@
         <a :title="watchVideoMessage" target="_blank" rel="nofollow noreferrer noopener" v-bind:href="video.url">{{ video.name }}</a>
       </h5>
 
-      <div class="description">{{ video.description }}</div>
+      <div class="description" v-html="renderMarkdown(video.description)"></div>
 
       <div class="metadatas">
         <div class="by-account">
@@ -109,6 +109,7 @@
   import ActorMiniature from './ActorMiniature.vue'
   import { Video } from '../../../PeerTube/shared/models'
   import { durationToString } from '../shared/utils'
+  import { renderMarkdown } from '../shared/markdown-render'
 
   export default Vue.extend({
     components: {
@@ -150,6 +151,9 @@
         }
 
         return this.video.previewUrl
+      },
+      renderMarkdown(markdown: string) {
+          return renderMarkdown(markdown)
       }
     }
   })
