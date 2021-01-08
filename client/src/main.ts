@@ -23,7 +23,8 @@ const availableLanguages = {
   'ja': '日本語',
   'sv': 'svenska',
   'nl': 'Nederlands',
-  'oc': 'Occitan'
+  'oc': 'Occitan',
+  'pl': 'Polski'
 }
 const aliasesLanguages = {
   'en': 'en_US',
