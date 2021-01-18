@@ -363,7 +363,9 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
     likes: v.likes,
     dislikes: v.dislikes,
 
+    isLive: v.isLive || false,
     nsfw: v.nsfw,
+
     host: v.host,
     url: v.url,
 
@@ -447,6 +449,7 @@ function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): EnhancedVideo
     likes: v.likes,
     dislikes: v.dislikes,
 
+    isLive: v.isLive,
     nsfw: v.nsfw,
 
     account: {
@@ -624,6 +627,9 @@ function buildVideosMapping () {
       type: 'long'
     },
     nsfw: {
+      type: 'boolean'
+    },
+    isLive: {
       type: 'boolean'
     },
 

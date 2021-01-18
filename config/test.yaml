@@ -27,7 +27,6 @@ instances-index:
       - 'tube.nah.re'
       - 'peertube.parleur.net'
       - 'video.passageenseine.fr'
-      - 'peertube.su'
 
 api:
   blacklist:
