@@ -8,6 +8,11 @@ webserver:
   port: 3234
 
 elastic-search:
+  # https or http
+  http: 'http'
+  ssl:
+    # Specificy a custom CA
+    ca: null
   hostname: 'localhost'
   port: 9200
   indexes:

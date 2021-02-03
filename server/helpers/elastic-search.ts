@@ -4,7 +4,15 @@ import { logger } from './logger'
 import { flatMap } from 'lodash'
 import { IndexableDoc } from '../types/elastic-search.model'
 
-const elasticSearch = new Client({ node: 'http://' + CONFIG.ELASTIC_SEARCH.HOSTNAME + ':' + CONFIG.ELASTIC_SEARCH.PORT })
+const elasticOptions = {
+  node: CONFIG.ELASTIC_SEARCH.HTTP + '://' + CONFIG.ELASTIC_SEARCH.HOSTNAME + ':' + CONFIG.ELASTIC_SEARCH.PORT
+}
+
+if (CONFIG.ELASTIC_SEARCH.SSL.CA) {
+  Object.assign(elasticOptions, { ssl: { ca: CONFIG.ELASTIC_SEARCH.SSL.CA } })
+}
+
+const elasticSearch = new Client(elasticOptions)
 
 function buildSort (value: string) {
   let sortField: string

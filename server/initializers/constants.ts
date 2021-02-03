@@ -13,6 +13,10 @@ const CONFIG = {
     PORT: config.get<number>('webserver.port')
   },
   ELASTIC_SEARCH: {
+    HTTP: config.get<string>('elastic-search.http'),
+    SSL: {
+      CA: config.get<string>('elastic-search.ssl.ca')
+    },
     HOSTNAME: config.get<string>('elastic-search.hostname'),
     PORT: config.get<number>('elastic-search.port'),
     INDEXES: {
