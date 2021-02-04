@@ -17,6 +17,15 @@ if (CONFIG.ELASTIC_SEARCH.SSL.CA) {
   })
 }
 
+if (CONFIG.ELASTIC_SEARCH.AUTH.USERNAME) {
+  Object.assign(elasticOptions, {
+    auth: {
+      username: CONFIG.ELASTIC_SEARCH.AUTH.USERNAME,
+      password: CONFIG.ELASTIC_SEARCH.AUTH.PASSWORD
+    }
+  })
+}
+
 const elasticSearch = new Client(elasticOptions)
 
 function buildSort (value: string) {

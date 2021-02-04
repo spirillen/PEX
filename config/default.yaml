@@ -10,6 +10,9 @@ webserver:
 elastic-search:
   # https or http
   http: 'http'
+  auth:
+    username: null
+    password: null
   ssl:
     # Specificy a custom CA
     ca: null

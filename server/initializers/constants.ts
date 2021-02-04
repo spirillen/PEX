@@ -14,6 +14,10 @@ const CONFIG = {
   },
   ELASTIC_SEARCH: {
     HTTP: config.get<string>('elastic-search.http'),
+    AUTH: {
+      USERNAME: config.get<string>('elastic-search.auth.username'),
+      PASSWORD: config.get<string>('elastic-search.auth.password')
+    },
     SSL: {
       CA: config.get<string>('elastic-search.ssl.ca')
     },
