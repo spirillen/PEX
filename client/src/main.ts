@@ -24,7 +24,7 @@ const availableLanguages = {
   'sv': 'svenska',
   'nl': 'Nederlands',
   'oc': 'Occitan',
-  'sq': 'ʃc͡çip',
+  'sq': 'Shqip',
   'pl': 'Polski'
 }
 const aliasesLanguages = {
