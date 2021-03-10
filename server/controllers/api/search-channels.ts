@@ -1,17 +1,19 @@
 import * as express from 'express'
 import { ChannelsSearchQuery } from 'server/types/channel-search.model'
+import { CONFIG } from '../../initializers/constants'
 import { formatChannelForAPI, queryChannels } from '../../lib/elastic-search-channels'
 import { asyncMiddleware } from '../../middlewares/async'
 import { setDefaultPagination } from '../../middlewares/pagination'
 import { setDefaultSearchSort } from '../../middlewares/sort'
+import { methodsValidator } from '../../middlewares/validators/method'
 import { paginationValidator } from '../../middlewares/validators/pagination'
-import { videoChannelsSearchValidator, commonFiltersValidators } from '../../middlewares/validators/search'
+import { commonFiltersValidators, videoChannelsSearchValidator } from '../../middlewares/validators/search'
 import { channelsSearchSortValidator } from '../../middlewares/validators/sort'
-import { CONFIG } from '../../initializers/constants'
 
 const searchChannelsRouter = express.Router()
 
-searchChannelsRouter.get('/search/video-channels',
+searchChannelsRouter.all('/search/video-channels',
+  methodsValidator([ 'POST', 'GET' ]),
   paginationValidator,
   setDefaultPagination,
   channelsSearchSortValidator,

@@ -1,17 +1,19 @@
 import * as express from 'express'
-import { paginationValidator } from '../../middlewares/validators/pagination'
-import { setDefaultPagination } from '../../middlewares/pagination'
-import { asyncMiddleware } from '../../middlewares/async'
-import { formatVideoForAPI, queryVideos } from '../../lib/elastic-search-videos'
-import { videosSearchSortValidator } from '../../middlewares/validators/sort'
-import { commonVideosFiltersValidator, videosSearchValidator, commonFiltersValidators } from '../../middlewares/validators/search'
-import { setDefaultSearchSort } from '../../middlewares/sort'
 import { VideosSearchQuery } from 'server/types/video-search.model'
 import { CONFIG } from '../../initializers/constants'
+import { formatVideoForAPI, queryVideos } from '../../lib/elastic-search-videos'
+import { asyncMiddleware } from '../../middlewares/async'
+import { setDefaultPagination } from '../../middlewares/pagination'
+import { setDefaultSearchSort } from '../../middlewares/sort'
+import { methodsValidator } from '../../middlewares/validators/method'
+import { paginationValidator } from '../../middlewares/validators/pagination'
+import { commonFiltersValidators, commonVideosFiltersValidator, videosSearchValidator } from '../../middlewares/validators/search'
+import { videosSearchSortValidator } from '../../middlewares/validators/sort'
 
 const searchVideosRouter = express.Router()
 
-searchVideosRouter.get('/search/videos',
+searchVideosRouter.all('/search/videos',
+  methodsValidator([ 'POST', 'GET' ]),
   paginationValidator,
   setDefaultPagination,
   videosSearchSortValidator,
