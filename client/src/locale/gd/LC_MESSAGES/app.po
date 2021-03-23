@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2021-03-11 14:14+0000\n"
 "Last-Translator: GunChleoc <fios@foramnagaidhlig.net>\n"
-"Language-Team: Gaelic <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/gd/>\n"
+"Language-Team: Gaelic <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/gd/>\n"
 "Language: gd\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -36,7 +36,11 @@ msgstr[2] "Chaidh %{resultsCount} toraidhean a lorg air"
 msgstr[3] "Chaidh %{resultsCount} toradh a lorg air"
 
 #: src/components/SearchWarning.vue:4
-msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner. If you notice any problems "
+"with a video, report it to the administrators on the PeerTube website where "
+"the video is published."
 msgstr ""
 "Seallaidh <strong>%{indexName}</strong> na videothan is seanailean a "
 "fhreagras ris na lorg thu ach chan eile e ’na fhoillsichear no sealbhadair "
@@ -48,10 +52,12 @@ msgid "A free software to take back control of your videos"
 msgstr "Bathar-bog saor a bheir smachd dhut air na videothan agad fhèin"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels"
+msgid ""
+"A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> videos and channels"
 msgstr ""
-"Einnsean-luirg do videothan is seanailean <a href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a>"
+"Einnsean-luirg do videothan is seanailean <a href=\"https://joinpeertube.org"
+"\" target=\"_blank\">PeerTube</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
@@ -146,10 +152,12 @@ msgid "Deutsch"
 msgstr "Deutsch"
 
 #: src/components/Header.vue:15 src/components/Header.vue:4
-msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+msgid ""
+"Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
+"a>"
 msgstr ""
-"’Ga leasachadh le <a href=\"https://framasoft.org\" target=\"_blank\""
-">Framasoft</a>"
+"’Ga leasachadh le <a href=\"https://framasoft.org\" target=\"_blank"
+"\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue
 msgid "Discover this channel on %{host}"
@@ -390,10 +398,13 @@ msgid "Science & Technology"
 msgstr "Saidheans ⁊ teicneolas"
 
 #: src/views/Search.vue:21
-msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+msgid ""
+"Search for your favorite videos and channels on <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
+"websites</a> indexed by %{indexName}!"
 msgstr ""
-"Lorg na videothan is seanailean as annsa leat air <a href=\""
-"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} làrach-lìn "
+"Lorg na videothan is seanailean as annsa leat air <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} làrach-lìn "
 "PeerTube</a> ’ga inneacsadh le %{indexName}!"
 
 #: src/views/Search.vue
