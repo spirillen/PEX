@@ -517,7 +517,7 @@
       },
 
       formSort () {
-        this.doSearch()
+        this.updateUrl()
       }
     },
 
