@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-04-19 11:14+0000\n"
+"PO-Revision-Date: 2021-04-20 05:28+0000\n"
 "Last-Translator: Vodoyo Kamal <vodoyo2327@psk3n.com>\n"
 "Language-Team: Bengali <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/bn/>\n"
@@ -361,7 +361,7 @@ msgstr "আগের পাতা"
 
 #: src/views/Search.vue
 msgid "Public Domain Dedication"
-msgstr ""
+msgstr "জনসাধারণ ক্ষেত্রে উৎসর্গ"
 
 #: src/views/Search.vue:73
 msgid "Published date"
