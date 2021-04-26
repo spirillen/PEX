@@ -22,6 +22,7 @@ const availableLanguages = {
   'gd': 'Gàidhlig',
   'gl': 'galego',
   'ru': 'русский',
+  'it': 'Italiano',
   'ja': '日本語',
   'sv': 'svenska',
   'nl': 'Nederlands',
