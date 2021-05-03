@@ -49,7 +49,7 @@
           </div>
 
           <form v-if="displayFilters" class="filters-content">
-            <div class="form-group">
+            <div class="form-group small-height">
               <div class="radio-label label-container">
                 <label v-translate>Display sensitive content</label>
 
@@ -66,6 +66,26 @@
               <div class="radio-container">
                 <input type="radio" name="sensitiveContent" id="sensitiveContentNo" value="false" v-model="formNSFW">
                 <label v-translate for="sensitiveContentNo" class="radio">No</label>
+              </div>
+            </div>
+
+            <div class="form-group small-height">
+              <div class="radio-label label-container">
+                <label v-translate>Display only</label>
+
+                <button v-translate class="reset-button" v-on:click="resetField('isLive')" v-if="formIsLive !== undefined">
+                  Reset
+                </button>
+              </div>
+
+              <div class="radio-container">
+                <input type="radio" name="isLive" id="isLiveYes" value="both" v-model="formIsLive">
+                <label v-translate for="isLiveYes" class="radio">Live videos</label>
+              </div>
+
+              <div class="radio-container">
+                <input type="radio" name="isLive" id="isLiveNo" value="false" v-model="formIsLive">
+                <label v-translate for="isLiveNo" class="radio">VOD videos</label>
               </div>
             </div>
 
@@ -344,6 +364,10 @@
       margin-bottom: 5px;
     }
 
+    .form-group.small-height {
+      min-height: 30px;
+    }
+
     .radio-container {
       display: inline-block;
       margin: 0 10px 5px 0;
@@ -477,6 +501,8 @@
         formTagOneOf: '',
         formTagsAllOf: [],
         formTagsOneOf: [],
+
+        formIsLive: undefined,
 
         activeFilters: 0
       }
@@ -730,6 +756,7 @@
           search: this.formSearch,
           sort: this.formSort,
           nsfw: this.formNSFW,
+          isLive: this.formIsLive,
           publishedDateRange: this.formPublishedDateRange,
           durationRange: this.formDurationRange,
           categoryOneOf: this.formCategoryOneOf,
@@ -776,6 +803,9 @@
         if (query.sort) this.formSort = query.sort
         else this.formSort = '-match'
 
+        if (query.isLive) this.formIsLive = query.isLive
+        else this.formIsLive = undefined
+
         if (query.page && this.currentPage !== query.page) {
           this.currentPage = parseInt(query.page + '')
         } else {
@@ -809,6 +839,8 @@
 
           tagsOneOf: this.formTagsOneOf.map(t => t.text),
           tagsAllOf: this.formTagsAllOf.map(t => t.text),
+
+          isLive: this.formIsLive !== undefined ? this.formIsLive : undefined,
 
           start,
           count,
@@ -906,6 +938,7 @@
         else if (field === 'categoryOneOf') this.formCategoryOneOf = undefined
         else if (field === 'licenceOneOf') this.formLicenceOneOf = undefined
         else if (field === 'languageOneOf') this.formLanguageOneOf = undefined
+        else if (field === 'isLive') this.formIsLive = undefined
         else if (field === 'tagsAllOf') this.formTagsAllOf = []
         else if (field === 'tagsOneOf') this.formTagsOneOf = []
       },
@@ -924,6 +957,7 @@
         if (this.formCategoryOneOf) count++
         if (this.formLicenceOneOf) count++
         if (this.formLanguageOneOf) count++
+        if (this.formIsLive) count++
         if (this.formTagsAllOf && this.formTagsAllOf.length !== 0) count++
         if (this.formTagsOneOf && this.formTagsOneOf.length !== 0) count++
 

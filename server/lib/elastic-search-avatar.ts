@@ -1,8 +1,8 @@
 
-import { Avatar } from '@shared/models'
+import { ActorImage } from '@shared/models'
 import { buildUrl } from '../helpers/utils'
 
-function formatAvatarForAPI (obj: { avatar?: Avatar & { url: string } }) {
+function formatAvatarForAPI (obj: { avatar?: ActorImage & { url: string } }) {
   if (!obj.avatar) return null
 
   return {
@@ -13,7 +13,7 @@ function formatAvatarForAPI (obj: { avatar?: Avatar & { url: string } }) {
   }
 }
 
-function formatAvatarForDB (obj: { avatar?: Avatar, host: string }) {
+function formatAvatarForDB (obj: { avatar?: ActorImage, host: string }) {
   if (!obj.avatar) return null
 
   return {

@@ -1,4 +1,5 @@
 import { difference } from 'lodash'
+import { exists } from '../helpers/custom-validators/misc'
 import { buildIndex, buildSort, elasticSearch, extractQueryResult, indexDocuments } from '../helpers/elastic-search'
 import { logger } from '../helpers/logger'
 import { buildUrl } from '../helpers/utils'
@@ -248,6 +249,14 @@ async function queryVideos (search: VideosSearchQuery) {
         duration: {
           lte: search.durationMax
         }
+      }
+    })
+  }
+
+  if (exists(search.isLive)) {
+    filter.push({
+      term: {
+        isLive: search.isLive
       }
     })
   }

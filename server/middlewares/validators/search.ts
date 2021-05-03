@@ -48,6 +48,9 @@ const commonVideosFiltersValidator = [
   check('nsfw')
     .optional()
     .custom(isNSFWQueryValid).withMessage('Should have a valid NSFW attribute'),
+  check('isLive')
+    .optional()
+    .toBoolean(),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (areValidationErrors(req, res)) return

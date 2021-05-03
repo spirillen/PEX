@@ -1,10 +1,10 @@
 
-import { Account, AccountSummary, Avatar, Video, VideoChannel, VideoChannelSummary, VideoDetails } from '../../PeerTube/shared/models'
+import { Account, AccountSummary, ActorImage, Video, VideoChannel, VideoChannelSummary, VideoDetails } from '../../PeerTube/shared/models'
 import { IndexableDoc } from './elastic-search.model'
 
 type ActorExtended = {
   handle: string
-  avatar: Avatar & { url: string }
+  avatar: ActorImage & { url: string }
 }
 
 export interface IndexableVideo extends Video, IndexableDoc {

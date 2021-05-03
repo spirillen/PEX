@@ -1,5 +1,5 @@
 import { IndexableDoc } from './elastic-search.model'
-import { VideoChannel, VideoChannelSummary, Avatar, Account } from '../../PeerTube/shared/models'
+import { VideoChannel, VideoChannelSummary, ActorImage, Account } from '../../PeerTube/shared/models'
 
 export interface IndexableChannel extends VideoChannel, IndexableDoc {
   url: string
@@ -10,9 +10,9 @@ export interface DBChannel extends Omit<VideoChannel, 'isLocal'> {
   handle: string
   url: string
 
-  ownerAccount?: Account & { handle: string, avatar: Avatar & { url: string } }
+  ownerAccount?: Account & { handle: string, avatar: ActorImage & { url: string } }
 
-  avatar?: Avatar & { url: string }
+  avatar?: ActorImage & { url: string }
 
   score?: number
 }
