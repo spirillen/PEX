@@ -67,7 +67,7 @@ videos-search:
     description:
       boost: 1
     tags:
-      boost: 3
+      boost: 2
     account-display-name:
       boost: 2
     channel-display-name:
