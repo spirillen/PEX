@@ -23,7 +23,7 @@ msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } följare"
 msgstr[1] "%{channel.followersCount} följare"
 
-#: src/views/Search.vue:173
+#: src/views/Search.vue:193
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} resultat hittades för"
@@ -61,7 +61,7 @@ msgstr "Aktivism"
 msgid "Add tag"
 msgstr "Lägg till tagg"
 
-#: src/views/Search.vue:143
+#: src/views/Search.vue:163
 msgid "All of these tags"
 msgstr "Samtliga taggar"
 
@@ -113,7 +113,7 @@ msgstr "Bästa träff"
 msgid "Català"
 msgstr "katalanska"
 
-#: src/views/Search.vue:101
+#: src/views/Search.vue:121
 msgid "Category"
 msgstr "Kategori"
 
@@ -137,7 +137,7 @@ msgstr "Skapa ett konto för att ta tillbaka kontrollen över dina videor"
 msgid "Create playlists"
 msgstr "Skapa spellistor"
 
-#: src/components/VideoResult.vue:20
+#: src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Skapad av"
 
@@ -157,15 +157,15 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "Utforska kanalen på %{host}"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:128
 msgid "Display all categories"
 msgstr "Visa alla kategorier"
 
-#: src/views/Search.vue:136
+#: src/views/Search.vue:156
 msgid "Display all languages"
 msgstr "Visa alla språk"
 
-#: src/views/Search.vue:122
+#: src/views/Search.vue:142
 msgid "Display all licenses"
 msgstr "Visa alla licenser"
 
@@ -173,11 +173,16 @@ msgstr "Visa alla licenser"
 msgid "Display homepage"
 msgstr "Visa hemsida"
 
+#: src/views/Search.vue:73
+#, fuzzy
+msgid "Display only"
+msgstr "Visa hemsida"
+
 #: src/views/Search.vue:53
 msgid "Display sensitive content"
 msgstr "Visa känsligt innehåll"
 
-#: src/views/Search.vue:88
+#: src/views/Search.vue:108
 msgid "Duration"
 msgstr "Längd"
 
@@ -245,7 +250,7 @@ msgstr "Kör!"
 msgid "How To"
 msgstr "Guide"
 
-#: src/components/VideoResult.vue:25
+#: src/components/VideoResult.vue:26
 msgid "In"
 msgstr "I"
 
@@ -265,7 +270,7 @@ msgstr "Nyckelord, kanal, video, etc."
 msgid "Kids"
 msgstr "Barn"
 
-#: src/components/VideoResult.vue:38 src/views/Search.vue:129
+#: src/components/VideoResult.vue:39 src/views/Search.vue:149
 msgid "Language"
 msgstr "Språk"
 
@@ -289,9 +294,17 @@ msgstr "Äldst"
 msgid "Legal notices"
 msgstr "Rättsliga notiser"
 
-#: src/views/Search.vue:115
+#: src/views/Search.vue:135
 msgid "Licence"
 msgstr "Licens"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr ""
+
+#: src/views/Search.vue:82
+msgid "Live videos"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "Long (> 10 min)"
@@ -325,7 +338,7 @@ msgstr "Nästa sida"
 msgid "No"
 msgstr "Nej"
 
-#: src/views/Search.vue:168
+#: src/views/Search.vue:188
 msgid "No results found for"
 msgstr "Inga resultat hittades för"
 
@@ -333,17 +346,17 @@ msgstr "Inga resultat hittades för"
 msgid "Occitan"
 msgstr "occitanska"
 
-#: src/components/VideoResult.vue:31
+#: src/components/VideoResult.vue:32
 msgid "On"
 msgstr "På"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:208
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "på %{instancesCount} indexerad PeerTube-instans"
 msgstr[1] "på %{instancesCount} indexerade PeerTube-instanser"
 
-#: src/views/Search.vue:152
+#: src/views/Search.vue:172
 msgid "One of these tags"
 msgstr "En av följande taggar"
 
@@ -375,13 +388,13 @@ msgstr "Föregående sida"
 msgid "Public Domain Dedication"
 msgstr "Inga upphovsrättsanspråk"
 
-#: src/views/Search.vue:73
+#: src/views/Search.vue:93
 msgid "Published date"
 msgstr "Publiceringsdatum"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:89
-#: src/views/Search.vue:102 src/views/Search.vue:116 src/views/Search.vue:130
-#: src/views/Search.vue:144 src/views/Search.vue:153
+#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
+#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
+#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
 msgid "Reset"
 msgstr "Återställ"
 
@@ -423,7 +436,7 @@ msgstr "finska"
 msgid "svenska"
 msgstr "svenska"
 
-#: src/components/VideoResult.vue:44
+#: src/components/VideoResult.vue:45
 msgid "Tags"
 msgstr "Taggar"
 
@@ -439,6 +452,10 @@ msgstr "Resor"
 msgid "Vehicles"
 msgstr "Fordon"
 
+#: src/views/Search.vue:87
+msgid "VOD videos"
+msgstr ""
+
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
 msgstr "Se videon på %{host}"
@@ -447,7 +464,7 @@ msgstr "Se videon på %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Varför skulle jag ha min egen PeerTube-webbplats?"
 
-#: src/views/Search.vue:181
+#: src/views/Search.vue:201
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "med %{activeFilters} aktivt filter"

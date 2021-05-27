@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2021-05-26 15:15+0000\n"
 "Last-Translator: Vodoyo Kamal <vodoyo2327@psk3n.com>\n"
-"Language-Team: Bengali <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/bn/>\n"
+"Language-Team: Bengali <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/bn/>\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,7 +23,7 @@ msgid_plural "%{channel.followersCount} followers"
 msgstr[0] "%{ channel.followersCount } অনুসরণকারী"
 msgstr[1] "%{channel.followersCount} অনুসরণকারী"
 
-#: src/views/Search.vue:173
+#: src/views/Search.vue:193
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount}টি ফলাফল পাওয়া গেছে"
@@ -60,7 +60,7 @@ msgstr "সক্রিয়তাবাদ"
 msgid "Add tag"
 msgstr "চিরকুট(ট্যাগ) যোগ"
 
-#: src/views/Search.vue:143
+#: src/views/Search.vue:163
 msgid "All of these tags"
 msgstr "সবগুলো চিরকুট(ট্যাগ"
 
@@ -112,7 +112,7 @@ msgstr "সর্বোত্তম মিল"
 msgid "Català"
 msgstr "কাটালান"
 
-#: src/views/Search.vue:101
+#: src/views/Search.vue:121
 msgid "Category"
 msgstr "বিভাগ"
 
@@ -136,7 +136,7 @@ msgstr "নিজের ভিডিওর নিয়ন্ত্রণ নিত
 msgid "Create playlists"
 msgstr "চালুতালিকা তৈরি"
 
-#: src/components/VideoResult.vue:20
+#: src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "বানিয়েছে"
 
@@ -155,15 +155,15 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "%{host}-এ এই চ্যানেল দেখো"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:128
 msgid "Display all categories"
 msgstr "সব বিভাগ দেখাও"
 
-#: src/views/Search.vue:136
+#: src/views/Search.vue:156
 msgid "Display all languages"
 msgstr "সব ভাষাই দেখাও"
 
-#: src/views/Search.vue:122
+#: src/views/Search.vue:142
 msgid "Display all licenses"
 msgstr "সব অনুমতিপত্র দেখাও"
 
@@ -171,11 +171,16 @@ msgstr "সব অনুমতিপত্র দেখাও"
 msgid "Display homepage"
 msgstr "মূলপাতা দেখাও"
 
+#: src/views/Search.vue:73
+#, fuzzy
+msgid "Display only"
+msgstr "মূলপাতা দেখাও"
+
 #: src/views/Search.vue:53
 msgid "Display sensitive content"
 msgstr "সংবেদনশীল ফলাফল দেখাও"
 
-#: src/views/Search.vue:88
+#: src/views/Search.vue:108
 msgid "Duration"
 msgstr "সময়কাল"
 
@@ -243,7 +248,7 @@ msgstr "যাও!"
 msgid "How To"
 msgstr "কিভাবে"
 
-#: src/components/VideoResult.vue:25
+#: src/components/VideoResult.vue:26
 msgid "In"
 msgstr "ভিতরে"
 
@@ -263,7 +268,7 @@ msgstr "মূলশব্দ, চ্যানেল, ভিডিও, ইত্
 msgid "Kids"
 msgstr "শিশুতোষ"
 
-#: src/components/VideoResult.vue:38 src/views/Search.vue:129
+#: src/components/VideoResult.vue:39 src/views/Search.vue:149
 msgid "Language"
 msgstr "ভাষা"
 
@@ -287,9 +292,17 @@ msgstr "সবচেয়ে আগের"
 msgid "Legal notices"
 msgstr "আইন বিজ্ঞপ্তি"
 
-#: src/views/Search.vue:115
+#: src/views/Search.vue:135
 msgid "Licence"
 msgstr "অনুমতিপত্র"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr ""
+
+#: src/views/Search.vue:82
+msgid "Live videos"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "Long (> 10 min)"
@@ -323,7 +336,7 @@ msgstr "পরের পাতা"
 msgid "No"
 msgstr "না"
 
-#: src/views/Search.vue:168
+#: src/views/Search.vue:188
 msgid "No results found for"
 msgstr "ফলাফল নেই এই অনুসন্ধানের"
 
@@ -331,17 +344,17 @@ msgstr "ফলাফল নেই এই অনুসন্ধানের"
 msgid "Occitan"
 msgstr "অক্সিটান"
 
-#: src/components/VideoResult.vue:31
+#: src/components/VideoResult.vue:32
 msgid "On"
 msgstr "চালু"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:208
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "%{instancesCount}টি বিদ্যমান পিয়ারটিউব ওয়েবসাইটের মধ্যে"
 msgstr[1] "%{instancesCount}টি বিদ্যমান পিয়ারটিউব ওয়েবসাইটের মধ্যে"
 
-#: src/views/Search.vue:152
+#: src/views/Search.vue:172
 msgid "One of these tags"
 msgstr "এই চিরকুটগুলোর একটি"
 
@@ -373,13 +386,13 @@ msgstr "আগের পাতা"
 msgid "Public Domain Dedication"
 msgstr "জনসাধারণ ক্ষেত্রে উৎসর্গ"
 
-#: src/views/Search.vue:73
+#: src/views/Search.vue:93
 msgid "Published date"
 msgstr "ছাপানোর তারিখ"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:89
-#: src/views/Search.vue:102 src/views/Search.vue:116 src/views/Search.vue:130
-#: src/views/Search.vue:144 src/views/Search.vue:153
+#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
+#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
+#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
 msgid "Reset"
 msgstr "পরিষ্কার"
 
@@ -393,8 +406,8 @@ msgid ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"%{indexName} ইন্ডেক্সের <a href=\"%{indexedInstancesUrl}\" target=\"_blank\""
-">%{instancesCount}টি পিয়ারটিউব ওয়েবসাইটে</a> তোমার পছন্দের ভিডিও এবং চ্যানেল "
+"%{indexName} ইন্ডেক্সের <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">"
+"%{instancesCount}টি পিয়ারটিউব ওয়েবসাইটে</a> তোমার পছন্দের ভিডিও এবং চ্যানেল "
 "খুঁজো!"
 
 #: src/views/Search.vue
@@ -421,7 +434,7 @@ msgstr "সুয়োমি"
 msgid "svenska"
 msgstr "স্ভেনস্কা"
 
-#: src/components/VideoResult.vue:44
+#: src/components/VideoResult.vue:45
 msgid "Tags"
 msgstr "চিরকুট(ট্যাগ)"
 
@@ -437,6 +450,10 @@ msgstr "ভ্রমণ"
 msgid "Vehicles"
 msgstr "যানবাহন"
 
+#: src/views/Search.vue:87
+msgid "VOD videos"
+msgstr ""
+
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
 msgstr "%{host}-এ ভিডিও দেখো"
@@ -445,7 +462,7 @@ msgstr "%{host}-এ ভিডিও দেখো"
 msgid "Why should I have my own PeerTube website?"
 msgstr "আমি কেনো নিজের পিয়ারটিউব ওয়েবসাইট রাখবো?"
 
-#: src/views/Search.vue:181
+#: src/views/Search.vue:201
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "%{activeFilters}টি সক্রিয় ছাঁকনিসহ"

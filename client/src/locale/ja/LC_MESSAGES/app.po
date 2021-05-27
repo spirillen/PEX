@@ -22,7 +22,7 @@ msgid "%{ channel.followersCount } follower"
 msgid_plural "%{channel.followersCount} followers"
 msgstr[0] ""
 
-#: src/views/Search.vue:173
+#: src/views/Search.vue:193
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] ""
@@ -53,7 +53,7 @@ msgstr ""
 msgid "Add tag"
 msgstr ""
 
-#: src/views/Search.vue:143
+#: src/views/Search.vue:163
 msgid "All of these tags"
 msgstr ""
 
@@ -105,7 +105,7 @@ msgstr ""
 msgid "Català"
 msgstr ""
 
-#: src/views/Search.vue:101
+#: src/views/Search.vue:121
 msgid "Category"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Create playlists"
 msgstr ""
 
-#: src/components/VideoResult.vue:20
+#: src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr ""
 
@@ -147,15 +147,15 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr ""
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:128
 msgid "Display all categories"
 msgstr ""
 
-#: src/views/Search.vue:136
+#: src/views/Search.vue:156
 msgid "Display all languages"
 msgstr ""
 
-#: src/views/Search.vue:122
+#: src/views/Search.vue:142
 msgid "Display all licenses"
 msgstr ""
 
@@ -163,11 +163,15 @@ msgstr ""
 msgid "Display homepage"
 msgstr ""
 
+#: src/views/Search.vue:73
+msgid "Display only"
+msgstr ""
+
 #: src/views/Search.vue:53
 msgid "Display sensitive content"
 msgstr ""
 
-#: src/views/Search.vue:88
+#: src/views/Search.vue:108
 msgid "Duration"
 msgstr ""
 
@@ -235,7 +239,7 @@ msgstr ""
 msgid "How To"
 msgstr ""
 
-#: src/components/VideoResult.vue:25
+#: src/components/VideoResult.vue:26
 msgid "In"
 msgstr ""
 
@@ -255,7 +259,7 @@ msgstr ""
 msgid "Kids"
 msgstr ""
 
-#: src/components/VideoResult.vue:38 src/views/Search.vue:129
+#: src/components/VideoResult.vue:39 src/views/Search.vue:149
 msgid "Language"
 msgstr "言語"
 
@@ -279,8 +283,16 @@ msgstr ""
 msgid "Legal notices"
 msgstr ""
 
-#: src/views/Search.vue:115
+#: src/views/Search.vue:135
 msgid "Licence"
+msgstr ""
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr ""
+
+#: src/views/Search.vue:82
+msgid "Live videos"
 msgstr ""
 
 #: src/views/Search.vue
@@ -315,7 +327,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: src/views/Search.vue:168
+#: src/views/Search.vue:188
 msgid "No results found for"
 msgstr ""
 
@@ -323,16 +335,16 @@ msgstr ""
 msgid "Occitan"
 msgstr ""
 
-#: src/components/VideoResult.vue:31
+#: src/components/VideoResult.vue:32
 msgid "On"
 msgstr ""
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:208
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] ""
 
-#: src/views/Search.vue:152
+#: src/views/Search.vue:172
 msgid "One of these tags"
 msgstr ""
 
@@ -364,13 +376,13 @@ msgstr ""
 msgid "Public Domain Dedication"
 msgstr ""
 
-#: src/views/Search.vue:73
+#: src/views/Search.vue:93
 msgid "Published date"
 msgstr ""
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:89
-#: src/views/Search.vue:102 src/views/Search.vue:116 src/views/Search.vue:130
-#: src/views/Search.vue:144 src/views/Search.vue:153
+#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
+#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
+#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
 msgid "Reset"
 msgstr ""
 
@@ -409,7 +421,7 @@ msgstr ""
 msgid "svenska"
 msgstr ""
 
-#: src/components/VideoResult.vue:44
+#: src/components/VideoResult.vue:45
 msgid "Tags"
 msgstr "タッグ"
 
@@ -425,6 +437,10 @@ msgstr "旅行"
 msgid "Vehicles"
 msgstr ""
 
+#: src/views/Search.vue:87
+msgid "VOD videos"
+msgstr ""
+
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
 msgstr ""
@@ -433,7 +449,7 @@ msgstr ""
 msgid "Why should I have my own PeerTube website?"
 msgstr ""
 
-#: src/views/Search.vue:181
+#: src/views/Search.vue:201
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] ""
