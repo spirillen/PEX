@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-04-24 11:14+0000\n"
+"PO-Revision-Date: 2021-05-29 07:15+0000\n"
 "Last-Translator: Berto Te <ateira@3fpj.com>\n"
-"Language-Team: Spanish <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/es/>\n"
+"Language-Team: Spanish <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.5.1\n"
+"X-Generator: Weblate 4.6.2\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -174,9 +174,8 @@ msgid "Display homepage"
 msgstr "Mostrar la página principal"
 
 #: src/views/Search.vue:73
-#, fuzzy
 msgid "Display only"
-msgstr "Mostrar la página principal"
+msgstr "Solo mostrar"
 
 #: src/views/Search.vue:53
 msgid "Display sensitive content"
@@ -300,11 +299,11 @@ msgstr "Licencia"
 
 #: src/components/VideoResult.vue:7
 msgid "LIVE"
-msgstr ""
+msgstr "EN VIVO"
 
 #: src/views/Search.vue:82
 msgid "Live videos"
-msgstr ""
+msgstr "Videos en vivo"
 
 #: src/views/Search.vue
 msgid "Long (> 10 min)"
@@ -390,7 +389,7 @@ msgstr "Dedicación de Dominio Público"
 
 #: src/views/Search.vue:93
 msgid "Published date"
-msgstr "Fecha de publicación:"
+msgstr "Fecha de publicación"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
@@ -454,7 +453,7 @@ msgstr "Vehículos"
 
 #: src/views/Search.vue:87
 msgid "VOD videos"
-msgstr ""
+msgstr "videos VOD"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
