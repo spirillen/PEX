@@ -30,7 +30,11 @@ msgstr[0] "%{resultsCount} resultado encontrado para"
 msgstr[1] "%{resultsCount} resultados encontrados para"
 
 #: src/components/SearchWarning.vue:4
-msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner. If you notice any problems "
+"with a video, report it to the administrators on the PeerTube website where "
+"the video is published."
 msgstr ""
 
 #: src/components/Footer.vue:6
@@ -38,7 +42,9 @@ msgid "A free software to take back control of your videos"
 msgstr "Um software livre para tomar de volta o controle dos seus videos"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels"
+msgid ""
+"A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> videos and channels"
 msgstr ""
 "Um mecanismo de busca de canais e vídeos de <a href=\"https://joinpeertube."
 "org\" target=\"_blank\">PeerTube</a>"
@@ -136,10 +142,12 @@ msgid "Deutsch"
 msgstr "Alemão"
 
 #: src/components/Header.vue:15 src/components/Header.vue:4
-msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+msgid ""
+"Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
+"a>"
 msgstr ""
-"Desenvolvido por <a href=\"https://framasoft.org\" target=\"_blank\""
-">Framasoft</a>"
+"Desenvolvido por <a href=\"https://framasoft.org\" target=\"_blank"
+"\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue
 msgid "Discover this channel on %{host}"
@@ -390,7 +398,10 @@ msgid "Science & Technology"
 msgstr "Ciência e Tecnologia"
 
 #: src/views/Search.vue:21
-msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+msgid ""
+"Search for your favorite videos and channels on <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
+"websites</a> indexed by %{indexName}!"
 msgstr ""
 "Busque seus canais e vídeos favoritos em <a href=\"%{indexedInstancesUrl}\" "
 "target=\"_blank\">%{instancesCount} instâncias de PeerTube</a> indexadas por "

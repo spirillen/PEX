@@ -28,12 +28,15 @@ const availableLanguages = {
   'nl': 'Nederlands',
   'oc': 'Occitan',
   'sq': 'Shqip',
+  'pt-BR': 'Português (Brasil)',
   'bn': 'বাংলা',
   'pl': 'Polski'
 }
 const aliasesLanguages = {
   'en': 'en_US',
-  'fr': 'fr_FR'
+  'fr': 'fr_FR',
+  'br': 'pt_BR',
+  'pt': 'pt_BR'
 }
 const allLocales = Object.keys(availableLanguages).concat(Object.keys(aliasesLanguages))
 
