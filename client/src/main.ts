@@ -28,7 +28,7 @@ const availableLanguages = {
   'nl': 'Nederlands',
   'oc': 'Occitan',
   'sq': 'Shqip',
-  'pt-BR': 'Português (Brasil)',
+  'pt_BR': 'Português (Brasil)',
   'bn': 'বাংলা',
   'pl': 'Polski'
 }
