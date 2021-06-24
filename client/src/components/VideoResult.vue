@@ -163,7 +163,7 @@
         return this.video.previewUrl
       },
       renderMarkdown(markdown: string) {
-          return renderMarkdown(markdown)
+        return renderMarkdown(markdown)
       }
     }
   })

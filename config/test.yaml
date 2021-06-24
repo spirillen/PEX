@@ -2,6 +2,7 @@ elastic-search:
   indexes:
     videos: 'peertube-index-videos-test1'
     channels: 'peertube-index-channels-test1'
+    playlists: 'peertube-index-playlists-test1'
 
 search-instance:
   name_image: '/theme/framasoft/img/title.svg'

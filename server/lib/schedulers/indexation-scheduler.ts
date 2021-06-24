@@ -2,7 +2,7 @@ import * as Bluebird from 'bluebird'
 import { IndexablePlaylist } from 'server/types/playlist.model'
 import { inspect } from 'util'
 import { logger } from '../../helpers/logger'
-import { INDEXER_CONCURRENCY, INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
+import { INDEXER_HOST_CONCURRENCY, INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
 import { IndexableVideo } from '../../types/video.model'
 import { buildInstanceHosts } from '../elastic-search/elastic-search-instances'
 import { ChannelIndexer } from '../indexers/channel-indexer'
@@ -15,7 +15,7 @@ export class IndexationScheduler extends AbstractScheduler {
 
   private static instance: IndexationScheduler
 
-  protected schedulerIntervalMs = SCHEDULER_INTERVALS_MS.videosIndexer
+  protected schedulerIntervalMs = SCHEDULER_INTERVALS_MS.indexation
 
   private indexedHosts: string[] = []
 
@@ -68,7 +68,7 @@ export class IndexationScheduler extends AbstractScheduler {
         console.error(inspect(err, { depth: 10 }))
         logger.warn({ err: inspect(err) }, 'Cannot index videos from %s.', host)
       }
-    }, { concurrency: INDEXER_CONCURRENCY })
+    }, { concurrency: INDEXER_HOST_CONCURRENCY })
 
     for (const o of this.indexers) {
       await o.refreshIndex()
@@ -91,9 +91,9 @@ export class IndexationScheduler extends AbstractScheduler {
       logger.debug('Getting video results from %s (from = %d).', host, start)
 
       videos = await getVideos(host, start)
-      start += videos.length
-
       logger.debug('Got %d video results from %s (from = %d).', videos.length, host, start)
+
+      start += videos.length
 
       if (videos.length !== 0) {
         const { created } = await this.videoIndexer.indexElements(videos)
@@ -139,9 +139,9 @@ export class IndexationScheduler extends AbstractScheduler {
         logger.debug('Getting playlist results from %s (from = %d, channelHandle = %s).', host, start, channelHandle)
 
         playlists = await getPlaylistsOf(host, channelHandle, start)
-        start += playlists.length
-
         logger.debug('Got %d playlist results from %s (from = %d, channelHandle = %s).', playlists.length, host, start, channelHandle)
+
+        start += playlists.length
 
         if (playlists.length !== 0) {
           await this.playlistIndexer.indexElements(playlists)

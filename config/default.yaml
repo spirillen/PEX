@@ -93,7 +93,7 @@ playlists-search:
   # See https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html for more information
   # If boost == 0, the field will not be part of the search
   search-fields:
-    name:
+    display-name:
       boost: 5
     description:
       boost: 1

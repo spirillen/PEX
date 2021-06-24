@@ -89,9 +89,9 @@ const CONFIG = {
   },
   PLAYLISTS_SEARCH: {
     SEARCH_FIELDS: {
-      NAME: {
-        FIELD_NAME: 'name',
-        BOOST: config.get<number>('playlists-search.search-fields.name.boost')
+      DISPLAY_NAME: {
+        FIELD_NAME: 'displayName',
+        BOOST: config.get<number>('playlists-search.search-fields.display-name.boost')
       },
       DESCRIPTION: {
         FIELD_NAME: 'description',
@@ -124,14 +124,13 @@ const SORTABLE_COLUMNS = {
 const PAGINATION_COUNT_DEFAULT = 20
 
 const SCHEDULER_INTERVALS_MS = {
-  videosIndexer: 60000 * 60 * 24 // 24 hours
+  indexation: 60000 * 60 * 24 // 24 hours
 }
 
 const INDEXER_COUNT = 10
 const INDEXER_LIMIT = 500000
 
-const INDEXER_CONCURRENCY = 3
-
+const INDEXER_HOST_CONCURRENCY = 3
 const INDEXER_QUEUE_CONCURRENCY = 3
 
 const REQUESTS = {
@@ -167,7 +166,7 @@ function buildMultiMatchFields (fields: { [name: string]: { BOOST: number, FIELD
 }
 
 if (isTestInstance()) {
-  SCHEDULER_INTERVALS_MS.videosIndexer = 1000 * 60 * 5 // 5 minutes
+  SCHEDULER_INTERVALS_MS.indexation = 1000 * 60 * 5 // 5 minutes
 }
 
 export {
@@ -179,7 +178,7 @@ export {
   SORTABLE_COLUMNS,
   INDEXER_QUEUE_CONCURRENCY,
   SCHEDULER_INTERVALS_MS,
-  INDEXER_CONCURRENCY,
+  INDEXER_HOST_CONCURRENCY,
   INDEXER_COUNT,
   INDEXER_LIMIT,
   REQUESTS,

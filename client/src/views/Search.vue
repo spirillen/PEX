@@ -20,7 +20,7 @@
       </form>
 
       <h3 v-if="!searchDone" v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl, indexName: indexName }">
-        Search for your favorite videos and channels on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!
+        Search for your favorite videos, channels and playlists on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!
       </h3>
 
       <search-warning class="search-warning" v-bind:indexName="indexName" v-bind:highlight="!searchDone"></search-warning>
@@ -213,7 +213,9 @@
         <div v-for="result in results" :key="getResultKey(result)">
           <video-result v-if="isVideo(result)" v-bind:video="result"></video-result>
 
-          <channel-result v-else v-bind:channel="result"></channel-result>
+          <channel-result v-else-if="isChannel(result)" v-bind:channel="result"></channel-result>
+
+          <playlist-result v-else v-bind:playlist="result"></playlist-result>
         </div>
 
         <pagination v-bind:maxPage="getMaxPage()" v-bind:searchDone="searchDone" v-model="currentPage" v-bind:pages="pages"></pagination>
@@ -442,7 +444,8 @@
   import SearchWarning from '../components/SearchWarning.vue'
   import VideoResult from '../components/VideoResult.vue'
   import ChannelResult from '../components/ChannelResult.vue'
-  import { searchVideos, searchVideoChannels } from '../shared/search'
+  import PlaylistResult from '../components/PlaylistResult.vue'
+  import { searchVideos, searchVideoChannels, searchVideoPlaylists } from '../shared/search'
   import { getConfig } from '../shared/config'
   import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery, buildApiUrl } from '../shared/utils'
   import { SearchUrl } from '../models'
@@ -450,9 +453,10 @@
   import { EnhancedVideoChannel } from '../../../server/types/channel.model'
   import VueTagsInput from '@johmun/vue-tags-input'
   import Pagination from '../components/Pagination.vue'
-  import { VideoChannelsSearchQuery, ResultList } from '../../../PeerTube/shared/models'
+  import { VideoChannelsSearchQuery, ResultList, VideosSearchQuery } from '../../../PeerTube/shared/models'
   import Nprogress from 'nprogress'
-  import { VideosSearchQuery } from '../../../server/types/video-search.model'
+  import { EnhancedPlaylist } from '../../../server/types/playlist.model'
+  import { PlaylistsSearchQuery } from '../../../server/types/search-query/playlist-search.model'
 
   export default Vue.extend({
     components: {
@@ -460,6 +464,7 @@
       'search-warning': SearchWarning,
       'video-result': VideoResult,
       'channel-result': ChannelResult,
+      'playlist-result': PlaylistResult,
       'vue-tags-input': VueTagsInput,
       'pagination': Pagination
     },
@@ -471,11 +476,12 @@
         indexName: '',
         instancesCount: 0,
         indexedInstancesUrl: '',
-        results: [] as (EnhancedVideo | EnhancedVideoChannel)[],
+        results: [] as (EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist)[],
 
         resultsCount: null as number,
         channelsCount: null as number,
         videosCount: null as number,
+        playlistsCount: null as number,
 
         searchedTerm: '',
 
@@ -483,6 +489,7 @@
         pages: [],
         resultsPerVideosPage: 10,
         resultsPerChannelsPage: 3,
+        resultsPerPlaylistsPage: 3,
 
         displayFilters: false,
         oldQuery: '',
@@ -553,7 +560,7 @@
       },
 
       inputPlaceholder () {
-        return this.$gettext('Keyword, channel, video, etc.')
+        return this.$gettext('Keyword, channel, video, playlist, etc.')
       },
 
       tagsPlaceholder () {
@@ -691,6 +698,7 @@
         this.currentPage = 1
         this.channelsCount = null
         this.videosCount = null
+        this.playlistsCount = null
         this.resultsCount = null
 
         this.updateUrl()
@@ -705,9 +713,10 @@
         Nprogress.start()
 
         try {
-          const [ videosResult, channelsResult ] = await Promise.all([
+          const [ videosResult, channelsResult, playlistsResult ] = await Promise.all([
             this.searchVideos(),
-            this.searchChannels()
+            this.searchChannels(),
+            this.searchPlaylists()
           ])
 
           Nprogress.done()
@@ -716,9 +725,11 @@
 
           this.channelsCount = channelsResult.total
           this.videosCount = videosResult.total
+          this.playlistsCount = playlistsResult.total
 
-          this.resultsCount = videosResult.total + channelsResult.total
-          this.results = channelsResult.data.concat(videosResult.data)
+          this.resultsCount = videosResult.total + channelsResult.total + playlistsResult.total
+          this.results = channelsResult.data.concat(playlistsResult.data)
+                                            .concat(videosResult.data)
 
           if (this.formSort === '-match') {
             this.results.sort((r1, r2) => {
@@ -739,16 +750,30 @@
         }
       },
 
-      isVideo (result: EnhancedVideo | EnhancedVideoChannel) {
+      isVideo (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
         if ((result as EnhancedVideo).language) return true
 
         return false
       },
 
-      getResultKey (result: EnhancedVideo | EnhancedVideoChannel) {
-        if (this.isVideo(result)) return (result as EnhancedVideo).uuid
+      isPlaylist (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
+        if ((result as EnhancedPlaylist).videosLength !== undefined) return true
 
-        return result.id + (result as EnhancedVideoChannel).host
+        return false
+      },
+
+      isChannel (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
+        if ((result as EnhancedVideoChannel).followingCount !== undefined) return true
+
+        return false
+      },
+
+      getResultKey (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
+        if (this.isVideo(result)) return (result as EnhancedVideo).uuid
+        if (this.isChannel(result)) return result.id + (result as EnhancedVideoChannel).host
+        if (this.isPlaylist(result)) return (result as EnhancedPlaylist).uuid
+
+        throw new Error('Unknown result')
       },
 
       updateUrl () {
@@ -864,6 +889,22 @@
         } as VideoChannelsSearchQuery
       },
 
+      buildPlaylistSearchQuery () {
+        const { start, count } = pageToAPIParams(this.currentPage, this.resultsPerChannelsPage)
+
+        let sort: string
+        if (this.formSort === '-matched') sort = '-matched'
+        else if (this.formSort === '-publishedAt') sort = '-createdAt'
+        else if (this.formSort === 'publishedAt') sort = 'createdAt'
+
+        return {
+          search: this.formSearch,
+          start,
+          sort,
+          count
+        } as PlaylistsSearchQuery
+      },
+
       searchVideos (): Promise<ResultList<EnhancedVideo>> {
         if (!this.formSearch) {
           return Promise.resolve({ data: [], total: 0 })
@@ -879,7 +920,7 @@
       },
 
       searchChannels (): Promise<ResultList<EnhancedVideoChannel>> {
-        if (!this.formSearch || this.isChannelSearchDisabled()) {
+        if (!this.formSearch || this.isChannelOrPlaylistSearchDisabled()) {
           return Promise.resolve({ data: [], total: 0 })
         }
 
@@ -892,11 +933,32 @@
         return searchVideoChannels(query)
       },
 
+      searchPlaylists (): Promise<ResultList<EnhancedPlaylist>> {
+        if (!this.formSearch || this.isChannelOrPlaylistSearchDisabled()) {
+          return Promise.resolve({ data: [], total: 0 })
+        }
+
+         if (!this.hasStillPlaylistsResult()) {
+          return Promise.resolve({ data: [], total: this.channelsCount })
+        }
+
+        const query = this.buildChannelSearchQuery()
+
+        return searchVideoPlaylists(query)
+      },
+
       hasStillChannelsResult () {
         // Not searched yet
         if (this.channelsCount === null) return true
 
         return this.getChannelsMaxPage() >= this.currentPage
+      },
+
+      hasStillPlaylistsResult () {
+        // Not searched yet
+        if (this.playlistsCount === null) return true
+
+        return this.getPlaylistsMaxPage() >= this.currentPage
       },
 
       hasStillMoreVideosResults () {
@@ -910,13 +972,17 @@
         return Math.ceil(this.channelsCount / this.resultsPerChannelsPage)
       },
 
+      getPlaylistsMaxPage () {
+        return Math.ceil(this.playlistsCount / this.resultsPerPlaylistsPage)
+      },
+
       getVideosMaxPage () {
         return Math.ceil(this.videosCount / this.resultsPerVideosPage)
       },
 
       getMaxPage () {
         // Limit to 10 pages
-        return Math.min(10, Math.max(this.getChannelsMaxPage(), this.getVideosMaxPage()))
+        return Math.min(10, Math.max(this.getPlaylistsMaxPage(), this.getChannelsMaxPage(), this.getVideosMaxPage()))
       },
 
       buildPages () {
@@ -964,7 +1030,7 @@
         return count
       },
 
-      isChannelSearchDisabled () {
+      isChannelOrPlaylistSearchDisabled () {
         return this.countActiveFilters() > 0
       },
 

@@ -16,6 +16,7 @@ for (const rule of TEXT_RULES) {
 }
 
 export function renderMarkdown(markdown: string) {
-    let html = markdownIt.render(markdown);
-    return html;
+  if (!markdown) return ''
+
+  return markdownIt.render(markdown)
 }
