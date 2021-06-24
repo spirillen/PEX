@@ -11,9 +11,7 @@ import * as morgan from 'morgan'
 import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG, getWebserverUrl } from './server/initializers/constants'
-import { VideosIndexer } from './server/lib/schedulers/videos-indexer'
-import { initVideosIndex } from './server/lib/elastic-search-videos'
-import { initChannelsIndex } from './server/lib/elastic-search-channels'
+import { IndexationScheduler } from './server/lib/schedulers/indexation-scheduler'
 import { join } from 'path'
 import { readFile } from 'fs-extra'
 
@@ -140,17 +138,15 @@ app.use(function (err, req, res, next) {
 app.listen(CONFIG.LISTEN.PORT, async () => {
   logger.info('Server listening on port %d', CONFIG.LISTEN.PORT)
 
+  IndexationScheduler.Instance.enable()
+
   try {
-    await Promise.all([
-      initVideosIndex(),
-      initChannelsIndex()
-    ])
+    await IndexationScheduler.Instance.initIndexes()
   } catch (err) {
     logger.error('Cannot init videos index.', { err })
     process.exit(-1)
   }
 
-  VideosIndexer.Instance.enable()
-  VideosIndexer.Instance.execute()
+  IndexationScheduler.Instance.execute()
     .catch(err => logger.error('Cannot run video indexer', { err }))
 })

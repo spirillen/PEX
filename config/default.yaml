@@ -21,6 +21,7 @@ elastic-search:
   indexes:
     videos: 'peertube-index-videos'
     channels: 'peertube-index-channels'
+    playlists: 'peertube-index-playlists'
 
 log:
   level: 'debug' # debug/info/warning/error
@@ -86,6 +87,16 @@ channels-search:
       boost: 3
     account-display-name:
       boost: 2
+
+playlists-search:
+  # Add ability to change playlists search fields boost value
+  # See https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-multi-match-query.html for more information
+  # If boost == 0, the field will not be part of the search
+  search-fields:
+    name:
+      boost: 5
+    description:
+      boost: 1
 
 api:
   # Blacklist hosts that will not be returned by the search API

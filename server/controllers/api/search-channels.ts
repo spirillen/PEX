@@ -1,7 +1,6 @@
 import * as express from 'express'
-import { ChannelsSearchQuery } from 'server/types/channel-search.model'
-import { CONFIG } from '../../initializers/constants'
-import { formatChannelForAPI, queryChannels } from '../../lib/elastic-search-channels'
+import { Searcher } from '../../lib/controllers/searcher'
+import { formatChannelForAPI, queryChannels } from '../../lib/elastic-search/elastic-search-channels'
 import { asyncMiddleware } from '../../middlewares/async'
 import { setDefaultPagination } from '../../middlewares/pagination'
 import { setDefaultSearchSort } from '../../middlewares/sort'
@@ -9,6 +8,7 @@ import { methodsValidator } from '../../middlewares/validators/method'
 import { paginationValidator } from '../../middlewares/validators/pagination'
 import { commonFiltersValidators, videoChannelsSearchValidator } from '../../middlewares/validators/search'
 import { channelsSearchSortValidator } from '../../middlewares/validators/sort'
+import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
 
 const searchChannelsRouter = express.Router()
 
@@ -32,18 +32,8 @@ export { searchChannelsRouter }
 async function searchChannels (req: express.Request, res: express.Response) {
   const query = Object.assign(req.query || {}, req.body || {}) as ChannelsSearchQuery
 
-  if (!Array.isArray(query.blockedHosts)) {
-    query.blockedHosts = []
-  }
+  const searcher = new Searcher(queryChannels, formatChannelForAPI)
+  const result = await searcher.getResult(query)
 
-  if (CONFIG.API.BLACKLIST.ENABLED && Array.isArray(CONFIG.API.BLACKLIST.HOSTS)) {
-    query.blockedHosts = query.blockedHosts.concat(CONFIG.API.BLACKLIST.HOSTS)
-  }
-
-  const resultList = await queryChannels(query)
-
-  return res.json({
-    total: resultList.total,
-    data: resultList.data.map(v => formatChannelForAPI(v, query.fromHost))
-  })
+  return res.json(result)
 }

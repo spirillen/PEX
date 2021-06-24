@@ -1,5 +1,5 @@
-import { CONFIG } from '../initializers/constants'
-import { doRequest } from '../helpers/requests'
+import { CONFIG } from '../../initializers/constants'
+import { doRequest } from '../../helpers/requests'
 
 async function listIndexInstancesHost (): Promise<string[]> {
   const uri = CONFIG.INSTANCES_INDEX.URL

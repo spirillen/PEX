@@ -97,11 +97,24 @@ const videoChannelsSearchValidator = [
   }
 ]
 
+const videoPlaylistsSearchValidator = [
+  check('search').not().isEmpty().withMessage('Should have a valid search'),
+
+  (req: express.Request, res: express.Response, next: express.NextFunction) => {
+    logger.debug({ query: req.query, body: req.body }, 'Checking video playlists search query')
+
+    if (areValidationErrors(req, res)) return
+
+    return next()
+  }
+]
+
 // ---------------------------------------------------------------------------
 
 export {
   videoChannelsSearchValidator,
   commonFiltersValidators,
   commonVideosFiltersValidator,
+  videoPlaylistsSearchValidator,
   videosSearchValidator
 }

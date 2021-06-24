@@ -25,7 +25,8 @@ const CONFIG = {
     PORT: config.get<number>('elastic-search.port'),
     INDEXES: {
       VIDEOS: config.get<string>('elastic-search.indexes.videos'),
-      CHANNELS: config.get<string>('elastic-search.indexes.channels')
+      CHANNELS: config.get<string>('elastic-search.indexes.channels'),
+      PLAYLISTS: config.get<string>('elastic-search.indexes.playlists')
     }
   },
   LOG: {
@@ -86,6 +87,18 @@ const CONFIG = {
       }
     }
   },
+  PLAYLISTS_SEARCH: {
+    SEARCH_FIELDS: {
+      NAME: {
+        FIELD_NAME: 'name',
+        BOOST: config.get<number>('playlists-search.search-fields.name.boost')
+      },
+      DESCRIPTION: {
+        FIELD_NAME: 'description',
+        BOOST: config.get<number>('playlists-search.search-fields.description.boost')
+      }
+    }
+  },
   INSTANCES_INDEX: {
     URL: config.get<string>('instances-index.url'),
     PUBLIC_URL: config.get<string>('instances-index.public_url'),
@@ -104,7 +117,8 @@ const CONFIG = {
 
 const SORTABLE_COLUMNS = {
   VIDEOS_SEARCH: [ 'name', 'duration', 'createdAt', 'publishedAt', 'originallyPublishedAt', 'views', 'likes', 'match' ],
-  CHANNELS_SEARCH: [ 'match', 'displayName', 'createdAt' ]
+  CHANNELS_SEARCH: [ 'match', 'displayName', 'createdAt' ],
+  PLAYLISTS_SEARCH: [ 'match', 'displayName', 'createdAt' ]
 }
 
 const PAGINATION_COUNT_DEFAULT = 20
@@ -113,9 +127,8 @@ const SCHEDULER_INTERVALS_MS = {
   videosIndexer: 60000 * 60 * 24 // 24 hours
 }
 
-const INDEXER_COUNT = {
-  VIDEOS: 10
-}
+const INDEXER_COUNT = 10
+const INDEXER_LIMIT = 500000
 
 const INDEXER_CONCURRENCY = 3
 
@@ -130,7 +143,8 @@ const ELASTIC_SEARCH_QUERY = {
   FUZZINESS: 'AUTO:4,7',
   BOOST_LANGUAGE_VALUE: 2,
   VIDEOS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.VIDEOS_SEARCH.SEARCH_FIELDS),
-  CHANNELS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.CHANNELS_SEARCH.SEARCH_FIELDS)
+  CHANNELS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.CHANNELS_SEARCH.SEARCH_FIELDS),
+  PLAYLISTS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.PLAYLISTS_SEARCH.SEARCH_FIELDS)
 }
 
 function getWebserverUrl () {
@@ -167,6 +181,7 @@ export {
   SCHEDULER_INTERVALS_MS,
   INDEXER_CONCURRENCY,
   INDEXER_COUNT,
+  INDEXER_LIMIT,
   REQUESTS,
   ELASTIC_SEARCH_QUERY
 }

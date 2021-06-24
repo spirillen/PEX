@@ -1,9 +1,10 @@
-import { ResultList, Video, VideoChannel, VideoDetails } from '@shared/models'
-import { doRequestWithRetries } from '../helpers/requests'
-import { INDEXER_COUNT, REQUESTS } from '../initializers/constants'
-import { IndexableChannel } from '../types/channel.model'
-import { IndexableDoc } from '../types/elastic-search.model'
-import { IndexableVideo } from '../types/video.model'
+import { IndexablePlaylist } from 'server/types/playlist.model'
+import { ResultList, Video, VideoChannel, VideoDetails, VideoPlaylist } from '@shared/models'
+import { doRequestWithRetries } from '../../helpers/requests'
+import { INDEXER_COUNT, REQUESTS } from '../../initializers/constants'
+import { IndexableChannel } from '../../types/channel.model'
+import { IndexableDoc } from '../../types/indexable-doc.model'
+import { IndexableVideo } from '../../types/video.model'
 
 async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
   const url = 'https://' + host + '/api/v1/videos/' + uuid
@@ -37,7 +38,7 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
       filter: 'local',
       nsfw: 'both',
       skipCount: true,
-      count: INDEXER_COUNT.VIDEOS
+      count: INDEXER_COUNT
     },
     json: true
   }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
@@ -49,6 +50,26 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
   return res.body.data.map(v => prepareVideoForDB(v, host))
 }
 
+async function getPlaylistsOf (host: string, handle: string, start: number): Promise<IndexablePlaylist[]> {
+  const url = 'https://' + host + '/api/v1/video-channels/' + handle + '/video-playlists'
+
+  const res = await doRequestWithRetries<ResultList<VideoPlaylist>>({
+    uri: url,
+    qs: {
+      start,
+      filter: 'local',
+      count: INDEXER_COUNT
+    },
+    json: true
+  }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
+
+  if (!res.body || !Array.isArray(res.body.data)) {
+    throw new Error('Invalid playlist data from ' + url)
+  }
+
+  return res.body.data.map(v => preparePlaylistForDB(v, host))
+}
+
 function prepareVideoForDB <T extends Video> (video: T, host: string): T & IndexableDoc {
   return Object.assign(video, {
     elasticSearchId: host + video.id,
@@ -57,7 +78,7 @@ function prepareVideoForDB <T extends Video> (video: T, host: string): T & Index
   })
 }
 
-function prepareChannelForDB <T extends VideoChannel> (channel: T, host: string): T & IndexableDoc {
+function prepareChannelForDB (channel: VideoChannel, host: string): IndexableChannel {
   return Object.assign(channel, {
     elasticSearchId: host + channel.id,
     host,
@@ -65,9 +86,22 @@ function prepareChannelForDB <T extends VideoChannel> (channel: T, host: string)
   })
 }
 
+function preparePlaylistForDB (playlist: VideoPlaylist, host: string): IndexablePlaylist {
+  return Object.assign(playlist, {
+    elasticSearchId: host + playlist.id,
+    host,
+    url: 'https://' + host + '/videos/watch/playlist/' + playlist.uuid
+  })
+}
+
 export {
   getVideo,
   getChannel,
+
   getVideos,
-  prepareChannelForDB
+  getPlaylistsOf,
+
+  prepareVideoForDB,
+  prepareChannelForDB,
+  preparePlaylistForDB
 }

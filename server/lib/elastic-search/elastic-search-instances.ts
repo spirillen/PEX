@@ -1,6 +1,6 @@
-import { elasticSearch } from '../helpers/elastic-search'
-import { CONFIG } from '../initializers/constants'
-import { listIndexInstancesHost } from './instances-index'
+import { elasticSearch } from '../../helpers/elastic-search'
+import { CONFIG } from '../../initializers/constants'
+import { listIndexInstancesHost } from '../requests/instances-index'
 
 async function buildInstanceHosts () {
   let indexHosts = await listIndexInstancesHost()

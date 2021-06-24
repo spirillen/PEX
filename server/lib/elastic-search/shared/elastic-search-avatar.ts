@@ -1,6 +1,6 @@
 
-import { ActorImage } from '@shared/models'
-import { buildUrl } from '../helpers/utils'
+import { ActorImage } from '../../../../PeerTube/shared/models'
+import { buildUrl } from '../../../helpers/utils'
 
 function formatAvatarForAPI (obj: { avatar?: ActorImage & { url: string } }) {
   if (!obj.avatar) return null
