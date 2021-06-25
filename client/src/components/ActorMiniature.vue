@@ -53,17 +53,17 @@
 </style>
 
 <script lang="ts">
-  import Vue, { PropType } from 'vue'
+  import { defineComponent, PropType } from 'vue'
   import { AccountSummary, VideoChannelSummary } from '../../../PeerTube/shared/models'
 
-  export default Vue.extend({
+  export default defineComponent({
     props: {
       actor: Object as PropType<AccountSummary | VideoChannelSummary>,
       type: String
     },
 
     computed: {
-      linkTitle () {
+      linkTitle (): string {
         if (this.type === 'channel') return this.$gettext('Go on this channel page')
 
         return this.$gettext('Go on this account page')

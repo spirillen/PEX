@@ -7,9 +7,11 @@
 </template>
 
 <script lang="ts">
+  import { defineComponent } from 'vue'
+
   import Footer from './components/Footer.vue'
 
-  export default {
+  export default defineComponent({
     components: {
       'my-footer': Footer
     },
@@ -19,7 +21,7 @@
         title: process.env.VUE_APP_TITLE
       }
     }
-  }
+  })
 </script>
 
 <style lang="scss">

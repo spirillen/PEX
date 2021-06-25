@@ -115,41 +115,42 @@
 </style>
 
 <script lang="ts">
-  import Vue, { PropType } from 'vue'
+  import { defineComponent, PropType } from 'vue'
   import ActorMiniature from './ActorMiniature.vue'
-  import { Video } from '../../../PeerTube/shared/models'
   import { durationToString } from '../shared/utils'
   import { renderMarkdown } from '../shared/markdown-render'
+  import { useGettext } from '@jshmrtn/vue3-gettext'
+  import { EnhancedVideo } from '../../../server/types/video.model'
 
-  export default Vue.extend({
+  export default defineComponent({
     components: {
       'actor-miniature': ActorMiniature
     },
 
     props: {
-      video: Object as PropType<Video>
+      video: Object as PropType<EnhancedVideo>
     },
 
     computed: {
-      host () {
+      host (): string {
         const url = this.video.url
 
         return new URL(url as string).host
       },
 
-      formattedDuration () {
+      formattedDuration (): string {
         return durationToString(this.video.duration)
       },
 
-      windowWidth () {
+      windowWidth (): number {
         return window.innerWidth
       },
 
-      publicationDate () {
+      publicationDate (): string {
         return new Date(this.video.publishedAt).toLocaleDateString()
       },
 
-      watchVideoMessage () {
+      watchVideoMessage (): string {
         return this.$gettextInterpolate(this.$gettext('Watch the video on %{host}'), { host: this.host })
       }
     },

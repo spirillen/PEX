@@ -1,42 +1,39 @@
 import './scss/main.scss'
-import Vue from 'vue'
-import GetTextPlugin from 'vue-gettext'
+import { createApp } from 'vue'
 import VueMatomo from 'vue-matomo'
 import App from './App.vue'
-import Router from 'vue-router'
 import Search from './views/Search.vue'
-import VueRouter from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
+import { createGettext, useGettext } from '@jshmrtn/vue3-gettext'
 
-Vue.use(VueRouter)
-
-Vue.config.productionTip = process.env.NODE_ENV === 'production'
+const app = createApp(App)
 
 // ############# I18N ##############
 
 const availableLanguages = {
-  'en_US': 'English',
-  'fr_FR': 'Français',
-  'de': 'Deutsch',
-  'el': 'ελληνικά',
-  'es': 'Español',
-  'gd': 'Gàidhlig',
-  'gl': 'galego',
-  'ru': 'русский',
-  'it': 'Italiano',
-  'ja': '日本語',
-  'sv': 'svenska',
-  'nl': 'Nederlands',
-  'oc': 'Occitan',
-  'sq': 'Shqip',
-  'pt_BR': 'Português (Brasil)',
-  'bn': 'বাংলা',
-  'pl': 'Polski'
+  en_US: 'English',
+  fr_FR: 'Français',
+  de: 'Deutsch',
+  el: 'ελληνικά',
+  es: 'Español',
+  gd: 'Gàidhlig',
+  gl: 'galego',
+  ru: 'русский',
+  it: 'Italiano',
+  ja: '日本語',
+  sv: 'svenska',
+  nl: 'Nederlands',
+  oc: 'Occitan',
+  sq: 'Shqip',
+  pt_BR: 'Português (Brasil)',
+  bn: 'বাংলা',
+  pl: 'Polski'
 }
 const aliasesLanguages = {
-  'en': 'en_US',
-  'fr': 'fr_FR',
-  'br': 'pt_BR',
-  'pt': 'pt_BR'
+  en: 'en_US',
+  fr: 'fr_FR',
+  br: 'pt_BR',
+  pt: 'pt_BR'
 }
 const allLocales = Object.keys(availableLanguages).concat(Object.keys(aliasesLanguages))
 
@@ -64,108 +61,107 @@ if (allLocales.includes(localePath)) {
   currentLanguage = aliasesLanguages[snakeCaseLanguage] ? aliasesLanguages[snakeCaseLanguage] : snakeCaseLanguage
 }
 
-Vue.filter('translate', value => {
-  return value ? Vue.prototype.$gettext(value.toString()) : ''
-})
+buildTranslationsPromise(defaultLanguage, currentLanguage)
+  .catch(err => {
+    console.error('Cannot load translations.', err)
 
-const p = buildTranslationsPromise(defaultLanguage, currentLanguage)
-
-p.catch(err => {
-  console.error('Cannot load translations.', err)
-  return { default: {} }
-}).then(translations => {
-  Vue.use(GetTextPlugin, {
-    translations,
-    availableLanguages,
-    defaultLanguage: 'en_US',
-    silent: currentLanguage === 'en_US'
+    return { default: {} }
   })
-
-  Vue.config.language = currentLanguage
-
-  // Routes
-  let routes = []
-
-  for (const locale of [ '' ].concat(allLocales)) {
-    const base = locale
-      ? '/' + locale + '/'
-      : '/'
-
-    routes = routes.concat([
-      {
-        path: base,
-        component: Search
-      },
-      {
-        path: base + 'search',
-        component: Search
-      }
-    ])
-  }
-
-  routes.push({
-    path: '/*',
-    // Don't want to create a 404 page
-    component: Search
-  })
-
-  const router = new Router({
-    mode: 'history',
-    routes
-  })
-
-  // Stats Matomo
-  if (!(navigator.doNotTrack === 'yes' ||
-    navigator.doNotTrack === '1' ||
-    window.doNotTrack === '1')
-  ) {
-    Vue.use(VueMatomo, {
-      // Configure your matomo server and site
-      host: 'https://stats.framasoft.org/',
-      siteId: 77,
-
-      // Enables automatically registering pageviews on the router
-      router,
-
-      // Require consent before sending tracking information to matomo
-      // Default: false
-      requireConsent: false,
-
-      // Whether to track the initial page view
-      // Default: true
-      trackInitialView: true,
-
-      // Changes the default .js and .php endpoint's filename
-      // Default: 'piwik'
-      trackerFileName: 'p',
-
-      enableLinkTracking: true
+  .then(translations => {
+    const gettext = createGettext({
+      translations,
+      availableLanguages,
+      defaultLanguage: currentLanguage,
+      mutedLanguages: [ 'en_US' ]
     })
 
-    const _paq = []
+    app.use(gettext)
 
-    // CNIL conformity
-    _paq.push([ function piwikCNIL () {
-      const self = this
+    // Routes
+    let routes = []
 
-      function getOriginalVisitorCookieTimeout () {
-        const now = new Date()
-        const nowTs = Math.round(now.getTime() / 1000)
-        const visitorInfo = self.getVisitorInfo()
-        const createTs = parseInt(visitorInfo[2], 10)
-        const cookieTimeout = 33696000 // 13 months in seconds
-        return (createTs + cookieTimeout) - nowTs
-      }
+    for (const locale of [ '' ].concat(allLocales)) {
+      const base = locale
+        ? '/' + locale + '/'
+        : '/'
 
-      this.setVisitorCookieTimeout(getOriginalVisitorCookieTimeout())
-    } ])
-  }
+      routes = routes.concat([
+        {
+          path: base,
+          component: Search
+        },
+        {
+          path: base + 'search',
+          component: Search
+        }
+      ])
+    }
 
-  new Vue({
-    router,
-    render: h => h(App)
-  }).$mount('#app')
-})
+    routes.push({
+      path: '/*',
+      // Don't want to create a 404 page
+      component: Search
+    })
+
+    const router = createRouter({
+      history: createWebHistory(),
+      routes
+    })
+
+    // Stats Matomo
+    if (!(navigator.doNotTrack === 'yes' ||
+      navigator.doNotTrack === '1' ||
+      window.doNotTrack === '1')
+    ) {
+      app.use(VueMatomo, {
+        // Configure your matomo server and site
+        host: 'https://stats.framasoft.org/',
+        siteId: 77,
+
+        // Enables automatically registering pageviews on the router
+        router,
+
+        // Require consent before sending tracking information to matomo
+        // Default: false
+        requireConsent: false,
+
+        // Whether to track the initial page view
+        // Default: true
+        trackInitialView: true,
+
+        // Changes the default .js and .php endpoint's filename
+        // Default: 'piwik'
+        trackerFileName: 'p',
+
+        enableLinkTracking: true
+      })
+
+      const _paq = []
+
+      // CNIL conformity
+      _paq.push([ function piwikCNIL () {
+        // @ts-expect-error
+        const self = this
+
+        function getOriginalVisitorCookieTimeout () {
+          const now = new Date()
+          const nowTs = Math.round(now.getTime() / 1000)
+          const visitorInfo = self.getVisitorInfo()
+          const createTs = parseInt(visitorInfo[2], 10)
+          const cookieTimeout = 33696000 // 13 months in seconds
+          return (createTs + cookieTimeout) - nowTs
+        }
+
+        // @ts-expect-error
+        this.setVisitorCookieTimeout(getOriginalVisitorCookieTimeout())
+      } ])
+    }
+
+    app.use(router)
+
+    app.mount('#app')
+  })
+  .catch(err => console.error(err))
 
 function buildTranslationsPromise (defaultLanguage, currentLanguage) {
   const translations = {}

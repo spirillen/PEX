@@ -59,22 +59,23 @@
 </style>
 
 <script lang="ts">
-  import Vue, { PropType } from 'vue'
-  import { Video, VideoChannel } from '../../../PeerTube/shared/models'
+  import { useGettext } from '@jshmrtn/vue3-gettext'
+  import { defineComponent, PropType } from 'vue'
+  import { VideoChannel } from '../../../PeerTube/shared/models'
 
-  export default Vue.extend({
+  export default defineComponent({
     props: {
       channel: Object as PropType<VideoChannel>
     },
 
     computed: {
-      host () {
+      host (): string {
         const url = this.channel.url
 
         return new URL(url as string).host
       },
 
-      discoverChannelMessage () {
+      discoverChannelMessage (): string {
         return this.$gettextInterpolate(this.$gettext('Discover this channel on %{host}'), { host: this.host })
       }
     }

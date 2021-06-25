@@ -1,6 +1,4 @@
 export interface SearchUrl {
-  [id: string]: string | undefined | number[] | string[]
-
   search?: string
   nsfw?: string
   publishedDateRange?: string
@@ -11,4 +9,9 @@ export interface SearchUrl {
 
   tagsAllOf?: string[]
   tagsOneOf?: string[]
+
+  isLive?: boolean | string
+
+  sort?: string
+  page?: number | string
 }

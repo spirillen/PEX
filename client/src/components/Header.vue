@@ -8,7 +8,7 @@
 
         <img class="title-image" v-if="configLoaded && titleImageUrl" v-bind:src="titleImageUrl" v-bind:alt="indexName" />
       </h1>
-    
+
       <template v-if="!smallFormat">
         <h4>
           <div v-translate>A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos and channels</div>
@@ -102,12 +102,12 @@
 </style>
 
 <script lang="ts">
-  import Vue from 'vue'
+  import { defineComponent } from 'vue'
   import { getConfig } from '../shared/config'
   import { buildApiUrl } from '../shared/utils'
   import InterfaceLanguageDropdown from './InterfaceLanguageDropdown.vue'
 
-  export default Vue.extend({
+  export default defineComponent({
     components: {
       'interface-language-dropdown': InterfaceLanguageDropdown
     },

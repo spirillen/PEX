@@ -102,12 +102,13 @@
 </style>
 
 <script lang="ts">
-  import Vue, { PropType } from 'vue'
+  import { defineComponent, PropType } from 'vue'
   import ActorMiniature from './ActorMiniature.vue'
   import { VideoPlaylist } from '../../../PeerTube/shared/models'
   import { renderMarkdown } from '../shared/markdown-render'
+  import { useGettext } from '@jshmrtn/vue3-gettext'
 
-  export default Vue.extend({
+  export default defineComponent({
     components: {
       'actor-miniature': ActorMiniature
     },
@@ -117,21 +118,21 @@
     },
 
     computed: {
-      host () {
+      host (): string {
         const url = this.playlist.url
 
         return new URL(url as string).host
       },
 
-      updateDate () {
+      updateDate (): string {
         return new Date(this.playlist.updatedAt).toLocaleDateString()
       },
 
-      watchMessage () {
+      watchMessage (): string {
         return this.$gettextInterpolate(this.$gettext('Watch the playlist on %{host}'), { host: this.host })
       },
 
-      videosLengthLabel () {
+      videosLengthLabel (): string {
         return this.$gettextInterpolate(this.$gettext('%{videosLength} videos'), { videosLength: this.playlist.videosLength })
       }
     },

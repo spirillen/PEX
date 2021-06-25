@@ -1,10 +1,8 @@
-import Vue from 'vue'
-
 function buildApiUrl (path: string) {
   const normalizedPath = path.startsWith('/') ? path : '/' + path
-  if (Vue.config.productionTip) return normalizedPath
 
-  return process.env.VUE_APP_API_URL + normalizedPath
+  const base = process.env.VUE_APP_API_URL || ''
+  return base + normalizedPath
 }
 
 function durationToString (duration: number) {

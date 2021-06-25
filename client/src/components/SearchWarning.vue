@@ -2,7 +2,7 @@
   <div class="block-warning" v-bind:class="{ highlight: highlight }" >
     <img src="/img/sepia-warning.svg" alt="">
 
-    <div v-translate="{ indexName: indexName }">
+    <div v-translate>
       <strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
       If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published.
     </div>
@@ -49,9 +49,9 @@
 </style>
 
 <script lang="ts">
-  import Vue from 'vue'
+  import { defineComponent } from 'vue'
 
-  export default Vue.extend({
+  export default defineComponent({
     props: {
       indexName: String,
       highlight: Boolean

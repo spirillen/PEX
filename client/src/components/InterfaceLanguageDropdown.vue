@@ -3,11 +3,11 @@
     <img :title="imgTitle" v-on:click="toggleShow()" class="interface-language" src="/img/interface-languages.svg" alt="Change interface language">
 
     <div v-if="showMenu" class="menu">
-      <a v-for="(lang, locale) in $language.available" :key="locale" :href="buildLanguageRoute(locale)" class="menu-item">
+      <a v-for="(lang, locale) in availableLanguages" :key="locale" :href="buildLanguageRoute(locale)" class="menu-item">
         {{lang}}
       </a>
 
-      <hr></hr>
+      <hr />
 
       <a class="menu-item add-your-language" target="_blank" href="https://weblate.framasoft.org/projects/peertube-search-index/client/">
         Translate
@@ -69,9 +69,10 @@
 </style>
 
 <script lang="ts">
-  import Vue, { PropType } from 'vue'
+  import { useGettext } from '@jshmrtn/vue3-gettext'
+  import { defineComponent } from 'vue'
 
-  export default Vue.extend({
+  export default defineComponent({
     data () {
       return {
         showMenu: false
@@ -81,6 +82,12 @@
     computed: {
       imgTitle () {
         return this.$gettext('Change interface language')
+      },
+
+      availableLanguages (): { [id: string]: string } {
+        const { available } = useGettext()
+
+        return available
       }
     },
 
@@ -88,10 +95,11 @@
       toggleShow () {
         this.showMenu = !this.showMenu;
       },
+
       buildLanguageRoute(locale: string) {
         const paths = this.$route.fullPath.split('/')
 
-        if (paths.length > 0 && this.$language.available.hasOwnProperty(paths[0])) {
+        if (paths.length > 0 && this.availableLanguages.hasOwnProperty(paths[0])) {
           return "/" + locale + "/" + paths.slice(1).join("/")
         } else {
           return "/" + locale + this.$route.fullPath

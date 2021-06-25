@@ -1,23 +1,23 @@
 <template>
 
   <div class="pagination" v-if="searchDone">
-    <router-link class="previous" v-bind:class="{ 'none-opacity': value === 1 }" :to="{ query: buildPageUrlQuery(value - 1) }">
+    <router-link class="previous" v-bind:class="{ 'none-opacity': modelValue === 1 }" :to="{ query: buildPageUrlQuery(modelValue - 1) }">
       <translate>Previous page</translate>
     </router-link>
 
     <div class="pages">
       <template v-for="page in pages">
 
-        <router-link v-if="page !== value" class="go-to-page" :to="{ query: buildPageUrlQuery(page) }" :key="page">
+        <router-link v-if="page !== modelValue" class="go-to-page" :to="{ query: buildPageUrlQuery(page) }" :key="page">
           {{ page }}
         </router-link>
 
-        <div v-else class="current" :key="page">{{ page }}</div>
+        <div v-else class="current">{{ page }}</div>
 
       </template>
     </div>
 
-    <router-link class="next" v-bind:class="{ 'none-opacity': value >= maxPage }" :to="{ query: buildPageUrlQuery(+value + 1) }">
+    <router-link class="next" v-bind:class="{ 'none-opacity': modelValue >= maxPage }" :to="{ query: buildPageUrlQuery(+modelValue + 1) }">
       <translate>Next page</translate>
     </router-link>
   </div>
@@ -65,13 +65,13 @@
 </style>
 
 <script lang="ts">
-  import Vue from 'vue'
+  import { defineComponent } from 'vue'
 
-  export default Vue.extend({
+  export default defineComponent({
     props: {
       maxPage: Number,
       searchDone: Boolean,
-      value: Number,
+      modelValue: Number,
       pages: Array as () => number[]
     },
 

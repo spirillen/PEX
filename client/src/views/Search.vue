@@ -1,13 +1,13 @@
 <template>
   <div>
     <my-header v-bind:indexName="indexName" v-bind:smallFormat="searchDone"></my-header>
-    <router-link v-if="searchDone" class="header-left-logo" to="/" @click.native="simpleFormReset(false)" :title="homeTitleMessage">
+    <router-link v-if="searchDone" class="header-left-logo" to="/" @click="simpleFormReset(false)" :title="homeTitleMessage">
       <img src="/img/peertube-logo.svg" alt="">
     </router-link>
 
     <main>
       <form id="search-anchor" class="search-container" v-bind:class="{ 'search-container-small': !searchDone }" role="search" onsubmit="return false;">
-        <input v-bind:placeholder="inputPlaceholder" autofocus v-on:keyup.enter="doNewSearch()" type="text" v-model="formSearch" name="search" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="1024" />
+        <input v-bind:placeholder="inputPlaceholder" autofocus  type="text" v-model="formSearch" name="search" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="1024" />
 
         <button v-on:click="doNewSearch()">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -225,6 +225,8 @@
 </template>
 
 <style lang="scss">
+  @use 'sass:math';
+
   @import '../scss/_variables';
 
   main {
@@ -405,7 +407,7 @@
       position: absolute;
       right: 0;
       top: 50%;
-      margin-top: -$size/2;
+      margin-top: math.div(-$size, 2);
       margin-right: 10px;
       width: 0;
       height: 0;
@@ -439,7 +441,7 @@
 </style>
 
 <script lang="ts">
-  import Vue from 'vue'
+  import { defineComponent } from 'vue'
   import Header from '../components/Header.vue'
   import SearchWarning from '../components/SearchWarning.vue'
   import VideoResult from '../components/VideoResult.vue'
@@ -451,14 +453,14 @@
   import { SearchUrl } from '../models'
   import { EnhancedVideo } from '../../../server/types/video.model'
   import { EnhancedVideoChannel } from '../../../server/types/channel.model'
-  import VueTagsInput from '@johmun/vue-tags-input'
+  import VueTagsInput from '@sipec/vue3-tags-input'
   import Pagination from '../components/Pagination.vue'
   import { VideoChannelsSearchQuery, ResultList, VideosSearchQuery } from '../../../PeerTube/shared/models'
   import Nprogress from 'nprogress'
   import { EnhancedPlaylist } from '../../../server/types/playlist.model'
   import { PlaylistsSearchQuery } from '../../../server/types/search-query/playlist-search.model'
 
-  export default Vue.extend({
+  export default defineComponent({
     components: {
       'my-header': Header,
       'search-warning': SearchWarning,
@@ -534,7 +536,7 @@
     watch: {
       // For pagination change
       $route(to, from) {
-        const urlPage = this.$route.query.page
+        const urlPage = this.$route.query.page as string
 
         const scrollToResults = urlPage && parseInt(urlPage) !== this.currentPage
 
@@ -544,6 +546,8 @@
           this.scrollToTop()
           return
         }
+
+        console.log('do search')
 
         this.doSearch()
         if (scrollToResults) this.scrollToResults()
@@ -555,20 +559,20 @@
     },
 
     computed: {
-      applyFiltersLabel () {
+      applyFiltersLabel (): string {
         return this.$gettext('Apply filters')
       },
 
-      inputPlaceholder () {
+      inputPlaceholder (): string {
         return this.$gettext('Keyword, channel, video, playlist, etc.')
       },
 
-      tagsPlaceholder () {
+      tagsPlaceholder (): string {
         return this.$gettext('Add tag')
       },
 
-      publishedDateRanges () {
-        return  [
+      publishedDateRanges (): { id: string, label: string }[] {
+        return [
           {
             id: 'any_published_date',
             label: this.$gettext('Any')
@@ -592,7 +596,7 @@
         ]
       },
 
-      durationRanges () {
+      durationRanges (): { id: string, label: string }[] {
         return [
           {
             id: 'any_duration',
@@ -613,7 +617,7 @@
         ]
       },
 
-      videoCategories () {
+      videoCategories (): { id: string, label: string }[] {
         return [
           { id: '1', label: this.$gettext('Music') },
           { id: '2', label: this.$gettext('Films') },
@@ -636,7 +640,7 @@
         ]
       },
 
-      videoLicences () {
+      videoLicences (): { id: string, label: string }[] {
         return [
           { id: '1', label: this.$gettext('Attribution') },
           { id: '2', label: this.$gettext('Attribution - Share Alike') },
@@ -648,7 +652,7 @@
         ]
       },
 
-      videoLanguages () {
+      videoLanguages (): { id: string, label: string }[] {
         return [
           { id: 'en', label: this.$gettext('English') },
           { id: 'fr', label: this.$gettext('Français') },
@@ -673,7 +677,7 @@
         ]
       },
 
-      boostLanguagesQuery () {
+      boostLanguagesQuery (): string[] {
         const languages = new Set<string>()
 
         for (const completeLanguage of navigator.languages) {
@@ -687,7 +691,7 @@
         return Array.from(languages)
       },
 
-      homeTitleMessage () {
+      homeTitleMessage (): string {
         return this.$gettext('Display homepage')
       }
     },
@@ -695,6 +699,8 @@
     methods: {
 
       doNewSearch () {
+        console.log('do new search')
+
         this.currentPage = 1
         this.channelsCount = null
         this.videosCount = null
@@ -728,8 +734,10 @@
           this.playlistsCount = playlistsResult.total
 
           this.resultsCount = videosResult.total + channelsResult.total + playlistsResult.total
-          this.results = channelsResult.data.concat(playlistsResult.data)
-                                            .concat(videosResult.data)
+
+          this.results = channelsResult.data
+          this.results = this.results.concat(playlistsResult.data)
+          this.results = this.results.concat(videosResult.data)
 
           if (this.formSort === '-match') {
             this.results.sort((r1, r2) => {
@@ -792,11 +800,11 @@
           page: this.currentPage
         }
 
-        this.$router.push({ path: '/search', query })
+        this.$router.push({ path: '/search', query: query as any })
       },
 
       loadUrl () {
-        const query = this.$route.query as SearchUrl & { page: number }
+        const query = this.$route.query as SearchUrl
 
         if (query.search) this.formSearch = query.search
         else this.formSearch = undefined
