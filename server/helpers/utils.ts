@@ -5,11 +5,11 @@ function badRequest (req: express.Request, res: express.Response) {
   return res.type('json').status(400).end()
 }
 
-interface FormattableToJSON {
-  toFormattedJSON ()
+interface FormattableToJSON <T> {
+  toFormattedJSON: () => T
 }
 
-function getFormattedObjects<U, T extends FormattableToJSON> (objects: T[], objectsTotal: number) {
+function getFormattedObjects<U, T extends FormattableToJSON<U>> (objects: T[], objectsTotal: number) {
   const formattedObjects: U[] = []
 
   objects.forEach(object => {
