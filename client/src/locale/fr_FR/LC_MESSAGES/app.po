@@ -412,8 +412,8 @@ msgid ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"Cherchez vos vidéos, chaînes et listes de lecture favorites sur <a href=\""
-"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} sites web "
+"Cherchez vos vidéos, chaînes et listes de lecture favorites sur <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} sites web "
 "PeerTube</a> listés par %{indexName} !"
 
 #: src/views/Search.vue
