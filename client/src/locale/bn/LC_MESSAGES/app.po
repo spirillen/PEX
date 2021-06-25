@@ -29,6 +29,10 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount}টি ফলাফল পাওয়া গেছে"
 msgstr[1] "%{resultsCount}টি ফলাফল পাওয়া গেছে"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -136,7 +140,7 @@ msgstr "নিজের ভিডিওর নিয়ন্ত্রণ নিত
 msgid "Create playlists"
 msgstr "চালুতালিকা তৈরি"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "বানিয়েছে"
 
@@ -247,7 +251,7 @@ msgstr "যাও!"
 msgid "How To"
 msgstr "কিভাবে"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "ভিতরে"
 
@@ -260,7 +264,8 @@ msgid "Italiano"
 msgstr "ইতালীয়"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+#, fuzzy
+msgid "Keyword, channel, video, playlist, etc."
 msgstr "মূলশব্দ, চ্যানেল, ভিডিও, ইত্যাদি।"
 
 #: src/views/Search.vue
@@ -400,8 +405,9 @@ msgid "Science & Technology"
 msgstr "বিজ্ঞান ও প্রযুক্তি"
 
 #: src/views/Search.vue:21
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -445,6 +451,10 @@ msgstr "আজকে"
 msgid "Travels"
 msgstr "ভ্রমণ"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "যানবাহন"
@@ -452,6 +462,11 @@ msgstr "যানবাহন"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr "চাহিদা অনুযায়ী ভিডিও"
+
+#: src/components/PlaylistResult.vue
+#, fuzzy
+msgid "Watch the playlist on %{host}"
+msgstr "%{host}-এ ভিডিও দেখো"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

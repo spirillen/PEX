@@ -29,6 +29,10 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} resultaat gevonden voor"
 msgstr[1] "%{resultsCount} resultaten gevonden voor"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -137,7 +141,7 @@ msgstr "Maak een account aan om de controle over uw videos terug te nemen"
 msgid "Create playlists"
 msgstr "Playlist aanmaken"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Gemaakt door"
 
@@ -250,7 +254,7 @@ msgstr "Ga!"
 msgid "How To"
 msgstr "How To"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "In"
 
@@ -263,7 +267,8 @@ msgid "Italiano"
 msgstr "Italiano"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+#, fuzzy
+msgid "Keyword, channel, video, playlist, etc."
 msgstr "Sleutelwoord, kanaal, video, etc."
 
 #: src/views/Search.vue
@@ -403,8 +408,9 @@ msgid "Science & Technology"
 msgstr "Wetenschap & Techniek"
 
 #: src/views/Search.vue:21
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -448,6 +454,10 @@ msgstr "Vandaag"
 msgid "Travels"
 msgstr "Reizen"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Voertuigen"
@@ -455,6 +465,11 @@ msgstr "Voertuigen"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr ""
+
+#: src/components/PlaylistResult.vue
+#, fuzzy
+msgid "Watch the playlist on %{host}"
+msgstr "Bekijk de video op %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

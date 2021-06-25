@@ -26,6 +26,10 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} result found for"
 msgstr[1] "%{resultsCount} results found for"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr "%{videosLength} videos"
+
 #: src/components/SearchWarning.vue:4
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
 msgstr "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
@@ -122,7 +126,7 @@ msgstr "Create an account to take back control of your videos"
 msgid "Create playlists"
 msgstr "Create playlists"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Created by"
 
@@ -230,7 +234,7 @@ msgstr "Go!"
 msgid "How To"
 msgstr "How To"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "In"
 
@@ -243,8 +247,8 @@ msgid "Italiano"
 msgstr "Italiano"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
-msgstr "Keyword, channel, video, etc."
+msgid "Keyword, channel, video, playlist, etc."
+msgstr "Keyword, channel, video, playlist, etc."
 
 #: src/views/Search.vue
 msgid "Kids"
@@ -383,8 +387,8 @@ msgid "Science & Technology"
 msgstr "Science & Technology"
 
 #: src/views/Search.vue:21
-msgid "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
-msgstr "Search for your favorite videos and channels on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+msgid "Search for your favorite videos, channels and playlists on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+msgstr "Search for your favorite videos, channels and playlists on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
@@ -422,6 +426,10 @@ msgstr "Today"
 msgid "Travels"
 msgstr "Travels"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr "Updated on"
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Vehicles"
@@ -429,6 +437,10 @@ msgstr "Vehicles"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr "VOD videos"
+
+#: src/components/PlaylistResult.vue
+msgid "Watch the playlist on %{host}"
+msgstr "Watch the playlist on %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

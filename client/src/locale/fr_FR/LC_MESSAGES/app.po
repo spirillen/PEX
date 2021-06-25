@@ -29,6 +29,10 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} résultat trouvé pour"
 msgstr[1] "%{resultsCount} résultats trouvés pour"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -138,7 +142,7 @@ msgstr "Créez un compte pour reprendre le contrôle de vos vidéos"
 msgid "Create playlists"
 msgstr "Créer des listes de lecture"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Créé par"
 
@@ -251,7 +255,7 @@ msgstr "Go !"
 msgid "How To"
 msgstr "Tutoriels"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "Dans"
 
@@ -264,7 +268,8 @@ msgid "Italiano"
 msgstr "Italien"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+#, fuzzy
+msgid "Keyword, channel, video, playlist, etc."
 msgstr "Mot-clé, chaîne, vidéo, etc."
 
 #: src/views/Search.vue
@@ -404,8 +409,9 @@ msgid "Science & Technology"
 msgstr "Science & Technologie"
 
 #: src/views/Search.vue:21
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -449,6 +455,10 @@ msgstr "Aujourd'hui"
 msgid "Travels"
 msgstr "Voyages"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Véhicules"
@@ -456,6 +466,11 @@ msgstr "Véhicules"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr ""
+
+#: src/components/PlaylistResult.vue
+#, fuzzy
+msgid "Watch the playlist on %{host}"
+msgstr "Regarder la vidéo sur %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

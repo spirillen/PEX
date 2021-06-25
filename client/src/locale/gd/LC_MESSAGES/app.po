@@ -35,6 +35,10 @@ msgstr[1] "Chaidh %{resultsCount} thoradh a lorg air"
 msgstr[2] "Chaidh %{resultsCount} toraidhean a lorg air"
 msgstr[3] "Chaidh %{resultsCount} toradh a lorg air"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -143,7 +147,7 @@ msgstr "Cruthaich cunntas a bheir smachd dhut air na videothan agad fhèin"
 msgid "Create playlists"
 msgstr "Cruthaich liostaichean-cluich"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Air a chruthachadh le"
 
@@ -255,7 +259,7 @@ msgstr "Siuthad!"
 msgid "How To"
 msgstr "Mìneachadh"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "Ann an"
 
@@ -268,7 +272,8 @@ msgid "Italiano"
 msgstr "Italiano"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+#, fuzzy
+msgid "Keyword, channel, video, playlist, etc."
 msgstr "Facal-luirg, seanail, video is msaa."
 
 #: src/views/Search.vue
@@ -410,8 +415,9 @@ msgid "Science & Technology"
 msgstr "Saidheans ⁊ teicneolas"
 
 #: src/views/Search.vue:21
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -455,6 +461,10 @@ msgstr "An-diugh"
 msgid "Travels"
 msgstr "Siubhal"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Carbadan"
@@ -462,6 +472,11 @@ msgstr "Carbadan"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr "Videothan air iarrtas"
+
+#: src/components/PlaylistResult.vue
+#, fuzzy
+msgid "Watch the playlist on %{host}"
+msgstr "Coimhead air a’ video air %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

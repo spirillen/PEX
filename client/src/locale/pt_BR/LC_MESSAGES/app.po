@@ -29,6 +29,10 @@ msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} resultado encontrado para"
 msgstr[1] "%{resultsCount} resultados encontrados para"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -133,7 +137,7 @@ msgstr "Crie uma conta para recuperar de volta o controle de seus vídeos"
 msgid "Create playlists"
 msgstr "Criar playlists"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Criado por"
 
@@ -245,7 +249,7 @@ msgstr ""
 msgid "How To"
 msgstr "Como fazer"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "Em"
 
@@ -258,7 +262,8 @@ msgid "Italiano"
 msgstr "Italiano"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+#, fuzzy
+msgid "Keyword, channel, video, playlist, etc."
 msgstr "Palavra chave, canal, video, etc."
 
 #: src/views/Search.vue
@@ -398,8 +403,9 @@ msgid "Science & Technology"
 msgstr "Ciência e Tecnologia"
 
 #: src/views/Search.vue:21
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -443,6 +449,10 @@ msgstr "Hoje"
 msgid "Travels"
 msgstr "Turismo"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Veículos"
@@ -450,6 +460,11 @@ msgstr "Veículos"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr "Vídeos sob demanda (VOD)"
+
+#: src/components/PlaylistResult.vue
+#, fuzzy
+msgid "Watch the playlist on %{host}"
+msgstr "Assista o vídeo em %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

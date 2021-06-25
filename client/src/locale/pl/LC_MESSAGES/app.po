@@ -32,6 +32,10 @@ msgstr[0] "%{resultsCount} odnaleziony wynik dla"
 msgstr[1] "%{resultsCount} odnalezione wyniki dla"
 msgstr[2] "%{resultsCount} odnalezionych wyników dla"
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -141,7 +145,7 @@ msgstr "Utwórz konto, aby odzyskać kontrolę nad swoimi filmami"
 msgid "Create playlists"
 msgstr "Twórz playlisty"
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr "Utworzone przez"
 
@@ -254,7 +258,7 @@ msgstr "Szukaj!"
 msgid "How To"
 msgstr "Poradniki"
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr "Na"
 
@@ -267,7 +271,8 @@ msgid "Italiano"
 msgstr "Italiano"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+#, fuzzy
+msgid "Keyword, channel, video, playlist, etc."
 msgstr "Słowa kluczowe, kanał, film itp."
 
 #: src/views/Search.vue
@@ -408,8 +413,9 @@ msgid "Science & Technology"
 msgstr "Nauka i technika"
 
 #: src/views/Search.vue:21
+#, fuzzy
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -453,6 +459,10 @@ msgstr "Dzisiaj"
 msgid "Travels"
 msgstr "Podróże"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr "Pojazdy"
@@ -460,6 +470,11 @@ msgstr "Pojazdy"
 #: src/views/Search.vue:87
 msgid "VOD videos"
 msgstr ""
+
+#: src/components/PlaylistResult.vue
+#, fuzzy
+msgid "Watch the playlist on %{host}"
+msgstr "Ogładaj ten film na %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"

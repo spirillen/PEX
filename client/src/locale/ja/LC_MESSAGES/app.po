@@ -27,6 +27,10 @@ msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] ""
 
+#: src/components/PlaylistResult.vue
+msgid "%{videosLength} videos"
+msgstr ""
+
 #: src/components/SearchWarning.vue:4
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
@@ -129,7 +133,7 @@ msgstr ""
 msgid "Create playlists"
 msgstr ""
 
-#: src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
 msgstr ""
 
@@ -239,7 +243,7 @@ msgstr ""
 msgid "How To"
 msgstr ""
 
-#: src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
 msgid "In"
 msgstr ""
 
@@ -252,7 +256,7 @@ msgid "Italiano"
 msgstr "イタリア語"
 
 #: src/views/Search.vue
-msgid "Keyword, channel, video, etc."
+msgid "Keyword, channel, video, playlist, etc."
 msgstr ""
 
 #: src/views/Search.vue
@@ -392,7 +396,7 @@ msgstr ""
 
 #: src/views/Search.vue:21
 msgid ""
-"Search for your favorite videos and channels on <a href="
+"Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
@@ -433,12 +437,20 @@ msgstr "本日"
 msgid "Travels"
 msgstr "旅行"
 
+#: src/components/PlaylistResult.vue:31
+msgid "Updated on"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Vehicles"
 msgstr ""
 
 #: src/views/Search.vue:87
 msgid "VOD videos"
+msgstr ""
+
+#: src/components/PlaylistResult.vue
+msgid "Watch the playlist on %{host}"
 msgstr ""
 
 #: src/components/VideoResult.vue
