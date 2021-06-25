@@ -547,8 +547,6 @@
           return
         }
 
-        console.log('do search')
-
         this.doSearch()
         if (scrollToResults) this.scrollToResults()
       },
@@ -699,8 +697,6 @@
     methods: {
 
       doNewSearch () {
-        console.log('do new search')
-
         this.currentPage = 1
         this.channelsCount = null
         this.videosCount = null
