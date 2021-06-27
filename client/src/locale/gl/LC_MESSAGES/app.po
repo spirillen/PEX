@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-05-29 07:15+0000\n"
+"PO-Revision-Date: 2021-06-28 07:15+0000\n"
 "Last-Translator: josé m. <correo@xmgz.eu>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -31,7 +31,7 @@ msgstr[1] "atopamos %{resultsCount} resultados para"
 
 #: src/components/PlaylistResult.vue
 msgid "%{videosLength} videos"
-msgstr ""
+msgstr "%{videosLength} vídeos"
 
 #: src/components/SearchWarning.vue:4
 msgid ""
@@ -266,9 +266,8 @@ msgid "Italiano"
 msgstr "Italiano"
 
 #: src/views/Search.vue
-#, fuzzy
 msgid "Keyword, channel, video, playlist, etc."
-msgstr "Palabra, canle, vídeo, etc."
+msgstr "Palabra, canle, vídeo, listaxe, etc."
 
 #: src/views/Search.vue
 msgid "Kids"
@@ -407,14 +406,13 @@ msgid "Science & Technology"
 msgstr "Ciencia e Tecnoloxía"
 
 #: src/views/Search.vue:21
-#, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"Busca os teus vídeos e canles favoritos en <a href="
-"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} servidores "
+"Busca os teus vídeos, canles favoritas e listaxes en <a href=\""
+"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} servidores "
 "PeerTube</a> indexados por %{indexName}!"
 
 #: src/views/Search.vue
@@ -455,7 +453,7 @@ msgstr "Viaxes"
 
 #: src/components/PlaylistResult.vue:31
 msgid "Updated on"
-msgstr ""
+msgstr "Actualizado en"
 
 #: src/views/Search.vue
 msgid "Vehicles"
@@ -466,9 +464,8 @@ msgid "VOD videos"
 msgstr "Vídeos baixo demanda"
 
 #: src/components/PlaylistResult.vue
-#, fuzzy
 msgid "Watch the playlist on %{host}"
-msgstr "Mira o vídeo en %{host}"
+msgstr "Mira a listaxe en %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
