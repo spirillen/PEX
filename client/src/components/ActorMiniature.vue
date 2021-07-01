@@ -1,6 +1,6 @@
 <template>
   <a v-bind:href="actor.url" rel="nofollow noreferrer noopener" target="_blank" class="actor" v-bind:title="linkTitle">
-    <img v-if="actor.avatar" v-bind:src="actor.avatar.url" alt="" :class="{ account: isAccount }">
+    <img v-if="actor.avatar && !avatarError" v-bind:src="actor.avatar.url" alt="" :class="{ account: isAccount }" @error="setAvatarError()">
 
     <strong>{{ actor.displayName }}</strong>
 
@@ -63,6 +63,18 @@
     props: {
       actor: Object as PropType<AccountSummary | VideoChannelSummary>,
       type: String
+    },
+
+    data () {
+      return {
+        avatarError: false
+      }
+    },
+
+    methods: {
+      setAvatarError () {
+        this.avatarError = true
+      }
     },
 
     computed: {

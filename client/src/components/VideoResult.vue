@@ -3,7 +3,7 @@
 
     <div class="thumbnail">
       <a class="img" :title="watchVideoMessage" target="_blank" rel="nofollow noreferrer noopener" v-bind:href="video.url">
-        <img v-bind:src="getVideoThumbnailUrl()" alt="">
+        <img v-bind:src="getVideoThumbnailUrl()" alt="" @error="setThumbnailError()" :class="{ error: thumbnailError }">
 
         <span v-if="video.isLive" class="live-info" v-translate>LIVE</span>
         <span v-else class="duration">{{ formattedDuration }}</span>
@@ -76,9 +76,14 @@
       }
 
       img {
+        background-color: #E5E5E5;
         width: var(--thumbnail-width);
         height: var(--thumbnail-height);
         border-radius: 3px;
+
+        &.error {
+          border: 1px solid #E5E5E5;
+        }
       }
 
       .duration,
@@ -119,7 +124,6 @@
   import ActorMiniature from './ActorMiniature.vue'
   import { durationToString } from '../shared/utils'
   import { renderMarkdown } from '../shared/markdown-render'
-  import { useGettext } from '@jshmrtn/vue3-gettext'
   import { EnhancedVideo } from '../../../server/types/video.model'
 
   export default defineComponent({
@@ -129,6 +133,12 @@
 
     props: {
       video: Object as PropType<EnhancedVideo>
+    },
+
+    data () {
+      return {
+        thumbnailError: false
+      }
     },
 
     computed: {
@@ -163,6 +173,11 @@
 
         return this.video.previewUrl
       },
+
+      setThumbnailError () {
+        this.thumbnailError = true
+      },
+
       renderMarkdown(markdown: string) {
         return renderMarkdown(markdown)
       }
