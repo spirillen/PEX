@@ -48,7 +48,6 @@
 
       img {
         object-fit: cover;
-        border-radius: 50%;
         width: 110px;
         height: 110px;
         min-width: 110px;
