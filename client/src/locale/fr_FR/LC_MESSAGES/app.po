@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-06-25 08:07+0000\n"
+"PO-Revision-Date: 2021-07-05 08:22+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -20,8 +20,8 @@ msgstr "&gt;&gt; Voir tous les guides sur joinpeertube.org &lt;&lt;"
 #: src/components/ChannelResult.vue
 msgid "%{ n } follower"
 msgid_plural "%{ n } followers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{ n } abonné"
+msgstr[1] "%{ n } abonnés"
 
 #: src/views/Search.vue:193
 msgid "%{resultsCount} result found for"
