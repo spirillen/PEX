@@ -17,11 +17,11 @@ msgstr ""
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
 msgstr "&gt;&gt; Ελέγξτε όλους τους οδηγούς στο joinpeertube.org &lt;&lt;"
 
-#: src/components/ChannelResult.vue:21
-msgid "%{ channel.followersCount } follower"
-msgid_plural "%{channel.followersCount} followers"
-msgstr[0] "%{ channel.followersCount } ακόλουθος"
-msgstr[1] "%{channel.followersCount} ακόλουθοι"
+#: src/components/ChannelResult.vue
+msgid "%{ n } follower"
+msgid_plural "%{ n } followers"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/views/Search.vue:193
 msgid "%{resultsCount} result found for"
@@ -505,3 +505,8 @@ msgstr "日本語"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#~ msgid "%{ channel.followersCount } follower"
+#~ msgid_plural "%{channel.followersCount} followers"
+#~ msgstr[0] "%{ channel.followersCount } ακόλουθος"
+#~ msgstr[1] "%{channel.followersCount} ακόλουθοι"

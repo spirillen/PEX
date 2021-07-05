@@ -14,11 +14,11 @@ msgstr ""
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
 msgstr "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
 
-#: src/components/ChannelResult.vue:21
-msgid "%{ channel.followersCount } follower"
-msgid_plural "%{channel.followersCount} followers"
-msgstr[0] "%{ channel.followersCount } follower"
-msgstr[1] "%{channel.followersCount} followers"
+#: src/components/ChannelResult.vue
+msgid "%{ n } follower"
+msgid_plural "%{ n } followers"
+msgstr[0] "%{ n } follower"
+msgstr[1] "%{ n } followers"
 
 #: src/views/Search.vue:193
 msgid "%{resultsCount} result found for"

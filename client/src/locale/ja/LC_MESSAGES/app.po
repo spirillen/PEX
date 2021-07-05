@@ -17,9 +17,9 @@ msgstr ""
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
 msgstr ""
 
-#: src/components/ChannelResult.vue:21
-msgid "%{ channel.followersCount } follower"
-msgid_plural "%{channel.followersCount} followers"
+#: src/components/ChannelResult.vue
+msgid "%{ n } follower"
+msgid_plural "%{ n } followers"
 msgstr[0] ""
 
 #: src/views/Search.vue:193
