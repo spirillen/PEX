@@ -50,9 +50,10 @@ msgid "A free software to take back control of your videos"
 msgstr "Një software i lirë për të rifituar kontrollin e videove tuaja"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
+#, fuzzy
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
-"\">PeerTube</a> videos and channels"
+"\">PeerTube</a> videos, channels and playlists"
 msgstr ""
 "Një motor kërkimesh për video dhe kanale <a href=\"https://joinpeertube.org"
 "\" target=\"_blank\">PeerTube</a>"

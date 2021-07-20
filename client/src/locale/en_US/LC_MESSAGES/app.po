@@ -39,8 +39,8 @@ msgid "A free software to take back control of your videos"
 msgstr "A free software to take back control of your videos"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels"
-msgstr "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos and channels"
+msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+msgstr "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 
 #: src/views/Search.vue
 msgid "Activism"

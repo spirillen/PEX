@@ -46,7 +46,7 @@ msgstr ""
 #: src/components/Header.vue:13 src/components/Header.vue:2
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
-"\">PeerTube</a> videos and channels"
+"\">PeerTube</a> videos, channels and playlists"
 msgstr ""
 
 #: src/views/Search.vue
