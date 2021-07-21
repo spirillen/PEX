@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-07-08 17:15+0000\n"
+"PO-Revision-Date: 2021-07-22 05:15+0000\n"
 "Last-Translator: josé m. <correo@xmgz.eu>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -50,13 +50,12 @@ msgid "A free software to take back control of your videos"
 msgstr "Software libre para retomar o control dos teus vídeos"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
-#, fuzzy
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Un motor de busca para vídeos e canles de <a href=\"https://joinpeertube.org"
-"\" target=\"_blank\">PeerTube</a>"
+"Un motor de busca de vídeos, canles e listas de reprodución en <a href="
+"\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
