@@ -35,8 +35,6 @@ Install dependencies:
   * NodeJS (v12)
   * Elastic Search
 
-In the root of the cloned repo:
-
 ```terminal
 $ git clone https://framagit.org/framasoft/peertube/search-index.git /var/www/peertube-search-index
 $ cd /var/www/peertube-search-index
