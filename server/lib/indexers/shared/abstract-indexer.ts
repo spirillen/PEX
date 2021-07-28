@@ -14,6 +14,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
   protected readonly indexQueue: AsyncQueue<QueueParam>
 
   abstract indexSpecificElement (host: string, uuid: string): Promise<any>
+  abstract buildMapping (): object
 
   constructor (
     protected readonly indexName: string,
@@ -33,7 +34,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
   }
 
   initIndex () {
-    return buildIndex(this.indexName, buildVideosMapping())
+    return buildIndex(this.indexName, this.buildMapping())
   }
 
   scheduleIndexation (host: string, identifier: string) {

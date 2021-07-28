@@ -1,7 +1,7 @@
 import { logger } from '../../helpers/logger'
 import { CONFIG } from '../../initializers/constants'
 import { DBVideo, IndexableVideo } from '../../types/video.model'
-import { formatVideoForDB } from '../elastic-search/elastic-search-videos'
+import { buildVideosMapping, formatVideoForDB } from '../elastic-search/elastic-search-videos'
 import { getVideo } from '../requests/peertube-instance'
 import { AbstractIndexer } from './shared'
 
@@ -17,5 +17,9 @@ export class VideoIndexer extends AbstractIndexer <IndexableVideo, DBVideo> {
     logger.info('Indexing specific video %s of %s.', uuid, host)
 
     return this.indexElements([ video ], true)
+  }
+
+  buildMapping () {
+    return buildVideosMapping()
   }
 }
