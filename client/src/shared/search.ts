@@ -1,11 +1,10 @@
 import axios from 'axios'
-import { VideoPlaylistsSearchQuery } from '../../../PeerTube/shared/models'
-import { ResultList } from '../../../PeerTube/shared/models/result-list.model'
+import { ResultList, VideoPlaylistsSearchQuery } from '../../../PeerTube/shared/models'
 import { VideoChannelsSearchQuery } from '../../../PeerTube/shared/models/search/video-channels-search-query.model'
 import { VideosSearchQuery } from '../../../PeerTube/shared/models/search/videos-search-query.model'
 import { EnhancedVideoChannel } from '../../../server/types/channel.model'
-import { EnhancedVideo } from '../../../server/types/video.model'
 import { EnhancedPlaylist } from '../../../server/types/playlist.model'
+import { EnhancedVideo } from '../../../server/types/video.model'
 import { buildApiUrl } from './utils'
 
 const baseVideosPath = '/api/v1/search/videos'

@@ -10,6 +10,7 @@ import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSumma
 async function queryPlaylists (search: PlaylistsSearchQuery) {
   const bool: any = {}
   const mustNot: any[] = []
+  const filter: any[] = []
 
   if (search.search) {
     Object.assign(bool, {
@@ -41,6 +42,18 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
     })
   }
 
+  if (search.host) {
+    filter.push({
+      term: {
+        'ownerAccount.host': search.host
+      }
+    })
+  }
+
+  if (filter.length !== 0) {
+    Object.assign(bool, { filter })
+  }
+
   if (mustNot.length !== 0) {
     Object.assign(bool, { must_not: mustNot })
   }
@@ -66,6 +79,7 @@ function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): EnhancedPlayli
   return {
     id: p.id,
     uuid: p.uuid,
+    shortUUID: p.shortUUID,
 
     score: p.score,
 
@@ -106,6 +120,7 @@ function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
   return {
     id: p.id,
     uuid: p.uuid,
+    shortUUID: p.shortUUID,
 
     indexedAt: new Date(),
     createdAt: p.createdAt,
@@ -143,6 +158,9 @@ function buildPlaylistsMapping () {
     },
 
     uuid: {
+      type: 'keyword'
+    },
+    shortUUID: {
       type: 'keyword'
     },
     createdAt: {

@@ -11,6 +11,7 @@ import { formatAvatarForAPI, formatAvatarForDB } from './shared/elastic-search-a
 async function queryChannels (search: ChannelsSearchQuery) {
   const bool: any = {}
   const mustNot: any[] = []
+  const filter: any[] = []
 
   if (search.search) {
     Object.assign(bool, {
@@ -40,6 +41,18 @@ async function queryChannels (search: ChannelsSearchQuery) {
         host: search.blockedHosts
       }
     })
+  }
+
+  if (search.host) {
+    filter.push({
+      term: {
+        host: search.host
+      }
+    })
+  }
+
+  if (filter.length !== 0) {
+    Object.assign(bool, { filter })
   }
 
   if (mustNot.length !== 0) {

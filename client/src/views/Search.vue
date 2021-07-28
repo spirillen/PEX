@@ -161,6 +161,12 @@
             </div>
 
             <div class="form-group">
+              <label v-translate for="host">Host</label>
+
+              <input type="text" id="host" name="host" v-model="formHost" class="classic-input-text" />
+            </div>
+
+            <div class="form-group">
               <label v-translate for="tagsAllOf">All of these tags</label>
               <button v-translate class="reset-button" v-on:click="resetField('tagsAllOf')" v-if="formTagsAllOf.length !== 0">
                 Reset
@@ -500,6 +506,7 @@
         formSort: '-match',
 
         formNSFW: undefined,
+        formHost: '',
         formPublishedDateRange: undefined,
         formDurationRange: undefined,
         formCategoryOneOf: undefined,
@@ -785,6 +792,7 @@
           search: this.formSearch,
           sort: this.formSort,
           nsfw: this.formNSFW,
+          host: this.formHost,
           isLive: this.formIsLive,
           publishedDateRange: this.formPublishedDateRange,
           durationRange: this.formDurationRange,
@@ -835,6 +843,9 @@
         if (query.isLive) this.formIsLive = query.isLive
         else this.formIsLive = undefined
 
+        if (query.host) this.formHost = query.host
+        else this.formHost = ''
+
         if (query.page && this.currentPage !== query.page) {
           this.currentPage = parseInt(query.page + '')
         } else {
@@ -871,6 +882,8 @@
 
           isLive: this.formIsLive !== undefined ? this.formIsLive : undefined,
 
+          host: this.formHost || undefined,
+
           start,
           count,
           sort: this.formSort
@@ -887,6 +900,7 @@
 
         return {
           search: this.formSearch,
+          host: this.formHost || undefined,
           start,
           sort,
           count
@@ -903,6 +917,7 @@
 
         return {
           search: this.formSearch,
+          host: this.formHost || undefined,
           start,
           sort,
           count
@@ -1011,6 +1026,7 @@
         else if (field === 'isLive') this.formIsLive = undefined
         else if (field === 'tagsAllOf') this.formTagsAllOf = []
         else if (field === 'tagsOneOf') this.formTagsOneOf = []
+        else if (field === 'host') this.formHost = ''
       },
 
       simpleFormReset (searchDone = true) {
@@ -1022,6 +1038,7 @@
         let count = 0
 
         if (this.formNSFW) count++
+        if (this.formHost) count++
         if (this.formPublishedDateRange) count++
         if (this.formDurationRange) count++
         if (this.formCategoryOneOf) count++
@@ -1035,6 +1052,9 @@
       },
 
       isChannelOrPlaylistSearchDisabled () {
+        // We can search against host for playlists and channels
+        if (this.formHost) return this.countActiveFilters() > 1
+
         return this.countActiveFilters() > 0
       },
 

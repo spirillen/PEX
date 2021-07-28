@@ -1,6 +1,7 @@
 export interface SearchUrl {
   search?: string
   nsfw?: string
+  host?: string
   publishedDateRange?: string
   durationRange?: string
   categoryOneOf?: number[]

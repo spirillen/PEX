@@ -1,5 +1,5 @@
 import * as express from 'express'
-import { ResultList } from '../../PeerTube/shared/models/result-list.model'
+import { ResultList } from '../../PeerTube/shared/models/common/result-list.model'
 
 function badRequest (req: express.Request, res: express.Response) {
   return res.type('json').status(400).end()

@@ -62,6 +62,8 @@ const commonVideosFiltersValidator = [
 const videosSearchValidator = [
   check('search').optional().not().isEmpty().withMessage('Should have a valid search'),
 
+  check('host').optional().not().isEmpty().withMessage('Should have a valid host'),
+
   check('startDate').optional().custom(isDateValid).withMessage('Should have a valid start date'),
   check('endDate').optional().custom(isDateValid).withMessage('Should have a valid end date'),
 
@@ -87,6 +89,7 @@ const videosSearchValidator = [
 
 const videoChannelsSearchValidator = [
   check('search').not().isEmpty().withMessage('Should have a valid search'),
+  check('host').optional().not().isEmpty().withMessage('Should have a valid host'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking video channels search query')
@@ -99,6 +102,7 @@ const videoChannelsSearchValidator = [
 
 const videoPlaylistsSearchValidator = [
   check('search').not().isEmpty().withMessage('Should have a valid search'),
+  check('host').optional().not().isEmpty().withMessage('Should have a valid host'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking video playlists search query')

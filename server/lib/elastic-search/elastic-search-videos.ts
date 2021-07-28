@@ -162,6 +162,14 @@ async function queryVideos (search: VideosSearchQuery) {
     })
   }
 
+  if (exists(search.host)) {
+    filter.push({
+      term: {
+        'account.host': search.host
+      }
+    })
+  }
+
   Object.assign(bool, { filter })
 
   if (mustNot.length !== 0) {
@@ -229,6 +237,9 @@ function buildVideosMapping () {
     },
 
     uuid: {
+      type: 'keyword'
+    },
+    shortUUID: {
       type: 'keyword'
     },
     createdAt: {
@@ -366,6 +377,7 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
   return {
     id: v.id,
     uuid: v.uuid,
+    shortUUID: v.shortUUID,
 
     indexedAt: new Date(),
     createdAt: v.createdAt,
@@ -418,6 +430,7 @@ function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): EnhancedVideo
   return {
     id: v.id,
     uuid: v.uuid,
+    shortUUID: v.shortUUID,
 
     score: v.score,
 

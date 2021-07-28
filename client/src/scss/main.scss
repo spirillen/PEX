@@ -1,6 +1,8 @@
 @import "_variables";
 @import "./progress";
 
+$border-input-color: #C6C6C6;
+
 * {
   box-sizing: border-box;
 }
@@ -94,7 +96,7 @@ body {
   select {
     padding: 0 35px 0 12px;
     position: relative;
-    border: 1px solid #C6C6C6;
+    border: 1px solid $border-input-color;
     background: transparent none;
     appearance: none;
     cursor: pointer;
@@ -115,6 +117,15 @@ body {
       color: #000;
     }
   }
+}
+
+.classic-input-text {
+  display: block;
+  min-height: 30px;
+  width: 100%;
+  border: 1px solid $border-input-color;
+  padding: 0 35px 0 12px;
+  outline: 0;
 }
 
 .results {
