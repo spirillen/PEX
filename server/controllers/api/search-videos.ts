@@ -32,7 +32,6 @@ export { searchVideosRouter }
 
 async function searchVideos (req: express.Request, res: express.Response) {
   const query = Object.assign(req.query || {}, req.body || {}) as VideosSearchQuery
-
   const searcher = new Searcher(queryVideos, formatVideoForAPI)
   const result = await searcher.getResult(query)
 

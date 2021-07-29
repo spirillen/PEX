@@ -5,6 +5,7 @@ import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { DBPlaylist, EnhancedPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
 import { buildSort, extractQueryResult } from './elastic-search-queries'
+import { addUUIDFilters } from './shared'
 import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSummaryForAPI } from './shared/elastic-search-actor'
 
 async function queryPlaylists (search: PlaylistsSearchQuery) {
@@ -48,6 +49,10 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
         'ownerAccount.host': search.host
       }
     })
+  }
+
+  if (search.uuids) {
+    addUUIDFilters(filter, search.uuids)
   }
 
   if (filter.length !== 0) {

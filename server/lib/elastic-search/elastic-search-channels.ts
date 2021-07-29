@@ -51,6 +51,14 @@ async function queryChannels (search: ChannelsSearchQuery) {
     })
   }
 
+  if (search.handles) {
+    filter.push({
+      terms: {
+        handle: search.handles
+      }
+    })
+  }
+
   if (filter.length !== 0) {
     Object.assign(bool, { filter })
   }

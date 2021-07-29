@@ -1,5 +1,5 @@
-import { check } from 'express-validator'
 import * as express from 'express'
+import { check } from 'express-validator'
 import { isDateValid, toArray } from '../../helpers/custom-validators/misc'
 import { isNSFWQueryValid, isNumberArray, isStringArray } from '../../helpers/custom-validators/search-videos'
 import { logger } from '../../helpers/logger'
@@ -78,6 +78,10 @@ const videosSearchValidator = [
     .customSanitizer(toArray)
     .custom(isStringArray).withMessage('Should have a valid boostLanguages array'),
 
+  check('uuids')
+    .optional()
+    .toArray(),
+
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking videos search query')
 
@@ -88,8 +92,9 @@ const videosSearchValidator = [
 ]
 
 const videoChannelsSearchValidator = [
-  check('search').not().isEmpty().withMessage('Should have a valid search'),
+  check('search').optional().not().isEmpty().withMessage('Should have a valid search'),
   check('host').optional().not().isEmpty().withMessage('Should have a valid host'),
+  check('handles').optional().toArray(),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking video channels search query')
@@ -101,8 +106,13 @@ const videoChannelsSearchValidator = [
 ]
 
 const videoPlaylistsSearchValidator = [
-  check('search').not().isEmpty().withMessage('Should have a valid search'),
+  check('search').optional().not().isEmpty().withMessage('Should have a valid search'),
+
   check('host').optional().not().isEmpty().withMessage('Should have a valid host'),
+
+  check('uuids')
+    .optional()
+    .toArray(),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking video playlists search query')

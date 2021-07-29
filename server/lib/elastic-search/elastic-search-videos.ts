@@ -7,6 +7,7 @@ import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
 import { DBVideo, DBVideoDetails, EnhancedVideo, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
 import { buildSort, extractQueryResult } from './elastic-search-queries'
+import { addUUIDFilters } from './shared'
 import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSummaryForAPI } from './shared/elastic-search-actor'
 
 async function queryVideos (search: VideosSearchQuery) {
@@ -162,12 +163,16 @@ async function queryVideos (search: VideosSearchQuery) {
     })
   }
 
-  if (exists(search.host)) {
+  if (search.host) {
     filter.push({
       term: {
         'account.host': search.host
       }
     })
+  }
+
+  if (search.uuids) {
+    addUUIDFilters(filter, search.uuids)
   }
 
   Object.assign(bool, { filter })

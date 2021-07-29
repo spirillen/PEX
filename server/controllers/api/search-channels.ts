@@ -32,6 +32,14 @@ export { searchChannelsRouter }
 async function searchChannels (req: express.Request, res: express.Response) {
   const query = Object.assign(req.query || {}, req.body || {}) as ChannelsSearchQuery
 
+  if (query.handles && query.fromHost) {
+    query.handles = query.handles.map(h => {
+      if (h.includes('@')) return h
+
+      return h + '@' + query.fromHost
+    })
+  }
+
   const searcher = new Searcher(queryChannels, formatChannelForAPI)
   const result = await searcher.getResult(query)
 
