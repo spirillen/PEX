@@ -1,6 +1,6 @@
 import * as express from 'express'
 import { check } from 'express-validator'
-import { PAGINATION_COUNT } from 'server/initializers/constants'
+import { PAGINATION_COUNT } from '../../initializers/constants'
 import { areValidationErrors } from './utils'
 
 const paginationValidator = [
