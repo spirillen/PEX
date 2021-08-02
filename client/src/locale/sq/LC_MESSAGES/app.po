@@ -23,7 +23,7 @@ msgid_plural "%{ n } followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/views/Search.vue:193
+#: src/views/Search.vue:199
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} përfundim i gjetur për"
@@ -66,7 +66,7 @@ msgstr "Aktivizëm"
 msgid "Add tag"
 msgstr "Shtoni etiketë"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:169
 msgid "All of these tags"
 msgstr "Krejt këto etiketa"
 
@@ -344,7 +344,7 @@ msgstr "Faqja pasuese"
 msgid "No"
 msgstr "Jo"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:194
 msgid "No results found for"
 msgstr "S’u gjetën përfundime për"
 
@@ -356,13 +356,13 @@ msgstr "Oçitanisht"
 msgid "On"
 msgstr "Në"
 
-#: src/views/Search.vue:208
+#: src/views/Search.vue:214
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "në %{instancesCount} sajt të indeksuar nga PeerTube"
 msgstr[1] "në %{instancesCount} sajte të indeksuar nga PeerTube"
 
-#: src/views/Search.vue:172
+#: src/views/Search.vue:178
 msgid "One of these tags"
 msgstr "Një nga këto etiketa"
 
@@ -373,6 +373,10 @@ msgstr "Hapni një llogari në një sajt Peertube"
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
 msgstr "Hapeni sajtin tuaj të videove me PeerTube!"
+
+#: src/views/Search.vue:163
+msgid "PeerTube instance"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "People"
@@ -400,7 +404,7 @@ msgstr "Datë botimi"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
+#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
 msgid "Reset"
 msgstr "Zeroje"
 
@@ -480,7 +484,7 @@ msgstr "Shiheni videon në %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pse duhet të kem sajtin tim PeerTube?"
 
-#: src/views/Search.vue:201
+#: src/views/Search.vue:207
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "me %{activeFilters} filtër aktiv"

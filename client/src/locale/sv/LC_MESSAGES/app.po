@@ -23,7 +23,7 @@ msgid_plural "%{ n } followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/views/Search.vue:193
+#: src/views/Search.vue:199
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} resultat hittades för"
@@ -66,7 +66,7 @@ msgstr "Aktivism"
 msgid "Add tag"
 msgstr "Lägg till tagg"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:169
 msgid "All of these tags"
 msgstr "Samtliga taggar"
 
@@ -344,7 +344,7 @@ msgstr "Nästa sida"
 msgid "No"
 msgstr "Nej"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:194
 msgid "No results found for"
 msgstr "Inga resultat hittades för"
 
@@ -356,13 +356,13 @@ msgstr "occitanska"
 msgid "On"
 msgstr "På"
 
-#: src/views/Search.vue:208
+#: src/views/Search.vue:214
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "på %{instancesCount} indexerad PeerTube-instans"
 msgstr[1] "på %{instancesCount} indexerade PeerTube-instanser"
 
-#: src/views/Search.vue:172
+#: src/views/Search.vue:178
 msgid "One of these tags"
 msgstr "En av följande taggar"
 
@@ -373,6 +373,10 @@ msgstr "Skaffa ett konto på en PeerTube-webbplats"
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
 msgstr "Gör din egen videowebbplats med PeerTube!"
+
+#: src/views/Search.vue:163
+msgid "PeerTube instance"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "People"
@@ -400,7 +404,7 @@ msgstr "Publiceringsdatum"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
+#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
 msgid "Reset"
 msgstr "Återställ"
 
@@ -480,7 +484,7 @@ msgstr "Se videon på %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Varför skulle jag ha min egen PeerTube-webbplats?"
 
-#: src/views/Search.vue:201
+#: src/views/Search.vue:207
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "med %{activeFilters} aktivt filter"

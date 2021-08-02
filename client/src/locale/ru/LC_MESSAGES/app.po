@@ -25,7 +25,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/views/Search.vue:193
+#: src/views/Search.vue:199
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} результат найден для"
@@ -69,7 +69,7 @@ msgstr "Активизм"
 msgid "Add tag"
 msgstr "Добавить тег"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:169
 msgid "All of these tags"
 msgstr "Все теги"
 
@@ -346,7 +346,7 @@ msgstr "Следующая страница"
 msgid "No"
 msgstr "Нет"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:194
 msgid "No results found for"
 msgstr "Результатов не найдено для"
 
@@ -358,14 +358,14 @@ msgstr "Окситанский"
 msgid "On"
 msgstr "На"
 
-#: src/views/Search.vue:208
+#: src/views/Search.vue:214
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "на %{instancesCount} проиндексированом PeerTube сайте"
 msgstr[1] "на %{instancesCount} проиндексированных PeerTube сайтах"
 msgstr[2] "на %{instancesCount} проиндексированных PeerTube сайтах"
 
-#: src/views/Search.vue:172
+#: src/views/Search.vue:178
 msgid "One of these tags"
 msgstr "Один из тегов"
 
@@ -376,6 +376,10 @@ msgstr "Открыть страницу пользователя на сайте
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
 msgstr "Откройте ваши видео на сайте PeerTube!"
+
+#: src/views/Search.vue:163
+msgid "PeerTube instance"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "People"
@@ -403,7 +407,7 @@ msgstr "Дата публикации"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
+#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
 msgid "Reset"
 msgstr "Сбросить"
 
@@ -483,7 +487,7 @@ msgstr "Смотреть видео на %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Почему мне нужно иметь свой собственный PeerTube сайт?"
 
-#: src/views/Search.vue:201
+#: src/views/Search.vue:207
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "с %{activeFilters} активным фильтром"

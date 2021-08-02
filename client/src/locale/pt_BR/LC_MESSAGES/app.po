@@ -23,7 +23,7 @@ msgid_plural "%{ n } followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/views/Search.vue:193
+#: src/views/Search.vue:199
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} resultado encontrado para"
@@ -62,7 +62,7 @@ msgstr "Ativismo"
 msgid "Add tag"
 msgstr "Adicionar tag"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:169
 msgid "All of these tags"
 msgstr "Todas estas tags"
 
@@ -339,7 +339,7 @@ msgstr "Próxima página"
 msgid "No"
 msgstr "Não"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:194
 msgid "No results found for"
 msgstr "Nenhum resultado encontrado para"
 
@@ -351,13 +351,13 @@ msgstr ""
 msgid "On"
 msgstr "Em"
 
-#: src/views/Search.vue:208
+#: src/views/Search.vue:214
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "em %{instancesCount} página de PeerTube indexada"
 msgstr[1] "em %{instancesCount} páginas de PeerTube indexadas"
 
-#: src/views/Search.vue:172
+#: src/views/Search.vue:178
 msgid "One of these tags"
 msgstr "Uma destas tags"
 
@@ -368,6 +368,10 @@ msgstr "Registrar uma conta em uma instância do PeerTube"
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
 msgstr "Faça seu próprio site de vídeos com PeerTube!"
+
+#: src/views/Search.vue:163
+msgid "PeerTube instance"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "People"
@@ -395,7 +399,7 @@ msgstr "Data da publicação"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
+#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
 msgid "Reset"
 msgstr "Reiniciar"
 
@@ -475,7 +479,7 @@ msgstr "Assista o vídeo em %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Por que eu deveria ter minha própria instância no PeerTube?"
 
-#: src/views/Search.vue:201
+#: src/views/Search.vue:207
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "com %{activeFilters} filtro ativado"

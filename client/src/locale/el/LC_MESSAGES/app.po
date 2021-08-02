@@ -23,7 +23,7 @@ msgid_plural "%{ n } followers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/views/Search.vue:193
+#: src/views/Search.vue:199
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} αποτέλεσμα βρέθηκε για το"
@@ -66,7 +66,7 @@ msgstr "Ακτιβισμός"
 msgid "Add tag"
 msgstr "Προσθήκη ετικέτας"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:169
 msgid "All of these tags"
 msgstr "Όλες τις ετικέτες"
 
@@ -345,7 +345,7 @@ msgstr "Επόμενη Σελίδα"
 msgid "No"
 msgstr "Όχι"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:194
 msgid "No results found for"
 msgstr "Δε βρέθηκαν αποτελέσματα για το"
 
@@ -357,13 +357,13 @@ msgstr "Occitan"
 msgid "On"
 msgstr "Στις"
 
-#: src/views/Search.vue:208
+#: src/views/Search.vue:214
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "σε %{instancesCount} ευρετηριασμένη ιστοσελίδα PeerTube"
 msgstr[1] "σε %{instancesCount} ευρετηριασμένες ιστοσελίδες PeerTube"
 
-#: src/views/Search.vue:172
+#: src/views/Search.vue:178
 msgid "One of these tags"
 msgstr "Μία από τις ετικέτες"
 
@@ -374,6 +374,10 @@ msgstr "Ανοίξτε ένα λογαριασμό σε μία ιστοσελί�
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
 msgstr "Ανοίξτε την δικιά σας ιστοσελίδα για βίντεο με το PeerTube!"
+
+#: src/views/Search.vue:163
+msgid "PeerTube instance"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "People"
@@ -401,7 +405,7 @@ msgstr "Ημερομηνία δημοσίευσης"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
+#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
 msgid "Reset"
 msgstr "Επαναφορά"
 
@@ -481,7 +485,7 @@ msgstr "Δείτε το βίντεο στο %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Γιατί θα έπρεπε να έχω την δικιά μου ιστοσελίδα PeerTube;"
 
-#: src/views/Search.vue:201
+#: src/views/Search.vue:207
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "με %{activeFilters} ενεργό φίλτρο"

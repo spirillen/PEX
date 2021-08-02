@@ -23,7 +23,7 @@ msgid_plural "%{ n } followers"
 msgstr[0] "%{ n } abonné"
 msgstr[1] "%{ n } abonnés"
 
-#: src/views/Search.vue:193
+#: src/views/Search.vue:199
 msgid "%{resultsCount} result found for"
 msgid_plural "%{resultsCount} results found for"
 msgstr[0] "%{resultsCount} résultat trouvé pour"
@@ -65,7 +65,7 @@ msgstr "Militantisme"
 msgid "Add tag"
 msgstr "Ajouter un tag"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:169
 msgid "All of these tags"
 msgstr "Tous les mots clés suivants"
 
@@ -342,7 +342,7 @@ msgstr "Page suivante"
 msgid "No"
 msgstr "Non"
 
-#: src/views/Search.vue:188
+#: src/views/Search.vue:194
 msgid "No results found for"
 msgstr "Aucun résultat trouvé pour"
 
@@ -354,13 +354,13 @@ msgstr "Occitane"
 msgid "On"
 msgstr "Le"
 
-#: src/views/Search.vue:208
+#: src/views/Search.vue:214
 msgid "on %{instancesCount} indexed PeerTube website"
 msgid_plural "on %{instancesCount} indexed PeerTube websites"
 msgstr[0] "sur %{instancesCount} site web PeerTube indexé"
 msgstr[1] "sur %{instancesCount} sites web PeerTube indexés"
 
-#: src/views/Search.vue:172
+#: src/views/Search.vue:178
 msgid "One of these tags"
 msgstr "Un seul des mots clés suivants"
 
@@ -371,6 +371,10 @@ msgstr "Ouvrir un compte sur un site web PeerTube"
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
 msgstr "Ouvrez votre propre site web de vidéos avec PeerTube !"
+
+#: src/views/Search.vue:163
+msgid "PeerTube instance"
+msgstr ""
 
 #: src/views/Search.vue
 msgid "People"
@@ -398,7 +402,7 @@ msgstr "Date de publication"
 
 #: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
 #: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:164 src/views/Search.vue:173
+#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -476,7 +480,7 @@ msgstr "Regarder la vidéo sur %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
-#: src/views/Search.vue:201
+#: src/views/Search.vue:207
 msgid "with %{activeFilters} active filter"
 msgid_plural "with %{activeFilters} active filters"
 msgstr[0] "avec %{activeFilters} filtre actif"
