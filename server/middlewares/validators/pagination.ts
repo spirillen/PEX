@@ -1,12 +1,12 @@
 import * as express from 'express'
 import { check } from 'express-validator'
-import { PAGINATION_COUNT } from '../../initializers/constants'
+import { PAGINATION_COUNT, PAGINATION_START } from '../../initializers/constants'
 import { areValidationErrors } from './utils'
 
 const paginationValidator = [
   check('start')
     .optional()
-    .isInt({ min: 0 }).withMessage('Should have a number start'),
+    .isInt({ min: 0, max: PAGINATION_START.MAX }).withMessage(`Should have a number start (>= 0 and < ${PAGINATION_START.MAX}`),
 
   check('count')
     .optional()
