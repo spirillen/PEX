@@ -958,7 +958,7 @@
         }
 
          if (!this.hasStillPlaylistsResult()) {
-          return Promise.resolve({ data: [], total: this.channelsCount })
+          return Promise.resolve({ data: [], total: this.playlistsCount })
         }
 
         const query = this.buildChannelSearchQuery()
