@@ -234,10 +234,10 @@
   dependencies:
     "@hapi/hoek" "^9.0.0"
 
-"@jshmrtn/vue3-gettext@^1.0.4":
-  version "1.0.4"
-  resolved "https://registry.yarnpkg.com/@jshmrtn/vue3-gettext/-/vue3-gettext-1.0.4.tgz#a33faa87c9149013927aa6996540de95265443c5"
-  integrity sha512-FX2BcSnvutGpDG49NCIVuwIZ70x8sc9ARA1OPVrv8fOBk/IpgCTGzI9UihgAs0Ift3nDkAOM8k8MyI4SHIiG6g==
+"@jshmrtn/vue3-gettext@^1.5.0":
+  version "1.5.0"
+  resolved "https://registry.yarnpkg.com/@jshmrtn/vue3-gettext/-/vue3-gettext-1.5.0.tgz#abafb2bd153cd85e10bd9464273321924d889aa4"
+  integrity sha512-wTy8IfWjYcRWeICyJJJ/NFRAGMymwksBcZgXlOcaHOoU3INapFUWgiDdr8vCCkJvjRMim2xFnKYHsIrsTJXJkg==
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
