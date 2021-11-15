@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2021-11-12 14:10+0000\n"
 "Last-Translator: Rostyslav Haitkulov <info@ubilling.net.ua>\n"
-"Language-Team: Ukrainian <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/uk/>\n"
+"Language-Team: Ukrainian <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -26,8 +26,9 @@ msgstr[1] "%{ n } фолловерів"
 msgstr[2] "%{ n } фолловерів"
 
 #: src/views/Search.vue:199
-msgid "%{resultsCount} result found for"
-msgid_plural "%{resultsCount} results found for"
+#, fuzzy
+msgid "%{resultsCount} result found"
+msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} результат знайдено для"
 msgstr[1] "%{resultsCount} результатів знайдено для"
 msgstr[2] "%{resultsCount} результатів знайдено для"
@@ -37,7 +38,11 @@ msgid "%{videosLength} videos"
 msgstr "%{videosLength} відео"
 
 #: src/components/SearchWarning.vue:4
-msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner. If you notice any problems "
+"with a video, report it to the administrators on the PeerTube website where "
+"the video is published."
 msgstr ""
 "<strong>%{indexName}</strong> показує відео та канали, що задовільняють "
 "вашому запиту але не видавцю чи власнику. Якщо ви зауважили якість проблеми "
@@ -45,13 +50,16 @@ msgstr ""
 
 #: src/components/Footer.vue:6
 msgid "A free software to take back control of your videos"
-msgstr "Вільне програмне забезпечення, яке дозволяє вам контролювати ваші відео"
+msgstr ""
+"Вільне програмне забезпечення, яке дозволяє вам контролювати ваші відео"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+msgid ""
+"A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Пошуковий рушій для <a href=\"https://joinpeertube.org\" target=\"_blank\""
-">PeerTube</a> відео, каналів та списків відтворення"
+"Пошуковий рушій для <a href=\"https://joinpeertube.org\" target=\"_blank"
+"\">PeerTube</a> відео, каналів та списків відтворення"
 
 #: src/views/Search.vue
 msgid "Activism"
@@ -61,7 +69,7 @@ msgstr "Активізм"
 msgid "Add tag"
 msgstr "Додати тег"
 
-#: src/views/Search.vue:169
+#: src/views/Search.vue:170
 msgid "All of these tags"
 msgstr "Усі теги"
 
@@ -105,7 +113,7 @@ msgstr "Атрибуція - Некомерційна - Зі збереженн�
 msgid "Attribution - Share Alike"
 msgstr "Атрибуція - Зі збереженням умов"
 
-#: src/views/Search.vue:42
+#: src/views/Search.vue:43
 msgid "Best match"
 msgstr "Найкращий збіг"
 
@@ -113,7 +121,7 @@ msgstr "Найкращий збіг"
 msgid "Català"
 msgstr "Català"
 
-#: src/views/Search.vue:121
+#: src/views/Search.vue:122
 msgid "Category"
 msgstr "Категорія"
 
@@ -146,7 +154,9 @@ msgid "Deutsch"
 msgstr "Deutsch"
 
 #: src/components/Header.vue:15 src/components/Header.vue:4
-msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+msgid ""
+"Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
+"a>"
 msgstr ""
 "Розроблено <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
 
@@ -154,31 +164,27 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "Переглянути цей канал на %{host}"
 
-#: src/views/Search.vue:128
+#: src/views/Search.vue:129
 msgid "Display all categories"
 msgstr "Показати всі категорії"
 
-#: src/views/Search.vue:156
+#: src/views/Search.vue:157
 msgid "Display all languages"
 msgstr "Показувати всі мови"
 
-#: src/views/Search.vue:142
+#: src/views/Search.vue:143
 msgid "Display all licenses"
 msgstr "Показувати всі ліцензії"
 
-#: src/views/Search.vue
-msgid "Display homepage"
-msgstr "Показувати домашню сторінку"
-
-#: src/views/Search.vue:73
+#: src/views/Search.vue:74
 msgid "Display only"
 msgstr "Показати тільки"
 
-#: src/views/Search.vue:53
+#: src/views/Search.vue:54
 msgid "Display sensitive content"
 msgstr "Показувати чутливий вміст"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:109
 msgid "Duration"
 msgstr "Тривалість"
 
@@ -206,11 +212,15 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr "Euskara"
 
+#: src/views/Search.vue:18
+msgid "Explore!"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Films"
 msgstr "Фільми"
 
-#: src/views/Search.vue:31
+#: src/views/Search.vue:32
 msgid "Filters"
 msgstr "Фільтри"
 
@@ -266,7 +276,7 @@ msgstr "Ключові слова, канал, відео, список відт
 msgid "Kids"
 msgstr "Діти"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:149
+#: src/components/VideoResult.vue:39 src/views/Search.vue:150
 msgid "Language"
 msgstr "Мова"
 
@@ -282,7 +292,7 @@ msgstr "Останні 365 днів"
 msgid "Last 7 days"
 msgstr "Останні 7 днів"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:45
 msgid "Least recent"
 msgstr "Найсвіжіші"
 
@@ -290,7 +300,7 @@ msgstr "Найсвіжіші"
 msgid "Legal notices"
 msgstr "Юридичні повідомлення"
 
-#: src/views/Search.vue:135
+#: src/views/Search.vue:136
 msgid "Licence"
 msgstr "Ліцензія"
 
@@ -298,7 +308,7 @@ msgstr "Ліцензія"
 msgid "LIVE"
 msgstr "НАЖИВО"
 
-#: src/views/Search.vue:82
+#: src/views/Search.vue:83
 msgid "Live videos"
 msgstr "Відео наживо"
 
@@ -310,7 +320,7 @@ msgstr "Тривало (>10 хв)"
 msgid "Medium (4-10 min)"
 msgstr "Середні (4-10 хв)"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:44
 msgid "Most recent"
 msgstr "Нещодавні"
 
@@ -330,12 +340,13 @@ msgstr "Новини & Політика"
 msgid "Next page"
 msgstr "Наступна сторінка"
 
-#: src/views/Search.vue:67
+#: src/views/Search.vue:68
 msgid "No"
 msgstr "Ні"
 
-#: src/views/Search.vue:194
-msgid "No results found for"
+#: src/views/Search.vue:196
+#, fuzzy
+msgid "No results found"
 msgstr "Результатів не знайдено для"
 
 #: src/views/Search.vue
@@ -346,14 +357,7 @@ msgstr "Окситанська"
 msgid "On"
 msgstr "На"
 
-#: src/views/Search.vue:214
-msgid "on %{instancesCount} indexed PeerTube website"
-msgid_plural "on %{instancesCount} indexed PeerTube websites"
-msgstr[0] "на %{instancesCount} проіндексованому PeerTube сайті"
-msgstr[1] "на %{instancesCount} проіндексованих PeerTube сайтів"
-msgstr[2] "на %{instancesCount} проіндексованих PeerTube сайтах"
-
-#: src/views/Search.vue:178
+#: src/views/Search.vue:179
 msgid "One of these tags"
 msgstr "Один з цих тегів"
 
@@ -365,7 +369,7 @@ msgstr "Відкрити сторінку користувача на сайті
 msgid "Open your own videos website with PeerTube!"
 msgstr "Відкрийте ваш особистий відео-сайт з PeerTube!"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:164
 msgid "PeerTube instance"
 msgstr "Інстанс PeerTube"
 
@@ -389,13 +393,13 @@ msgstr "Попередня сторінка"
 msgid "Public Domain Dedication"
 msgstr "Спадок Спільноти"
 
-#: src/views/Search.vue:93
+#: src/views/Search.vue:94
 msgid "Published date"
 msgstr "Дата публікації"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
-#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
+#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
+#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
+#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
 msgid "Reset"
 msgstr "Скинути"
 
@@ -403,18 +407,21 @@ msgstr "Скинути"
 msgid "Science & Technology"
 msgstr "Наука & Технології"
 
-#: src/views/Search.vue:21
-msgid "Search for your favorite videos, channels and playlists on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+#: src/views/Search.vue:22
+msgid ""
+"Search for your favorite videos, channels and playlists on <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
+"websites</a> indexed by %{indexName}!"
 msgstr ""
-"Шукайте ваші улюблені відео, канали та списки відтворення на <a href=\""
-"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} сайтах "
+"Шукайте ваші улюблені відео, канали та списки відтворення на <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} сайтах "
 "PeerTube</a> проіндексованих %{indexName}!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
 msgstr "Короткі (<4 хв)"
 
-#: src/views/Search.vue:39
+#: src/views/Search.vue:40
 msgid "Sort by:"
 msgstr "Сортувати за:"
 
@@ -454,7 +461,7 @@ msgstr "Оновлено"
 msgid "Vehicles"
 msgstr "Автомобілі"
 
-#: src/views/Search.vue:87
+#: src/views/Search.vue:88
 msgid "VOD videos"
 msgstr "VOD відео"
 
@@ -470,14 +477,7 @@ msgstr "Дивитись відео на %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Чому мені потрібно мати власний сайт PeerTube?"
 
-#: src/views/Search.vue:207
-msgid "with %{activeFilters} active filter"
-msgid_plural "with %{activeFilters} active filters"
-msgstr[0] "з %{activeFilters} активним фільтром"
-msgstr[1] "з %{activeFilters} активними фільтрами"
-msgstr[2] "з %{activeFilters} активними фільтрами"
-
-#: src/views/Search.vue:62
+#: src/views/Search.vue:63
 msgid "Yes"
 msgstr "Так"
 
@@ -496,3 +496,18 @@ msgstr "日本語"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#~ msgid "Display homepage"
+#~ msgstr "Показувати домашню сторінку"
+
+#~ msgid "on %{instancesCount} indexed PeerTube website"
+#~ msgid_plural "on %{instancesCount} indexed PeerTube websites"
+#~ msgstr[0] "на %{instancesCount} проіндексованому PeerTube сайті"
+#~ msgstr[1] "на %{instancesCount} проіндексованих PeerTube сайтів"
+#~ msgstr[2] "на %{instancesCount} проіндексованих PeerTube сайтах"
+
+#~ msgid "with %{activeFilters} active filter"
+#~ msgid_plural "with %{activeFilters} active filters"
+#~ msgstr[0] "з %{activeFilters} активним фільтром"
+#~ msgstr[1] "з %{activeFilters} активними фільтрами"
+#~ msgstr[2] "з %{activeFilters} активними фільтрами"

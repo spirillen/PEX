@@ -28,8 +28,9 @@ msgstr[2] "%{ n } luchd-leantainn"
 msgstr[3] "%{ n } luchd-leantainn"
 
 #: src/views/Search.vue:199
-msgid "%{resultsCount} result found for"
-msgid_plural "%{resultsCount} results found for"
+#, fuzzy
+msgid "%{resultsCount} result found"
+msgid_plural "%{resultsCount} results found"
 msgstr[0] "Chaidh %{resultsCount} toradh a lorg air"
 msgstr[1] "Chaidh %{resultsCount} thoradh a lorg air"
 msgstr[2] "Chaidh %{resultsCount} toraidhean a lorg air"
@@ -71,7 +72,7 @@ msgstr "Iomairt"
 msgid "Add tag"
 msgstr "Cuir taga ris"
 
-#: src/views/Search.vue:169
+#: src/views/Search.vue:170
 msgid "All of these tags"
 msgstr "Na tagaichean seo uile"
 
@@ -115,7 +116,7 @@ msgstr "Attribution – Non Commercial – Share Alike"
 msgid "Attribution - Share Alike"
 msgstr "Attribution – Share Alike"
 
-#: src/views/Search.vue:42
+#: src/views/Search.vue:43
 msgid "Best match"
 msgstr "A’ mhaids as fheàrr"
 
@@ -123,7 +124,7 @@ msgstr "A’ mhaids as fheàrr"
 msgid "Català"
 msgstr "Català"
 
-#: src/views/Search.vue:121
+#: src/views/Search.vue:122
 msgid "Category"
 msgstr "Roinn-seòrsa"
 
@@ -167,31 +168,27 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "Rùraich an t-seanail seo air %{host}"
 
-#: src/views/Search.vue:128
+#: src/views/Search.vue:129
 msgid "Display all categories"
 msgstr "Seall a h-uile roinn-seòrsa"
 
-#: src/views/Search.vue:156
+#: src/views/Search.vue:157
 msgid "Display all languages"
 msgstr "Seall a h-uile cànan"
 
-#: src/views/Search.vue:142
+#: src/views/Search.vue:143
 msgid "Display all licenses"
 msgstr "Seall a h-uile ceadachas"
 
-#: src/views/Search.vue
-msgid "Display homepage"
-msgstr "Seall an duilleag-dhachaigh"
-
-#: src/views/Search.vue:73
+#: src/views/Search.vue:74
 msgid "Display only"
 msgstr "Seall a-mhàin"
 
-#: src/views/Search.vue:53
+#: src/views/Search.vue:54
 msgid "Display sensitive content"
 msgstr "Seall susbaint fhrionasach"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:109
 msgid "Duration"
 msgstr "Faide"
 
@@ -219,11 +216,15 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr "Euskara"
 
+#: src/views/Search.vue:18
+msgid "Explore!"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Films"
 msgstr "Filmichean"
 
-#: src/views/Search.vue:31
+#: src/views/Search.vue:32
 msgid "Filters"
 msgstr "Criathragan"
 
@@ -279,7 +280,7 @@ msgstr "Facal-luirg, seanail, video, liosta-chluich is msaa."
 msgid "Kids"
 msgstr "Clann"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:149
+#: src/components/VideoResult.vue:39 src/views/Search.vue:150
 msgid "Language"
 msgstr "Cànan"
 
@@ -295,7 +296,7 @@ msgstr "An 365 latha seo chaidh"
 msgid "Last 7 days"
 msgstr "Na 7 làithean seo chaidh"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:45
 msgid "Least recent"
 msgstr "As sine"
 
@@ -303,7 +304,7 @@ msgstr "As sine"
 msgid "Legal notices"
 msgstr "Sanasan laghail"
 
-#: src/views/Search.vue:135
+#: src/views/Search.vue:136
 msgid "Licence"
 msgstr "Ceadachas"
 
@@ -311,7 +312,7 @@ msgstr "Ceadachas"
 msgid "LIVE"
 msgstr "BEÒ"
 
-#: src/views/Search.vue:82
+#: src/views/Search.vue:83
 msgid "Live videos"
 msgstr "Videothan beòtha"
 
@@ -323,7 +324,7 @@ msgstr "Fada (> 10 mion)"
 msgid "Medium (4-10 min)"
 msgstr "Meadhanach (4-10 mion)"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:44
 msgid "Most recent"
 msgstr "As ùire"
 
@@ -343,12 +344,13 @@ msgstr "Naidheachdan ⁊ poileataigs"
 msgid "Next page"
 msgstr "An ath-dhuilleag"
 
-#: src/views/Search.vue:67
+#: src/views/Search.vue:68
 msgid "No"
 msgstr "Chan eil"
 
-#: src/views/Search.vue:194
-msgid "No results found for"
+#: src/views/Search.vue:196
+#, fuzzy
+msgid "No results found"
 msgstr "Cha deach toradh a lorg airson"
 
 #: src/views/Search.vue
@@ -359,15 +361,7 @@ msgstr "Occitan"
 msgid "On"
 msgstr "Air"
 
-#: src/views/Search.vue:214
-msgid "on %{instancesCount} indexed PeerTube website"
-msgid_plural "on %{instancesCount} indexed PeerTube websites"
-msgstr[0] "air %{instancesCount} làrach-lìn inneacs PeerTube"
-msgstr[1] "air %{instancesCount} làrach-lìn inneacs PeerTube"
-msgstr[2] "air %{instancesCount} làraichean-lìn inneacs PeerTube"
-msgstr[3] "air %{instancesCount} làrach-lìn inneacs PeerTube"
-
-#: src/views/Search.vue:178
+#: src/views/Search.vue:179
 msgid "One of these tags"
 msgstr "Aonan dhe na tagaichean seo"
 
@@ -379,7 +373,7 @@ msgstr "Fosgail cunntas air làrach-lìn PeerTube"
 msgid "Open your own videos website with PeerTube!"
 msgstr "Stèidhich làrach-lìn de videothan agad fhèin le PeerTube!"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:164
 msgid "PeerTube instance"
 msgstr "Ionstans PeerTube"
 
@@ -403,13 +397,13 @@ msgstr "An duilleag roimhpe"
 msgid "Public Domain Dedication"
 msgstr "Tabhartas Public Domain"
 
-#: src/views/Search.vue:93
+#: src/views/Search.vue:94
 msgid "Published date"
 msgstr "Ceann-là an fhoillseachaidh"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
-#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
+#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
+#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
+#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
 msgid "Reset"
 msgstr "Ath-shuidhich"
 
@@ -417,7 +411,7 @@ msgstr "Ath-shuidhich"
 msgid "Science & Technology"
 msgstr "Saidheans ⁊ teicneolas"
 
-#: src/views/Search.vue:21
+#: src/views/Search.vue:22
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
@@ -431,7 +425,7 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr "Goirid (< 4 mion)"
 
-#: src/views/Search.vue:39
+#: src/views/Search.vue:40
 msgid "Sort by:"
 msgstr "Seòrsaich a-rèir:"
 
@@ -471,7 +465,7 @@ msgstr "Air ùrachadh"
 msgid "Vehicles"
 msgstr "Carbadan"
 
-#: src/views/Search.vue:87
+#: src/views/Search.vue:88
 msgid "VOD videos"
 msgstr "Videothan air iarrtas"
 
@@ -487,15 +481,7 @@ msgstr "Coimhead air a’ video air %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Carson a bu chòir do làrach-lìn PeerTube a bhith agam fhìn?"
 
-#: src/views/Search.vue:207
-msgid "with %{activeFilters} active filter"
-msgid_plural "with %{activeFilters} active filters"
-msgstr[0] "le %{activeFilters} chriathrag ghnìomhach"
-msgstr[1] "le %{activeFilters} chriathrag ghnìomhach"
-msgstr[2] "le %{activeFilters} criathragan gnìomhach"
-msgstr[3] "le %{activeFilters} chriathrag ghnìomhach"
-
-#: src/views/Search.vue:62
+#: src/views/Search.vue:63
 msgid "Yes"
 msgstr "Tha"
 
@@ -514,6 +500,23 @@ msgstr "日本語"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#~ msgid "Display homepage"
+#~ msgstr "Seall an duilleag-dhachaigh"
+
+#~ msgid "on %{instancesCount} indexed PeerTube website"
+#~ msgid_plural "on %{instancesCount} indexed PeerTube websites"
+#~ msgstr[0] "air %{instancesCount} làrach-lìn inneacs PeerTube"
+#~ msgstr[1] "air %{instancesCount} làrach-lìn inneacs PeerTube"
+#~ msgstr[2] "air %{instancesCount} làraichean-lìn inneacs PeerTube"
+#~ msgstr[3] "air %{instancesCount} làrach-lìn inneacs PeerTube"
+
+#~ msgid "with %{activeFilters} active filter"
+#~ msgid_plural "with %{activeFilters} active filters"
+#~ msgstr[0] "le %{activeFilters} chriathrag ghnìomhach"
+#~ msgstr[1] "le %{activeFilters} chriathrag ghnìomhach"
+#~ msgstr[2] "le %{activeFilters} criathragan gnìomhach"
+#~ msgstr[3] "le %{activeFilters} chriathrag ghnìomhach"
 
 #~ msgid "%{ channel.followersCount } follower"
 #~ msgid_plural "%{channel.followersCount} followers"

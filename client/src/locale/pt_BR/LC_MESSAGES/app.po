@@ -24,8 +24,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/views/Search.vue:199
-msgid "%{resultsCount} result found for"
-msgid_plural "%{resultsCount} results found for"
+#, fuzzy
+msgid "%{resultsCount} result found"
+msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} resultado encontrado para"
 msgstr[1] "%{resultsCount} resultados encontrados para"
 
@@ -62,7 +63,7 @@ msgstr "Ativismo"
 msgid "Add tag"
 msgstr "Adicionar tag"
 
-#: src/views/Search.vue:169
+#: src/views/Search.vue:170
 msgid "All of these tags"
 msgstr "Todas estas tags"
 
@@ -106,7 +107,7 @@ msgstr "Atribuição - Não Comercial - Compartilha Igual"
 msgid "Attribution - Share Alike"
 msgstr "Atribuição - Compartilha Igual"
 
-#: src/views/Search.vue:42
+#: src/views/Search.vue:43
 msgid "Best match"
 msgstr "Mais relevante"
 
@@ -114,7 +115,7 @@ msgstr "Mais relevante"
 msgid "Català"
 msgstr ""
 
-#: src/views/Search.vue:121
+#: src/views/Search.vue:122
 msgid "Category"
 msgstr "Categoria"
 
@@ -158,31 +159,27 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "Descubra esse canal em %{host}"
 
-#: src/views/Search.vue:128
+#: src/views/Search.vue:129
 msgid "Display all categories"
 msgstr "Exibir todas as categorias"
 
-#: src/views/Search.vue:156
+#: src/views/Search.vue:157
 msgid "Display all languages"
 msgstr "Exibir todos os idiomas"
 
-#: src/views/Search.vue:142
+#: src/views/Search.vue:143
 msgid "Display all licenses"
 msgstr "Exibir todas as licenças"
 
-#: src/views/Search.vue
-msgid "Display homepage"
-msgstr "Exibir a página inicial"
-
-#: src/views/Search.vue:73
+#: src/views/Search.vue:74
 msgid "Display only"
 msgstr "Exibir apenas"
 
-#: src/views/Search.vue:53
+#: src/views/Search.vue:54
 msgid "Display sensitive content"
 msgstr "Exibir conteúdo sensível"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:109
 msgid "Duration"
 msgstr "Duração"
 
@@ -210,11 +207,15 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr ""
 
+#: src/views/Search.vue:18
+msgid "Explore!"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Films"
 msgstr "Filmes"
 
-#: src/views/Search.vue:31
+#: src/views/Search.vue:32
 msgid "Filters"
 msgstr "Filtros"
 
@@ -271,7 +272,7 @@ msgstr "Palavra chave, canal, video, etc."
 msgid "Kids"
 msgstr "Infantil"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:149
+#: src/components/VideoResult.vue:39 src/views/Search.vue:150
 msgid "Language"
 msgstr "Idioma"
 
@@ -287,7 +288,7 @@ msgstr "Últimos 365 dIas"
 msgid "Last 7 days"
 msgstr "Últimos 7 dIas"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:45
 msgid "Least recent"
 msgstr "Mais recente"
 
@@ -295,7 +296,7 @@ msgstr "Mais recente"
 msgid "Legal notices"
 msgstr "Avisos legais"
 
-#: src/views/Search.vue:135
+#: src/views/Search.vue:136
 msgid "Licence"
 msgstr "Licença"
 
@@ -303,7 +304,7 @@ msgstr "Licença"
 msgid "LIVE"
 msgstr "AO VIVO"
 
-#: src/views/Search.vue:82
+#: src/views/Search.vue:83
 msgid "Live videos"
 msgstr "Transmissões ao vivo"
 
@@ -315,7 +316,7 @@ msgstr "Grande (> 10 min)"
 msgid "Medium (4-10 min)"
 msgstr "Médio (4-10 min)"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:44
 msgid "Most recent"
 msgstr "Mais recente"
 
@@ -335,12 +336,13 @@ msgstr "Notícias e Política"
 msgid "Next page"
 msgstr "Próxima página"
 
-#: src/views/Search.vue:67
+#: src/views/Search.vue:68
 msgid "No"
 msgstr "Não"
 
-#: src/views/Search.vue:194
-msgid "No results found for"
+#: src/views/Search.vue:196
+#, fuzzy
+msgid "No results found"
 msgstr "Nenhum resultado encontrado para"
 
 #: src/views/Search.vue
@@ -351,13 +353,7 @@ msgstr ""
 msgid "On"
 msgstr "Em"
 
-#: src/views/Search.vue:214
-msgid "on %{instancesCount} indexed PeerTube website"
-msgid_plural "on %{instancesCount} indexed PeerTube websites"
-msgstr[0] "em %{instancesCount} página de PeerTube indexada"
-msgstr[1] "em %{instancesCount} páginas de PeerTube indexadas"
-
-#: src/views/Search.vue:178
+#: src/views/Search.vue:179
 msgid "One of these tags"
 msgstr "Uma destas tags"
 
@@ -369,7 +365,7 @@ msgstr "Registrar uma conta em uma instância do PeerTube"
 msgid "Open your own videos website with PeerTube!"
 msgstr "Faça seu próprio site de vídeos com PeerTube!"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:164
 msgid "PeerTube instance"
 msgstr ""
 
@@ -393,13 +389,13 @@ msgstr "Página anterior"
 msgid "Public Domain Dedication"
 msgstr "Dedicado a Domínio Público"
 
-#: src/views/Search.vue:93
+#: src/views/Search.vue:94
 msgid "Published date"
 msgstr "Data da publicação"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
-#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
+#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
+#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
+#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
 msgid "Reset"
 msgstr "Reiniciar"
 
@@ -407,7 +403,7 @@ msgstr "Reiniciar"
 msgid "Science & Technology"
 msgstr "Ciência e Tecnologia"
 
-#: src/views/Search.vue:21
+#: src/views/Search.vue:22
 #, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
@@ -422,7 +418,7 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr "Curto (< 4 min)"
 
-#: src/views/Search.vue:39
+#: src/views/Search.vue:40
 msgid "Sort by:"
 msgstr "Ordenar por:"
 
@@ -462,7 +458,7 @@ msgstr ""
 msgid "Vehicles"
 msgstr "Veículos"
 
-#: src/views/Search.vue:87
+#: src/views/Search.vue:88
 msgid "VOD videos"
 msgstr "Vídeos sob demanda (VOD)"
 
@@ -479,13 +475,7 @@ msgstr "Assista o vídeo em %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Por que eu deveria ter minha própria instância no PeerTube?"
 
-#: src/views/Search.vue:207
-msgid "with %{activeFilters} active filter"
-msgid_plural "with %{activeFilters} active filters"
-msgstr[0] "com %{activeFilters} filtro ativado"
-msgstr[1] "com %{activeFilters} filtros ativados"
-
-#: src/views/Search.vue:62
+#: src/views/Search.vue:63
 msgid "Yes"
 msgstr "Sim"
 
@@ -504,6 +494,19 @@ msgstr ""
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr ""
+
+#~ msgid "Display homepage"
+#~ msgstr "Exibir a página inicial"
+
+#~ msgid "on %{instancesCount} indexed PeerTube website"
+#~ msgid_plural "on %{instancesCount} indexed PeerTube websites"
+#~ msgstr[0] "em %{instancesCount} página de PeerTube indexada"
+#~ msgstr[1] "em %{instancesCount} páginas de PeerTube indexadas"
+
+#~ msgid "with %{activeFilters} active filter"
+#~ msgid_plural "with %{activeFilters} active filters"
+#~ msgstr[0] "com %{activeFilters} filtro ativado"
+#~ msgstr[1] "com %{activeFilters} filtros ativados"
 
 #~ msgid "%{ channel.followersCount } follower"
 #~ msgid_plural "%{channel.followersCount} followers"

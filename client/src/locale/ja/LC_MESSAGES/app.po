@@ -23,8 +23,9 @@ msgid_plural "%{ n } followers"
 msgstr[0] "%{ n } フォロワー"
 
 #: src/views/Search.vue:199
-msgid "%{resultsCount} result found for"
-msgid_plural "%{resultsCount} results found for"
+#, fuzzy
+msgid "%{resultsCount} result found"
+msgid_plural "%{resultsCount} results found"
 msgstr[0] "次の検索ワードにマッチしたコンテンツが、%{resultsCount}件ありました"
 
 #: src/components/PlaylistResult.vue
@@ -63,7 +64,7 @@ msgstr "アクティビズム"
 msgid "Add tag"
 msgstr "タグを加える"
 
-#: src/views/Search.vue:169
+#: src/views/Search.vue:170
 msgid "All of these tags"
 msgstr "以下の全てのタグにあてはまる動画"
 
@@ -121,7 +122,7 @@ msgstr ""
 "し、作品を改変・変形・加工してできた作品についても、元になった作品と同じライ"
 "センスを継承させた上で頒布を認める)"
 
-#: src/views/Search.vue:42
+#: src/views/Search.vue:43
 msgid "Best match"
 msgstr "最も合った動画"
 
@@ -129,7 +130,7 @@ msgstr "最も合った動画"
 msgid "Català"
 msgstr "カタルーニャ語"
 
-#: src/views/Search.vue:121
+#: src/views/Search.vue:122
 msgid "Category"
 msgstr "カテゴリー"
 
@@ -173,31 +174,27 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "%{host}にあるチャンネルを見に行く"
 
-#: src/views/Search.vue:128
+#: src/views/Search.vue:129
 msgid "Display all categories"
 msgstr "全てのカテゴリー"
 
-#: src/views/Search.vue:156
+#: src/views/Search.vue:157
 msgid "Display all languages"
 msgstr "全ての言語"
 
-#: src/views/Search.vue:142
+#: src/views/Search.vue:143
 msgid "Display all licenses"
 msgstr "全てのライセンス"
 
-#: src/views/Search.vue
-msgid "Display homepage"
-msgstr "インスタンスを表示する"
-
-#: src/views/Search.vue:73
+#: src/views/Search.vue:74
 msgid "Display only"
 msgstr "以下の動画のみ表示"
 
-#: src/views/Search.vue:53
+#: src/views/Search.vue:54
 msgid "Display sensitive content"
 msgstr "センシティブなコンテンツの表示"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:109
 msgid "Duration"
 msgstr "再生時間"
 
@@ -225,11 +222,15 @@ msgstr "エスペラント語"
 msgid "Euskara"
 msgstr "バスク語"
 
+#: src/views/Search.vue:18
+msgid "Explore!"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Films"
 msgstr "映画"
 
-#: src/views/Search.vue:31
+#: src/views/Search.vue:32
 msgid "Filters"
 msgstr "フィルター"
 
@@ -285,7 +286,7 @@ msgstr "キーワード、チャンネル名、動画名、プレイリスト名
 msgid "Kids"
 msgstr "子ども向け"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:149
+#: src/components/VideoResult.vue:39 src/views/Search.vue:150
 msgid "Language"
 msgstr "言語"
 
@@ -301,7 +302,7 @@ msgstr "過去1年間"
 msgid "Last 7 days"
 msgstr "過去7日間"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:45
 msgid "Least recent"
 msgstr "過去の動画から順に"
 
@@ -309,7 +310,7 @@ msgstr "過去の動画から順に"
 msgid "Legal notices"
 msgstr "法的通知"
 
-#: src/views/Search.vue:135
+#: src/views/Search.vue:136
 msgid "Licence"
 msgstr "ライセンス"
 
@@ -317,7 +318,7 @@ msgstr "ライセンス"
 msgid "LIVE"
 msgstr "生放送"
 
-#: src/views/Search.vue:82
+#: src/views/Search.vue:83
 msgid "Live videos"
 msgstr "ライブ動画"
 
@@ -329,7 +330,7 @@ msgstr "長い（10分以上）"
 msgid "Medium (4-10 min)"
 msgstr "中間 (4～10 分)"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:44
 msgid "Most recent"
 msgstr "最新の動画"
 
@@ -349,12 +350,13 @@ msgstr "ニュースや政治"
 msgid "Next page"
 msgstr "次のページ"
 
-#: src/views/Search.vue:67
+#: src/views/Search.vue:68
 msgid "No"
 msgstr "いいえ"
 
-#: src/views/Search.vue:194
-msgid "No results found for"
+#: src/views/Search.vue:196
+#, fuzzy
+msgid "No results found"
 msgstr "次の検索ワードに該当する動画はありませんでした"
 
 #: src/views/Search.vue
@@ -365,12 +367,7 @@ msgstr "オック語"
 msgid "On"
 msgstr "投稿日"
 
-#: src/views/Search.vue:214
-msgid "on %{instancesCount} indexed PeerTube website"
-msgid_plural "on %{instancesCount} indexed PeerTube websites"
-msgstr[0] "%{instancesCount}の登録されたPeerTubeインスタンス中"
-
-#: src/views/Search.vue:178
+#: src/views/Search.vue:179
 msgid "One of these tags"
 msgstr "以下のタグのうち、一つでもあてはまる動画"
 
@@ -382,7 +379,7 @@ msgstr "PeerTubeインスタンスでアカウントを作成する"
 msgid "Open your own videos website with PeerTube!"
 msgstr "PeerTubeであなただけの動画インスタンスを建てよう！"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:164
 msgid "PeerTube instance"
 msgstr "PeerTubeインスタンスのドメイン名"
 
@@ -406,13 +403,13 @@ msgstr "前のページ"
 msgid "Public Domain Dedication"
 msgstr "パブリックドメイン公開"
 
-#: src/views/Search.vue:93
+#: src/views/Search.vue:94
 msgid "Published date"
 msgstr "投稿日"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
-#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
+#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
+#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
+#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
 msgid "Reset"
 msgstr "リセット"
 
@@ -420,7 +417,7 @@ msgstr "リセット"
 msgid "Science & Technology"
 msgstr "科学やテクノロジー"
 
-#: src/views/Search.vue:21
+#: src/views/Search.vue:22
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
@@ -434,7 +431,7 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr "短い（4分以下）"
 
-#: src/views/Search.vue:39
+#: src/views/Search.vue:40
 msgid "Sort by:"
 msgstr "並び替え："
 
@@ -474,7 +471,7 @@ msgstr "チャンネル更新日"
 msgid "Vehicles"
 msgstr "乗り物"
 
-#: src/views/Search.vue:87
+#: src/views/Search.vue:88
 msgid "VOD videos"
 msgstr "VOD動画"
 
@@ -490,12 +487,7 @@ msgstr "%{host}で動画を見る"
 msgid "Why should I have my own PeerTube website?"
 msgstr "なぜ、自分だけのPeerTubeインスタンスを持つべきなのでしょうか？"
 
-#: src/views/Search.vue:207
-msgid "with %{activeFilters} active filter"
-msgid_plural "with %{activeFilters} active filters"
-msgstr[0] "%{activeFilters}つのフィルターが適用されてます"
-
-#: src/views/Search.vue:62
+#: src/views/Search.vue:63
 msgid "Yes"
 msgstr "はい"
 
@@ -514,3 +506,14 @@ msgstr "日本語"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#~ msgid "Display homepage"
+#~ msgstr "インスタンスを表示する"
+
+#~ msgid "on %{instancesCount} indexed PeerTube website"
+#~ msgid_plural "on %{instancesCount} indexed PeerTube websites"
+#~ msgstr[0] "%{instancesCount}の登録されたPeerTubeインスタンス中"
+
+#~ msgid "with %{activeFilters} active filter"
+#~ msgid_plural "with %{activeFilters} active filters"
+#~ msgstr[0] "%{activeFilters}つのフィルターが適用されてます"

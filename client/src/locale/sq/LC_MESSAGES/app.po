@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2021-11-15 00:05+0000\n"
 "Last-Translator: Besnik Bleta <besnik@programeshqip.org>\n"
-"Language-Team: Albanian <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/sq/>\n"
+"Language-Team: Albanian <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/sq/>\n"
 "Language: sq\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,8 +24,9 @@ msgstr[0] "%{ n } ndjekës"
 msgstr[1] "%{ n } ndjekës"
 
 #: src/views/Search.vue:199
-msgid "%{resultsCount} result found for"
-msgid_plural "%{resultsCount} results found for"
+#, fuzzy
+msgid "%{resultsCount} result found"
+msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} përfundim i gjetur për"
 msgstr[1] "%{resultsCount} përfundime të gjetur për"
 
@@ -54,8 +55,8 @@ msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Një motor kërkimesh për video, kanale dhe luajlista <a href=\"https"
-"://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
+"Një motor kërkimesh për video, kanale dhe luajlista <a href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
@@ -65,7 +66,7 @@ msgstr "Aktivizëm"
 msgid "Add tag"
 msgstr "Shtoni etiketë"
 
-#: src/views/Search.vue:169
+#: src/views/Search.vue:170
 msgid "All of these tags"
 msgstr "Krejt këto etiketa"
 
@@ -109,7 +110,7 @@ msgstr "Atribuim - Jo Komerciale - Share Alike"
 msgid "Attribution - Share Alike"
 msgstr "Attribuim-Share Alike"
 
-#: src/views/Search.vue:42
+#: src/views/Search.vue:43
 msgid "Best match"
 msgstr "Përputhja më e mirë"
 
@@ -117,7 +118,7 @@ msgstr "Përputhja më e mirë"
 msgid "Català"
 msgstr "Katalanase"
 
-#: src/views/Search.vue:121
+#: src/views/Search.vue:122
 msgid "Category"
 msgstr "Kategori"
 
@@ -161,31 +162,27 @@ msgstr ""
 msgid "Discover this channel on %{host}"
 msgstr "Zbulojeni këtë kanal në %{host}"
 
-#: src/views/Search.vue:128
+#: src/views/Search.vue:129
 msgid "Display all categories"
 msgstr "Shfaq krejt kategoritë"
 
-#: src/views/Search.vue:156
+#: src/views/Search.vue:157
 msgid "Display all languages"
 msgstr "Shfaq krejt gjuhët"
 
-#: src/views/Search.vue:142
+#: src/views/Search.vue:143
 msgid "Display all licenses"
 msgstr "Shfaq krejt licencat"
 
-#: src/views/Search.vue
-msgid "Display homepage"
-msgstr "Shfaq faqen hyrëse"
-
-#: src/views/Search.vue:73
+#: src/views/Search.vue:74
 msgid "Display only"
 msgstr "Shfaq vetëm"
 
-#: src/views/Search.vue:53
+#: src/views/Search.vue:54
 msgid "Display sensitive content"
 msgstr "Shfaq lëndë me spec"
 
-#: src/views/Search.vue:108
+#: src/views/Search.vue:109
 msgid "Duration"
 msgstr "Kohëzgjatje"
 
@@ -213,11 +210,15 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr "Baskisht"
 
+#: src/views/Search.vue:18
+msgid "Explore!"
+msgstr ""
+
 #: src/views/Search.vue
 msgid "Films"
 msgstr "Filma"
 
-#: src/views/Search.vue:31
+#: src/views/Search.vue:32
 msgid "Filters"
 msgstr "Filtra"
 
@@ -273,7 +274,7 @@ msgstr "Fjalëkyç, kanal, video, luajlistë, etj."
 msgid "Kids"
 msgstr "Fëmijë"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:149
+#: src/components/VideoResult.vue:39 src/views/Search.vue:150
 msgid "Language"
 msgstr "Gjuhë"
 
@@ -289,7 +290,7 @@ msgstr "365 ditët e fundit"
 msgid "Last 7 days"
 msgstr "7 ditët e fundit"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:45
 msgid "Least recent"
 msgstr "Më pak të freskëtat"
 
@@ -297,7 +298,7 @@ msgstr "Më pak të freskëtat"
 msgid "Legal notices"
 msgstr "Shënime ligjore"
 
-#: src/views/Search.vue:135
+#: src/views/Search.vue:136
 msgid "Licence"
 msgstr "Licenca"
 
@@ -305,7 +306,7 @@ msgstr "Licenca"
 msgid "LIVE"
 msgstr ""
 
-#: src/views/Search.vue:82
+#: src/views/Search.vue:83
 msgid "Live videos"
 msgstr ""
 
@@ -317,7 +318,7 @@ msgstr "E gjatë (> 10 min)"
 msgid "Medium (4-10 min)"
 msgstr "Mesatare (4-10 min)"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:44
 msgid "Most recent"
 msgstr "Më të rejat"
 
@@ -337,12 +338,13 @@ msgstr "Lajme & Politikë"
 msgid "Next page"
 msgstr "Faqja pasuese"
 
-#: src/views/Search.vue:67
+#: src/views/Search.vue:68
 msgid "No"
 msgstr "Jo"
 
-#: src/views/Search.vue:194
-msgid "No results found for"
+#: src/views/Search.vue:196
+#, fuzzy
+msgid "No results found"
 msgstr "S’u gjetën përfundime për"
 
 #: src/views/Search.vue
@@ -353,13 +355,7 @@ msgstr "Oçitanisht"
 msgid "On"
 msgstr "Në"
 
-#: src/views/Search.vue:214
-msgid "on %{instancesCount} indexed PeerTube website"
-msgid_plural "on %{instancesCount} indexed PeerTube websites"
-msgstr[0] "në %{instancesCount} sajt të indeksuar nga PeerTube"
-msgstr[1] "në %{instancesCount} sajte të indeksuar nga PeerTube"
-
-#: src/views/Search.vue:178
+#: src/views/Search.vue:179
 msgid "One of these tags"
 msgstr "Një nga këto etiketa"
 
@@ -371,7 +367,7 @@ msgstr "Hapni një llogari në një sajt Peertube"
 msgid "Open your own videos website with PeerTube!"
 msgstr "Hapeni sajtin tuaj të videove me PeerTube!"
 
-#: src/views/Search.vue:163
+#: src/views/Search.vue:164
 msgid "PeerTube instance"
 msgstr "Instancë PeerTube"
 
@@ -395,13 +391,13 @@ msgstr "Faqja e mëparshme"
 msgid "Public Domain Dedication"
 msgstr "Kushtim Përkatësisë Publike"
 
-#: src/views/Search.vue:93
+#: src/views/Search.vue:94
 msgid "Published date"
 msgstr "Datë botimi"
 
-#: src/views/Search.vue:55 src/views/Search.vue:75 src/views/Search.vue:95
-#: src/views/Search.vue:109 src/views/Search.vue:122 src/views/Search.vue:136
-#: src/views/Search.vue:150 src/views/Search.vue:170 src/views/Search.vue:179
+#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
+#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
+#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
 msgid "Reset"
 msgstr "Zeroje"
 
@@ -409,21 +405,21 @@ msgstr "Zeroje"
 msgid "Science & Technology"
 msgstr "Shkencë & Teknologji"
 
-#: src/views/Search.vue:21
+#: src/views/Search.vue:22
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"Kërkoni për videot, kanalet dhe luajlistat tuaja të parapëlqyer në <a href=\""
-"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount}sajte PeerTube</"
-"a> indeksuar nga %{indexName}!"
+"Kërkoni për videot, kanalet dhe luajlistat tuaja të parapëlqyer në <a href="
+"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount}sajte "
+"PeerTube</a> indeksuar nga %{indexName}!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
 msgstr "E shkurtër (< 4 min)"
 
-#: src/views/Search.vue:39
+#: src/views/Search.vue:40
 msgid "Sort by:"
 msgstr "Renditi sipas:"
 
@@ -463,7 +459,7 @@ msgstr "Përditësuar më"
 msgid "Vehicles"
 msgstr "Automjete"
 
-#: src/views/Search.vue:87
+#: src/views/Search.vue:88
 msgid "VOD videos"
 msgstr "Video VOD"
 
@@ -479,13 +475,7 @@ msgstr "Shiheni videon në %{host}"
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pse duhet të kem sajtin tim PeerTube?"
 
-#: src/views/Search.vue:207
-msgid "with %{activeFilters} active filter"
-msgid_plural "with %{activeFilters} active filters"
-msgstr[0] "me %{activeFilters} filtër aktiv"
-msgstr[1] "me %{activeFilters} filtra aktivë"
-
-#: src/views/Search.vue:62
+#: src/views/Search.vue:63
 msgid "Yes"
 msgstr "Po"
 
@@ -504,6 +494,19 @@ msgstr "日本語"
 #: src/views/Search.vue
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#~ msgid "Display homepage"
+#~ msgstr "Shfaq faqen hyrëse"
+
+#~ msgid "on %{instancesCount} indexed PeerTube website"
+#~ msgid_plural "on %{instancesCount} indexed PeerTube websites"
+#~ msgstr[0] "në %{instancesCount} sajt të indeksuar nga PeerTube"
+#~ msgstr[1] "në %{instancesCount} sajte të indeksuar nga PeerTube"
+
+#~ msgid "with %{activeFilters} active filter"
+#~ msgid_plural "with %{activeFilters} active filters"
+#~ msgstr[0] "me %{activeFilters} filtër aktiv"
+#~ msgstr[1] "me %{activeFilters} filtra aktivë"
 
 #~ msgid "%{ channel.followersCount } follower"
 #~ msgid_plural "%{channel.followersCount} followers"
