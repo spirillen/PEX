@@ -27,7 +27,8 @@ const availableLanguages = {
   sq: 'Shqip',
   pt_BR: 'Português (Brasil)',
   bn: 'বাংলা',
-  pl: 'Polski'
+  pl: 'Polski',
+  uk: 'Українська'
 }
 const aliasesLanguages = {
   en: 'en_US',
