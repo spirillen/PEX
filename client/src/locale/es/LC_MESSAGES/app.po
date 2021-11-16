@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-08-04 16:15+0000\n"
+"PO-Revision-Date: 2021-11-16 15:51+0000\n"
 "Last-Translator: Berto Te <ateira@3fpj.com>\n"
-"Language-Team: Spanish <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/es/>\n"
+"Language-Team: Spanish <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.6.2\n"
+"X-Generator: Weblate 4.8.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -24,11 +24,10 @@ msgstr[0] "%{ n } seguidor"
 msgstr[1] "%{ n } seguidores"
 
 #: src/views/Search.vue:199
-#, fuzzy
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
-msgstr[0] "%{resultsCount} resultado encontrado para"
-msgstr[1] "%{resultsCount} resultados encontrados para"
+msgstr[0] "%{resultsCount} resultado encontrado"
+msgstr[1] "%{resultsCount} resultados encontrados"
 
 #: src/components/PlaylistResult.vue
 msgid "%{videosLength} videos"
@@ -212,7 +211,7 @@ msgstr "Vasco - Euskara"
 
 #: src/views/Search.vue:18
 msgid "Explore!"
-msgstr ""
+msgstr "¡Explorar!"
 
 #: src/views/Search.vue
 msgid "Films"
@@ -343,9 +342,8 @@ msgid "No"
 msgstr "No"
 
 #: src/views/Search.vue:196
-#, fuzzy
 msgid "No results found"
-msgstr "Ningún resultado encontrado para"
+msgstr "Ningún resultado encontrado"
 
 #: src/views/Search.vue
 msgid "Occitan"
