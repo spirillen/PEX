@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-10-05 17:42+0000\n"
-"Last-Translator: Petr Balíček <pbalicek@seznam.cz>\n"
+"PO-Revision-Date: 2021-11-27 07:46+0000\n"
+"Last-Translator: Jiri Podhorecky <j.podhorecky@gmail.com>\n"
 "Language-Team: Czech <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/cs/>\n"
 "Language: cs\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 4.6.2\n"
+"X-Generator: Weblate 4.9.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -50,6 +50,8 @@ msgstr "Svobodný software navracející vám kontrolu nad vašimi videy"
 #: src/components/Header.vue:13 src/components/Header.vue:2
 msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
+"Vyhledávač <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</"
+"a> videí, kanálů a playlistů"
 
 #: src/views/Search.vue
 msgid "Activism"
