@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-07-20 09:16+0000\n"
-"Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
+"PO-Revision-Date: 2021-11-22 14:32+0000\n"
+"Last-Translator: Manuel Viens <manuelviens@protonmail.com>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
 "Language: fr_FR\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.6.2\n"
+"X-Generator: Weblate 4.8.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -213,7 +213,7 @@ msgstr "Basque"
 
 #: src/views/Search.vue:18
 msgid "Explore!"
-msgstr ""
+msgstr "Explore !"
 
 #: src/views/Search.vue
 msgid "Films"
@@ -370,7 +370,7 @@ msgstr "Ouvrez votre propre site web de vidéos avec PeerTube !"
 
 #: src/views/Search.vue:164
 msgid "PeerTube instance"
-msgstr ""
+msgstr "Instance PeerTube"
 
 #: src/views/Search.vue
 msgid "People"
