@@ -22,7 +22,8 @@ async function queryVideos (search: VideosSearchQuery) {
           multi_match: {
             query: search.search,
             fields: ELASTIC_SEARCH_QUERY.VIDEOS_MULTI_MATCH_FIELDS,
-            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS
+            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
+            operator: ELASTIC_SEARCH_QUERY.OPERATOR
           }
         }
       ]
@@ -204,7 +205,7 @@ async function queryVideos (search: VideosSearchQuery) {
         if (docLang == language) return _score * params.boost;
       }
 
-      return _score;
+      return _score * params.malus;
     `
 
     Object.assign(body, {
@@ -215,7 +216,8 @@ async function queryVideos (search: VideosSearchQuery) {
             source: boostScript,
             params: {
               boostLanguages: search.boostLanguages,
-              boost: ELASTIC_SEARCH_QUERY.BOOST_LANGUAGE_VALUE
+              boost: ELASTIC_SEARCH_QUERY.BOOST_LANGUAGE_VALUE,
+              malus: ELASTIC_SEARCH_QUERY.MALUS_LANGUAGE_VALUE
             }
           }
         }

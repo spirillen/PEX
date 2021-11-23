@@ -20,7 +20,8 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
           multi_match: {
             query: search.search,
             fields: ELASTIC_SEARCH_QUERY.PLAYLISTS_MULTI_MATCH_FIELDS,
-            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS
+            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
+            operator: ELASTIC_SEARCH_QUERY.OPERATOR
           }
         }
       ]
