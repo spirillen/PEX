@@ -23,7 +23,8 @@ async function queryVideos (search: VideosSearchQuery) {
             query: search.search,
             fields: ELASTIC_SEARCH_QUERY.VIDEOS_MULTI_MATCH_FIELDS,
             fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR
+            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
+            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
           }
         }
       ]
