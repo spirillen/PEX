@@ -5,7 +5,7 @@ import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { DBPlaylist, EnhancedPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
 import { buildSort, extractQueryResult } from './elastic-search-queries'
-import { addUUIDFilters } from './shared'
+import { addUUIDFilters, buildMultiMatchBool } from './shared'
 import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSummaryForAPI } from './shared/elastic-search-actor'
 
 async function queryPlaylists (search: PlaylistsSearchQuery) {
@@ -14,29 +14,7 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
   const filter: any[] = []
 
   if (search.search) {
-    Object.assign(bool, {
-      must: [
-        {
-          multi_match: {
-            query: search.search,
-            fields: ELASTIC_SEARCH_QUERY.PLAYLISTS_MULTI_MATCH_FIELDS,
-            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
-          }
-        },
-
-        // Better score for exact search
-        {
-          multi_match: {
-            query: search.search,
-            fields: ELASTIC_SEARCH_QUERY.PLAYLISTS_MULTI_MATCH_FIELDS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
-          }
-        }
-      ]
-    })
+    Object.assign(bool, buildMultiMatchBool(search.search, ELASTIC_SEARCH_QUERY.PLAYLISTS_MULTI_MATCH_FIELDS))
   }
 
   if (search.blockedAccounts) {

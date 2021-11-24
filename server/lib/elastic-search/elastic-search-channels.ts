@@ -1,11 +1,10 @@
-
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
 import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { DBChannel, EnhancedVideoChannel, IndexableChannel } from '../../types/channel.model'
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
 import { buildSort, extractQueryResult } from './elastic-search-queries'
-import { buildChannelOrAccountCommonMapping } from './shared'
+import { buildChannelOrAccountCommonMapping, buildMultiMatchBool } from './shared'
 import { formatAvatarForAPI, formatAvatarForDB } from './shared/elastic-search-avatar'
 
 async function queryChannels (search: ChannelsSearchQuery) {
@@ -14,29 +13,7 @@ async function queryChannels (search: ChannelsSearchQuery) {
   const filter: any[] = []
 
   if (search.search) {
-    Object.assign(bool, {
-      must: [
-        {
-          multi_match: {
-            query: search.search,
-            fields: ELASTIC_SEARCH_QUERY.CHANNELS_MULTI_MATCH_FIELDS,
-            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
-          }
-        },
-
-        // Better score for exact search
-        {
-          multi_match: {
-            query: search.search,
-            fields: ELASTIC_SEARCH_QUERY.CHANNELS_MULTI_MATCH_FIELDS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
-          }
-        }
-      ]
-    })
+    Object.assign(bool, buildMultiMatchBool(search.search, ELASTIC_SEARCH_QUERY.CHANNELS_MULTI_MATCH_FIELDS))
   }
 
   if (search.blockedAccounts) {

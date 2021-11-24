@@ -1,3 +1,4 @@
+import { ELASTIC_SEARCH_QUERY } from '../../../initializers/constants'
 import validator from 'validator'
 
 function addUUIDFilters (filters: any[], uuids: string[]) {
@@ -31,6 +32,34 @@ function addUUIDFilters (filters: any[], uuids: string[]) {
   })
 }
 
+function buildMultiMatchBool (search: string, fields: string[]) {
+  return {
+    must: [
+      {
+        multi_match: {
+          query: search,
+          fields,
+          fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
+          operator: ELASTIC_SEARCH_QUERY.OPERATOR,
+          minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
+        }
+      }
+    ],
+    should: [
+      // Better score for exact search
+      {
+        multi_match: {
+          query: search,
+          fields,
+          operator: ELASTIC_SEARCH_QUERY.OPERATOR,
+          minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
+        }
+      }
+    ]
+  }
+}
+
 export {
-  addUUIDFilters
+  addUUIDFilters,
+  buildMultiMatchBool
 }

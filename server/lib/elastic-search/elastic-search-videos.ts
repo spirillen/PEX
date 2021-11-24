@@ -1,4 +1,3 @@
-
 import { exists } from '../../helpers/custom-validators/misc'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
@@ -7,7 +6,7 @@ import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
 import { DBVideo, DBVideoDetails, EnhancedVideo, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
 import { buildSort, extractQueryResult } from './elastic-search-queries'
-import { addUUIDFilters } from './shared'
+import { addUUIDFilters, buildMultiMatchBool } from './shared'
 import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSummaryForAPI } from './shared/elastic-search-actor'
 
 async function queryVideos (search: VideosSearchQuery) {
@@ -16,29 +15,7 @@ async function queryVideos (search: VideosSearchQuery) {
   const mustNot: any[] = []
 
   if (search.search) {
-    Object.assign(bool, {
-      must: [
-        {
-          multi_match: {
-            query: search.search,
-            fields: ELASTIC_SEARCH_QUERY.VIDEOS_MULTI_MATCH_FIELDS,
-            fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
-          }
-        },
-
-        // Better score for exact search
-        {
-          multi_match: {
-            query: search.search,
-            fields: ELASTIC_SEARCH_QUERY.VIDEOS_MULTI_MATCH_FIELDS,
-            operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-            minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
-          }
-        }
-      ]
-    })
+    Object.assign(bool, buildMultiMatchBool(search.search, ELASTIC_SEARCH_QUERY.VIDEOS_MULTI_MATCH_FIELDS))
   }
 
   if (search.blockedAccounts) {
