@@ -155,6 +155,7 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
 
     description: c.description,
     support: c.support,
+    videosCount: c.videosCount,
 
     handle: `${c.name}@${c.host}`,
 
@@ -182,6 +183,10 @@ function buildChannelsMapping () {
   const base = buildChannelOrAccountCommonMapping()
 
   Object.assign(base, {
+    videosCount: {
+      type: 'long'
+    },
+
     support: {
       type: 'keyword'
     },
