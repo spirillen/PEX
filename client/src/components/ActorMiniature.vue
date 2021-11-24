@@ -17,6 +17,8 @@
     font-size: inherit;
     color: #000;
     text-decoration: none;
+    display: flex;
+    flex-wrap: wrap;
 
     &:hover {
       text-decoration: underline;
