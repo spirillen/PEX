@@ -15,7 +15,7 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
 
   if (search.search) {
     Object.assign(bool, {
-      should: [
+      must: [
         {
           multi_match: {
             query: search.search,

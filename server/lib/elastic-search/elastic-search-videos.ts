@@ -17,7 +17,7 @@ async function queryVideos (search: VideosSearchQuery) {
 
   if (search.search) {
     Object.assign(bool, {
-      should: [
+      must: [
         {
           multi_match: {
             query: search.search,

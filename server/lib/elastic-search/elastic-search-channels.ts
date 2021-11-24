@@ -15,7 +15,7 @@ async function queryChannels (search: ChannelsSearchQuery) {
 
   if (search.search) {
     Object.assign(bool, {
-      should: [
+      must: [
         {
           multi_match: {
             query: search.search,
