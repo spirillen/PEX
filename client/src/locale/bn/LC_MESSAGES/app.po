@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-07-08 17:15+0000\n"
+"PO-Revision-Date: 2021-12-03 18:22+0000\n"
 "Last-Translator: Vodoyo Kamal <vodoyo2327@psk3n.com>\n"
-"Language-Team: Bengali <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/bn/>\n"
+"Language-Team: Bengali <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/bn/>\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.6.2\n"
+"X-Generator: Weblate 4.9.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -24,7 +24,6 @@ msgstr[0] "%{ n } জন অনুসরণকারী"
 msgstr[1] "%{ n } জন অনুসরণকারী"
 
 #: src/views/Search.vue:199
-#, fuzzy
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount}টি ফলাফল পাওয়া গেছে"
@@ -50,7 +49,6 @@ msgid "A free software to take back control of your videos"
 msgstr "নিজের ভিডিওর নিয়ন্ত্রণ নাও মুক্ত সফ্‌টওয়্যার দিয়ে"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
-#, fuzzy
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
@@ -211,7 +209,7 @@ msgstr "ইউস্কারা"
 
 #: src/views/Search.vue:18
 msgid "Explore!"
-msgstr ""
+msgstr "আবিষ্কার করো!"
 
 #: src/views/Search.vue
 msgid "Films"
@@ -342,9 +340,8 @@ msgid "No"
 msgstr "না"
 
 #: src/views/Search.vue:196
-#, fuzzy
 msgid "No results found"
-msgstr "ফলাফল নেই এই অনুসন্ধানের"
+msgstr "কোনো ফলাফল পাওয়া যায়নি"
 
 #: src/views/Search.vue
 msgid "Occitan"
@@ -368,7 +365,7 @@ msgstr "পিয়ারটিউব দিয়ে নিজের ভিডিও
 
 #: src/views/Search.vue:164
 msgid "PeerTube instance"
-msgstr ""
+msgstr "পিয়ারটিউব সার্ভার"
 
 #: src/views/Search.vue
 msgid "People"
