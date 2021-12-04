@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-10-25 18:56+0000\n"
+"PO-Revision-Date: 2021-12-04 22:23+0000\n"
 "Last-Translator: DignifiedSilence <5Dd12Ck@protonmail.com>\n"
-"Language-Team: Japanese <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/ja/>\n"
+"Language-Team: Japanese <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.8.1\n"
+"X-Generator: Weblate 4.9.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -23,7 +23,6 @@ msgid_plural "%{ n } followers"
 msgstr[0] "%{ n } フォロワー"
 
 #: src/views/Search.vue:199
-#, fuzzy
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
 msgstr[0] "次の検索ワードにマッチしたコンテンツが、%{resultsCount}件ありました"
@@ -39,10 +38,9 @@ msgid ""
 "with a video, report it to the administrators on the PeerTube website where "
 "the video is published."
 msgstr ""
-"<strong>%{indexName}</strong>は検索にマッチした動画やチャンネルを表示します。"
-"Sepia Searchは動画やチャンネルの投稿者でもなければ、所有者でもありません。動"
-"画に何か問題があると気づきましたら、動画が投稿されたPeerTubeインスタンスの運"
-"営者に報告してください。"
+"<strong>%{indexName}</strong>は検索にマッチした動画やチャンネルを表示します。Sepia Searchは動画やチャンネルの投稿"
+"者でもなければ、それらの所有者でもありません。動画に何か問題があると気づきましたら、動画が投稿されたPeerTubeインスタンスの運営者に報告してください"
+"。"
 
 #: src/components/Footer.vue:6
 msgid "A free software to take back control of your videos"
@@ -224,7 +222,7 @@ msgstr "バスク語"
 
 #: src/views/Search.vue:18
 msgid "Explore!"
-msgstr ""
+msgstr "検索！"
 
 #: src/views/Search.vue
 msgid "Films"
@@ -355,7 +353,6 @@ msgid "No"
 msgstr "いいえ"
 
 #: src/views/Search.vue:196
-#, fuzzy
 msgid "No results found"
 msgstr "次の検索ワードに該当する動画はありませんでした"
 
@@ -423,9 +420,8 @@ msgid ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"好きな動画やチャンネルやプレイリストを%{indexName}に登録された、<a href="
-"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} のPeerTubeイン"
-"スタンス</a>の中から検索しましょう!"
+"好きな動画やチャンネルやプレイリストを%{indexName}に登録された、<a href=\"%{indexedInstancesUrl}\" "
+"target=\"_blank\">%{instancesCount}のPeerTubeインスタンス</a>の中から検索しましょう!"
 
 #: src/views/Search.vue
 msgid "Short (< 4 min)"
