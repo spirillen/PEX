@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-12-04 22:23+0000\n"
+"PO-Revision-Date: 2021-12-05 20:31+0000\n"
 "Last-Translator: DignifiedSilence <5Dd12Ck@protonmail.com>\n"
 "Language-Team: Japanese <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/ja/>\n"
@@ -469,7 +469,7 @@ msgstr "乗り物"
 
 #: src/views/Search.vue:88
 msgid "VOD videos"
-msgstr "VOD動画"
+msgstr "ビデオ・オン・デマンド動画"
 
 #: src/components/PlaylistResult.vue
 msgid "Watch the playlist on %{host}"
