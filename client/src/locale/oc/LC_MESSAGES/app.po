@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-12-04 06:52+0000\n"
-"Last-Translator: Joan Francés Blanc <joan.frances.blanc@jfblanc.eu>\n"
-"Language-Team: Occitan <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/oc/>\n"
+"PO-Revision-Date: 2021-12-08 18:30+0000\n"
+"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
+"Language-Team: Occitan <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/oc/>\n"
 "Language: oc\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.1\n"
+"X-Generator: Weblate 4.9.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -20,11 +20,10 @@ msgstr "&gt;&gt; Veire totas las guidas sus joinpeertube.org &lt;&lt;"
 #: src/components/ChannelResult.vue
 msgid "%{ n } follower"
 msgid_plural "%{ n } followers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{ n } seguidor"
+msgstr[1] "%{ n } seguidors"
 
 #: src/views/Search.vue:199
-#, fuzzy
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} resultat trobat per"
@@ -32,7 +31,7 @@ msgstr[1] "%{resultsCount} resultats trobats per"
 
 #: src/components/PlaylistResult.vue
 msgid "%{videosLength} videos"
-msgstr ""
+msgstr "%{videosLength} vidèos"
 
 #: src/components/SearchWarning.vue:4
 msgid ""
@@ -176,9 +175,8 @@ msgid "Display all licenses"
 msgstr "Mostrar totas las licéncias"
 
 #: src/views/Search.vue:74
-#, fuzzy
 msgid "Display only"
-msgstr "Afichar pagina d'acuèlh"
+msgstr "Afichar sonque"
 
 #: src/views/Search.vue:54
 msgid "Display sensitive content"
@@ -214,7 +212,7 @@ msgstr "Basc"
 
 #: src/views/Search.vue:18
 msgid "Explore!"
-msgstr ""
+msgstr "Explorar !"
 
 #: src/views/Search.vue
 msgid "Films"
@@ -269,9 +267,8 @@ msgid "Italiano"
 msgstr "Italian"
 
 #: src/views/Search.vue
-#, fuzzy
 msgid "Keyword, channel, video, playlist, etc."
-msgstr "Mot-clau, cadena, vidèo, etc."
+msgstr "Mot-clau, cadena, vidèo, lista de lectura, etc."
 
 #: src/views/Search.vue
 msgid "Kids"
@@ -307,11 +304,11 @@ msgstr "Licéncia"
 
 #: src/components/VideoResult.vue:7
 msgid "LIVE"
-msgstr ""
+msgstr "DIRÈCT"
 
 #: src/views/Search.vue:83
 msgid "Live videos"
-msgstr ""
+msgstr "Vidèos en dirèct"
 
 #: src/views/Search.vue
 msgid "Long (> 10 min)"
@@ -346,9 +343,8 @@ msgid "No"
 msgstr "Non"
 
 #: src/views/Search.vue:196
-#, fuzzy
 msgid "No results found"
-msgstr "Cap de resultat pas trobat per"
+msgstr "Cap de resultat pas trobat"
 
 #: src/views/Search.vue
 msgid "Occitan"
@@ -368,11 +364,11 @@ msgstr "Dobrir un compte sus un site web PeerTube"
 
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
-msgstr "Dobrissètz-vos un site de vidèos amb PeerTube!"
+msgstr "Dobrissètz-vos un site de vidèos amb PeerTube !"
 
 #: src/views/Search.vue:164
 msgid "PeerTube instance"
-msgstr ""
+msgstr "Instància PeerTube"
 
 #: src/views/Search.vue
 msgid "People"
@@ -457,7 +453,7 @@ msgstr "Viatges"
 
 #: src/components/PlaylistResult.vue:31
 msgid "Updated on"
-msgstr ""
+msgstr "Mesa a jorn lo"
 
 #: src/views/Search.vue
 msgid "Vehicles"
@@ -465,12 +461,11 @@ msgstr "Veituras"
 
 #: src/views/Search.vue:88
 msgid "VOD videos"
-msgstr ""
+msgstr "Vidèos en VOD"
 
 #: src/components/PlaylistResult.vue
-#, fuzzy
 msgid "Watch the playlist on %{host}"
-msgstr "Agachar la vidèo sus %{host}"
+msgstr "Agachar la lista de lectura sus %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
