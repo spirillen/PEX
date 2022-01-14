@@ -56,8 +56,8 @@ msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Um mecanismo de busca de canais, vídeos e playlists <a href=\"https"
-"://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
+"Um mecanismo de busca de canais, vídeos e playlists <a href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
