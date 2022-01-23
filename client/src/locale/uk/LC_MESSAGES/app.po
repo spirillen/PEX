@@ -1,36 +1,36 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-11-16 15:51+0000\n"
-"Last-Translator: Rostyslav Haitkulov <info@ubilling.net.ua>\n"
-"Language-Team: Ukrainian <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/uk/>\n"
+"PO-Revision-Date: 2022-01-24 13:11+0000\n"
+"Last-Translator: Ihor Hordiichuk <igor_ck@outlook.com>\n"
+"Language-Team: Ukrainian <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.8.1\n"
+"X-Generator: Weblate 4.10.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
 msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
-msgstr "&gt;&gt; Ознайомтесь з усіма посібниками на joinpeertube.org &lt;&lt;"
+msgstr "&gt;&gt; Ознайомтеся з усіма настановами на joinpeertube.org &lt;&lt;"
 
 #: src/components/ChannelResult.vue
 msgid "%{ n } follower"
 msgid_plural "%{ n } followers"
-msgstr[0] "%{ n } фолловер"
-msgstr[1] "%{ n } фолловерів"
-msgstr[2] "%{ n } фолловерів"
+msgstr[0] "%{ n } підписник"
+msgstr[1] "%{ n } підписника"
+msgstr[2] "%{ n } підписників"
 
 #: src/views/Search.vue:199
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
-msgstr[0] "%{resultsCount} результат знайдено"
-msgstr[1] "%{resultsCount} результатів знайдено"
-msgstr[2] "%{resultsCount} результатів знайдено"
+msgstr[0] "Знайдено %{resultsCount} результат"
+msgstr[1] "Знайдено %{resultsCount} результати"
+msgstr[2] "Знайдено %{resultsCount} результатів"
 
 #: src/components/PlaylistResult.vue
 msgid "%{videosLength} videos"
@@ -43,22 +43,22 @@ msgid ""
 "with a video, report it to the administrators on the PeerTube website where "
 "the video is published."
 msgstr ""
-"<strong>%{indexName}</strong> показує відео та канали, що задовольняють "
-"вашому запиту але не видавцю чи власнику. Якщо ви зауважили якісь проблеми з "
-"відео - повідомте адміністрацію сайту PeerTube, на якому розташовано відео."
+"<strong>%{indexName}</strong> показує відео та канали, що збігається з вашим "
+"запитом, але не за видавцем чи власником. Якщо ви зауважили якісь проблеми з "
+"відео, повідомте адміністрацію сайту PeerTube, на якому розміщено відео."
 
 #: src/components/Footer.vue:6
 msgid "A free software to take back control of your videos"
 msgstr ""
-"Вільне програмне забезпечення, яке дозволяє вам контролювати ваші відео"
+"Вільне програмне забезпечення, яке дає вам змогу контролювати ваші відео"
 
 #: src/components/Header.vue:13 src/components/Header.vue:2
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Пошуковий рушій для <a href=\"https://joinpeertube.org\" target=\"_blank"
-"\">PeerTube</a> відео, каналів та списків відтворення"
+"Засіб пошуку відео, каналів і добірок для <a href=\"https://joinpeertube."
+"org\" target=\"_blank\">PeerTube</a>"
 
 #: src/views/Search.vue
 msgid "Activism"
@@ -66,11 +66,11 @@ msgstr "Активізм"
 
 #: src/views/Search.vue
 msgid "Add tag"
-msgstr "Додати тег"
+msgstr "Додати мітку"
 
 #: src/views/Search.vue:170
 msgid "All of these tags"
-msgstr "Усі теги"
+msgstr "Усі мітки"
 
 #: src/views/Search.vue
 msgid "Animals"
@@ -138,11 +138,11 @@ msgstr "Комедія"
 
 #: src/components/Footer.vue:19
 msgid "Create an account to take back control of your videos"
-msgstr "Створіть обліковий запис для того, щоб керувати вашими відео"
+msgstr "Створіть обліковий запис, щоб контролювати свої відео"
 
 #: src/components/Footer.vue:23
 msgid "Create playlists"
-msgstr "Створити список відтворення"
+msgstr "Створити добірку"
 
 #: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
 msgid "Created by"
@@ -181,7 +181,7 @@ msgstr "Показати тільки"
 
 #: src/views/Search.vue:54
 msgid "Display sensitive content"
-msgstr "Показувати чутливий вміст"
+msgstr "Показувати делікатний вміст"
 
 #: src/views/Search.vue:109
 msgid "Duration"
@@ -193,7 +193,7 @@ msgstr "Навчання"
 
 #: src/views/Search.vue
 msgid "English"
-msgstr "Англійська"
+msgstr "English"
 
 #: src/views/Search.vue
 msgid "Entertainment"
@@ -213,7 +213,7 @@ msgstr "Euskara"
 
 #: src/views/Search.vue:18
 msgid "Explore!"
-msgstr "Досліджуй!"
+msgstr "Знайти!"
 
 #: src/views/Search.vue
 msgid "Films"
@@ -261,7 +261,7 @@ msgstr "В"
 
 #: src/components/Footer.vue:13
 msgid "Install PeerTube"
-msgstr "Встановлення PeerTube"
+msgstr "Установити PeerTube"
 
 #: src/views/Search.vue
 msgid "Italiano"
@@ -269,7 +269,7 @@ msgstr "Італійська"
 
 #: src/views/Search.vue
 msgid "Keyword, channel, video, playlist, etc."
-msgstr "Ключові слова, канал, відео, список відтворення, тощо."
+msgstr "Ключові слова, канал, відео, добірка тощо."
 
 #: src/views/Search.vue
 msgid "Kids"
@@ -297,7 +297,7 @@ msgstr "Найсвіжіші"
 
 #: src/components/Footer.vue:34
 msgid "Legal notices"
-msgstr "Юридичні повідомлення"
+msgstr "Правові положення"
 
 #: src/views/Search.vue:136
 msgid "Licence"
@@ -313,7 +313,7 @@ msgstr "Відео наживо"
 
 #: src/views/Search.vue
 msgid "Long (> 10 min)"
-msgstr "Тривало (>10 хв)"
+msgstr "Довгі (>10 хв)"
 
 #: src/views/Search.vue
 msgid "Medium (4-10 min)"
@@ -333,7 +333,7 @@ msgstr "Нідерландська"
 
 #: src/views/Search.vue
 msgid "News & Politics"
-msgstr "Новини & Політика"
+msgstr "Новини й політика"
 
 #: src/components/Pagination.vue:19
 msgid "Next page"
@@ -357,7 +357,7 @@ msgstr "На"
 
 #: src/views/Search.vue:179
 msgid "One of these tags"
-msgstr "Один з цих тегів"
+msgstr "Одна з цих міток"
 
 #: src/components/Footer.vue:21
 msgid "Open an account on a PeerTube website"
@@ -365,11 +365,11 @@ msgstr "Відкрити сторінку користувача на сайті
 
 #: src/components/Footer.vue:11
 msgid "Open your own videos website with PeerTube!"
-msgstr "Відкрийте ваш особистий відео-сайт з PeerTube!"
+msgstr "Відкрийте свій власний відеовебсайт за допомогою PeerTube!"
 
 #: src/views/Search.vue:164
 msgid "PeerTube instance"
-msgstr "Інстанс PeerTube"
+msgstr "Сервер PeerTube"
 
 #: src/views/Search.vue
 msgid "People"
@@ -377,11 +377,11 @@ msgstr "Люди"
 
 #: src/views/Search.vue
 msgid "Polski"
-msgstr "Польська"
+msgstr "Polski"
 
 #: src/views/Search.vue
 msgid "Português (Portugal)"
-msgstr "Português (Португальська)"
+msgstr "Português (Portugal)"
 
 #: src/components/Pagination.vue:3
 msgid "Previous page"
@@ -389,7 +389,7 @@ msgstr "Попередня сторінка"
 
 #: src/views/Search.vue
 msgid "Public Domain Dedication"
-msgstr "Спадок Спільноти"
+msgstr "Громадське надбання"
 
 #: src/views/Search.vue:94
 msgid "Published date"
@@ -403,7 +403,7 @@ msgstr "Скинути"
 
 #: src/views/Search.vue
 msgid "Science & Technology"
-msgstr "Наука & Технології"
+msgstr "Наука й технології"
 
 #: src/views/Search.vue:22
 msgid ""
@@ -411,8 +411,8 @@ msgid ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 msgstr ""
-"Шукайте ваші улюблені відео, канали та списки відтворення на <a href="
-"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} сайтах "
+"Шукайте ваші улюблені відео, канали та добірки на <a href=\""
+"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} вебсайтах "
 "PeerTube</a> проіндексованих %{indexName}!"
 
 #: src/views/Search.vue
@@ -425,7 +425,7 @@ msgstr "Сортувати за:"
 
 #: src/components/Footer.vue:32
 msgid "Source code"
-msgstr "Вихідний код"
+msgstr "Джерельний код"
 
 #: src/views/Search.vue
 msgid "Sports"
@@ -433,15 +433,15 @@ msgstr "Спорт"
 
 #: src/views/Search.vue
 msgid "suomi"
-msgstr "Фінська"
+msgstr "suomi"
 
 #: src/views/Search.vue
 msgid "svenska"
-msgstr "Шведська"
+msgstr "svenska"
 
 #: src/components/VideoResult.vue:45
 msgid "Tags"
-msgstr "Теги"
+msgstr "Мітки"
 
 #: src/views/Search.vue
 msgid "Today"
@@ -457,7 +457,7 @@ msgstr "Оновлено"
 
 #: src/views/Search.vue
 msgid "Vehicles"
-msgstr "Автомобілі"
+msgstr "Транспорт"
 
 #: src/views/Search.vue:88
 msgid "VOD videos"
@@ -465,7 +465,7 @@ msgstr "VOD відео"
 
 #: src/components/PlaylistResult.vue
 msgid "Watch the playlist on %{host}"
-msgstr "Дивитись список відтворення на %{host}"
+msgstr "Дивитись добірку на %{host}"
 
 #: src/components/VideoResult.vue
 msgid "Watch the video on %{host}"
@@ -485,7 +485,7 @@ msgstr "ελληνικά"
 
 #: src/views/Search.vue
 msgid "русский"
-msgstr "російська"
+msgstr "русский"
 
 #: src/views/Search.vue
 msgid "日本語"
