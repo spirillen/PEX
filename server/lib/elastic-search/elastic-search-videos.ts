@@ -109,7 +109,10 @@ async function queryVideos (search: VideosSearchQuery) {
   if (search.tagsOneOf) {
     filter.push({
       terms: {
-        tags: search.tagsOneOf
+        'tags.raw': {
+          value: search.tagsOneOf,
+          case_insensitive: true
+        }
       }
     })
   }
@@ -118,7 +121,10 @@ async function queryVideos (search: VideosSearchQuery) {
     for (const t of search.tagsAllOf) {
       filter.push({
         term: {
-          tags: t
+          'tags.raw': {
+            value: t,
+            case_insensitive: true
+          }
         }
       })
     }
