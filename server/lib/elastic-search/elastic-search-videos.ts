@@ -109,10 +109,7 @@ async function queryVideos (search: VideosSearchQuery) {
   if (search.tagsOneOf) {
     filter.push({
       terms: {
-        'tags.raw': {
-          value: search.tagsOneOf,
-          case_insensitive: true
-        }
+        tags: search.tagsOneOf.map(t => t.toLowerCase())
       }
     })
   }
