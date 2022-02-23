@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-11-22 14:32+0000\n"
-"Last-Translator: Manuel Viens <manuelviens@protonmail.com>\n"
+"PO-Revision-Date: 2022-02-23 15:28+0000\n"
+"Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
 "Language: fr_FR\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.8.1\n"
+"X-Generator: Weblate 4.10.1\n"
 "Generated-By: easygettext\n"
 
 #: src/components/ChannelResult.vue:83
@@ -20,7 +20,6 @@ msgstr[0] "%{ n } abonné"
 msgstr[1] "%{ n } abonnés"
 
 #: src/views/Search.vue:488
-#, fuzzy
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} résultat trouvé pour"
@@ -43,7 +42,6 @@ msgstr ""
 "directement sur le site PeerTube où elle est hébergée."
 
 #: src/components/Footer.vue:62
-#, fuzzy
 msgid ">> Check all guides on joinpeertube.org <<"
 msgstr "&gt;&gt; Voir tous les guides sur joinpeertube.org &lt;&lt;"
 
@@ -337,7 +335,6 @@ msgid "No"
 msgstr "Non"
 
 #: src/views/Search.vue:484
-#, fuzzy
 msgid "No results found"
 msgstr "Aucun résultat trouvé pour"
 
