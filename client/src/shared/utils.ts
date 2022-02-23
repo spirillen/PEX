@@ -1,7 +1,7 @@
 function buildApiUrl (path: string) {
   const normalizedPath = path.startsWith('/') ? path : '/' + path
 
-  const base = process.env.VUE_APP_API_URL || ''
+  const base = import.meta.env.VITE_APP_API_URL || ''
   return base + normalizedPath
 }
 
@@ -83,11 +83,11 @@ function publishedDateRangeToAPIParams (publishedDateRange: string) {
   return { startDate: date.toISOString(), endDate: undefined }
 }
 
-function extractTagsFromQuery (value: any | any[]) {
+function extractTagsFromQuery <T> (value: T | T[]) {
   if (!value) return []
 
-  if (Array.isArray(value) === true) {
-    return (value as any[]).map(v => ({ text: v }))
+  if (Array.isArray(value)) {
+    return value.map(v => ({ text: v }))
   }
 
   return [ { text: value } ]

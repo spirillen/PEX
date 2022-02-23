@@ -20,7 +20,7 @@ $ node dist/server
 ```
 
 ```
-$ cd client && npm run serve
+$ cd client && npm run dev
 ```
 
 Then open http://localhost:8080.

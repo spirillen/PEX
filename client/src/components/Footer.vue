@@ -1,41 +1,106 @@
 <template>
   <footer id="main-footer">
-
     <div class="header">
-      <img src="/img/bottom-peertube-logo-v3.svg" alt="">
+      <img
+        src="/img/bottom-peertube-logo-v3.svg"
+        alt=""
+      >
 
-      <div v-translate class="description">A free software to take back control of your videos</div>
+      <div
+        v-translate
+        class="description"
+      >
+        A free software to take back control of your videos
+      </div>
     </div>
 
     <div class="columns">
       <div>
-        <div v-translate class="subtitle">Open your own videos website with PeerTube!</div>
+        <div
+          v-translate
+          class="subtitle"
+        >
+          Open your own videos website with PeerTube!
+        </div>
 
-        <a target="_blank" v-translate href="https://docs.joinpeertube.org/#/install-any-os">Install PeerTube</a>
+        <a
+          v-translate
+          target="_blank"
+          href="https://docs.joinpeertube.org/#/install-any-os"
+        >Install PeerTube</a>
 
-        <a target="_blank" v-translate href="https://joinpeertube.org#what-is-peertube">Why should I have my own PeerTube website?</a>
+        <a
+          v-translate
+          target="_blank"
+          href="https://joinpeertube.org#what-is-peertube"
+        >Why should I have my own PeerTube website?</a>
       </div>
 
       <div>
-        <div v-translate class="subtitle">Create an account to take back control of your videos</div>
+        <div
+          v-translate
+          class="subtitle"
+        >
+          Create an account to take back control of your videos
+        </div>
 
-        <a target="_blank" v-translate href="https://joinpeertube.org/instances">Open an account on a PeerTube website</a>
+        <a
+          v-translate
+          target="_blank"
+          href="https://joinpeertube.org/instances"
+        >Open an account on a PeerTube website</a>
 
-        <a target="_blank" v-translate href="https://docs.joinpeertube.org/#/use-library?id=playlist">Create playlists</a>
+        <a
+          v-translate
+          target="_blank"
+          href="https://docs.joinpeertube.org/#/use-library?id=playlist"
+        >Create playlists</a>
       </div>
     </div>
 
     <div class="big-link">
-      <a href="https://joinpeertube.org" target="_blank" v-translate> &gt;&gt; Check all guides on joinpeertube.org &lt;&lt; </a>
+      <a
+        v-translate
+        href="https://joinpeertube.org"
+        target="_blank"
+      > &gt;&gt; Check all guides on joinpeertube.org &lt;&lt; </a>
     </div>
 
     <div class="footer">
-      <a v-translate href="https://framagit.org/framasoft/peertube/search-index/" target="_blank">Source code</a>
+      <a
+        v-translate
+        href="https://framagit.org/framasoft/peertube/search-index/"
+        target="_blank"
+      >Source code</a>
 
-      <a v-if="legalNoticesUrl" v-translate :href="legalNoticesUrl" target="_blank">Legal notices</a>
+      <a
+        v-if="legalNoticesUrl"
+        v-translate
+        :href="legalNoticesUrl"
+        target="_blank"
+      >Legal notices</a>
     </div>
   </footer>
 </template>
+
+<script lang="ts">
+  import { defineComponent } from 'vue'
+  import { getConfig } from '../shared/config'
+
+  export default defineComponent({
+    data () {
+      return {
+        legalNoticesUrl: ''
+      }
+    },
+
+    async mounted () {
+      const config = await getConfig()
+
+      this.legalNoticesUrl = config.legalNoticesUrl
+    }
+  })
+</script>
 
 <style lang="scss">
   @import '../scss/_variables';
@@ -152,22 +217,3 @@
     }
   }
 </style>
-
-<script>
-  import { defineComponent } from 'vue'
-  import { getConfig } from '../shared/config'
-
-  export default defineComponent({
-    data () {
-      return {
-        legalNoticesUrl: ''
-      }
-    },
-
-    async mounted () {
-      const config = await getConfig()
-
-      this.legalNoticesUrl = config.legalNoticesUrl
-    }
-  })
-</script>

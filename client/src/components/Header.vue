@@ -1,28 +1,86 @@
 <template>
   <div>
     <header>
-      <interface-language-dropdown class="interface-language-dropdown"></interface-language-dropdown>
+      <interface-language-dropdown class="interface-language-dropdown" />
 
       <h1>
-        <span v-if="configLoaded && !titleImageUrl">{{indexName}}</span>
+        <span v-if="configLoaded && !titleImageUrl">{{ indexName }}</span>
 
-        <img class="title-image" :src="titleImageUrl" :alt="indexName" />
+        <img
+          class="title-image"
+          :src="titleImageUrl"
+          :alt="indexName"
+        >
       </h1>
 
       <template v-if="!smallFormat">
         <h4>
-          <div v-translate>A search engine of <a href="https://joinpeertube.org" target="_blank">PeerTube</a> videos, channels and playlists</div>
+          <div v-translate>
+            A search engine of <a
+              href="https://joinpeertube.org"
+              target="_blank"
+            >PeerTube</a> videos, channels and playlists
+          </div>
 
-          <div v-translate>Developed by <a href="https://framasoft.org" target="_blank">Framasoft</a></div>
+          <div v-translate>
+            Developed by <a
+              href="https://framasoft.org"
+              target="_blank"
+            >Framasoft</a>
+          </div>
         </h4>
 
         <div class="search-home">
-          <img v-if="searchImageUrl" :src="searchImageUrl" alt="">
+          <img
+            v-if="searchImageUrl"
+            :src="searchImageUrl"
+            alt=""
+          >
         </div>
       </template>
     </header>
   </div>
 </template>
+
+<script lang="ts">
+  import { defineComponent } from 'vue'
+  import { getConfig } from '../shared/config'
+  import { buildApiUrl } from '../shared/utils'
+  import InterfaceLanguageDropdown from './InterfaceLanguageDropdown.vue'
+
+  export default defineComponent({
+    components: {
+      'interface-language-dropdown': InterfaceLanguageDropdown
+    },
+
+    props: {
+      indexName: String,
+      smallFormat: Boolean,
+    },
+
+    data () {
+      return {
+        configLoaded: false,
+        titleImageUrl: '',
+        searchImageUrl: ''
+      }
+    },
+
+    async mounted () {
+      const config = await getConfig()
+
+      this.titleImageUrl = config.searchInstanceNameImage
+        ? buildApiUrl(config.searchInstanceNameImage)
+        : ''
+
+      this.searchImageUrl = config.searchInstanceSearchImage
+        ? buildApiUrl(config.searchInstanceSearchImage)
+        : buildApiUrl('/img/search-home.png')
+
+      this.configLoaded = true
+    }
+  })
+</script>
 
 <style lang="scss">
   @import '../scss/_variables';
@@ -108,43 +166,3 @@
     }
   }
 </style>
-
-<script lang="ts">
-  import { defineComponent } from 'vue'
-  import { getConfig } from '../shared/config'
-  import { buildApiUrl } from '../shared/utils'
-  import InterfaceLanguageDropdown from './InterfaceLanguageDropdown.vue'
-
-  export default defineComponent({
-    components: {
-      'interface-language-dropdown': InterfaceLanguageDropdown
-    },
-
-    data () {
-      return {
-        configLoaded: false,
-        titleImageUrl: '',
-        searchImageUrl: ''
-      }
-    },
-
-    props: {
-      indexName: String,
-      smallFormat: Boolean,
-    },
-
-    async mounted () {
-      const config = await getConfig()
-
-      this.titleImageUrl = config.searchInstanceNameImage
-        ? buildApiUrl(config.searchInstanceNameImage)
-        : ''
-
-      this.searchImageUrl = config.searchInstanceSearchImage
-        ? buildApiUrl(config.searchInstanceSearchImage)
-        : buildApiUrl('/img/search-home.png')
-
-      this.configLoaded = true
-    }
-  })
-</script>

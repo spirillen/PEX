@@ -1,9 +1,17 @@
 <template>
   <div class="playlist root-result">
-
     <div class="thumbnail">
-      <a class="img" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" v-bind:href="playlist.url">
-        <img v-bind:src="playlist.thumbnailUrl" alt="">
+      <a
+        class="img"
+        :title="watchMessage"
+        target="_blank"
+        rel="nofollow noreferrer noopener"
+        :href="playlist.url"
+      >
+        <img
+          :src="playlist.thumbnailUrl"
+          alt=""
+        >
 
         <span class="videos-length">{{ videosLengthLabel }}</span>
       </a>
@@ -11,40 +19,104 @@
 
     <div class="information">
       <h5 class="title">
-        <a :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" v-bind:href="playlist.url">{{ playlist.displayName }}</a>
+        <a
+          :title="watchMessage"
+          target="_blank"
+          rel="nofollow noreferrer noopener"
+          :href="playlist.url"
+        >{{ playlist.displayName }}</a>
       </h5>
 
-      <div class="description" v-html="renderMarkdown(playlist.description)"></div>
+      <!-- eslint-disable vue/no-v-html -->
+      <div
+        class="description"
+        v-html="renderMarkdown(playlist.description)"
+      />
+      <!-- eslint-enable -->
 
-      <div class="metadatas">
+      <div class="metadata">
         <div class="by-account">
           <label v-translate>Created by</label>
-          <actor-miniature type="account" v-bind:actor="playlist.ownerAccount"></actor-miniature>
+          <actor-miniature
+            type="account"
+            :actor="playlist.ownerAccount"
+          />
         </div>
 
         <div class="by-channel">
           <label v-translate>In</label>
 
-          <actor-miniature type="channel" v-bind:actor="playlist.videoChannel"></actor-miniature>
+          <actor-miniature
+            type="channel"
+            :actor="playlist.videoChannel"
+          />
         </div>
 
         <div class="publishedAt">
           <label v-translate>Updated on</label>
 
-          <div class="value">{{ updateDate }}</div>
-
+          <div class="value">
+            {{ updateDate }}
+          </div>
         </div>
       </div>
 
       <div class="button">
-        <a class="button-link" target="_blank" rel="nofollow noreferrer noopener" v-bind:href="playlist.url">
+        <a
+          class="button-link"
+          target="_blank"
+          rel="nofollow noreferrer noopener"
+          :href="playlist.url"
+        >
           {{ watchMessage }}
         </a>
       </div>
     </div>
-
   </div>
 </template>
+
+<script lang="ts">
+  import { defineComponent, PropType } from 'vue'
+  import ActorMiniature from './ActorMiniature.vue'
+  import { VideoPlaylist } from '../../../PeerTube/shared/models'
+  import { renderMarkdown } from '../shared/markdown-render'
+
+  export default defineComponent({
+    components: {
+      'actor-miniature': ActorMiniature
+    },
+
+    props: {
+      playlist: Object as PropType<VideoPlaylist>
+    },
+
+    computed: {
+      host (): string {
+        const url = this.playlist.url
+
+        return new URL(url as string).host
+      },
+
+      updateDate (): string {
+        return new Date(this.playlist.updatedAt).toLocaleDateString()
+      },
+
+      watchMessage (): string {
+        return this.$gettextInterpolate(this.$gettext('Watch the playlist on %{host}'), { host: this.host })
+      },
+
+      videosLengthLabel (): string {
+        return this.$gettextInterpolate(this.$gettext('%{videosLength} videos'), { videosLength: this.playlist.videosLength })
+      }
+    },
+
+    methods: {
+      renderMarkdown(markdown: string) {
+        return renderMarkdown(markdown)
+      }
+    }
+  })
+</script>
 
 <style lang="scss">
   @import '../scss/_variables';
@@ -100,47 +172,3 @@
     }
   }
 </style>
-
-<script lang="ts">
-  import { defineComponent, PropType } from 'vue'
-  import ActorMiniature from './ActorMiniature.vue'
-  import { VideoPlaylist } from '../../../PeerTube/shared/models'
-  import { renderMarkdown } from '../shared/markdown-render'
-  import { useGettext } from '@jshmrtn/vue3-gettext'
-
-  export default defineComponent({
-    components: {
-      'actor-miniature': ActorMiniature
-    },
-
-    props: {
-      playlist: Object as PropType<VideoPlaylist>
-    },
-
-    computed: {
-      host (): string {
-        const url = this.playlist.url
-
-        return new URL(url as string).host
-      },
-
-      updateDate (): string {
-        return new Date(this.playlist.updatedAt).toLocaleDateString()
-      },
-
-      watchMessage (): string {
-        return this.$gettextInterpolate(this.$gettext('Watch the playlist on %{host}'), { host: this.host })
-      },
-
-      videosLengthLabel (): string {
-        return this.$gettextInterpolate(this.$gettext('%{videosLength} videos'), { videosLength: this.playlist.videosLength })
-      }
-    },
-
-    methods: {
-      renderMarkdown(markdown: string) {
-        return renderMarkdown(markdown)
-      }
-    }
-  })
-</script>

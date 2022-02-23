@@ -1,15 +1,33 @@
 <template>
   <div class="channel root-result">
-
-    <a target="_blank" rel="nofollow noreferrer noopener" v-bind:href="channel.url" :title="discoverChannelMessage" class="avatar">
-      <img v-if="channel.avatar" v-bind:src="channel.avatar.url" alt="">
-      <img v-else src="/img/default-avatar.png" alt="">
+    <a
+      target="_blank"
+      rel="nofollow noreferrer noopener"
+      :href="channel.url"
+      :title="discoverChannelMessage"
+      class="avatar"
+    >
+      <img
+        v-if="channel.avatar"
+        :src="channel.avatar.url"
+        alt=""
+      >
+      <img
+        v-else
+        src="/img/default-avatar.png"
+        alt=""
+      >
     </a>
 
     <div class="information">
       <div class="title-block">
         <h5 class="title">
-          <a target="_blank" rel="nofollow noreferrer noopener" v-bind:href="channel.url" :title="discoverChannelMessage">
+          <a
+            target="_blank"
+            rel="nofollow noreferrer noopener"
+            :href="channel.url"
+            :title="discoverChannelMessage"
+          >
             {{ channel.displayName }}
           </a>
         </h5>
@@ -23,39 +41,23 @@
         </div>
       </div>
 
-      <div class="description">{{ channel.description }}</div>
+      <div class="description">
+        {{ channel.description }}
+      </div>
 
       <div class="button">
-        <a class="button-link" rel="nofollow noreferrer noopener" target="_blank" v-bind:href="channel.url">
+        <a
+          class="button-link"
+          rel="nofollow noreferrer noopener"
+          target="_blank"
+          :href="channel.url"
+        >
           {{ discoverChannelMessage }}
         </a>
       </div>
     </div>
-
   </div>
 </template>
-
-<style lang="scss">
-  @import '../scss/_variables';
-
-  .channel {
-    .avatar {
-      width: $thumbnail-width;
-      min-width: $thumbnail-width;
-      margin-right: 20px;
-      display: flex;
-      justify-content: center;
-
-      img {
-        object-fit: cover;
-        width: 110px;
-        height: 110px;
-        min-width: 110px;
-        min-height: 110px;
-      }
-    }
-  }
-</style>
 
 <script lang="ts">
   import { defineComponent, PropType } from 'vue'
@@ -85,3 +87,25 @@
     }
   })
 </script>
+
+<style lang="scss">
+  @import '../scss/_variables';
+
+  .channel {
+    .avatar {
+      width: $thumbnail-width;
+      min-width: $thumbnail-width;
+      margin-right: 20px;
+      display: flex;
+      justify-content: center;
+
+      img {
+        object-fit: cover;
+        width: 110px;
+        height: 110px;
+        min-width: 110px;
+        min-height: 110px;
+      }
+    }
+  }
+</style>

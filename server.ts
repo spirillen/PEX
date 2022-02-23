@@ -36,9 +36,8 @@ const apiRoute = '/api/' + API_VERSION
 app.use(apiRoute, apiRouter)
 
 // Static client files
-app.use('/js/', express.static(join(__dirname, '../client/dist/js'), { maxAge: '30d' }))
-app.use('/css/', express.static(join(__dirname, '../client/dist/css'), { maxAge: '30d' }))
 app.use('/img/', express.static(join(__dirname, '../client/dist/img'), { maxAge: '30d' }))
+app.use('/assets/', express.static(join(__dirname, '../client/dist/assets'), { maxAge: '30d' }))
 app.use('/theme/', express.static(join(__dirname, './themes'), { maxAge: '30d' }))
 
 app.use('/opensearch.xml', async function (req, res) {

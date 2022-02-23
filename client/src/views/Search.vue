@@ -1,72 +1,187 @@
 <template>
   <div>
-    <my-header v-bind:indexName="indexName" v-bind:smallFormat="searchDone"></my-header>
-    <div v-if="searchDone" class="header-left-logo">
-      <img src="/img/peertube-logo.svg" alt="">
+    <my-header
+      :index-name="indexName"
+      :small-format="searchDone"
+    />
+    <div
+      v-if="searchDone"
+      class="header-left-logo"
+    >
+      <img
+        src="/img/peertube-logo.svg"
+        alt=""
+      >
     </div>
 
     <main>
-      <form id="search-anchor" class="search-container" v-bind:class="{ 'search-container-small': !searchDone }" role="search" onsubmit="return false;">
-        <input v-bind:placeholder="inputPlaceholder" autofocus  type="text" v-model="formSearch" name="search" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="1024" />
+      <form
+        id="search-anchor"
+        class="search-container"
+        :class="{ 'search-container-small': !searchDone }"
+        role="search"
+        onsubmit="return false;"
+      >
+        <input
+          v-model="formSearch"
+          :placeholder="inputPlaceholder"
+          autofocus
+          type="text"
+          name="search"
+          autocapitalize="off"
+          autocomplete="off"
+          autocorrect="off"
+          maxlength="1024"
+        >
 
-        <button v-on:click="doNewSearch()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <button @click="doNewSearch()">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle
+              cx="11"
+              cy="11"
+              r="8"
+            />
+            <line
+              x1="21"
+              y1="21"
+              x2="16.65"
+              y2="16.65"
+            />
           </svg>
 
-          <translate v-if="formSearch">Go!</translate>
-          <translate v-else>Explore!</translate>
+          <template v-if="formSearch">
+            {{ $gettext('Go!') }}
+          </template>
+          <template v-else>
+            {{ $gettext('Explore!') }}
+          </template>
         </button>
       </form>
 
-      <h3 v-if="!searchDone" v-bind:class="{ 'none-opacity': !instancesCount }" v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl, indexName: indexName }">
-        Search for your favorite videos, channels and playlists on <a href="%{indexedInstancesUrl}" target="_blank">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!
+      <h3
+        v-if="!searchDone"
+        v-translate="{ instancesCount: instancesCount, indexedInstancesUrl: indexedInstancesUrl, indexName: indexName }"
+        :class="{ 'none-opacity': !instancesCount }"
+      >
+        Search for your favorite videos, channels and playlists on <a
+          href="%{indexedInstancesUrl}"
+          target="_blank"
+        >%{instancesCount} PeerTube websites</a> indexed by %{indexName}!
       </h3>
 
-      <search-warning class="search-warning" v-bind:indexName="indexName" v-bind:highlight="!searchDone"></search-warning>
+      <search-warning
+        class="search-warning"
+        :index-name="indexName"
+        :highlight="!searchDone"
+      />
 
-      <div class="results" v-if="searchDone">
+      <div
+        v-if="searchDone"
+        class="results"
+      >
         <div class="filters">
           <div class="button-rows">
-            <button class="filters-button peertube-button" v-on:click="toggleFilters()">
-              <translate>Filters</translate>
+            <button
+              class="filters-button peertube-button"
+              @click="toggleFilters()"
+            >
+              {{ $gettext('Filters') }}
               &nbsp;
               <span v-if="activeFilters">({{ activeFilters }})</span>
 
-              <div class="arrow-down"></div>
+              <div class="arrow-down" />
             </button>
 
             <div class="sort-select">
-              <label for="sort" v-translate>Sort by:</label>
+              <label
+                v-translate
+                for="sort"
+              >Sort by:</label>
               <div class="sort-select select-container">
-                <select id="sort" name="sort" v-model="formSort">
-                  <option v-translate value="-match">Best match</option>
-                  <option v-translate value="-publishedAt">Most recent</option>
-                  <option v-translate value="publishedAt">Least recent</option>
+                <select
+                  id="sort"
+                  v-model="formSort"
+                  name="sort"
+                >
+                  <option
+                    v-translate
+                    value="-match"
+                  >
+                    Best match
+                  </option>
+                  <option
+                    v-translate
+                    value="-publishedAt"
+                  >
+                    Most recent
+                  </option>
+                  <option
+                    v-translate
+                    value="publishedAt"
+                  >
+                    Least recent
+                  </option>
                 </select>
               </div>
             </div>
           </div>
 
-          <form v-if="displayFilters" class="filters-content">
+          <form
+            v-if="displayFilters"
+            class="filters-content"
+          >
             <div class="form-group small-height">
               <div class="radio-label label-container">
                 <label v-translate>Display sensitive content</label>
 
-                <button v-translate class="reset-button" v-on:click="resetField('nsfw')" v-if="formNSFW !== undefined">
+                <button
+                  v-if="formNSFW !== undefined"
+                  v-translate
+                  class="reset-button"
+                  @click="resetField('nsfw')"
+                >
                   Reset
                 </button>
               </div>
 
               <div class="radio-container">
-                <input type="radio" name="sensitiveContent" id="sensitiveContentYes" value="both" v-model="formNSFW">
-                <label v-translate for="sensitiveContentYes" class="radio">Yes</label>
+                <input
+                  id="sensitiveContentYes"
+                  v-model="formNSFW"
+                  type="radio"
+                  name="sensitiveContent"
+                  value="both"
+                >
+                <label
+                  v-translate
+                  for="sensitiveContentYes"
+                  class="radio"
+                >Yes</label>
               </div>
 
               <div class="radio-container">
-                <input type="radio" name="sensitiveContent" id="sensitiveContentNo" value="false" v-model="formNSFW">
-                <label v-translate for="sensitiveContentNo" class="radio">No</label>
+                <input
+                  id="sensitiveContentNo"
+                  v-model="formNSFW"
+                  type="radio"
+                  name="sensitiveContent"
+                  value="false"
+                >
+                <label
+                  v-translate
+                  for="sensitiveContentNo"
+                  class="radio"
+                >No</label>
               </div>
             </div>
 
@@ -74,19 +189,44 @@
               <div class="radio-label label-container">
                 <label v-translate>Display only</label>
 
-                <button v-translate class="reset-button" v-on:click="resetField('isLive')" v-if="formIsLive !== undefined">
+                <button
+                  v-if="formIsLive !== undefined"
+                  v-translate
+                  class="reset-button"
+                  @click="resetField('isLive')"
+                >
                   Reset
                 </button>
               </div>
 
               <div class="radio-container">
-                <input type="radio" name="isLive" id="isLiveYes" value="both" v-model="formIsLive">
-                <label v-translate for="isLiveYes" class="radio">Live videos</label>
+                <input
+                  id="isLiveYes"
+                  v-model="formIsLive"
+                  type="radio"
+                  name="isLive"
+                  value="both"
+                >
+                <label
+                  v-translate
+                  for="isLiveYes"
+                  class="radio"
+                >Live videos</label>
               </div>
 
               <div class="radio-container">
-                <input type="radio" name="isLive" id="isLiveNo" value="false" v-model="formIsLive">
-                <label v-translate for="isLiveNo" class="radio">VOD videos</label>
+                <input
+                  id="isLiveNo"
+                  v-model="formIsLive"
+                  type="radio"
+                  name="isLive"
+                  value="false"
+                >
+                <label
+                  v-translate
+                  for="isLiveNo"
+                  class="radio"
+                >VOD videos</label>
               </div>
             </div>
 
@@ -94,343 +234,291 @@
               <div class="radio-label label-container">
                 <label v-translate>Published date</label>
 
-                <button v-translate class="reset-button" v-on:click="resetField('publishedDateRange')" v-if="formPublishedDateRange !== undefined">
+                <button
+                  v-if="formPublishedDateRange !== undefined"
+                  v-translate
+                  class="reset-button"
+                  @click="resetField('publishedDateRange')"
+                >
                   Reset
                 </button>
               </div>
 
-              <div class="radio-container" v-for="date in publishedDateRanges" :key="date.id">
-                <input type="radio" name="publishedDateRange" v-bind:id="date.id" v-bind:value="date.id" v-model="formPublishedDateRange">
-                <label v-bind:for="date.id" class="radio">{{ date.label }}</label>
+              <div
+                v-for="date in publishedDateRanges"
+                :key="date.id"
+                class="radio-container"
+              >
+                <input
+                  :id="date.id"
+                  v-model="formPublishedDateRange"
+                  type="radio"
+                  name="publishedDateRange"
+                  :value="date.id"
+                >
+                <label
+                  :for="date.id"
+                  class="radio"
+                >{{ date.label }}</label>
               </div>
             </div>
 
             <div class="form-group">
               <div class="radio-label label-container">
                 <label v-translate>Duration</label>
-                <button v-translate class="reset-button" v-on:click="resetField('durationRange')" v-if="formDurationRange !== undefined">
+                <button
+                  v-if="formDurationRange !== undefined"
+                  v-translate
+                  class="reset-button"
+                  @click="resetField('durationRange')"
+                >
                   Reset
                 </button>
               </div>
 
-              <div class="radio-container" v-for="duration in durationRanges" :key="duration.id">
-                <input type="radio" name="durationRange" v-bind:id="duration.id" v-bind:value="duration.id" v-model="formDurationRange">
-                <label v-bind:for="duration.id" class="radio">{{ duration.label }}</label>
+              <div
+                v-for="duration in durationRanges"
+                :key="duration.id"
+                class="radio-container"
+              >
+                <input
+                  :id="duration.id"
+                  v-model="formDurationRange"
+                  type="radio"
+                  name="durationRange"
+                  :value="duration.id"
+                >
+                <label
+                  :for="duration.id"
+                  class="radio"
+                >{{ duration.label }}</label>
               </div>
             </div>
 
             <div class="form-group">
-              <label v-translate for="category">Category</label>
-              <button v-translate class="reset-button" v-on:click="resetField('categoryOneOf')" v-if="formCategoryOneOf !== undefined">
+              <label
+                v-translate
+                for="category"
+              >Category</label>
+              <button
+                v-if="formCategoryOneOf !== undefined"
+                v-translate
+                class="reset-button"
+                @click="resetField('categoryOneOf')"
+              >
                 Reset
               </button>
 
               <div class="select-container">
-                <select id="category" name="category" v-model="formCategoryOneOf">
-                  <option v-translate v-bind:value="undefined">Display all categories</option>
-                  <option v-for="category in videoCategories" v-bind:value="category.id" :key="category.id">{{ category.label }}</option>
+                <select
+                  id="category"
+                  v-model="formCategoryOneOf"
+                  name="category"
+                >
+                  <option
+                    v-translate
+                    :value="undefined"
+                  >
+                    Display all categories
+                  </option>
+                  <option
+                    v-for="category in videoCategories"
+                    :key="category.id"
+                    :value="category.id"
+                  >
+                    {{ category.label }}
+                  </option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label v-translate for="licence">Licence</label>
-              <button v-translate class="reset-button" v-on:click="resetField('licenceOneOf')" v-if="formLicenceOneOf !== undefined">
+              <label
+                v-translate
+                for="licence"
+              >Licence</label>
+              <button
+                v-if="formLicenceOneOf !== undefined"
+                v-translate
+                class="reset-button"
+                @click="resetField('licenceOneOf')"
+              >
                 Reset
               </button>
 
               <div class="select-container">
-                <select id="licence" name="licence" v-model="formLicenceOneOf">
-                  <option v-translate v-bind:value="undefined">Display all licenses</option>
-                  <option v-for="licence in videoLicences" v-bind:value="licence.id" :key="licence.id">{{ licence.label }}</option>
+                <select
+                  id="licence"
+                  v-model="formLicenceOneOf"
+                  name="licence"
+                >
+                  <option
+                    v-translate
+                    :value="undefined"
+                  >
+                    Display all licenses
+                  </option>
+                  <option
+                    v-for="licence in videoLicences"
+                    :key="licence.id"
+                    :value="licence.id"
+                  >
+                    {{ licence.label }}
+                  </option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label v-translate for="language">Language</label>
-              <button v-translate class="reset-button" v-on:click="resetField('languageOneOf')" v-if="formLanguageOneOf !== undefined">
+              <label
+                v-translate
+                for="language"
+              >Language</label>
+              <button
+                v-if="formLanguageOneOf !== undefined"
+                v-translate
+                class="reset-button"
+                @click="resetField('languageOneOf')"
+              >
                 Reset
               </button>
 
               <div class="select-container">
-                <select id="language" name="language" v-model="formLanguageOneOf">
-                  <option v-translate v-bind:value="undefined">Display all languages</option>
-                  <option v-for="language in videoLanguages" v-bind:value="language.id" :key="language.id">{{ language.label }}</option>
+                <select
+                  id="language"
+                  v-model="formLanguageOneOf"
+                  name="language"
+                >
+                  <option
+                    v-translate
+                    :value="undefined"
+                  >
+                    Display all languages
+                  </option>
+                  <option
+                    v-for="language in videoLanguages"
+                    :key="language.id"
+                    :value="language.id"
+                  >
+                    {{ language.label }}
+                  </option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label v-translate for="host">PeerTube instance</label>
+              <label
+                v-translate
+                for="host"
+              >PeerTube instance</label>
 
-              <input type="text" id="host" name="host" v-model="formHost" class="classic-input-text" />
+              <input
+                id="host"
+                v-model="formHost"
+                type="text"
+                name="host"
+                class="classic-input-text"
+              >
             </div>
 
             <div class="form-group">
-              <label v-translate for="tagsAllOf">All of these tags</label>
-              <button v-translate class="reset-button" v-on:click="resetField('tagsAllOf')" v-if="formTagsAllOf.length !== 0">
+              <label
+                v-translate
+                for="tagsAllOf"
+              >All of these tags</label>
+              <button
+                v-if="formTagsAllOf.length !== 0"
+                v-translate
+                class="reset-button"
+                @click="resetField('tagsAllOf')"
+              >
                 Reset
               </button>
 
-              <vue-tags-input v-bind:placeholder="tagsPlaceholder" @tags-changed="newTags => formTagsAllOf = newTags" v-model="formTagAllOf" :tags="formTagsAllOf" />
+              <vue-tags-input
+                v-model="formTagAllOf"
+                :placeholder="tagsPlaceholder"
+                :tags="formTagsAllOf"
+                @tags-changed="newTags => formTagsAllOf = newTags"
+              />
             </div>
 
             <div class="form-group">
-              <label v-translate for="tagsOneOf">One of these tags</label>
-              <button v-translate class="reset-button" v-on:click="resetField('tagsOneOf')" v-if="formTagsOneOf.length !== 0">
+              <label
+                v-translate
+                for="tagsOneOf"
+              >One of these tags</label>
+              <button
+                v-if="formTagsOneOf.length !== 0"
+                v-translate
+                class="reset-button"
+                @click="resetField('tagsOneOf')"
+              >
                 Reset
               </button>
 
-              <vue-tags-input v-bind:placeholder="tagsPlaceholder" @tags-changed="newTags => formTagsOneOf = newTags" v-model="formTagOneOf" :tags="formTagsOneOf" />
+              <vue-tags-input
+                v-model="formTagOneOf"
+                :placeholder="tagsPlaceholder"
+                :tags="formTagsOneOf"
+                @tags-changed="newTags => formTagsOneOf = newTags"
+              />
             </div>
 
             <div class="button-block">
-              <input class="peertube-button" type="button" v-bind:value="applyFiltersLabel" v-on:click="doNewSearch()" />
+              <input
+                class="peertube-button"
+                type="button"
+                :value="applyFiltersLabel"
+                @click="doNewSearch()"
+              >
             </div>
-
           </form>
         </div>
 
-        <div id="results-anchor" class="results-summary">
+        <div
+          id="results-anchor"
+          class="results-summary"
+        >
           <span v-if="resultsCount === 0">
-            <translate>No results found</translate></span>
+            {{ $gettext('No results found') }}
+          </span>
 
           <span v-if="resultsCount">
-            <translate :translate-n="resultsCount" translate-plural="%{resultsCount} results found">%{resultsCount} result found</translate>
+            {{ $ngettext('%{resultsCount} result found', '%{resultsCount} results found', resultsCount, { resultsCount: resultsCount + '' }) }}
           </span>
         </div>
 
-        <div v-for="result in results" :key="getResultKey(result)">
-          <video-result v-if="isVideo(result)" v-bind:video="result"></video-result>
+        <div
+          v-for="result in results"
+          :key="getResultKey(result)"
+        >
+          <video-result
+            v-if="isVideo(result)"
+            :video="result"
+          />
 
-          <channel-result v-else-if="isChannel(result)" v-bind:channel="result"></channel-result>
+          <channel-result
+            v-else-if="isChannel(result)"
+            :channel="result"
+          />
 
-          <playlist-result v-else v-bind:playlist="result"></playlist-result>
+          <playlist-result
+            v-else
+            :playlist="result"
+          />
         </div>
 
-        <pagination v-bind:maxPage="getMaxPage()" v-bind:searchDone="searchDone" v-model="currentPage" v-bind:pages="pages"></pagination>
+        <pagination
+          v-model="currentPage"
+          :max-page="getMaxPage()"
+          :search-done="searchDone"
+          :pages="pages"
+        />
       </div>
     </main>
   </div>
 </template>
-
-<style lang="scss">
-  @use 'sass:math';
-
-  @import '../scss/_variables';
-
-  main {
-    margin: auto;
-  }
-
-  h3 {
-    max-width: 600px;
-    text-align: center;
-    margin: 40px auto 100px auto;
-    font-weight: normal;
-    font-size: 16px;
-
-    a {
-      color: $orange-darken;
-
-      &:hover {
-        color: $orange;
-      }
-    }
-
-    @media screen and (max-width: $small-screen) {
-      font-size: 14px;
-    }
-  }
-
-  .search-container {
-    background-color: #fff;
-    border-radius: 2px;
-    position: relative;
-    height: 45px;
-    margin: auto;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-
-    input[type=text] {
-      background-color: transparent;
-      outline: none;
-      height: 35px;
-      font-size: 15px;
-      border: 0;
-      width: 100%;
-      height: 100%;
-      color: #000;
-      padding: 0 20px;
-    }
-
-    button {
-      border-top-right-radius: 2px;
-      border-bottom-right-radius: 2px;
-      cursor: pointer;
-      position: absolute;
-      right: 0;
-      background-color: $orange-darken;
-      border: 0;
-      color: #FFF;
-      height: 100%;
-      outline: 0;
-      font-size: 15px;
-      padding: 0 15px 0 10px;
-      display: inline-flex;
-      align-items: center;
-      min-width: 100px;
-
-      svg {
-        margin-right: 10px;
-      }
-
-      &:hover {
-        background-color: $orange;
-      }
-    }
-
-    button + div {
-      margin-top: 10px;
-      font-size: 80%;
-      text-align: right;
-    }
-  }
-
-  .search-container-small {
-    max-width: 500px;
-    margin-top: 30px;
-  }
-
-  .header-left-logo {
-    position: relative;
-    display: block;
-    height: 0;
-
-    img {
-      position: absolute;
-      left: -50px;
-      top: 0;
-      width: 32px;
-    }
-  }
-
-  .results-summary,
-  .no-results {
-    margin-top: 50px;
-  }
-
-  .results {
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    padding-top: 20px;
-  }
-
-  .filters-content {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 20px;
-
-    .form-group:nth-child(2n-1) {
-      padding-right: 20px;
-    }
-
-    .form-group {
-      width: 50%;
-      min-height: 80px;
-      display: inline-block;
-      margin: 10px 0;
-      font-size: 14px;
-    }
-
-    @media screen and (max-width: $small-view) {
-      .form-group {
-        width: 100%;
-        padding-right: 0;
-      }
-    }
-
-    .form-group > label,
-    .label-container label {
-      font-weight: $font-semibold;
-    }
-
-    .form-group > label,
-    .label-container {
-      display: inline-block;
-      margin-bottom: 5px;
-    }
-
-    .form-group.small-height {
-      min-height: 30px;
-    }
-
-    .radio-container {
-      display: inline-block;
-      margin: 0 10px 5px 0;
-    }
-
-    .button-block {
-      width: 100%;
-      text-align: right;
-    }
-
-    .radio-label {
-      display: block;
-    }
-
-    .reset-button {
-      background: none;
-      border: none;
-      font-weight: 600;
-      font-size: 11px;
-      opacity: 0.7;
-      margin-left: 5px;
-      cursor: pointer;
-    }
-  }
-
-  .filters-button {
-    position: relative;
-    padding-right: 25px;
-
-    .arrow-down {
-      $size: 4px;
-
-      position: absolute;
-      right: 0;
-      top: 50%;
-      margin-top: math.div(-$size, 2);
-      margin-right: 10px;
-      width: 0;
-      height: 0;
-      border-left: $size solid transparent;
-      border-right: $size solid transparent;
-
-      border-top: $size solid #fff;
-    }
-  }
-
-  .button-rows {
-    display: flex;
-    justify-content: space-between;
-
-    .sort-select {
-      display: flex;
-
-      label {
-        color: $grey;
-        font-size: 14px;
-        min-width: fit-content;
-        margin: auto 5px auto 0;
-      }
-
-      .select-container {
-        max-width: 150px;
-      }
-    }
-  }
-
-</style>
 
 <script lang="ts">
   import { defineComponent } from 'vue'
@@ -441,7 +529,7 @@
   import PlaylistResult from '../components/PlaylistResult.vue'
   import { searchVideos, searchVideoChannels, searchVideoPlaylists } from '../shared/search'
   import { getConfig } from '../shared/config'
-  import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery, buildApiUrl } from '../shared/utils'
+  import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery } from '../shared/utils'
   import { SearchUrl } from '../models'
   import { EnhancedVideo } from '../../../server/types/video.model'
   import { EnhancedVideoChannel } from '../../../server/types/channel.model'
@@ -451,6 +539,7 @@
   import Nprogress from 'nprogress'
   import { EnhancedPlaylist } from '../../../server/types/playlist.model'
   import { PlaylistsSearchQuery } from '../../../server/types/search-query/playlist-search.model'
+  import { LocationQueryRaw } from 'vue-router'
 
   export default defineComponent({
     components: {
@@ -505,40 +594,6 @@
         formIsLive: undefined,
 
         activeFilters: 0
-      }
-    },
-
-    async mounted () {
-      const config = await getConfig()
-
-      this.instancesCount = config.indexedHostsCount
-      this.indexedInstancesUrl = config.indexedInstancesUrl
-      this.indexName = config.searchInstanceName
-
-      if (Object.keys(this.$route.query).length !== 0) {
-        // Speed up search done variable if the user came directly with a query
-        // So it does not see the homepage for a few ms
-        this.searchDone = true
-        this.loadUrl()
-        this.doSearch()
-      }
-    },
-
-    watch: {
-      // For pagination change
-      $route(to, from) {
-        const urlPage = this.$route.query.page as string
-
-        const scrollToResults = urlPage && parseInt(urlPage) !== this.currentPage
-
-        this.loadUrl()
-
-        this.doSearch()
-        if (scrollToResults) this.scrollToResults()
-      },
-
-      formSort () {
-        this.updateUrl()
       }
     },
 
@@ -676,6 +731,40 @@
       }
     },
 
+    watch: {
+      // For pagination change
+      $route() {
+        const urlPage = this.$route.query.page as string
+
+        const scrollToResults = urlPage && parseInt(urlPage) !== this.currentPage
+
+        this.loadUrl()
+
+        this.doSearch()
+        if (scrollToResults) this.scrollToResults()
+      },
+
+      formSort () {
+        this.updateUrl()
+      }
+    },
+
+    async mounted () {
+      const config = await getConfig()
+
+      this.instancesCount = config.indexedHostsCount
+      this.indexedInstancesUrl = config.indexedInstancesUrl
+      this.indexName = config.searchInstanceName
+
+      if (Object.keys(this.$route.query).length !== 0) {
+        // Speed up search done variable if the user came directly with a query
+        // So it does not see the homepage for a few ms
+        this.searchDone = true
+        this.loadUrl()
+        this.doSearch()
+      }
+    },
+
     methods: {
 
       doNewSearch () {
@@ -735,19 +824,19 @@
         }
       },
 
-      isVideo (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
+      isVideo (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist): result is EnhancedVideo {
         if ((result as EnhancedVideo).language) return true
 
         return false
       },
 
-      isPlaylist (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
+      isPlaylist (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist): result is EnhancedPlaylist {
         if ((result as EnhancedPlaylist).videosLength !== undefined) return true
 
         return false
       },
 
-      isChannel (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist) {
+      isChannel (result: EnhancedVideo | EnhancedVideoChannel | EnhancedPlaylist): result is EnhancedVideoChannel {
         if ((result as EnhancedVideoChannel).followingCount !== undefined) return true
 
         return false
@@ -778,7 +867,7 @@
           page: this.currentPage
         }
 
-        this.$router.push({ path: '/search', query: query as any })
+        this.$router.push({ path: '/search', query: query as LocationQueryRaw })
       },
 
       loadUrl () {
@@ -1034,3 +1123,220 @@
     }
   })
 </script>
+
+<style lang="scss">
+  @use 'sass:math';
+
+  @import '../scss/_variables';
+
+  main {
+    margin: auto;
+  }
+
+  h3 {
+    max-width: 600px;
+    text-align: center;
+    margin: 40px auto 100px auto;
+    font-weight: normal;
+    font-size: 16px;
+
+    a {
+      color: $orange-darken;
+
+      &:hover {
+        color: $orange;
+      }
+    }
+
+    @media screen and (max-width: $small-screen) {
+      font-size: 14px;
+    }
+  }
+
+  .search-container {
+    background-color: #fff;
+    border-radius: 2px;
+    position: relative;
+    height: 45px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+    input[type=text] {
+      background-color: transparent;
+      outline: none;
+      height: 35px;
+      font-size: 15px;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      color: #000;
+      padding: 0 20px;
+    }
+
+    button {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+      cursor: pointer;
+      position: absolute;
+      right: 0;
+      background-color: $orange-darken;
+      border: 0;
+      color: #FFF;
+      height: 100%;
+      outline: 0;
+      font-size: 15px;
+      padding: 0 15px 0 10px;
+      display: inline-flex;
+      align-items: center;
+      min-width: 100px;
+
+      svg {
+        margin-right: 10px;
+      }
+
+      &:hover {
+        background-color: $orange;
+      }
+    }
+
+    button + div {
+      margin-top: 10px;
+      font-size: 80%;
+      text-align: right;
+    }
+  }
+
+  .search-container-small {
+    max-width: 500px;
+    margin-top: 30px;
+  }
+
+  .header-left-logo {
+    position: relative;
+    display: block;
+    height: 0;
+
+    img {
+      position: absolute;
+      left: -50px;
+      top: 0;
+      width: 32px;
+    }
+  }
+
+  .results-summary,
+  .no-results {
+    margin-top: 50px;
+  }
+
+  .results {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 20px;
+  }
+
+  .filters-content {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+
+    .form-group:nth-child(2n-1) {
+      padding-right: 20px;
+    }
+
+    .form-group {
+      width: 50%;
+      min-height: 80px;
+      display: inline-block;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    @media screen and (max-width: $small-view) {
+      .form-group {
+        width: 100%;
+        padding-right: 0;
+      }
+    }
+
+    .form-group > label,
+    .label-container label {
+      font-weight: $font-semibold;
+    }
+
+    .form-group > label,
+    .label-container {
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .form-group.small-height {
+      min-height: 30px;
+    }
+
+    .radio-container {
+      display: inline-block;
+      margin: 0 10px 5px 0;
+    }
+
+    .button-block {
+      width: 100%;
+      text-align: right;
+    }
+
+    .radio-label {
+      display: block;
+    }
+
+    .reset-button {
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 11px;
+      opacity: 0.7;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+  }
+
+  .filters-button {
+    position: relative;
+    padding-right: 25px;
+
+    .arrow-down {
+      $size: 4px;
+
+      position: absolute;
+      right: 0;
+      top: 50%;
+      margin-top: math.div(-$size, 2);
+      margin-right: 10px;
+      width: 0;
+      height: 0;
+      border-left: $size solid transparent;
+      border-right: $size solid transparent;
+
+      border-top: $size solid #fff;
+    }
+  }
+
+  .button-rows {
+    display: flex;
+    justify-content: space-between;
+
+    .sort-select {
+      display: flex;
+
+      label {
+        color: $grey;
+        font-size: 14px;
+        min-width: fit-content;
+        margin: auto 5px auto 0;
+      }
+
+      .select-container {
+        max-width: 150px;
+      }
+    }
+  }
+
+</style>

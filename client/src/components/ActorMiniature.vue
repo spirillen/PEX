@@ -1,14 +1,62 @@
 <template>
-  <a v-bind:href="actor.url" rel="nofollow noreferrer noopener" target="_blank" class="actor" v-bind:title="linkTitle">
-    <img v-if="actor.avatar && !avatarError" v-bind:src="actor.avatar.url" alt="" :class="{ account: isAccount }" @error="setAvatarError()">
+  <a
+    :href="actor.url"
+    rel="nofollow noreferrer noopener"
+    target="_blank"
+    class="actor"
+    :title="linkTitle"
+  >
+    <img
+      v-if="actor.avatar && !avatarError"
+      :src="actor.avatar.url"
+      alt=""
+      :class="{ account: isAccount }"
+      @error="setAvatarError()"
+    >
 
     <strong>{{ actor.displayName }}</strong>
 
     <span class="actor-handle">
-      {{ actor.name }}@{{actor.host}}
+      {{ actor.name }}@{{ actor.host }}
     </span>
   </a>
 </template>
+
+<script lang="ts">
+  import { defineComponent, PropType } from 'vue'
+  import { AccountSummary, VideoChannelSummary } from '../../../PeerTube/shared/models'
+
+  export default defineComponent({
+    props: {
+      actor: Object as PropType<AccountSummary | VideoChannelSummary>,
+      type: String
+    },
+
+    data () {
+      return {
+        avatarError: false
+      }
+    },
+
+    computed: {
+      linkTitle (): string {
+        if (this.type === 'channel') return this.$gettext('Go on this channel page')
+
+        return this.$gettext('Go on this account page')
+      },
+
+      isAccount (): boolean {
+        return this.type === 'account'
+      }
+    },
+
+    methods: {
+      setAvatarError () {
+        this.avatarError = true
+      }
+    }
+  })
+</script>
 
 <style lang="scss">
   @import '../scss/_variables';
@@ -56,39 +104,3 @@
   }
 
 </style>
-
-<script lang="ts">
-  import { defineComponent, PropType } from 'vue'
-  import { AccountSummary, VideoChannelSummary } from '../../../PeerTube/shared/models'
-
-  export default defineComponent({
-    props: {
-      actor: Object as PropType<AccountSummary | VideoChannelSummary>,
-      type: String
-    },
-
-    data () {
-      return {
-        avatarError: false
-      }
-    },
-
-    methods: {
-      setAvatarError () {
-        this.avatarError = true
-      }
-    },
-
-    computed: {
-      linkTitle (): string {
-        if (this.type === 'channel') return this.$gettext('Go on this channel page')
-
-        return this.$gettext('Go on this account page')
-      },
-
-      isAccount (): boolean {
-        return this.type === 'account'
-      }
-    }
-  })
-</script>

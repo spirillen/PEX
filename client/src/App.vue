@@ -1,8 +1,11 @@
 <template>
   <div>
-    <router-view id="main-container" class="container"/>
+    <router-view
+      id="main-container"
+      class="container"
+    />
 
-    <my-footer></my-footer>
+    <my-footer />
   </div>
 </template>
 
@@ -18,7 +21,7 @@
 
     data () {
       return {
-        title: process.env.VUE_APP_TITLE
+        title: import.meta.env.VITE_APP_TITLE
       }
     }
   })

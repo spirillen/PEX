@@ -1,20 +1,79 @@
 <template>
   <div class="interface-language-dropdown">
-    <img :title="imgTitle" v-on:click="toggleShow()" class="interface-language" src="/img/interface-languages.svg" alt="Change interface language">
+    <img
+      :title="imgTitle"
+      class="interface-language"
+      src="/img/interface-languages.svg"
+      alt="Change interface language"
+      @click="toggleShow()"
+    >
 
-    <div v-if="showMenu" class="menu">
-      <a v-for="(lang, locale) in availableLanguages" :key="locale" :href="buildLanguageRoute(locale)" class="menu-item">
-        {{lang}}
+    <div
+      v-if="showMenu"
+      class="menu"
+    >
+      <a
+        v-for="(lang, locale) in availableLanguages"
+        :key="locale"
+        :href="buildLanguageRoute(locale)"
+        class="menu-item"
+      >
+        {{ lang }}
       </a>
 
-      <hr />
+      <hr>
 
-      <a class="menu-item add-your-language" target="_blank" href="https://weblate.framasoft.org/projects/peertube-search-index/client/">
+      <a
+        class="menu-item add-your-language"
+        target="_blank"
+        href="https://weblate.framasoft.org/projects/peertube-search-index/client/"
+      >
         Translate
       </a>
     </div>
   </div>
 </template>
+
+<script lang="ts">
+  import { useGettext } from 'vue3-gettext'
+  import { defineComponent } from 'vue'
+
+  export default defineComponent({
+    data () {
+      return {
+        showMenu: false
+      }
+    },
+
+    computed: {
+      imgTitle () {
+        return this.$gettext('Change interface language')
+      },
+
+      availableLanguages (): { [id: string]: string } {
+        const { available } = useGettext()
+
+        return available
+      }
+    },
+
+    methods: {
+      toggleShow () {
+        this.showMenu = !this.showMenu;
+      },
+
+      buildLanguageRoute(locale: string | number) {
+        const paths = this.$route.fullPath.split('/')
+
+        if (paths.length > 0 && Object.prototype.hasOwnProperty.call(this.availableLanguages, paths[0])) {
+          return '/' + locale + '/' + paths.slice(1).join('/')
+        }
+
+        return '/' + locale + this.$route.fullPath
+      }
+    }
+  })
+</script>
 
 <style lang="scss">
   @import '../scss/_variables';
@@ -67,44 +126,3 @@
     }
   }
 </style>
-
-<script lang="ts">
-  import { useGettext } from '@jshmrtn/vue3-gettext'
-  import { defineComponent } from 'vue'
-
-  export default defineComponent({
-    data () {
-      return {
-        showMenu: false
-      }
-    },
-
-    computed: {
-      imgTitle () {
-        return this.$gettext('Change interface language')
-      },
-
-      availableLanguages (): { [id: string]: string } {
-        const { available } = useGettext()
-
-        return available
-      }
-    },
-
-    methods: {
-      toggleShow () {
-        this.showMenu = !this.showMenu;
-      },
-
-      buildLanguageRoute(locale: string) {
-        const paths = this.$route.fullPath.split('/')
-
-        if (paths.length > 0 && this.availableLanguages.hasOwnProperty(paths[0])) {
-          return "/" + locale + "/" + paths.slice(1).join("/")
-        } else {
-          return "/" + locale + this.$route.fullPath
-        }
-      }
-    }
-  })
-</script>

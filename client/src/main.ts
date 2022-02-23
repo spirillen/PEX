@@ -1,10 +1,10 @@
 import './scss/main.scss'
 import { createApp } from 'vue'
 import VueMatomo from 'vue-matomo'
+import { createRouter, createWebHistory } from 'vue-router'
+import { createGettext } from 'vue3-gettext'
 import App from './App.vue'
 import Search from './views/Search.vue'
-import { createRouter, createWebHistory } from 'vue-router'
-import { createGettext, useGettext } from '@jshmrtn/vue3-gettext'
 
 const app = createApp(App)
 
@@ -42,7 +42,7 @@ const allLocales = Object.keys(availableLanguages).concat(Object.keys(aliasesLan
 const defaultLanguage = 'en_US'
 let currentLanguage = defaultLanguage
 
-const basePath = process.env.BASE_URL
+const basePath = import.meta.env.BASE_URL
 const startRegexp = new RegExp('^' + basePath)
 
 const paths = window.location.pathname
@@ -111,10 +111,7 @@ buildTranslationsPromise(defaultLanguage, currentLanguage)
     })
 
     // Stats Matomo
-    if (!(navigator.doNotTrack === 'yes' ||
-      navigator.doNotTrack === '1' ||
-      window.doNotTrack === '1')
-    ) {
+    if (!(navigator.doNotTrack === 'yes' || navigator.doNotTrack === '1')) {
       app.use(VueMatomo, {
         // Configure your matomo server and site
         host: 'https://stats.framasoft.org/',
@@ -137,26 +134,6 @@ buildTranslationsPromise(defaultLanguage, currentLanguage)
 
         enableLinkTracking: true
       })
-
-      const _paq = []
-
-      // CNIL conformity
-      _paq.push([ function piwikCNIL () {
-        // @ts-expect-error
-        const self = this
-
-        function getOriginalVisitorCookieTimeout () {
-          const now = new Date()
-          const nowTs = Math.round(now.getTime() / 1000)
-          const visitorInfo = self.getVisitorInfo()
-          const createTs = parseInt(visitorInfo[2], 10)
-          const cookieTimeout = 33696000 // 13 months in seconds
-          return (createTs + cookieTimeout) - nowTs
-        }
-
-        // @ts-expect-error
-        this.setVisitorCookieTimeout(getOriginalVisitorCookieTimeout())
-      } ])
     }
 
     app.use(router)

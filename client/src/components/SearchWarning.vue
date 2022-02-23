@@ -1,6 +1,12 @@
 <template>
-  <div class="block-warning" v-bind:class="{ highlight: highlight }" >
-    <img src="/img/sepia-warning.svg" alt="">
+  <div
+    class="block-warning"
+    :class="{ highlight: highlight }"
+  >
+    <img
+      src="/img/sepia-warning.svg"
+      alt=""
+    >
 
     <div v-translate>
       <strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
@@ -8,6 +14,17 @@
     </div>
   </div>
 </template>
+
+<script lang="ts">
+  import { defineComponent } from 'vue'
+
+  export default defineComponent({
+    props: {
+      indexName: String,
+      highlight: Boolean
+    }
+  })
+</script>
 
 <style lang="scss">
   @import '../scss/_variables';
@@ -44,17 +61,4 @@
       display: none !important;
     }
   }
-
-
 </style>
-
-<script lang="ts">
-  import { defineComponent } from 'vue'
-
-  export default defineComponent({
-    props: {
-      indexName: String,
-      highlight: Boolean
-    }
-  })
-</script>
