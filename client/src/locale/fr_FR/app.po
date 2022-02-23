@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-02-23 15:28+0000\n"
+"PO-Revision-Date: 2022-02-23 15:41+0000\n"
 "Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
@@ -22,8 +22,8 @@ msgstr[1] "%{ n } abonnés"
 #: src/views/Search.vue:488
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
-msgstr[0] "%{resultsCount} résultat trouvé pour"
-msgstr[1] "%{resultsCount} résultats trouvés pour"
+msgstr[0] "%{resultsCount} résultat trouvé"
+msgstr[1] "%{resultsCount} résultats trouvés"
 
 #: src/components/PlaylistResult.vue:109
 msgid "%{videosLength} videos"
