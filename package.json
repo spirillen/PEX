@@ -15,7 +15,7 @@
   "scripts": {
     "tsc": "tsc",
     "eslint": "eslint",
-    "lint": "eslint --ext .ts \"server/**/*.ts\"",
+    "lint": "eslint --ext .ts \"server/**/*.ts\" && cd client && npm run lint",
     "build": "rm -rf dist && tsc && cp -r themes dist/ && cd ./client && npm run build",
     "postinstall": "cd client/ && yarn install --pure-lockfile",
     "start": "node dist/server.js",

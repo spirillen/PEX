@@ -4,7 +4,6 @@ import { logger } from '../../../helpers/logger'
 import { INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
 import { buildIndex, indexDocuments, refreshIndex } from '../../../lib/elastic-search/elastic-search-index'
 import { removeFromHosts, removeNotExistingIdsFromHost } from '../../../lib/elastic-search/elastic-search-queries'
-import { buildVideosMapping } from '../../../lib/elastic-search/elastic-search-videos'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
 
 // identifier could be an uuid, an handle or a url for example
