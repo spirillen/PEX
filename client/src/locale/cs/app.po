@@ -13,29 +13,25 @@ msgstr ""
 "X-Generator: Weblate 4.9.1\n"
 "Generated-By: easygettext\n"
 
-#: src/components/Footer.vue:28
-msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
-msgstr "&gt;&gt; Zkontrolujte všechny průvodce na joinpeertube.org &lt;&lt;"
-
-#: src/components/ChannelResult.vue
+#: src/components/ChannelResult.vue:83
 msgid "%{ n } follower"
 msgid_plural "%{ n } followers"
 msgstr[0] "%{ n } sledující"
 msgstr[1] "%{ n } sledujících"
 msgstr[2] "%{ n } sledujících"
 
-#: src/views/Search.vue:199
+#: src/views/Search.vue:488
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} výsledek nalezen"
 msgstr[1] "%{resultsCount} výsledky nalezeny"
 msgstr[2] "%{resultsCount} výsledků nalezeno"
 
-#: src/components/PlaylistResult.vue
+#: src/components/PlaylistResult.vue:109
 msgid "%{videosLength} videos"
 msgstr "%{videosLength} videí"
 
-#: src/components/SearchWarning.vue:4
+#: src/components/SearchWarning.vue:11
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner. If you notice any problems "
@@ -47,11 +43,16 @@ msgstr ""
 "jakékoli problémy s videem, nahlaste je administrátorovi webové stránky "
 "PeerTube, kde je video publikováno."
 
-#: src/components/Footer.vue:6
+#: src/components/Footer.vue:62
+#, fuzzy
+msgid ">> Check all guides on joinpeertube.org <<"
+msgstr "&gt;&gt; Zkontrolujte všechny průvodce na joinpeertube.org &lt;&lt;"
+
+#: src/components/Footer.vue:9
 msgid "A free software to take back control of your videos"
 msgstr "Svobodný software navracející vám kontrolu nad vašimi videy"
 
-#: src/components/Header.vue:13 src/components/Header.vue:2
+#: src/components/Header.vue:18
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
@@ -59,352 +60,344 @@ msgstr ""
 "Vyhledávač <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</"
 "a> videí, kanálů a playlistů"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:674
 msgid "Activism"
 msgstr "Aktivismus"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:610
 msgid "Add tag"
 msgstr "Přidat tag"
 
-#: src/views/Search.vue:170
+#: src/views/Search.vue:425
 msgid "All of these tags"
 msgstr "Všechny tyto štítky"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:676
 msgid "Animals"
 msgstr "Zvířata"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:617 src/views/Search.vue:642
 msgid "Any"
 msgstr "Jakékoliv"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:602
 msgid "Apply filters"
 msgstr "Použít filtry"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:664
 msgid "Art"
 msgstr "Umění"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:684
 msgid "Attribution"
 msgstr "Autorství"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:686
 msgid "Attribution - No Derivatives"
 msgstr "Uvedení autora + Žádná odvozená díla"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:687
 msgid "Attribution - Non Commercial"
 msgstr "Uvedení autora + Pouze nekomerční užití"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:689
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr "Uvedení autora + Pouze nekomerční užití + Žádné modifikace"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:688
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "Uvedení autora + Nekomerční užití + Zachovejte licenci"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:685
 msgid "Attribution - Share Alike"
 msgstr "Uvedení autora + Zachovejte licenci"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:116
 msgid "Best match"
 msgstr "Nejlepší shoda"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:700
 msgid "Català"
 msgstr "Katalánština"
 
-#: src/views/Search.vue:122
+#: src/views/Search.vue:299
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:701
 msgid "Čeština"
 msgstr "Čeština"
 
-#: src/components/InterfaceLanguageDropdown.vue
+#: src/components/InterfaceLanguageDropdown.vue:50
 msgid "Change interface language"
 msgstr "Změnit jazyk rozhraní"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:669
 msgid "Comedy"
 msgstr "Komedie"
 
-#: src/components/Footer.vue:19
+#: src/components/Footer.vue:40
 msgid "Create an account to take back control of your videos"
 msgstr "Vytvořte si účet a převezměte zpět kontrolu nad svými videi"
 
-#: src/components/Footer.vue:23
+#: src/components/Footer.vue:53
 msgid "Create playlists"
 msgstr "Vytvořit playlist"
 
-#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:39 src/components/VideoResult.vue:49
 msgid "Created by"
 msgstr "Vytvořeno od"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:704
 msgid "Deutsch"
 msgstr "Němčina"
 
-#: src/components/Header.vue:15 src/components/Header.vue:4
+#: src/components/Header.vue:25
 msgid ""
 "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
 "a>"
 msgstr ""
 "Vytvořil <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
 
-#: src/components/ChannelResult.vue
+#: src/components/ChannelResult.vue:79
 msgid "Discover this channel on %{host}"
 msgstr "Objevte tento kanál na %{host}"
 
-#: src/views/Search.vue:129
+#: src/views/Search.vue:318
 msgid "Display all categories"
 msgstr "Zobrazit všechny kategorie"
 
-#: src/views/Search.vue:157
+#: src/views/Search.vue:392
 msgid "Display all languages"
 msgstr "Zobrazit všechny jazyky"
 
-#: src/views/Search.vue:143
+#: src/views/Search.vue:355
 msgid "Display all licenses"
 msgstr "Zobrazit všechny licence"
 
-#: src/views/Search.vue:74
+#: src/views/Search.vue:190
 msgid "Display only"
 msgstr "Zobrazit pouze"
 
-#: src/views/Search.vue:54
+#: src/views/Search.vue:145
 msgid "Display sensitive content"
 msgstr "Zobrazit citlivý obsah"
 
-#: src/views/Search.vue:109
+#: src/views/Search.vue:268
 msgid "Duration"
 msgstr "Trvání"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:673
 msgid "Education"
 msgstr "Vzdělání"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:696
 msgid "English"
 msgstr "Angličtina"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:670
 msgid "Entertainment"
 msgstr "Zábava"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:707
 msgid "Español"
 msgstr "Španělština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:702
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:699
 msgid "Euskara"
 msgstr "Euskara"
 
-#: src/views/Search.vue:18
-msgid "Explore!"
-msgstr "Prozkoumejte!"
-
-#: src/views/Search.vue
+#: src/views/Search.vue:662
 msgid "Films"
 msgstr "Filmy"
 
-#: src/views/Search.vue:32
+#: src/views/Search.vue:95
 msgid "Filters"
 msgstr "Filtry"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:678
 msgid "Food"
 msgstr "Jídlo"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:697
 msgid "Français"
 msgstr "Francouzština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:709
 msgid "Gàidhlig"
 msgstr "Gàidhlig"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:667
 msgid "Gaming"
 msgstr "Hry"
 
-#: src/components/ActorMiniature.vue
+#: src/components/ActorMiniature.vue:45
 msgid "Go on this account page"
 msgstr "Přejděte na tuto stránku účtu"
 
-#: src/components/ActorMiniature.vue
+#: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "Přejít na tuto stránku kanálu"
 
-#: src/views/Search.vue:17
-msgid "Go!"
-msgstr "Přejít hned!"
-
-#: src/views/Search.vue
+#: src/views/Search.vue:672
 msgid "How To"
 msgstr "Jak na"
 
-#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:47 src/components/VideoResult.vue:57
 msgid "In"
 msgstr "v"
 
-#: src/components/Footer.vue:13
+#: src/components/Footer.vue:26
 msgid "Install PeerTube"
 msgstr "Instalace PeerTube"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:705
 msgid "Italiano"
 msgstr "Italština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:606
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "Klíčové slovo, kanál, video, playlist atd."
 
-#: src/views/Search.vue
+#: src/views/Search.vue:677
 msgid "Kids"
 msgstr "Děti"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:150
+#: src/components/VideoResult.vue:74 src/views/Search.vue:373
 msgid "Language"
 msgstr "Jazyk"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:629
 msgid "Last 30 days"
 msgstr "Posledních 30 dní"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:633
 msgid "Last 365 days"
 msgstr "Posledních 365 dní"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:625
 msgid "Last 7 days"
 msgstr "Posledních 7 dní"
 
-#: src/views/Search.vue:45
+#: src/views/Search.vue:128
 msgid "Least recent"
 msgstr "Nejstarší"
 
-#: src/components/Footer.vue:34
+#: src/components/Footer.vue:76
 msgid "Legal notices"
 msgstr "Právní upozornění"
 
-#: src/views/Search.vue:136
+#: src/views/Search.vue:336
 msgid "Licence"
 msgstr "License"
 
-#: src/components/VideoResult.vue:7
+#: src/components/VideoResult.vue:18
 msgid "LIVE"
 msgstr "ŽIVÝ PŘENOS"
 
-#: src/views/Search.vue:83
+#: src/views/Search.vue:210
 msgid "Live videos"
 msgstr "Živá videa"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:654
 msgid "Long (> 10 min)"
 msgstr "Dlouhé (>10 min)"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:650
 msgid "Medium (4-10 min)"
 msgstr "Střední (4-10 min)"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:122
 msgid "Most recent"
 msgstr "Nejnovější"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:661
 msgid "Music"
 msgstr "Hudba"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:706
 msgid "Nederlands"
 msgstr "Holandština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:671
 msgid "News & Politics"
 msgstr "Zprávy a politika"
 
-#: src/components/Pagination.vue:19
+#: src/components/Pagination.vue:37
 msgid "Next page"
 msgstr "Další stránka"
 
-#: src/views/Search.vue:68
+#: src/views/Search.vue:180
 msgid "No"
 msgstr "Ne"
 
-#: src/views/Search.vue:196
+#: src/views/Search.vue:484
 msgid "No results found"
 msgstr "Nenalezeny žádné výsledky"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:708
 msgid "Occitan"
 msgstr "Occitanština"
 
-#: src/components/VideoResult.vue:32
+#: src/components/VideoResult.vue:66
 msgid "On"
 msgstr "Na"
 
-#: src/views/Search.vue:179
+#: src/views/Search.vue:447
 msgid "One of these tags"
 msgstr "Jeden z těchto štítků"
 
-#: src/components/Footer.vue:21
+#: src/components/Footer.vue:47
 msgid "Open an account on a PeerTube website"
 msgstr "Založit účet na webové stránce PeerTube"
 
-#: src/components/Footer.vue:11
+#: src/components/Footer.vue:19
 msgid "Open your own videos website with PeerTube!"
 msgstr "Založte si vlastní webové stránky s videi pomocí PeerTube!"
 
-#: src/views/Search.vue:164
+#: src/views/Search.vue:410
 msgid "PeerTube instance"
 msgstr "Instance PeerTube"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:668
 msgid "People"
 msgstr "Lidé"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:713
 msgid "Polski"
 msgstr "Polština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:711
 msgid "Português (Portugal)"
 msgstr "Portugalština"
 
-#: src/components/Pagination.vue:3
+#: src/components/Pagination.vue:7
 msgid "Previous page"
 msgstr "Předchozí strana"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:690
 msgid "Public Domain Dedication"
 msgstr "Vyhrazení veřejné domény"
 
-#: src/views/Search.vue:94
+#: src/views/Search.vue:235
 msgid "Published date"
 msgstr "Datum zveřejnění"
 
-#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
-#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
-#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
+#: src/views/Search.vue:147 src/views/Search.vue:192 src/views/Search.vue:237
+#: src/views/Search.vue:269 src/views/Search.vue:303 src/views/Search.vue:340
+#: src/views/Search.vue:377 src/views/Search.vue:429 src/views/Search.vue:451
 msgid "Reset"
 msgstr "Reset"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:675
 msgid "Science & Technology"
 msgstr "Věda a technika"
 
-#: src/views/Search.vue:22
+#: src/views/Search.vue:71
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
@@ -414,85 +407,91 @@ msgstr ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} Webové "
 "stránky PeerTube</a> indexované podle %{indexName}!"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:646
 msgid "Short (< 4 min)"
 msgstr "Krátké (< 4 min)"
 
-#: src/views/Search.vue:40
+#: src/views/Search.vue:106
 msgid "Sort by:"
 msgstr "Řadit podle:"
 
-#: src/components/Footer.vue:32
+#: src/components/Footer.vue:70
 msgid "Source code"
 msgstr "Zdrojový kód"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:665
 msgid "Sports"
 msgstr "Sport"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:714
 msgid "suomi"
 msgstr "Finština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:712
 msgid "svenska"
 msgstr "Švédština"
 
-#: src/components/VideoResult.vue:45
+#: src/components/VideoResult.vue:85
 msgid "Tags"
 msgstr "Štítky"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:621
 msgid "Today"
 msgstr "Dnes"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:666
 msgid "Travels"
 msgstr "Cestování"
 
-#: src/components/PlaylistResult.vue:31
+#: src/components/PlaylistResult.vue:56
 msgid "Updated on"
 msgstr "Aktualizováno dne"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:663
 msgid "Vehicles"
 msgstr "Vozidla"
 
-#: src/views/Search.vue:88
+#: src/views/Search.vue:225
 msgid "VOD videos"
 msgstr "VOD videa"
 
-#: src/components/PlaylistResult.vue
+#: src/components/PlaylistResult.vue:105
 msgid "Watch the playlist on %{host}"
 msgstr "Sledujte playlist na %{host}"
 
-#: src/components/VideoResult.vue
+#: src/components/VideoResult.vue:149
 msgid "Watch the video on %{host}"
 msgstr "Sledujte video na %{host}"
 
-#: src/components/Footer.vue:15
+#: src/components/Footer.vue:32
 msgid "Why should I have my own PeerTube website?"
 msgstr "Proč bych měl mít vlastní webové stránky PeerTube?"
 
-#: src/views/Search.vue:63
+#: src/views/Search.vue:165
 msgid "Yes"
 msgstr "Ano"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:703
 msgid "ελληνικά"
 msgstr "Řečtina"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:715
 msgid "русский"
 msgstr "Ruština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:698
 msgid "日本語"
 msgstr "Japonština"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "Čínština"
+
+#~ msgid "Explore!"
+#~ msgstr "Prozkoumejte!"
+
+#~ msgid "Go!"
+#~ msgstr "Přejít hned!"
 
 #~ msgid "Display homepage"
 #~ msgstr "Zobrazit úvodní stránku"

@@ -13,28 +13,24 @@ msgstr ""
 "X-Generator: Weblate 4.8.1\n"
 "Generated-By: easygettext\n"
 
-#: src/components/Footer.vue:28
-msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
-msgstr "&gt;&gt; Voir tous les guides sur joinpeertube.org &lt;&lt;"
-
-#: src/components/ChannelResult.vue
+#: src/components/ChannelResult.vue:83
 msgid "%{ n } follower"
 msgid_plural "%{ n } followers"
 msgstr[0] "%{ n } abonné"
 msgstr[1] "%{ n } abonnés"
 
-#: src/views/Search.vue:199
+#: src/views/Search.vue:488
 #, fuzzy
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
 msgstr[0] "%{resultsCount} résultat trouvé pour"
 msgstr[1] "%{resultsCount} résultats trouvés pour"
 
-#: src/components/PlaylistResult.vue
+#: src/components/PlaylistResult.vue:109
 msgid "%{videosLength} videos"
 msgstr "%{videosLength} vidéos"
 
-#: src/components/SearchWarning.vue:4
+#: src/components/SearchWarning.vue:11
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner. If you notice any problems "
@@ -46,11 +42,16 @@ msgstr ""
 "constatez le moindre problème sur une vidéo, signalez-la à un administrateur "
 "directement sur le site PeerTube où elle est hébergée."
 
-#: src/components/Footer.vue:6
+#: src/components/Footer.vue:62
+#, fuzzy
+msgid ">> Check all guides on joinpeertube.org <<"
+msgstr "&gt;&gt; Voir tous les guides sur joinpeertube.org &lt;&lt;"
+
+#: src/components/Footer.vue:9
 msgid "A free software to take back control of your videos"
 msgstr "Un logiciel libre pour reprendre le contrôle de vos vidéos"
 
-#: src/components/Header.vue:13 src/components/Header.vue:2
+#: src/components/Header.vue:18
 msgid ""
 "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
 "\">PeerTube</a> videos, channels and playlists"
@@ -58,100 +59,100 @@ msgstr ""
 "Un moteur de recherche de vidéos, listes de lecture et chaînes <a href="
 "\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:674
 msgid "Activism"
 msgstr "Militantisme"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:610
 msgid "Add tag"
 msgstr "Ajouter un tag"
 
-#: src/views/Search.vue:170
+#: src/views/Search.vue:425
 msgid "All of these tags"
 msgstr "Tous les mots clés suivants"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:676
 msgid "Animals"
 msgstr "Animaux"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:617 src/views/Search.vue:642
 msgid "Any"
 msgstr "Toutes"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:602
 msgid "Apply filters"
 msgstr "Appliquer les filtres"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:664
 msgid "Art"
 msgstr "Art"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:684
 msgid "Attribution"
 msgstr "Attribution"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:686
 msgid "Attribution - No Derivatives"
 msgstr "Attribution - Pas d’œuvre dérivée"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:687
 msgid "Attribution - Non Commercial"
 msgstr "Attribution - Utilisation non commerciale"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:689
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr "Attribution - Utilisation non commerciale - Pas d’œuvre dérivée"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:688
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr ""
 "Attribution - Utilisation non commerciale - Partage dans les mêmes conditions"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:685
 msgid "Attribution - Share Alike"
 msgstr "Attribution - Partage dans les mêmes conditions"
 
-#: src/views/Search.vue:43
+#: src/views/Search.vue:116
 msgid "Best match"
 msgstr "Pertinence"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:700
 msgid "Català"
 msgstr "Catalan"
 
-#: src/views/Search.vue:122
+#: src/views/Search.vue:299
 msgid "Category"
 msgstr "Catégorie"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:701
 msgid "Čeština"
 msgstr "Tchèque"
 
-#: src/components/InterfaceLanguageDropdown.vue
+#: src/components/InterfaceLanguageDropdown.vue:50
 msgid "Change interface language"
 msgstr "Changer la langue de l'interface"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:669
 msgid "Comedy"
 msgstr "Humour"
 
-#: src/components/Footer.vue:19
+#: src/components/Footer.vue:40
 msgid "Create an account to take back control of your videos"
 msgstr "Créez un compte pour reprendre le contrôle de vos vidéos"
 
-#: src/components/Footer.vue:23
+#: src/components/Footer.vue:53
 msgid "Create playlists"
 msgstr "Créer des listes de lecture"
 
-#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:39 src/components/VideoResult.vue:49
 msgid "Created by"
 msgstr "Créé par"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:704
 msgid "Deutsch"
 msgstr "Allemand"
 
-#: src/components/Header.vue:15 src/components/Header.vue:4
+#: src/components/Header.vue:25
 msgid ""
 "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
 "a>"
@@ -159,254 +160,246 @@ msgstr ""
 "Développé par <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
 "a>"
 
-#: src/components/ChannelResult.vue
+#: src/components/ChannelResult.vue:79
 msgid "Discover this channel on %{host}"
 msgstr "Découvrir cette chaîne sur %{host}"
 
-#: src/views/Search.vue:129
+#: src/views/Search.vue:318
 msgid "Display all categories"
 msgstr "Afficher toutes les catégories"
 
-#: src/views/Search.vue:157
+#: src/views/Search.vue:392
 msgid "Display all languages"
 msgstr "Afficher tous les langues"
 
-#: src/views/Search.vue:143
+#: src/views/Search.vue:355
 msgid "Display all licenses"
 msgstr "Afficher toutes les licences"
 
-#: src/views/Search.vue:74
+#: src/views/Search.vue:190
 msgid "Display only"
 msgstr "Afficher seulement"
 
-#: src/views/Search.vue:54
+#: src/views/Search.vue:145
 msgid "Display sensitive content"
 msgstr "Afficher le contenu sensible"
 
-#: src/views/Search.vue:109
+#: src/views/Search.vue:268
 msgid "Duration"
 msgstr "Durée"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:673
 msgid "Education"
 msgstr "Éducation"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:696
 msgid "English"
 msgstr "Anglais"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:670
 msgid "Entertainment"
 msgstr "Divertissement"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:707
 msgid "Español"
 msgstr "Espagnol"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:702
 msgid "Esperanto"
 msgstr "Espéranto"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:699
 msgid "Euskara"
 msgstr "Basque"
 
-#: src/views/Search.vue:18
-msgid "Explore!"
-msgstr "Explore !"
-
-#: src/views/Search.vue
+#: src/views/Search.vue:662
 msgid "Films"
 msgstr "Films"
 
-#: src/views/Search.vue:32
+#: src/views/Search.vue:95
 msgid "Filters"
 msgstr "Filtres"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:678
 msgid "Food"
 msgstr "Cuisine"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:697
 msgid "Français"
 msgstr "Français"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:709
 msgid "Gàidhlig"
 msgstr "Gaélique écossais"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:667
 msgid "Gaming"
 msgstr "Jeux vidéos"
 
-#: src/components/ActorMiniature.vue
+#: src/components/ActorMiniature.vue:45
 msgid "Go on this account page"
 msgstr "Aller sur la page de ce compte"
 
-#: src/components/ActorMiniature.vue
+#: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "Aller sur la page de cette chaîne"
 
-#: src/views/Search.vue:17
-msgid "Go!"
-msgstr "Go !"
-
-#: src/views/Search.vue
+#: src/views/Search.vue:672
 msgid "How To"
 msgstr "Tutoriels"
 
-#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
+#: src/components/PlaylistResult.vue:47 src/components/VideoResult.vue:57
 msgid "In"
 msgstr "Dans"
 
-#: src/components/Footer.vue:13
+#: src/components/Footer.vue:26
 msgid "Install PeerTube"
 msgstr "Installer PeerTube"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:705
 msgid "Italiano"
 msgstr "Italien"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:606
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "Mot-clé, chaîne, vidéo, liste de lecture, etc."
 
-#: src/views/Search.vue
+#: src/views/Search.vue:677
 msgid "Kids"
 msgstr "Enfants"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:150
+#: src/components/VideoResult.vue:74 src/views/Search.vue:373
 msgid "Language"
 msgstr "Langue"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:629
 msgid "Last 30 days"
 msgstr "Les 30 derniers jours"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:633
 msgid "Last 365 days"
 msgstr "Les 365 derniers jours"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:625
 msgid "Last 7 days"
 msgstr "Les 7 derniers jours"
 
-#: src/views/Search.vue:45
+#: src/views/Search.vue:128
 msgid "Least recent"
 msgstr "Moins récent"
 
-#: src/components/Footer.vue:34
+#: src/components/Footer.vue:76
 msgid "Legal notices"
 msgstr "Mentions légales"
 
-#: src/views/Search.vue:136
+#: src/views/Search.vue:336
 msgid "Licence"
 msgstr "Licence"
 
-#: src/components/VideoResult.vue:7
+#: src/components/VideoResult.vue:18
 msgid "LIVE"
 msgstr "EN DIRECT"
 
-#: src/views/Search.vue:83
+#: src/views/Search.vue:210
 msgid "Live videos"
 msgstr "Vidéos en direct"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:654
 msgid "Long (> 10 min)"
 msgstr "Longue (> 10 min)"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:650
 msgid "Medium (4-10 min)"
 msgstr "Moyenne (4-10 min)"
 
-#: src/views/Search.vue:44
+#: src/views/Search.vue:122
 msgid "Most recent"
 msgstr "Plus récente"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:661
 msgid "Music"
 msgstr "Musiques"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:706
 msgid "Nederlands"
 msgstr "Néerlandais"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:671
 msgid "News & Politics"
 msgstr "Actualité & Politique"
 
-#: src/components/Pagination.vue:19
+#: src/components/Pagination.vue:37
 msgid "Next page"
 msgstr "Page suivante"
 
-#: src/views/Search.vue:68
+#: src/views/Search.vue:180
 msgid "No"
 msgstr "Non"
 
-#: src/views/Search.vue:196
+#: src/views/Search.vue:484
 #, fuzzy
 msgid "No results found"
 msgstr "Aucun résultat trouvé pour"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:708
 msgid "Occitan"
 msgstr "Occitane"
 
-#: src/components/VideoResult.vue:32
+#: src/components/VideoResult.vue:66
 msgid "On"
 msgstr "Le"
 
-#: src/views/Search.vue:179
+#: src/views/Search.vue:447
 msgid "One of these tags"
 msgstr "Un seul des mots clés suivants"
 
-#: src/components/Footer.vue:21
+#: src/components/Footer.vue:47
 msgid "Open an account on a PeerTube website"
 msgstr "Ouvrir un compte sur un site web PeerTube"
 
-#: src/components/Footer.vue:11
+#: src/components/Footer.vue:19
 msgid "Open your own videos website with PeerTube!"
 msgstr "Ouvrez votre propre site web de vidéos avec PeerTube !"
 
-#: src/views/Search.vue:164
+#: src/views/Search.vue:410
 msgid "PeerTube instance"
 msgstr "Instance PeerTube"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:668
 msgid "People"
 msgstr "Personnalités"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:713
 msgid "Polski"
 msgstr "Polonais"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:711
 msgid "Português (Portugal)"
 msgstr "Portugais (Portugal)"
 
-#: src/components/Pagination.vue:3
+#: src/components/Pagination.vue:7
 msgid "Previous page"
 msgstr "Page précédente"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:690
 msgid "Public Domain Dedication"
 msgstr "Domaine public"
 
-#: src/views/Search.vue:94
+#: src/views/Search.vue:235
 msgid "Published date"
 msgstr "Date de publication"
 
-#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
-#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
-#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
+#: src/views/Search.vue:147 src/views/Search.vue:192 src/views/Search.vue:237
+#: src/views/Search.vue:269 src/views/Search.vue:303 src/views/Search.vue:340
+#: src/views/Search.vue:377 src/views/Search.vue:429 src/views/Search.vue:451
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:675
 msgid "Science & Technology"
 msgstr "Science & Technologie"
 
-#: src/views/Search.vue:22
+#: src/views/Search.vue:71
 msgid ""
 "Search for your favorite videos, channels and playlists on <a href="
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
@@ -416,85 +409,91 @@ msgstr ""
 "\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} sites web "
 "PeerTube</a> listés par %{indexName} !"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:646
 msgid "Short (< 4 min)"
 msgstr "Courte (< 4 min)"
 
-#: src/views/Search.vue:40
+#: src/views/Search.vue:106
 msgid "Sort by:"
 msgstr "Trier par :"
 
-#: src/components/Footer.vue:32
+#: src/components/Footer.vue:70
 msgid "Source code"
 msgstr "Code source"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:665
 msgid "Sports"
 msgstr "Sports"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:714
 msgid "suomi"
 msgstr "Finnois"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:712
 msgid "svenska"
 msgstr "Suédois"
 
-#: src/components/VideoResult.vue:45
+#: src/components/VideoResult.vue:85
 msgid "Tags"
 msgstr "Étiquettes"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:621
 msgid "Today"
 msgstr "Aujourd'hui"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:666
 msgid "Travels"
 msgstr "Voyages"
 
-#: src/components/PlaylistResult.vue:31
+#: src/components/PlaylistResult.vue:56
 msgid "Updated on"
 msgstr "Mise à jour le"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:663
 msgid "Vehicles"
 msgstr "Véhicules"
 
-#: src/views/Search.vue:88
+#: src/views/Search.vue:225
 msgid "VOD videos"
 msgstr "Vidéos VOD"
 
-#: src/components/PlaylistResult.vue
+#: src/components/PlaylistResult.vue:105
 msgid "Watch the playlist on %{host}"
 msgstr "Regarder la liste de lecture sur %{host}"
 
-#: src/components/VideoResult.vue
+#: src/components/VideoResult.vue:149
 msgid "Watch the video on %{host}"
 msgstr "Regarder la vidéo sur %{host}"
 
-#: src/components/Footer.vue:15
+#: src/components/Footer.vue:32
 msgid "Why should I have my own PeerTube website?"
 msgstr "Pourquoi devrais-je avoir mon propre site web PeerTube ?"
 
-#: src/views/Search.vue:63
+#: src/views/Search.vue:165
 msgid "Yes"
 msgstr "Oui"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:703
 msgid "ελληνικά"
 msgstr "Grec"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:715
 msgid "русский"
 msgstr "Russe"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:698
 msgid "日本語"
 msgstr "Japonais"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "Chinois simplifié"
+
+#~ msgid "Explore!"
+#~ msgstr "Explore !"
+
+#~ msgid "Go!"
+#~ msgstr "Go !"
 
 #~ msgid "Display homepage"
 #~ msgstr "Afficher la page d'accueil"

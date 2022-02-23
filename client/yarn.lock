@@ -2179,10 +2179,10 @@ vue-tsc@^0.31.4:
     "@volar/shared" "0.31.4"
     vscode-vue-languageservice "0.31.4"
 
-vue3-gettext@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/vue3-gettext/-/vue3-gettext-2.1.0.tgz#01e0ac800cc1ce00bd45ebdb0f451af8ac37c382"
-  integrity sha512-kAD2LN2CjUPEJXHkKa7IR+uvPM0wx/5BlIzvfF2Vu73VC6lBkniuJ4r15Lbayk+PSz+Xpf/0K3Kg/7BVCgwCxg==
+vue3-gettext@2.2.0-alpha.1:
+  version "2.2.0-alpha.1"
+  resolved "https://registry.yarnpkg.com/vue3-gettext/-/vue3-gettext-2.2.0-alpha.1.tgz#39679ab688297c00d9c89508eb20d3bea12bf7d7"
+  integrity sha512-VQe9YRWqKGkqpb9xGk1/hMrUztLoHzvjof1++OSvaeNdJA3MWo1AHtmQtmoYZaFKUEBmwhrbcb+rBlu5rGOQAA==
   dependencies:
     chalk "^4.1.2"
     command-line-args "^5.2.1"
