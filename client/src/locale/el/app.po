@@ -211,6 +211,10 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr "Euskara"
 
+#: src/views/Search.vue:66
+msgid "Explore!"
+msgstr "Εξερεύνηση!"
+
 #: src/views/Search.vue:662
 msgid "Films"
 msgstr "Ταινίες"
@@ -242,6 +246,10 @@ msgstr "Μετάβαση στην σελίδα του λογαριασμό"
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "Μετάβαση στην σελίδα του καναλιού"
+
+#: src/views/Search.vue:63
+msgid "Go!"
+msgstr "Πάμε!"
 
 #: src/views/Search.vue:672
 msgid "How To"
@@ -486,12 +494,6 @@ msgstr "日本語"
 #: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
-
-#~ msgid "Explore!"
-#~ msgstr "Εξερεύνηση!"
-
-#~ msgid "Go!"
-#~ msgstr "Πάμε!"
 
 #~ msgid "Display homepage"
 #~ msgstr "Προβολή αρχικής σελίδας"

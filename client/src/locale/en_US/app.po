@@ -207,6 +207,10 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr "Euskara"
 
+#: src/views/Search.vue:66
+msgid "Explore!"
+msgstr "Explore!"
+
 #: src/views/Search.vue:662
 msgid "Films"
 msgstr "Films"
@@ -238,6 +242,10 @@ msgstr "Go on this account page"
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "Go on this channel page"
+
+#: src/views/Search.vue:63
+msgid "Go!"
+msgstr "Go!"
 
 #: src/views/Search.vue:672
 msgid "How To"
@@ -482,9 +490,3 @@ msgstr "日本語"
 #: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
-
-#~ msgid "Explore!"
-#~ msgstr "Explore!"
-
-#~ msgid "Go!"
-#~ msgstr "Go!"

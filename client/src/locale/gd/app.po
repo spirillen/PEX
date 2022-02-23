@@ -216,6 +216,10 @@ msgstr "Esperanto"
 msgid "Euskara"
 msgstr "Euskara"
 
+#: src/views/Search.vue:66
+msgid "Explore!"
+msgstr "Rùraich!"
+
 #: src/views/Search.vue:662
 msgid "Films"
 msgstr "Filmichean"
@@ -247,6 +251,10 @@ msgstr "Tadhail air duilleag a’ chunntais seo"
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "Tadhail air duilleag an t-seanail seo"
+
+#: src/views/Search.vue:63
+msgid "Go!"
+msgstr "Siuthad!"
 
 #: src/views/Search.vue:672
 msgid "How To"
@@ -491,12 +499,6 @@ msgstr "日本語"
 #: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
-
-#~ msgid "Explore!"
-#~ msgstr "Rùraich!"
-
-#~ msgid "Go!"
-#~ msgstr "Siuthad!"
 
 #~ msgid "Display homepage"
 #~ msgstr "Seall an duilleag-dhachaigh"

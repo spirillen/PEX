@@ -184,6 +184,10 @@ msgstr ""
 msgid "Euskara"
 msgstr ""
 
+#: src/views/Search.vue:66
+msgid "Explore!"
+msgstr ""
+
 #: src/views/Search.vue:662
 msgid "Films"
 msgstr ""
@@ -214,6 +218,10 @@ msgstr ""
 
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
+msgstr ""
+
+#: src/views/Search.vue:63
+msgid "Go!"
 msgstr ""
 
 #: src/views/Search.vue:672

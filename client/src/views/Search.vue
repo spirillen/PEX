@@ -59,12 +59,12 @@
             />
           </svg>
 
-          <template v-if="formSearch">
+          <span v-if="formSearch">
             {{ $gettext('Go!') }}
-          </template>
-          <template v-else>
+          </span>
+          <span v-else>
             {{ $gettext('Explore!') }}
-          </template>
+          </span>
         </button>
       </form>
 

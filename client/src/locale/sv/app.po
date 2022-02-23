@@ -210,6 +210,10 @@ msgstr "esperanto"
 msgid "Euskara"
 msgstr "baskiska"
 
+#: src/views/Search.vue:66
+msgid "Explore!"
+msgstr "Utforska!"
+
 #: src/views/Search.vue:662
 msgid "Films"
 msgstr "Film"
@@ -241,6 +245,10 @@ msgstr "Gå till kontots sida"
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "Gå till kanalens sida"
+
+#: src/views/Search.vue:63
+msgid "Go!"
+msgstr "Kör!"
 
 #: src/views/Search.vue:672
 msgid "How To"
@@ -485,12 +493,6 @@ msgstr "japanska"
 #: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "förenklad kinesiska"
-
-#~ msgid "Explore!"
-#~ msgstr "Utforska!"
-
-#~ msgid "Go!"
-#~ msgstr "Kör!"
 
 #~ msgid "Display homepage"
 #~ msgstr "Visa hemsida"

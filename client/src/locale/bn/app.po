@@ -208,6 +208,10 @@ msgstr "এস্পেরান্তো"
 msgid "Euskara"
 msgstr "ইউস্কারা"
 
+#: src/views/Search.vue:66
+msgid "Explore!"
+msgstr "আবিষ্কার করো!"
+
 #: src/views/Search.vue:662
 msgid "Films"
 msgstr "চলচিত্র"
@@ -239,6 +243,10 @@ msgstr "এই অ্যাকাউন্টের পাতায় যাও"
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "এই চ্যানেলের পাতায় যাও"
+
+#: src/views/Search.vue:63
+msgid "Go!"
+msgstr "যাও!"
 
 #: src/views/Search.vue:672
 msgid "How To"
@@ -483,12 +491,6 @@ msgstr "জাপানী"
 #: src/views/Search.vue:710
 msgid "简体中文（中国）"
 msgstr "সহজ চীনা ভাষা (চীন)"
-
-#~ msgid "Explore!"
-#~ msgstr "আবিষ্কার করো!"
-
-#~ msgid "Go!"
-#~ msgstr "যাও!"
 
 #~ msgid "Display homepage"
 #~ msgstr "মূলপাতা দেখাও"

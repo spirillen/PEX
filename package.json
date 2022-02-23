@@ -19,7 +19,7 @@
     "build": "rm -rf dist && tsc && cp -r themes dist/ && cd ./client && npm run build",
     "postinstall": "cd client/ && yarn install --pure-lockfile",
     "start": "node dist/server.js",
-    "i18n:update": "cd client && git fetch weblate && git merge weblate/master && rm -f src/locale/en_US/LC_MESSAGES/app.po && make clean && make makemessages && make translations"
+    "i18n:update": "cd client && git fetch weblate && git merge weblate/master && npm run gettext:extract && npm run gettext:compile"
   },
   "dependencies": {
     "@elastic/elasticsearch": "^7.6.0",
