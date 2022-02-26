@@ -13,7 +13,11 @@ export interface DBChannel extends Omit<VideoChannel, 'isLocal'> {
 
   ownerAccount?: Account & AdditionalActorAttributes
 
-  avatar?: ActorImageExtended
+  avatar: ActorImageExtended
+  avatars: ActorImageExtended[]
+
+  banner: ActorImageExtended
+  banners: ActorImageExtended[]
 
   score?: number
 }

@@ -5,7 +5,12 @@ import { DBChannel, EnhancedVideoChannel, IndexableChannel } from '../../types/c
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
 import { buildSort, extractQueryResult } from './elastic-search-queries'
 import { buildChannelOrAccountCommonMapping, buildMultiMatchBool } from './shared'
-import { formatAvatarForAPI, formatAvatarForDB } from './shared/elastic-search-avatar'
+import {
+  formatActorImageForAPI,
+  formatActorImageForDB,
+  formatActorImagesForAPI,
+  formatActorImagesForDB
+} from './shared/elastic-search-avatar'
 
 async function queryChannels (search: ChannelsSearchQuery) {
   const bool: any = {}
@@ -86,7 +91,12 @@ function formatChannelForAPI (c: DBChannel, fromHost?: string): EnhancedVideoCha
     followersCount: c.followersCount,
     createdAt: c.createdAt,
     updatedAt: c.updatedAt,
-    avatar: formatAvatarForAPI(c),
+
+    avatar: formatActorImageForAPI(c.avatar),
+    avatars: formatActorImagesForAPI(c.avatars, c.avatar),
+
+    banner: formatActorImageForAPI(c.banner),
+    banners: formatActorImagesForAPI(c.banners, c.banner),
 
     displayName: c.displayName,
     description: c.description,
@@ -106,7 +116,8 @@ function formatChannelForAPI (c: DBChannel, fromHost?: string): EnhancedVideoCha
       createdAt: c.ownerAccount.createdAt,
       updatedAt: c.ownerAccount.updatedAt,
 
-      avatar: formatAvatarForAPI(c.ownerAccount)
+      avatar: formatActorImageForAPI(c.ownerAccount.avatar),
+      avatars: formatActorImagesForAPI(c.ownerAccount.avatars, c.ownerAccount.avatar)
     }
   }
 }
@@ -119,7 +130,11 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
     host: c.host,
     url: c.url,
 
-    avatar: formatAvatarForDB(c),
+    avatar: formatActorImageForDB(c.avatar, c.host),
+    avatars: formatActorImagesForDB(c.avatars, c.host),
+
+    banner: formatActorImageForDB(c.banner, c.host),
+    banners: formatActorImagesForDB(c.banners, c.host),
 
     displayName: c.displayName,
 
@@ -151,7 +166,8 @@ function formatChannelForDB (c: IndexableChannel): DBChannel {
 
       handle: `${c.ownerAccount.name}@${c.ownerAccount.host}`,
 
-      avatar: formatAvatarForDB(c.ownerAccount)
+      avatar: formatActorImageForDB(c.ownerAccount.avatar, c.ownerAccount.host),
+      avatars: formatActorImagesForDB(c.ownerAccount.avatars, c.ownerAccount.host)
     }
   }
 }

@@ -1,6 +1,7 @@
 import { AccountSummary, VideoChannelSummary } from '../../../../PeerTube/shared/models'
 import { AdditionalActorAttributes } from '../../../types/actor.model'
-import { buildAvatarMapping, formatAvatarForAPI, formatAvatarForDB } from './elastic-search-avatar'
+import { formatActorImageForDB } from './'
+import { buildActorImageMapping, formatActorImageForAPI, formatActorImagesForAPI, formatActorImagesForDB } from './elastic-search-avatar'
 
 function buildChannelOrAccountSummaryMapping () {
   return {
@@ -30,7 +31,12 @@ function buildChannelOrAccountSummaryMapping () {
     },
 
     avatar: {
-      properties: buildAvatarMapping()
+      properties: buildActorImageMapping()
+    },
+
+    // Introduced in 4.2
+    avatars: {
+      properties: buildActorImageMapping()
     }
   }
 }
@@ -69,7 +75,8 @@ function formatActorSummaryForAPI (actor: (AccountSummary | VideoChannelSummary)
     url: actor.url,
     host: actor.host,
 
-    avatar: formatAvatarForAPI(actor)
+    avatar: formatActorImageForAPI(actor.avatar),
+    avatars: formatActorImagesForAPI(actor.avatars, actor.avatar)
   }
 }
 
@@ -83,7 +90,8 @@ function formatActorForDB (actor: AccountSummary | VideoChannelSummary) {
 
     handle: `${actor.name}@${actor.host}`,
 
-    avatar: formatAvatarForDB(actor)
+    avatar: formatActorImageForDB(actor.avatar, actor.host),
+    avatars: formatActorImagesForDB(actor.avatars, actor.host)
   }
 }
 

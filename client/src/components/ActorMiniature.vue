@@ -7,8 +7,8 @@
     :title="linkTitle"
   >
     <img
-      v-if="actor.avatar && !avatarError"
-      :src="actor.avatar.url"
+      v-if="avatarUrl && !avatarError"
+      :src="avatarUrl"
       alt=""
       :class="{ account: isAccount }"
       @error="setAvatarError()"
@@ -39,6 +39,20 @@
     },
 
     computed: {
+      avatarUrl (): string {
+        const avatars = this.actor.avatars
+        if (avatars.length === 0) return ''
+
+        avatars.sort((a1, a2) => {
+          if (a1.width < a2.width) return -1
+          if (a1.width > a2.width) return 1
+
+          return 0
+        })
+
+        return avatars[0].url
+      },
+
       linkTitle (): string {
         if (this.type === 'channel') return this.$gettext('Go on this channel page')
 
