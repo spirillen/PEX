@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-01-21 12:21+0000\n"
+"PO-Revision-Date: 2022-04-15 07:58+0000\n"
 "Last-Translator: Dimitrios Glentadakis <dglent@free.fr>\n"
-"Language-Team: Greek <https://weblate.framasoft.org/projects/peertube-search-"
-"index/client/el/>\n"
+"Language-Team: Greek <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/el/>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.10.1\n"
+"X-Generator: Weblate 4.11.2\n"
 "Generated-By: easygettext\n"
 
 #: src/components/ChannelResult.vue:83
@@ -42,9 +42,8 @@ msgstr ""
 "ιστοσελίδας PeerTube όπου δημοσιεύθηκε το βίντεο."
 
 #: src/components/Footer.vue:62
-#, fuzzy
 msgid ">> Check all guides on joinpeertube.org <<"
-msgstr "&gt;&gt; Ελέγξτε όλους τους οδηγούς στο joinpeertube.org &lt;&lt;"
+msgstr ">> Ελέγξτε όλους τους οδηγούς στο joinpeertube.org <<"
 
 #: src/components/Footer.vue:9
 msgid "A free software to take back control of your videos"
