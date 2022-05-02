@@ -238,11 +238,11 @@ msgstr "Gaëlic escocés"
 msgid "Gaming"
 msgstr "Vidèo jòc"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "Anar sus la pagina d’aqueste compte"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "Anar sus la pagina d’aquesta cadena"
 

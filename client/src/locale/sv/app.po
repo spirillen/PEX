@@ -238,11 +238,11 @@ msgstr "skotsk gäliska"
 msgid "Gaming"
 msgstr "Spel"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "Gå till kontots sida"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "Gå till kanalens sida"
 

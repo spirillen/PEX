@@ -240,11 +240,11 @@ msgstr "Gaélico"
 msgid "Gaming"
 msgstr "Jogos"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "Ir para a página desta conta"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "Ir para a página deste canal"
 

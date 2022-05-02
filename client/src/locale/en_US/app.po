@@ -235,11 +235,11 @@ msgstr "Gàidhlig"
 msgid "Gaming"
 msgstr "Gaming"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "Go on this account page"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "Go on this channel page"
 

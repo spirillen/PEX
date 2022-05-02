@@ -241,11 +241,11 @@ msgstr "Gàidhlig"
 msgid "Gaming"
 msgstr "Gamen"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "Bezoek deze profiel pagina"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "Bezoek deze kanaal pagina"
 

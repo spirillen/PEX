@@ -245,11 +245,11 @@ msgstr "Gàidhlig"
 msgid "Gaming"
 msgstr "Gry"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "Przejdź na stronę tego konta"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "Przejdź na stronę tego kanału"
 

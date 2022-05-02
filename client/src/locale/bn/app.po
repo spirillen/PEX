@@ -236,11 +236,11 @@ msgstr "গাইধলিগ"
 msgid "Gaming"
 msgstr "গেমিং"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "এই অ্যাকাউন্টের পাতায় যাও"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "এই চ্যানেলের পাতায় যাও"
 

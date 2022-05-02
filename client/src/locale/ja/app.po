@@ -250,11 +250,11 @@ msgstr "スコットランド・ゲール語"
 msgid "Gaming"
 msgstr "ゲーム"
 
-#: src/components/ActorMiniature.vue:45
+#: src/components/ActorMiniature.vue:59
 msgid "Go on this account page"
 msgstr "このアカウントページに行く"
 
-#: src/components/ActorMiniature.vue:43
+#: src/components/ActorMiniature.vue:57
 msgid "Go on this channel page"
 msgstr "このチャンネルページに行く"
 
