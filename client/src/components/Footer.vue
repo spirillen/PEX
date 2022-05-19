@@ -2,7 +2,7 @@
   <footer id="main-footer">
     <div class="header">
       <img
-        src="/img/bottom-peertube-logo-v3.svg"
+        src="/img/bottom-peertube-logo.svg"
         alt=""
       >
 
