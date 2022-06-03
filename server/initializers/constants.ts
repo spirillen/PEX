@@ -47,23 +47,28 @@ const CONFIG = {
     SEARCH_FIELDS: {
       NAME: {
         FIELD_NAME: 'name',
-        BOOST: config.get<number>('videos-search.search-fields.name.boost')
+        BOOST: config.get<number>('videos-search.search-fields.name.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.name.match_type')
       },
       DESCRIPTION: {
         FIELD_NAME: 'description',
-        BOOST: config.get<number>('videos-search.search-fields.description.boost')
+        BOOST: config.get<number>('videos-search.search-fields.description.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.description.match_type')
       },
       TAGS: {
         FIELD_NAME: 'tags',
-        BOOST: config.get<number>('videos-search.search-fields.tags.boost')
+        BOOST: config.get<number>('videos-search.search-fields.tags.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.tags.match_type')
       },
       ACCOUNT_DISPLAY_NAME: {
         FIELD_NAME: 'account.displayName',
-        BOOST: config.get<number>('videos-search.search-fields.account-display-name.boost')
+        BOOST: config.get<number>('videos-search.search-fields.account-display-name.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.account-display-name.match_type')
       },
       CHANNEL_DISPLAY_NAME: {
         FIELD_NAME: 'channel.displayName',
-        BOOST: config.get<number>('videos-search.search-fields.channel-display-name.boost')
+        BOOST: config.get<number>('videos-search.search-fields.channel-display-name.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.channel-display-name.match_type')
       }
     }
   },
@@ -71,19 +76,23 @@ const CONFIG = {
     SEARCH_FIELDS: {
       NAME: {
         FIELD_NAME: 'name',
-        BOOST: config.get<number>('channels-search.search-fields.name.boost')
+        BOOST: config.get<number>('channels-search.search-fields.name.boost'),
+        MATCH_TYPE: config.get<string>('channels-search.search-fields.name.match_type')
       },
       DESCRIPTION: {
         FIELD_NAME: 'description',
-        BOOST: config.get<number>('channels-search.search-fields.description.boost')
+        BOOST: config.get<number>('channels-search.search-fields.description.boost'),
+        MATCH_TYPE: config.get<string>('channels-search.search-fields.description.match_type')
       },
       DISPLAY_NAME: {
         FIELD_NAME: 'displayName',
-        BOOST: config.get<number>('channels-search.search-fields.display-name.boost')
+        BOOST: config.get<number>('channels-search.search-fields.display-name.boost'),
+        MATCH_TYPE: config.get<string>('channels-search.search-fields.display-name.match_type')
       },
       ACCOUNT_DISPLAY_NAME: {
         FIELD_NAME: 'ownerAccount.displayName',
-        BOOST: config.get<number>('channels-search.search-fields.account-display-name.boost')
+        BOOST: config.get<number>('channels-search.search-fields.account-display-name.boost'),
+        MATCH_TYPE: config.get<string>('channels-search.search-fields.account-display-name.match_type')
       }
     }
   },
@@ -91,11 +100,13 @@ const CONFIG = {
     SEARCH_FIELDS: {
       DISPLAY_NAME: {
         FIELD_NAME: 'displayName',
-        BOOST: config.get<number>('playlists-search.search-fields.display-name.boost')
+        BOOST: config.get<number>('playlists-search.search-fields.display-name.boost'),
+        MATCH_TYPE: config.get<string>('playlists-search.search-fields.display-name.match_type')
       },
       DESCRIPTION: {
         FIELD_NAME: 'description',
-        BOOST: config.get<number>('playlists-search.search-fields.description.boost')
+        BOOST: config.get<number>('playlists-search.search-fields.description.boost'),
+        MATCH_TYPE: config.get<string>('playlists-search.search-fields.description.match_type')
       }
     }
   },
@@ -151,9 +162,9 @@ const ELASTIC_SEARCH_QUERY = {
   MINIMUM_SHOULD_MATCH: '3<75%',
   BOOST_LANGUAGE_VALUE: 1,
   MALUS_LANGUAGE_VALUE: 0.5,
-  VIDEOS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.VIDEOS_SEARCH.SEARCH_FIELDS),
-  CHANNELS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.CHANNELS_SEARCH.SEARCH_FIELDS),
-  PLAYLISTS_MULTI_MATCH_FIELDS: buildMultiMatchFields(CONFIG.PLAYLISTS_SEARCH.SEARCH_FIELDS)
+  VIDEOS_MULTI_MATCH_FIELDS: buildMatchFieldConfig(CONFIG.VIDEOS_SEARCH.SEARCH_FIELDS),
+  CHANNELS_MULTI_MATCH_FIELDS: buildMatchFieldConfig(CONFIG.CHANNELS_SEARCH.SEARCH_FIELDS),
+  PLAYLISTS_MULTI_MATCH_FIELDS: buildMatchFieldConfig(CONFIG.PLAYLISTS_SEARCH.SEARCH_FIELDS)
 }
 
 function getWebserverUrl () {
@@ -164,15 +175,26 @@ function getWebserverUrl () {
   return CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME + ':' + CONFIG.WEBSERVER.PORT
 }
 
-function buildMultiMatchFields (fields: { [name: string]: { BOOST: number, FIELD_NAME: string } }) {
-  return Object.keys(fields)
-    .map(id => {
-      const obj = fields[id]
-      if (obj.BOOST <= 0) return ''
+function buildMatchFieldConfig (fields: { [name: string]: { BOOST: number, FIELD_NAME: string, MATCH_TYPE: string } }) {
+  const selectFields = (matchType: 'phrase' | 'default') => {
+    return Object.keys(fields)
+                 .filter(fieldName => fields[fieldName].MATCH_TYPE === matchType)
+                 .map(fieldName => fields[fieldName])
+  }
 
-      return `${obj.FIELD_NAME}^${obj.BOOST}`
+  const buildMultiMatch = (fields: { BOOST: number, FIELD_NAME: string }[]) => {
+    return fields.map(fieldObj => {
+      if (fieldObj.BOOST <= 0) return ''
+
+      return `${fieldObj.FIELD_NAME}^${fieldObj.BOOST}`
     })
     .filter(v => !!v)
+  }
+
+  return {
+    default: buildMultiMatch(selectFields('default')),
+    phrase: buildMultiMatch(selectFields('phrase'))
+  }
 }
 
 if (isTestInstance()) {

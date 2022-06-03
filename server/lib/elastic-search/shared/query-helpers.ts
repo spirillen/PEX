@@ -32,16 +32,29 @@ function addUUIDFilters (filters: any[], uuids: string[]) {
   })
 }
 
-function buildMultiMatchBool (search: string, fields: string[]) {
+function buildMultiMatchBool (search: string, fieldsObject: { default: string[], phrase: string[] }) {
   return {
     must: [
       {
-        multi_match: {
-          query: search,
-          fields,
-          fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
-          operator: ELASTIC_SEARCH_QUERY.OPERATOR,
-          minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
+        bool: {
+          should: [
+            {
+              multi_match: {
+                query: search,
+                fields: fieldsObject.default,
+                fuzziness: ELASTIC_SEARCH_QUERY.FUZZINESS,
+                operator: ELASTIC_SEARCH_QUERY.OPERATOR,
+                minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
+              }
+            },
+            {
+              multi_match: {
+                query: search,
+                fields: fieldsObject.phrase,
+                type: 'phrase'
+              }
+            }
+          ]
         }
       }
     ],
@@ -50,7 +63,7 @@ function buildMultiMatchBool (search: string, fields: string[]) {
       {
         multi_match: {
           query: search,
-          fields,
+          fields: [ ...fieldsObject.default, ...fieldsObject.phrase ],
           operator: ELASTIC_SEARCH_QUERY.OPERATOR,
           minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH
         }

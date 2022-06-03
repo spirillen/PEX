@@ -28,6 +28,7 @@ instances-index:
       - 'tube.nah.re'
       - 'peertube.parleur.net'
       - 'video.passageenseine.fr'
+      - 'exode.me'
 
 api:
   blacklist:
