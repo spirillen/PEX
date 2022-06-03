@@ -1,4 +1,4 @@
-import * as express from 'express'
+import express from 'express'
 import { Searcher } from '../../lib/controllers/searcher'
 import { formatPlaylistForAPI, queryPlaylists } from '../../lib/elastic-search/elastic-search-playlists'
 import { asyncMiddleware } from '../../middlewares/async'

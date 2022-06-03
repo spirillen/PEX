@@ -1,3 +1,4 @@
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { ActorImage } from '../../../../PeerTube/shared/models'
 import { buildUrl } from '../../../helpers/utils'
 
@@ -62,7 +63,7 @@ function buildActorImageMapping () {
       type: 'date',
       format: 'date_optional_time'
     }
-  }
+  } as Record<PropertyName, MappingProperty>
 }
 
 export {

@@ -1,6 +1,8 @@
+import { AggregationsStringTermsAggregate } from '@elastic/elasticsearch/lib/api/types'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { CONFIG } from '../../initializers/constants'
 import { listIndexInstancesHost } from '../requests/instances-index'
+import { extractBucketsFromAggregation } from './elastic-search-queries'
 
 async function buildInstanceHosts () {
   let indexHosts = await listIndexInstancesHost()
@@ -33,7 +35,7 @@ async function listDBInstances () {
   ]
 
   for (const index of indexes) {
-    const res = await elasticSearch.search({
+    const res = await elasticSearch.search<unknown, Record<'hosts', AggregationsStringTermsAggregate>>({
       index,
       body: {
         size: 0,
@@ -48,7 +50,7 @@ async function listDBInstances () {
       }
     })
 
-    for (const b of res.body.aggregations.hosts.buckets) {
+    for (const b of extractBucketsFromAggregation<string>(res.aggregations.hosts.buckets)) {
       setResult.add(b.key)
     }
   }

@@ -1,5 +1,6 @@
-import { ELASTIC_SEARCH_QUERY } from '../../../initializers/constants'
 import validator from 'validator'
+
+import { ELASTIC_SEARCH_QUERY } from '../../../initializers/constants'
 
 function addUUIDFilters (filters: any[], uuids: string[]) {
   if (!filters) return

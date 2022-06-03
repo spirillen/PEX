@@ -1,4 +1,4 @@
-import * as express from 'express'
+import express from 'express'
 import { check } from 'express-validator'
 import { PAGINATION_COUNT, PAGINATION_START } from '../../initializers/constants'
 import { areValidationErrors } from './utils'

@@ -1,4 +1,4 @@
-import * as express from 'express'
+import express from 'express'
 import { check } from 'express-validator'
 import { isDateValid, toArray } from '../../helpers/custom-validators/misc'
 import { isNSFWQueryValid, isNumberArray, isStringArray } from '../../helpers/custom-validators/search-videos'

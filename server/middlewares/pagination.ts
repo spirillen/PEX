@@ -1,5 +1,5 @@
 import 'express-validator'
-import * as express from 'express'
+import express from 'express'
 import { PAGINATION_COUNT } from '../initializers/constants'
 
 function setDefaultPagination (req: express.Request, res: express.Response, next: express.NextFunction) {

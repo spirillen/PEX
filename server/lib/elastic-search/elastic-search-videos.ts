@@ -1,3 +1,4 @@
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { exists } from '../../helpers/custom-validators/misc'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
@@ -5,7 +6,7 @@ import { buildUrl } from '../../helpers/utils'
 import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
 import { DBVideo, DBVideoDetails, EnhancedVideo, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
-import { buildSort, extractQueryResult } from './elastic-search-queries'
+import { buildSort, extractSearchQueryResult } from './elastic-search-queries'
 import { addUUIDFilters, buildMultiMatchBool } from './shared'
 import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSummaryForAPI } from './shared/elastic-search-actor'
 
@@ -225,7 +226,7 @@ async function queryVideos (search: VideosSearchQuery) {
     body
   })
 
-  return extractQueryResult(res)
+  return extractSearchQueryResult(res)
 }
 
 function buildVideosMapping () {
@@ -368,7 +369,7 @@ function buildVideosMapping () {
     channel: {
       properties: buildChannelOrAccountSummaryMapping()
     }
-  }
+  } as Record<PropertyName, MappingProperty>
 }
 
 function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails {

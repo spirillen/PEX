@@ -1,5 +1,6 @@
 import { AsyncQueue, queue } from 'async'
 import { inspect } from 'util'
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { logger } from '../../../helpers/logger'
 import { INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
 import { buildIndex, indexDocuments, refreshIndex } from '../../../lib/elastic-search/elastic-search-index'
@@ -13,7 +14,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
   protected readonly indexQueue: AsyncQueue<QueueParam>
 
   abstract indexSpecificElement (host: string, uuid: string): Promise<any>
-  abstract buildMapping (): object
+  abstract buildMapping (): Record<PropertyName, MappingProperty>
 
   constructor (
     protected readonly indexName: string,

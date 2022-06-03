@@ -1,9 +1,10 @@
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
 import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { DBChannel, EnhancedVideoChannel, IndexableChannel } from '../../types/channel.model'
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
-import { buildSort, extractQueryResult } from './elastic-search-queries'
+import { buildSort, extractSearchQueryResult } from './elastic-search-queries'
 import { buildChannelOrAccountCommonMapping, buildMultiMatchBool } from './shared'
 import {
   formatActorImageForAPI,
@@ -75,7 +76,7 @@ async function queryChannels (search: ChannelsSearchQuery) {
     body
   })
 
-  return extractQueryResult(res)
+  return extractSearchQueryResult(res)
 }
 
 function formatChannelForAPI (c: DBChannel, fromHost?: string): EnhancedVideoChannel {
@@ -187,7 +188,7 @@ function buildChannelsMapping () {
     ownerAccount: {
       properties: buildChannelOrAccountCommonMapping()
     }
-  })
+  } as Record<PropertyName, MappingProperty>)
 
   return base
 }

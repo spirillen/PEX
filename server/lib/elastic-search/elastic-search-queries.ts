@@ -1,5 +1,6 @@
 import { difference } from 'lodash'
-import { ApiResponse } from '@elastic/elasticsearch'
+import { estypes } from '@elastic/elasticsearch'
+import { AggregationsBuckets, AggregationsStringTermsAggregate, AggregationsStringTermsBucket } from '@elastic/elasticsearch/lib/api/types'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
 
@@ -10,7 +11,7 @@ async function removeNotExistingIdsFromHost (indexName: string, host: string, ex
 
   logger.info({ idsToRemove }, 'Will remove %d entries from %s of host %s.', idsToRemove.length, indexName, host)
 
-  return elasticSearch.delete_by_query({
+  return elasticSearch.deleteByQuery({
     index: indexName,
     body: {
       query: {
@@ -38,7 +39,7 @@ function removeFromHosts (indexName: string, hosts: string[]) {
 
   logger.info({ hosts }, 'Will remove entries of index %s from hosts.', indexName)
 
-  return elasticSearch.delete_by_query({
+  return elasticSearch.deleteByQuery({
     index: indexName,
     body: {
       query: {
@@ -55,7 +56,7 @@ function removeFromHosts (indexName: string, hosts: string[]) {
 }
 
 async function getIdsOf (indexName: string, host: string) {
-  const res = await elasticSearch.search({
+  const res = await elasticSearch.search<unknown, Record<'ids', AggregationsStringTermsAggregate>>({
     index: indexName,
     body: {
       size: 0,
@@ -81,13 +82,21 @@ async function getIdsOf (indexName: string, host: string) {
     }
   })
 
-  return res.body.aggregations.ids.buckets.map(b => b.key)
+  return extractBucketsFromAggregation<number>(res.aggregations.ids.buckets).map(b => b.key)
 }
 
-function extractQueryResult (result: ApiResponse<any, any>) {
-  const hits = result.body.hits
+function extractSearchQueryResult (result: estypes.SearchResponse<any, any>) {
+  const hits = result.hits
 
-  return { total: hits.total.value, data: hits.hits.map(h => Object.assign(h._source, { score: h._score })) }
+  return {
+    total: (hits.total as estypes.SearchTotalHits).value,
+    data: hits.hits.map(h => Object.assign(h._source, { score: h._score }))
+  }
+}
+
+function extractBucketsFromAggregation <T extends string | number> (buckets: AggregationsBuckets<AggregationsStringTermsBucket>) {
+  // FIXME: key returned by elastic search can also be a number
+  return buckets as unknown as { key: T }[]
 }
 
 function buildSort (value: string) {
@@ -117,7 +126,8 @@ export {
   elasticSearch,
   removeNotExistingIdsFromHost,
   getIdsOf,
-  extractQueryResult,
+  extractSearchQueryResult,
   removeFromHosts,
-  buildSort
+  buildSort,
+  extractBucketsFromAggregation
 }

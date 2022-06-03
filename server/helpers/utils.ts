@@ -1,4 +1,4 @@
-import * as express from 'express'
+import express from 'express'
 import { ResultList } from '../../PeerTube/shared/models/common/result-list.model'
 
 function badRequest (req: express.Request, res: express.Response) {

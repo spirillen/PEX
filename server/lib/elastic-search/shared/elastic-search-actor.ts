@@ -1,3 +1,4 @@
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { AccountSummary, VideoChannelSummary } from '../../../../PeerTube/shared/models'
 import { AdditionalActorAttributes } from '../../../types/actor.model'
 import { formatActorImageForDB } from './'
@@ -38,7 +39,7 @@ function buildChannelOrAccountSummaryMapping () {
     avatars: {
       properties: buildActorImageMapping()
     }
-  }
+  } as Record<PropertyName, MappingProperty>
 }
 
 function buildChannelOrAccountCommonMapping () {
@@ -64,7 +65,7 @@ function buildChannelOrAccountCommonMapping () {
     description: {
       type: 'text'
     }
-  }
+  } as Record<PropertyName, MappingProperty>
 }
 
 function formatActorSummaryForAPI (actor: (AccountSummary | VideoChannelSummary) & AdditionalActorAttributes) {

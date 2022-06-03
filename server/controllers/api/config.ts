@@ -1,4 +1,4 @@
-import * as express from 'express'
+import express from 'express'
 import { ServerConfig } from '../../../shared'
 import { CONFIG } from '../../initializers/constants'
 import { IndexationScheduler } from '../../lib/schedulers/indexation-scheduler'

@@ -1,5 +1,5 @@
 import { logger } from '../../helpers/logger'
-import * as Bluebird from 'bluebird'
+import Bluebird from 'bluebird'
 import { inspect } from 'util'
 
 export abstract class AbstractScheduler {

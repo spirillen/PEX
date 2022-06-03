@@ -1,9 +1,10 @@
 import { flatMap } from 'lodash'
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
 import { IndexableDoc } from '../../types/indexable-doc.model'
 
-function buildIndex (name: string, mapping: object) {
+function buildIndex (name: string, mapping: Record<PropertyName, MappingProperty>) {
   logger.info('Initialize %s Elastic Search index.', name)
 
   return elasticSearch.indices.create({
@@ -63,18 +64,16 @@ async function indexDocuments <T extends IndexableDoc> (options: {
     body
   })
 
-  const resultBody = result.body
-
-  if (resultBody.errors === true) {
+  if (result.errors === true) {
     const msg = 'Cannot insert data in elastic search.'
-    logger.error({ err: resultBody }, msg)
+    logger.error({ err: result }, msg)
     throw new Error(msg)
   }
 
-  const created: T[] = result.body.items
-                                  .map(i => i[method])
-                                  .filter(i => i.result === 'created')
-                                  .map(i => elIdIndex[i._id])
+  const created: T[] = result.items
+                             .map(i => i[method])
+                             .filter(i => i.result === 'created')
+                             .map(i => elIdIndex[i._id])
 
   return { created }
 }

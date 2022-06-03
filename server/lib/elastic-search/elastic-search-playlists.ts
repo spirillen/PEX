@@ -1,10 +1,11 @@
+import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { logger } from '../../helpers/logger'
 import { buildUrl } from '../../helpers/utils'
 import { CONFIG, ELASTIC_SEARCH_QUERY } from '../../initializers/constants'
 import { DBPlaylist, EnhancedPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
-import { buildSort, extractQueryResult } from './elastic-search-queries'
+import { buildSort, extractSearchQueryResult } from './elastic-search-queries'
 import { addUUIDFilters, buildMultiMatchBool } from './shared'
 import { buildChannelOrAccountSummaryMapping, formatActorForDB, formatActorSummaryForAPI } from './shared/elastic-search-actor'
 
@@ -67,7 +68,7 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
     body
   })
 
-  return extractQueryResult(res)
+  return extractSearchQueryResult(res)
 }
 
 function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): EnhancedPlaylist {
@@ -216,7 +217,7 @@ function buildPlaylistsMapping () {
     videoChannel: {
       properties: buildChannelOrAccountSummaryMapping()
     }
-  }
+  } as Record<PropertyName, MappingProperty>
 }
 
 export {

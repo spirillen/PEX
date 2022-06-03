@@ -32,7 +32,7 @@ Add the locale in `client/src/main.ts` and `client/Makefile`. Then update transl
 ## Production
 
 Install dependencies:
-  * NodeJS (v12)
+  * NodeJS (v16)
   * Elastic Search
 
 ```terminal

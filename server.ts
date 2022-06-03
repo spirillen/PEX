@@ -4,10 +4,10 @@ if (isTestInstance()) {
   require('source-map-support').install()
 }
 
-import * as bodyParser from 'body-parser'
-import * as express from 'express'
-import * as cors from 'cors'
-import * as morgan from 'morgan'
+import bodyParser from 'body-parser'
+import express from 'express'
+import cors from 'cors'
+import morgan from 'morgan'
 import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG, getWebserverUrl } from './server/initializers/constants'

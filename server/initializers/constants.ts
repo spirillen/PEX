@@ -1,4 +1,4 @@
-import * as config from 'config'
+import config from 'config'
 import { isTestInstance } from '../helpers/core-utils'
 
 const API_VERSION = 'v1'

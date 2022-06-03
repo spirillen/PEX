@@ -1,5 +1,5 @@
-import * as Bluebird from 'bluebird'
-import * as request from 'request'
+import Bluebird from 'bluebird'
+import request from 'request'
 import { getWebserverUrl } from '../initializers/constants'
 import { waitMs } from './core-utils'
 
