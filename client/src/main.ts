@@ -19,6 +19,7 @@ const availableLanguages = {
   es: 'Español',
   gd: 'Gàidhlig',
   gl: 'galego',
+  hr: 'hrvatski',
   ru: 'русский',
   it: 'Italiano',
   ja: '日本語',
