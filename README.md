@@ -27,7 +27,7 @@ Then open http://localhost:8080.
 
 ### Add locale
 
-Add the locale in `client/src/main.ts` and `client/Makefile`. Then update translations.
+Add the locale in `client/src/main.ts` and `client/gettext.config.js` and run `npm run i18n:update`.
 
 ## Production
 

@@ -14,6 +14,7 @@ module.exports = {
       'oc',
       'ja',
       'sv',
+      'hr',
       'nl',
       'pl',
       'sq',
