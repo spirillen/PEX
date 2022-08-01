@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-07-28 16:12+0000\n"
+"PO-Revision-Date: 2022-08-02 05:06+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/hr/>\n"
@@ -53,7 +53,7 @@ msgstr ""
 
 #: src/views/Search.vue:674
 msgid "Activism"
-msgstr "Angažiranja"
+msgstr "Aktivizam"
 
 #: src/views/Search.vue:610
 msgid "Add tag"
@@ -106,7 +106,7 @@ msgstr "Imenovanje – Dijeli pod istim uvjetima"
 
 #: src/views/Search.vue:116
 msgid "Best match"
-msgstr "Najbolje odgovarajuće"
+msgstr "Najbolje podudaranje"
 
 #: src/views/Search.vue:700
 msgid "Català"
@@ -343,7 +343,7 @@ msgstr "Nije pronađen nijedan rezultat"
 
 #: src/views/Search.vue:708
 msgid "Occitan"
-msgstr "Okcitanski"
+msgstr ""
 
 #: src/components/VideoResult.vue:66
 msgid "On"
@@ -351,7 +351,7 @@ msgstr "Na"
 
 #: src/views/Search.vue:447
 msgid "One of these tags"
-msgstr "Jednu od ovih oznaka"
+msgstr "Jedna od ovih oznaka"
 
 #: src/components/Footer.vue:47
 msgid "Open an account on a PeerTube website"
@@ -426,7 +426,7 @@ msgstr "Izvorni kod"
 
 #: src/views/Search.vue:665
 msgid "Sports"
-msgstr "Sport"
+msgstr "Sportovi"
 
 #: src/views/Search.vue:714
 msgid "suomi"
