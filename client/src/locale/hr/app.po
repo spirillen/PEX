@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-08-02 05:06+0000\n"
+"PO-Revision-Date: 2022-08-17 02:24+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/hr/>\n"
@@ -70,7 +70,7 @@ msgstr "Životinje"
 #: src/views/Search.vue:617
 #: src/views/Search.vue:642
 msgid "Any"
-msgstr "Bilo koje"
+msgstr "Bilo koji"
 
 #: src/views/Search.vue:602
 msgid "Apply filters"
@@ -106,7 +106,7 @@ msgstr "Imenovanje – Dijeli pod istim uvjetima"
 
 #: src/views/Search.vue:116
 msgid "Best match"
-msgstr "Najbolje podudaranje"
+msgstr "Najbolje poklapanje"
 
 #: src/views/Search.vue:700
 msgid "Català"
@@ -173,7 +173,7 @@ msgstr "Prikaži samo"
 
 #: src/views/Search.vue:145
 msgid "Display sensitive content"
-msgstr "Prikaži neprikladni sadržaj"
+msgstr "Prikaži neprikladne sadržaje"
 
 #: src/views/Search.vue:268
 msgid "Duration"
@@ -250,7 +250,7 @@ msgstr "Upute"
 #: src/components/PlaylistResult.vue:47
 #: src/components/VideoResult.vue:57
 msgid "In"
-msgstr "U"
+msgstr "Na"
 
 #: src/components/Footer.vue:26
 msgid "Install PeerTube"
@@ -347,7 +347,7 @@ msgstr ""
 
 #: src/components/VideoResult.vue:66
 msgid "On"
-msgstr "Na"
+msgstr "Datum"
 
 #: src/views/Search.vue:447
 msgid "One of these tags"
