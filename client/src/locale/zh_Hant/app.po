@@ -1,24 +1,28 @@
 msgid ""
 msgstr ""
+"PO-Revision-Date: 2022-10-01 01:24+0000\n"
+"Last-Translator: 李奕寯 <eugenelego88@gmail.com>\n"
+"Language-Team: Chinese (Traditional) <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/zh_Hant/>\n"
 "Language: zh_Hant\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 4.14.1\n"
 
 #: src/components/ChannelResult.vue:83
 msgid "%{ n } follower"
 msgid_plural "%{ n } followers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{ n } 位追蹤者"
 
 #: src/views/Search.vue:488
 msgid "%{resultsCount} result found"
 msgid_plural "%{resultsCount} results found"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "找到 %{resultsCount} 個結果"
 
 #: src/components/PlaylistResult.vue:109
 msgid "%{videosLength} videos"
-msgstr ""
+msgstr "%{videosLength} 部影片"
 
 #: src/components/SearchWarning.vue:11
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
@@ -26,7 +30,7 @@ msgstr ""
 
 #: src/components/Footer.vue:62
 msgid ">> Check all guides on joinpeertube.org <<"
-msgstr ""
+msgstr ">> 到 joinpeertube.org 上查看所有指南 <<"
 
 #: src/components/Footer.vue:9
 msgid "A free software to take back control of your videos"
@@ -63,7 +67,7 @@ msgstr ""
 
 #: src/views/Search.vue:664
 msgid "Art"
-msgstr ""
+msgstr "藝術"
 
 #: src/views/Search.vue:684
 msgid "Attribution"
@@ -144,7 +148,7 @@ msgstr ""
 
 #: src/views/Search.vue:392
 msgid "Display all languages"
-msgstr ""
+msgstr "顯示所有語言"
 
 #: src/views/Search.vue:355
 msgid "Display all licenses"
@@ -237,7 +241,7 @@ msgstr ""
 
 #: src/components/Footer.vue:26
 msgid "Install PeerTube"
-msgstr ""
+msgstr "安裝 PeerTube"
 
 #: src/views/Search.vue:705
 msgid "Italiano"
@@ -254,7 +258,7 @@ msgstr ""
 #: src/components/VideoResult.vue:74
 #: src/views/Search.vue:373
 msgid "Language"
-msgstr ""
+msgstr "語言"
 
 #: src/views/Search.vue:629
 msgid "Last 30 days"
@@ -302,7 +306,7 @@ msgstr ""
 
 #: src/views/Search.vue:661
 msgid "Music"
-msgstr ""
+msgstr "音樂"
 
 #: src/views/Search.vue:706
 msgid "Nederlands"
@@ -314,7 +318,7 @@ msgstr ""
 
 #: src/components/Pagination.vue:37
 msgid "Next page"
-msgstr ""
+msgstr "下一頁"
 
 #: src/views/Search.vue:180
 msgid "No"
@@ -346,7 +350,7 @@ msgstr ""
 
 #: src/views/Search.vue:410
 msgid "PeerTube instance"
-msgstr ""
+msgstr "PeerTube 實例"
 
 #: src/views/Search.vue:668
 msgid "People"
@@ -442,15 +446,15 @@ msgstr ""
 
 #: src/components/PlaylistResult.vue:105
 msgid "Watch the playlist on %{host}"
-msgstr ""
+msgstr "到 %{host} 上觀看播放清單"
 
 #: src/components/VideoResult.vue:149
 msgid "Watch the video on %{host}"
-msgstr ""
+msgstr "到 %{host} 上觀看影片"
 
 #: src/components/Footer.vue:32
 msgid "Why should I have my own PeerTube website?"
-msgstr ""
+msgstr "為何我應該要有自己的 PeerTube 網站？"
 
 #: src/views/Search.vue:165
 msgid "Yes"
