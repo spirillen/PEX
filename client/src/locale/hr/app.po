@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-08-17 02:24+0000\n"
+"PO-Revision-Date: 2022-11-20 22:25+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/hr/>\n"
@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.13.1\n"
+"X-Generator: Weblate 4.14.1\n"
 
 #: src/components/ChannelResult.vue:83
 msgid "%{ n } follower"
@@ -110,7 +110,7 @@ msgstr "Najbolje poklapanje"
 
 #: src/views/Search.vue:700
 msgid "Català"
-msgstr ""
+msgstr "Català"
 
 #: src/views/Search.vue:299
 msgid "Category"
@@ -118,7 +118,7 @@ msgstr "Kategorija"
 
 #: src/views/Search.vue:701
 msgid "Čeština"
-msgstr ""
+msgstr "Čeština"
 
 #: src/components/InterfaceLanguageDropdown.vue:50
 msgid "Change interface language"
@@ -143,7 +143,7 @@ msgstr "Autor"
 
 #: src/views/Search.vue:704
 msgid "Deutsch"
-msgstr ""
+msgstr "Deutsch"
 
 #: src/components/Header.vue:25
 msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
@@ -185,7 +185,7 @@ msgstr "Obrazovanje"
 
 #: src/views/Search.vue:696
 msgid "English"
-msgstr ""
+msgstr "English"
 
 #: src/views/Search.vue:670
 msgid "Entertainment"
@@ -193,15 +193,15 @@ msgstr "Zabava"
 
 #: src/views/Search.vue:707
 msgid "Español"
-msgstr ""
+msgstr "Español"
 
 #: src/views/Search.vue:702
 msgid "Esperanto"
-msgstr ""
+msgstr "Esperanto"
 
 #: src/views/Search.vue:699
 msgid "Euskara"
-msgstr ""
+msgstr "Euskara"
 
 #: src/views/Search.vue:66
 msgid "Explore!"
@@ -221,11 +221,11 @@ msgstr "Hrana"
 
 #: src/views/Search.vue:697
 msgid "Français"
-msgstr ""
+msgstr "Français"
 
 #: src/views/Search.vue:709
 msgid "Gàidhlig"
-msgstr ""
+msgstr "Gàidhlig"
 
 #: src/views/Search.vue:667
 msgid "Gaming"
@@ -258,7 +258,7 @@ msgstr "Instaliraj PeerTube"
 
 #: src/views/Search.vue:705
 msgid "Italiano"
-msgstr ""
+msgstr "Italiano"
 
 #: src/views/Search.vue:606
 msgid "Keyword, channel, video, playlist, etc."
@@ -323,7 +323,7 @@ msgstr "Glazba"
 
 #: src/views/Search.vue:706
 msgid "Nederlands"
-msgstr ""
+msgstr "Nederlands"
 
 #: src/views/Search.vue:671
 msgid "News & Politics"
@@ -343,7 +343,7 @@ msgstr "Nije pronađen nijedan rezultat"
 
 #: src/views/Search.vue:708
 msgid "Occitan"
-msgstr ""
+msgstr "Occitan"
 
 #: src/components/VideoResult.vue:66
 msgid "On"
@@ -371,11 +371,11 @@ msgstr "Ljudi"
 
 #: src/views/Search.vue:713
 msgid "Polski"
-msgstr ""
+msgstr "Polski"
 
 #: src/views/Search.vue:711
 msgid "Português (Portugal)"
-msgstr ""
+msgstr "Português (Portugal)"
 
 #: src/components/Pagination.vue:7
 msgid "Previous page"
@@ -430,11 +430,11 @@ msgstr "Sportovi"
 
 #: src/views/Search.vue:714
 msgid "suomi"
-msgstr ""
+msgstr "suomi"
 
 #: src/views/Search.vue:712
 msgid "svenska"
-msgstr ""
+msgstr "svenska"
 
 #: src/components/VideoResult.vue:85
 msgid "Tags"
@@ -478,16 +478,16 @@ msgstr "Da"
 
 #: src/views/Search.vue:703
 msgid "ελληνικά"
-msgstr ""
+msgstr "ελληνικά"
 
 #: src/views/Search.vue:715
 msgid "русский"
-msgstr ""
+msgstr "русский"
 
 #: src/views/Search.vue:698
 msgid "日本語"
-msgstr ""
+msgstr "日本語"
 
 #: src/views/Search.vue:710
 msgid "简体中文（中国）"
-msgstr ""
+msgstr "简体中文（中国）"
