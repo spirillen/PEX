@@ -45,6 +45,16 @@ const CONFIG = {
       ENABLED: config.get<boolean>('videos-search.boost-languages.enabled')
     },
     SEARCH_FIELDS: {
+      UUID: {
+        FIELD_NAME: 'uuid',
+        BOOST: config.get<number>('videos-search.search-fields.uuid.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.uuid.match_type')
+      },
+      SHORT_UUID: {
+        FIELD_NAME: 'shortUUID',
+        BOOST: config.get<number>('videos-search.search-fields.short-uuid.boost'),
+        MATCH_TYPE: config.get<string>('videos-search.search-fields.short-uuid.match_type')
+      },
       NAME: {
         FIELD_NAME: 'name',
         BOOST: config.get<number>('videos-search.search-fields.name.boost'),
@@ -98,6 +108,16 @@ const CONFIG = {
   },
   PLAYLISTS_SEARCH: {
     SEARCH_FIELDS: {
+      UUID: {
+        FIELD_NAME: 'uuid',
+        BOOST: config.get<number>('playlists-search.search-fields.uuid.boost'),
+        MATCH_TYPE: config.get<string>('playlists-search.search-fields.uuid.match_type')
+      },
+      SHORT_UUID: {
+        FIELD_NAME: 'shortUUID',
+        BOOST: config.get<number>('playlists-search.search-fields.short-uuid.boost'),
+        MATCH_TYPE: config.get<string>('playlists-search.search-fields.short-uuid.match_type')
+      },
       DISPLAY_NAME: {
         FIELD_NAME: 'displayName',
         BOOST: config.get<number>('playlists-search.search-fields.display-name.boost'),
