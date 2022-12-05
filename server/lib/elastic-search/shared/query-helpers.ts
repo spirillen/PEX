@@ -51,6 +51,15 @@ function buildMultiMatchBool (search: string, fieldsObject: { default: string[],
             {
               multi_match: {
                 query: search,
+                fields: fieldsObject.default,
+                operator: ELASTIC_SEARCH_QUERY.OPERATOR,
+                minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH,
+                type: "cross_fields"
+              }
+            },
+            {
+              multi_match: {
+                query: search,
                 fields: fieldsObject.phrase,
                 type: 'phrase'
               }
