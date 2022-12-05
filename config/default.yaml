@@ -68,6 +68,12 @@ videos-search:
   #  * default: use default Elastic Search match query, including fuzziness
   #  * phrase: use Elastic Search phrase match query
   search-fields:
+    uuid:
+      boost: 100
+      match_type: 'default'
+    short-uuid:
+      boost: 100
+      match_type: 'default'
     name:
       boost: 5
       match_type: 'default'
@@ -117,6 +123,12 @@ playlists-search:
   #  * default: use default Elastic Search match query, including fuzziness
   #  * phrase: use Elastic Search phrase match query
   search-fields:
+    uuid:
+      boost: 100
+      match_type: 'default'
+    short-uuid:
+      boost: 100
+      match_type: 'default'
     display-name:
       boost: 5
       match_type: 'default'
