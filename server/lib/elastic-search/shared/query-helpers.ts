@@ -54,7 +54,7 @@ function buildMultiMatchBool (search: string, fieldsObject: { default: string[],
                 fields: fieldsObject.default,
                 operator: ELASTIC_SEARCH_QUERY.OPERATOR,
                 minimum_should_match: ELASTIC_SEARCH_QUERY.MINIMUM_SHOULD_MATCH,
-                type: "cross_fields"
+                type: 'cross_fields'
               }
             },
             {
