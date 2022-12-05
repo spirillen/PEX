@@ -8,7 +8,7 @@ const elasticOptions = {
 
 if (CONFIG.ELASTIC_SEARCH.SSL.CA) {
   Object.assign(elasticOptions, {
-    ssl: {
+    tls: {
       ca: readFileSync(CONFIG.ELASTIC_SEARCH.SSL.CA)
     }
   })
