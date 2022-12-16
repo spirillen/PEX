@@ -1,8 +1,11 @@
 /// <reference types="vite/client" />
 
-declare module '*.vue' {
-  import type { DefineComponent } from 'vue'
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/ban-types
-  const component: DefineComponent<{}, {}, any>
-  export default component
+import { Language } from 'vue3-gettext'
+
+declare module '@vue/runtime-core' {
+  interface ComponentCustomProperties extends Pick<Language, "$gettext" | "$pgettext" | "$ngettext" | "$npgettext"> {
+    $language: Language;
+
+    lazyRenderMarkdown: (markdown: string) => Promise<string>
+  }
 }

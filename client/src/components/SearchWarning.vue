@@ -1,16 +1,19 @@
 <template>
-  <div
-    class="block-warning"
-    :class="{ highlight: highlight }"
-  >
-    <img
-      src="/img/sepia-warning.svg"
-      alt=""
-    >
+  <div class="block-warning" :class="{ block: isBlockMode }">
+    <img src="/img/sepia-warning.svg" alt="" />
 
-    <div v-translate>
-      <strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.
-      If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published.
+    <div>
+      <SafeHTML>
+        {{
+          $gettext(
+            '<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner.',
+            { indexName: indexName },
+            true
+          )
+        }}
+      </SafeHTML>
+
+      {{ $gettext('If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published.') }}
     </div>
   </div>
 </template>
@@ -21,7 +24,7 @@
   export default defineComponent({
     props: {
       indexName: String,
-      highlight: Boolean
+      isBlockMode: Boolean
     }
   })
 </script>
@@ -30,29 +33,26 @@
   @import '../scss/_variables';
 
   .block-warning {
-    font-style: italic;
-    color: $orange;
     display: flex;
     align-items: center;
-    margin: 20px auto;
 
     img {
       display: none;
-      margin-right: 20px;
-      height: 70px;
     }
 
-    &.highlight {
-      img {
-        display: block;
-      }
-
+    &.block {
       max-width: 800px;
-      color: $brown;
-      border: 3px solid #f4af81;
+      margin: auto;
+      border: 3px solid $beige-700;
       border-radius: 10px;
       font-style: normal;
-      padding: 10px 20px;
+      padding: 0.75rem 1.25rem;
+
+      img {
+        margin-right: 20px;
+        height: 70px;
+        display: block;
+      }
     }
   }
 

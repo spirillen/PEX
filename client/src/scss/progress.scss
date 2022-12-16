@@ -6,7 +6,7 @@
 }
 
 #nprogress .bar {
-  background: $orange-darken;
+  background: $orange-600;
 
   position: fixed;
   z-index: 1031;
@@ -24,7 +24,7 @@
   right: 0px;
   width: 100px;
   height: 100%;
-  box-shadow: 0 0 10px $orange-darken, 0 0 5px $orange-darken;
+  box-shadow: 0 0 10px $orange-600, 0 0 5px $orange-600;
   opacity: 1.0;
 
   -webkit-transform: rotate(3deg) translate(0px, -4px);
@@ -38,7 +38,7 @@
   position: fixed;
   z-index: 1031;
   top: 15px;
-  right: 15px;
+  left: 15px;
 }
 
 #nprogress .spinner-icon {
@@ -47,8 +47,8 @@
   box-sizing: border-box;
 
   border: solid 2px transparent;
-  border-top-color: $orange-darken;
-  border-left-color: $orange-darken;
+  border-top-color: $orange-600;
+  border-left-color: $orange-600;
   border-radius: 50%;
 
   -webkit-animation: nprogress-spinner 400ms linear infinite;

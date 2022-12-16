@@ -11,36 +11,42 @@ const baseVideosPath = '/api/v1/search/videos'
 const baseVideoChannelsPath = '/api/v1/search/video-channels'
 const baseVideoPlaylistsPath = '/api/v1/search/video-playlists'
 
-function searchVideos (params: VideosSearchQuery) {
-  const options = {
-    params
+function searchVideos (options: VideosSearchQuery) {
+  const axiosOptions = {
+    params: {
+      ...options,
+
+      search: options.search || undefined
+    }
   }
 
-  if (params.search) Object.assign(options.params, { search: params.search })
-
-  return axios.get<ResultList<EnhancedVideo>>(buildApiUrl(baseVideosPath), options)
+  return axios.get<ResultList<EnhancedVideo>>(buildApiUrl(baseVideosPath), axiosOptions)
     .then(res => res.data)
 }
 
-function searchVideoChannels (params: VideoChannelsSearchQuery) {
-  const options = {
-    params
+function searchVideoChannels (options: VideoChannelsSearchQuery) {
+  const axiosOptions = {
+    params: {
+      ...options,
+
+      search: options.search || undefined
+    }
   }
 
-  if (params.search) Object.assign(options.params, { search: params.search })
-
-  return axios.get<ResultList<EnhancedVideoChannel>>(buildApiUrl(baseVideoChannelsPath), options)
+  return axios.get<ResultList<EnhancedVideoChannel>>(buildApiUrl(baseVideoChannelsPath), axiosOptions)
     .then(res => res.data)
 }
 
-function searchVideoPlaylists (params: VideoPlaylistsSearchQuery) {
-  const options = {
-    params
+function searchVideoPlaylists (options: VideoPlaylistsSearchQuery) {
+  const axiosOptions = {
+    params: {
+      ...options,
+
+      search: options.search || undefined
+    }
   }
 
-  if (params.search) Object.assign(options.params, { search: params.search })
-
-  return axios.get<ResultList<EnhancedPlaylist>>(buildApiUrl(baseVideoPlaylistsPath), options)
+  return axios.get<ResultList<EnhancedPlaylist>>(buildApiUrl(baseVideoPlaylistsPath), axiosOptions)
     .then(res => res.data)
 }
 

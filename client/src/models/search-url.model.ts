@@ -4,15 +4,15 @@ export interface SearchUrl {
   host?: string
   publishedDateRange?: string
   durationRange?: string
-  categoryOneOf?: number[]
-  licenceOneOf?: number[]
+  categoryOneOf?: string[]
+  licenceOneOf?: string[]
   languageOneOf?: string[]
 
   tagsAllOf?: string[]
   tagsOneOf?: string[]
 
-  isLive?: boolean | string
+  isLive?: string
 
   sort?: string
-  page?: number | string
+  page?: string
 }

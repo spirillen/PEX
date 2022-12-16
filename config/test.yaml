@@ -6,7 +6,6 @@ elastic-search:
 
 search-instance:
   name_image: '/theme/framasoft/img/title.svg'
-  search_image: '/theme/framasoft/img/sepia-search.svg'
   theme: 'framasoft'
 
 videos-search:

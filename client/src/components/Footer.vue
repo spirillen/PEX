@@ -1,84 +1,19 @@
 <template>
   <footer id="main-footer">
-    <div class="header">
-      <img
-        src="/img/bottom-peertube-logo.svg"
-        alt=""
-      >
+    <div class="text-center">
+      <img src="/img/bottom-peertube-logo.svg" alt="PeerTube">
 
-      <div
-        v-translate
-        class="description"
-      >
-        A free software to take back control of your videos
+      <div class="mt-3">
+        {{ $gettext('A free software to take back control of your videos') }}
       </div>
     </div>
 
-    <div class="columns">
-      <div>
-        <div
-          v-translate
-          class="subtitle"
-        >
-          Open your own videos website with PeerTube!
-        </div>
+    <div class="d-flex mt-4 justify-content-center mb-5 fs-7">
+      <a class="peertube-link text-center mx-3" href="https://joinpeertube.org" target="_blank">{{ $gettext('Learn more about PeerTube') }}</a>
 
-        <a
-          v-translate
-          target="_blank"
-          href="https://docs.joinpeertube.org/#/install-any-os"
-        >Install PeerTube</a>
+      <a class="peertube-link text-center mx-3" href="https://framagit.org/framasoft/peertube/search-index/" target="_blank">{{ $gettext('Search Index source code') }}</a>
 
-        <a
-          v-translate
-          target="_blank"
-          href="https://joinpeertube.org#what-is-peertube"
-        >Why should I have my own PeerTube website?</a>
-      </div>
-
-      <div>
-        <div
-          v-translate
-          class="subtitle"
-        >
-          Create an account to take back control of your videos
-        </div>
-
-        <a
-          v-translate
-          target="_blank"
-          href="https://joinpeertube.org/instances"
-        >Open an account on a PeerTube website</a>
-
-        <a
-          v-translate
-          target="_blank"
-          href="https://docs.joinpeertube.org/#/use-library?id=playlist"
-        >Create playlists</a>
-      </div>
-    </div>
-
-    <div class="big-link">
-      <a
-        v-translate
-        href="https://joinpeertube.org"
-        target="_blank"
-      > &gt;&gt; Check all guides on joinpeertube.org &lt;&lt; </a>
-    </div>
-
-    <div class="footer">
-      <a
-        v-translate
-        href="https://framagit.org/framasoft/peertube/search-index/"
-        target="_blank"
-      >Source code</a>
-
-      <a
-        v-if="legalNoticesUrl"
-        v-translate
-        :href="legalNoticesUrl"
-        target="_blank"
-      >Legal notices</a>
+      <a v-if="legalNoticesUrl" :href="legalNoticesUrl" target="_blank">{{ $gettext('Legal notices') }}</a>
     </div>
   </footer>
 </template>
@@ -104,115 +39,18 @@
 
 <style lang="scss">
   @import '../scss/_variables';
+  @import '../scss/bootstrap-mixins';
 
   footer {
-    width: $container-width;
     margin: auto;
-    background-color: $orange-lighten;
-    padding: 30px 100px 10px 100px;
     font-family: monospace;
 
-    .header {
-      margin: 50px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+    > *:first-child {
+      @include margin(2rem);
 
       img {
         width: 100%;
         max-width: 500px;
-        margin-bottom: 20px;
-      }
-    }
-
-    .description {
-      color: $brown;
-      text-align: center;
-    }
-
-    .columns {
-      display: flex;
-
-      > div {
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-
-        &:first-child {
-          margin-right: 100px;
-        }
-      }
-
-      @media screen and (max-width: $container-width) {
-        flex-direction: column;
-
-        > div {
-          margin-top: 50px;
-          margin-right: 0 !important;
-        }
-      }
-    }
-
-    .columns a,
-    .big-link a {
-      color: $orange;
-      margin: 0 auto 20px auto;
-      min-height: 40px;
-      display: flex;
-      width: fit-content;
-
-      &:hover {
-        color: $orange-darken;
-      }
-    }
-
-    .subtitle {
-      color: $brown;
-      font-size: 20px;
-      margin-bottom: 50px;
-    }
-
-    .big-link {
-      margin-top: 50px;
-
-      a {
-        font-size: 20px;
-        font-weight: bold;
-        text-decoration: none;
-        text-align: center;
-      }
-    }
-
-    .footer {
-      margin-top: 80px;
-      display: flex;
-      justify-content: center;
-
-      a {
-        color: $orange;
-        font-size: 10px;
-        margin-right: 10px;
-      }
-    }
-
-    @media screen and (max-width: $container-width) {
-      width: 100%;
-    }
-
-    @media screen and (max-width: $small-view) {
-      padding: 30px;
-
-      .title {
-        font-size: 20px;
-      }
-
-      .subtitle {
-        font-size: 16px;
-      }
-
-      .footer a {
-        font-size: 16px;
       }
     }
   }

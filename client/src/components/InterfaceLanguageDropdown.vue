@@ -96,7 +96,7 @@
       padding: .5rem 0;
       position: absolute;
       text-align: left;
-      font-size: 14px;
+      font-size: 0.875rem;
 
       a {
         text-decoration: none;

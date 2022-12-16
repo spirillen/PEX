@@ -1,10 +1,13 @@
 import './scss/main.scss'
 import { createApp } from 'vue'
 import VueMatomo from 'vue-matomo'
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, RouterScrollBehavior } from 'vue-router'
 import { createGettext } from 'vue3-gettext'
 import App from './App.vue'
+import Home from './views/Home.vue'
 import Search from './views/Search.vue'
+import CommonMixins from './mixins/CommonMixins'
+import SafeHTML from './components/SafeHTML.vue'
 
 const app = createApp(App)
 
@@ -59,7 +62,7 @@ if (allLocales.includes(localePath)) {
 } else if (languageFromLocalStorage) {
   currentLanguage = languageFromLocalStorage
 } else {
-  const navigatorLanguage = (window.navigator as any).userLanguage || window.navigator.language
+  const navigatorLanguage = window.navigator.language
   const snakeCaseLanguage = navigatorLanguage.replace('-', '_')
   currentLanguage = aliasesLanguages[snakeCaseLanguage] ? aliasesLanguages[snakeCaseLanguage] : snakeCaseLanguage
 }
@@ -79,6 +82,8 @@ buildTranslationsPromise(defaultLanguage, currentLanguage)
     })
 
     app.use(gettext)
+    app.mixin(CommonMixins)
+    app.component('SafeHTML', SafeHTML)
 
     // Routes
     let routes = []
@@ -91,7 +96,7 @@ buildTranslationsPromise(defaultLanguage, currentLanguage)
       routes = routes.concat([
         {
           path: base,
-          component: Search
+          component: Home
         },
         {
           path: base + 'search',
@@ -108,6 +113,7 @@ buildTranslationsPromise(defaultLanguage, currentLanguage)
 
     const router = createRouter({
       history: createWebHistory(),
+      scrollBehavior: buildScrollBehaviour(),
       routes
     })
 
@@ -150,7 +156,7 @@ function buildTranslationsPromise (defaultLanguage, currentLanguage) {
   if (currentLanguage === defaultLanguage) return Promise.resolve(translations)
 
   // Fetch translations from server
-  const fromRemote = import('./translations/' + currentLanguage + '.json')
+  const fromRemote = import(`./translations/${currentLanguage}.json`)
     .then(module => {
       const remoteTranslations = module.default
       try {
@@ -175,4 +181,23 @@ function buildTranslationsPromise (defaultLanguage, currentLanguage) {
   }
 
   return fromRemote
+}
+
+function buildScrollBehaviour (): RouterScrollBehavior {
+  const isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent)
+  const isGoogleCache = window.location.host === 'webcache.googleusercontent.com'
+
+  if (isBot || isGoogleCache) return undefined
+
+  return (to, from, savedPosition) => {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash }
+    if (to.path === from.path) return undefined
+
+    // Have to use a promise here
+    // FIXME: https://github.com/vuejs/router/issues/1411
+    return new Promise(res => setTimeout(() => {
+      res({ top: 0, left: 0 })
+    }))
+  }
 }

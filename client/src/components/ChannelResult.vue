@@ -1,55 +1,42 @@
 <template>
-  <div class="channel root-result">
-    <a
-      target="_blank"
-      rel="nofollow noreferrer noopener"
-      :href="channel.url"
-      :title="discoverChannelMessage"
-      class="avatar"
-    >
-      <img
-        v-if="channel.avatar"
-        :src="channel.avatar.url"
-        alt=""
-      >
-      <img
-        v-else
-        src="/img/default-avatar.png"
-        alt=""
-      >
+  <div class="channel search-card-result">
+
+    <a class="image-container" target="_blank" rel="nofollow noreferrer noopener" :href="channel.url" :title="discoverChannelMessage">
+      <img v-if="hasAvatar()" :src="getAvatarUrl()" alt="" />
+      <img v-else src="/img/default-avatar.png" alt="" />
     </a>
 
-    <div class="information">
-      <div class="title-block">
-        <h5 class="title">
-          <a
-            target="_blank"
-            rel="nofollow noreferrer noopener"
-            :href="channel.url"
-            :title="discoverChannelMessage"
-          >
+    <div class="flex-grow-1">
+      <h4>
+        <strong>
+          <a target="_blank" rel="nofollow noreferrer noopener" class="wrap-text" :href="channel.url" :title="discoverChannelMessage">
             {{ channel.displayName }}
           </a>
-        </h5>
+        </strong>
+      </h4>
 
-        <span class="handle">{{ channel.name }}@{{ channel.host }}</span>
-      </div>
+      <div class="small-separator"></div>
 
-      <div class="additional-information">
-        <div class="followers-count">
-          {{ followersCountMessage }}
+      <!-- eslint-disable vue/no-v-html -->
+      <div
+        class="description wrap-text mb-3"
+        v-html="descriptionHTML"
+      ></div>
+      <!-- eslint-enable -->
+
+      <div class="metadata">
+        <div>
+          <label>{{ $gettext('Channel created on platform') }}</label>
+
+          <a class="peertube-link" target="_blank" rel="nofollow noreferrer noopener" :href="platformUrl">{{ host }}</a>
         </div>
       </div>
 
-      <div class="description">
-        {{ channel.description }}
-      </div>
-
-      <div class="button">
+      <div class="button-link-container">
         <a
-          class="button-link"
-          rel="nofollow noreferrer noopener"
+          class="peertube-button peertube-primary-button peertube-button-link"
           target="_blank"
+          rel="nofollow noreferrer noopener"
           :href="channel.url"
         >
           {{ discoverChannelMessage }}
@@ -60,51 +47,89 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, PropType } from 'vue'
-  import { VideoChannel } from '../../../PeerTube/shared/models'
+  import { defineComponent } from 'vue'
 
   export default defineComponent({
     props: {
-      channel: Object as PropType<VideoChannel>
+      channel: Object
+    },
+
+    data () {
+      return {
+        descriptionHTML: ''
+      }
     },
 
     computed: {
-      host (): string {
+      host () {
         const url = this.channel.url
 
-        return new URL(url as string).host
+        return new URL(url).host
       },
 
-      discoverChannelMessage (): string {
-        return this.$gettextInterpolate(this.$gettext('Discover this channel on %{host}'), { host: this.host })
+      platformUrl () {
+        const url = this.channel.url
+
+        const parsed = new URL(url)
+
+        return parsed.protocol + '//' + parsed.host
       },
 
-      followersCountMessage (): string {
-        const translated = this.$ngettext('%{ n } follower', '%{ n } followers', this.channel.followersCount)
+      discoverChannelMessage () {
+        return this.$gettext('Discover this channel on %{host}', { host: this.host })
+      }
+    },
 
-        return this.$gettextInterpolate(translated, { n: this.channel.followersCount })
+    mounted () {
+      this.lazyRenderMarkdown(this.channel.description)
+        .then(html => this.descriptionHTML = html)
+    },
+
+    methods: {
+      hasAvatar () {
+        if (this.channel.avatar) return true
+
+        if (!Array.isArray(this.channel.avatars)) return false
+
+        return this.channel.avatars.length !== 0
+      },
+
+      getAvatarUrl () {
+        if (!Array.isArray(this.channel.avatars)) {
+          if (!this.channel.avatar) return ''
+
+          return this.channel.avatar.url
+        }
+
+        if (this.channel.avatar.length === 0) return ''
+
+        const biggestAvatar = [ ...this.channel.avatars ].sort((a1, a2) => {
+          if (a1.width < a2.width) return 1
+          if (a1.width === a2.width) return 0
+          return -1
+        })[0]
+
+        return biggestAvatar.url
       }
     }
   })
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   @import '../scss/_variables';
 
   .channel {
-    .avatar {
-      width: $thumbnail-width;
-      min-width: $thumbnail-width;
-      margin-right: 20px;
-      display: flex;
-      justify-content: center;
+    $size: 140px;
 
+    .image-container {
       img {
         object-fit: cover;
-        width: 110px;
-        height: 110px;
-        min-width: 110px;
-        min-height: 110px;
+        max-width: $size;
+        max-height: $size;
+        min-width: $size;
+        min-height: $size;
+        box-shadow: 4px 4px 0 0 $beige-700;
+        border-radius: 5px;
       }
     }
   }

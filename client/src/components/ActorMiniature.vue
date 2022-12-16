@@ -1,34 +1,20 @@
 <template>
-  <a
-    :href="actor.url"
-    rel="nofollow noreferrer noopener"
-    target="_blank"
-    class="actor"
-    :title="linkTitle"
-  >
-    <img
-      v-if="avatarUrl && !avatarError"
-      :src="avatarUrl"
-      alt=""
-      :class="{ account: isAccount }"
-      @error="setAvatarError()"
-    >
+  <span class="actor">
+    <img v-if="avatarUrl && !avatarError" :src="avatarUrl" alt="" :class="{ account: isAccount }" @error="setAvatarError()" />
 
-    <strong>{{ actor.displayName }}</strong>
-
-    <span class="actor-handle">
-      {{ actor.name }}@{{ actor.host }}
-    </span>
-  </a>
+    <a
+      :href="actor.url" :title="linkTitle"
+      class="peertube-link wrap-text" rel="nofollow noreferrer noopener" target="_blank"
+    >{{ actor.displayName }}</a>
+  </span>
 </template>
 
 <script lang="ts">
-  import { defineComponent, PropType } from 'vue'
-  import { AccountSummary, VideoChannelSummary } from '../../../PeerTube/shared/models'
+  import { defineComponent } from 'vue'
 
   export default defineComponent({
     props: {
-      actor: Object as PropType<AccountSummary | VideoChannelSummary>,
+      actor: Object,
       type: String
     },
 
@@ -39,7 +25,7 @@
     },
 
     computed: {
-      avatarUrl (): string {
+      avatarUrl () {
         const avatars = this.actor.avatars
         if (avatars.length === 0) return ''
 
@@ -53,13 +39,13 @@
         return avatars[0].url
       },
 
-      linkTitle (): string {
+      linkTitle () {
         if (this.type === 'channel') return this.$gettext('Go on this channel page')
 
         return this.$gettext('Go on this account page')
       },
 
-      isAccount (): boolean {
+      isAccount () {
         return this.type === 'account'
       }
     },
@@ -72,47 +58,22 @@
   })
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   @import '../scss/_variables';
 
   .actor {
-    font-size: inherit;
-    color: #000;
-    text-decoration: none;
-    display: flex;
-    flex-wrap: wrap;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    $size: 20px;
 
     img {
       object-fit: cover;
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      min-height: 20px;
+      width: $size;
+      height: $size;
+      min-width: $size;
+      min-height: $size;
       margin-right: 5px;
 
       &.account {
         border-radius: 50%;
-      }
-    }
-
-    .actor-handle {
-      color: $grey;
-      margin: 0 5px;
-    }
-
-    strong,
-    .actor-handle {
-      vertical-align: super;
-    }
-
-    @media screen and (max-width: $small-view) {
-      .actor-handle {
-        display: block;
-        margin: 0 0 10px 0;
       }
     }
   }
