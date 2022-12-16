@@ -4,39 +4,29 @@
       <interface-language-dropdown class="interface-language-dropdown" />
 
       <h1>
-        <span v-if="configLoaded && !titleImageUrl">{{ indexName }}</span>
+        <router-link to="/" :title="$gettext('Come back to homepage')">
+          <span v-if="configLoaded && !titleImageUrl">{{ indexName }}</span>
 
-        <img
-          class="title-image"
-          :src="titleImageUrl"
-          :alt="indexName"
-        >
+          <img v-else class="title-image" :src="titleImageUrl" :alt="indexName" />
+        </router-link>
       </h1>
 
       <template v-if="!smallFormat">
         <h4>
-          <div v-translate>
-            A search engine of <a
-              href="https://joinpeertube.org"
-              target="_blank"
-            >PeerTube</a> videos, channels and playlists
-          </div>
+          <SafeHTML>
+            {{
+              $gettext('A search engine of <a class="peertube-link" href="https://joinpeertube.org" target="_blank">PeerTube</a> videos, channels and playlists', {}, true)
+            }}
+          </SafeHTML>
 
-          <div v-translate>
-            Developed by <a
-              href="https://framasoft.org"
-              target="_blank"
-            >Framasoft</a>
-          </div>
+          <br />
+
+          <SafeHTML>
+            {{
+              $gettext('Developed by <a class="peertube-link" href="https://framasoft.org" target="_blank">Framasoft</a>', {}, true)
+            }}
+          </SafeHTML>
         </h4>
-
-        <div class="search-home">
-          <img
-            v-if="searchImageUrl"
-            :src="searchImageUrl"
-            alt=""
-          >
-        </div>
       </template>
     </header>
   </div>
@@ -62,7 +52,6 @@
       return {
         configLoaded: false,
         titleImageUrl: '',
-        searchImageUrl: ''
       }
     },
 
@@ -73,10 +62,6 @@
         ? buildApiUrl(config.searchInstanceNameImage)
         : ''
 
-      this.searchImageUrl = config.searchInstanceSearchImage
-        ? buildApiUrl(config.searchInstanceSearchImage)
-        : buildApiUrl('/img/search-home.png')
-
       this.configLoaded = true
     }
   })
@@ -84,14 +69,15 @@
 
 <style lang="scss">
   @import '../scss/_variables';
+  @import '../scss/bootstrap-mixins.scss';
 
   header {
+    @include margin-bottom(3rem);
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-bottom: 30px;
-    font-family: monospace;
 
     .interface-language-dropdown {
       width: 20px;
@@ -100,69 +86,32 @@
       top: 10px;
     }
 
-    .search-home {
-      width: 300px;
-      height: 250px;
-      margin: 30px 0 0 0;
-
-      img {
-        width: inherit;
-        height: inherit;
-      }
-    }
-
     h1 {
-      font-size: 50px;
+      @include font-size(3rem);
+
       // Because it's loaded dynamically
       min-height: 70px;
+
       margin: 0;
       text-align: center;
     }
 
     .title-image {
-      max-width: 500px;
+      width: 500px;
       height: 78px;
     }
 
     h4 {
+      @include font-size(1.25rem);
+
       font-weight: normal;
-      margin: 0;
       text-align: center;
-      line-height: 25px;
+      line-height: inherit;
+      margin: 1rem 0 0;
 
-      a {
-        color: #000;
-        font-weight: $font-semibold;
+      @include media-breakpoint-down(sm) {
+        @include font-size(1rem);
       }
-    }
-
-    @media screen and (max-width: $small-screen) {
-      h1 {
-        font-size: 30px;
-        margin-top: 20px;
-        margin-bottom: 10px;
-        min-height: unset;
-      }
-
-      h4 {
-        font-size: 15px !important;
-        line-height: initial;
-
-        div:first-child {
-          margin-bottom: 5px;
-        }
-      }
-
-      img {
-        width: 100%;
-        max-width: 300px;
-      }
-    }
-  }
-
-  @media screen and (max-height: 400px) {
-    .search-home {
-      display: none;
     }
   }
 </style>

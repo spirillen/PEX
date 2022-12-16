@@ -1,23 +1,32 @@
+$font-bold: 700;
 $font-semibold: 600;
 
-$orange: #f67e08;
-$orange-darken: #f1680d;
-$orange-lighten: #fff8f0;
-$grey: #858383;
-$brown: #5e4f3a;
+$main-font-color: #212529;
+$secondary-font-color: #717679;
+
+$orange-main: #f1680d;
+$orange-600: #D24C00;
+
+$beige-300: #FFFAF6;
+$beige-400: #FFF5EB;
+$beige-500: #FCE8DB;
+$beige-600: #FCE1CF;
+$beige-700: #FFC99E;
+$beige-800: #FFB370;
+
+$grey: #666;
 
 $responsive-screen: 992px;
 $small-screen: 700px;
 
-$primary: $orange;
-$secondary: $grey;
-
 $thumbnail-width: 280px;
 $thumbnail-height: 153px;
-
-$small-font-size: 12px;
 
 $container-width: 1024px;
 $small-view: 900px;
 
 $input-height: 30px;
+
+$border-input-color: #C6C6C6;
+
+$main-horizontal-padding: 1rem;

@@ -1,74 +1,62 @@
 <template>
-  <div
-    v-if="searchDone"
-    class="pagination"
-  >
-    <router-link
-      class="previous"
-      :class="{ 'none-opacity': modelValue === 1 }"
-      :to="{ query: buildPageUrlQuery(modelValue - 1) }"
-    >
+  <div v-if="searched && hasPages()" class="pagination">
+    <router-link class="previous" :class="{ 'opacity-0': modelValue === 1 }" :to="{ query: { ...getUrlQuery(modelValue - 1) } }">
       {{ $gettext('Previous page') }}
     </router-link>
 
     <div class="pages">
-      <template
-        v-for="page in pages"
-        :key="page"
-      >
-        <router-link
-          v-if="page !== modelValue"
-          class="go-to-page"
-          :to="{ query: buildPageUrlQuery(page) }"
-        >
+      <template v-for="page in pages" :key="page">
+        <router-link v-if="page !== modelValue" class="go-to-page" :to="{ query: { ...getUrlQuery(page) } }">
           {{ page }}
         </router-link>
 
-        <div
-          v-else
-          class="current"
-        >
+        <div v-else class="current">
           {{ page }}
         </div>
       </template>
     </div>
 
-    <router-link
-      class="next"
-      :class="{ 'none-opacity': modelValue >= maxPage }"
-      :to="{ query: buildPageUrlQuery(+modelValue + 1) }"
-    >
+    <router-link class="next" :class="{ 'opacity-0': modelValue >= maxPage }" :to="{ query: { ...getUrlQuery(+modelValue + 1) } }">
       {{ $gettext('Next page') }}
     </router-link>
   </div>
 </template>
 
 <script lang="ts">
+  import { SearchUrl } from '@/models'
   import { defineComponent } from 'vue'
 
   export default defineComponent({
     props: {
       maxPage: Number,
-      searchDone: Boolean,
+      searched: Boolean,
       modelValue: Number,
       pages: Array as () => number[]
     },
 
     methods: {
-      buildPageUrlQuery (page: number) {
-        const query = this.$route.query
+      getUrlQuery (page: number): SearchUrl {
+        return {
+          ...this.$route.query,
 
-        return Object.assign({}, query, { page })
+          page: page + ''
+        }
       },
+
+      hasPages () {
+        return this.pages.length !== 0
+      }
     }
   })
 </script>
 
 <style lang="scss">
   @import '../scss/_variables';
+  @import '../scss/bootstrap-mixins';
 
   .pagination {
-    margin-top: 50px;
+    @include margin-top(3rem);
+
     display: flex;
     justify-content: center;
 
@@ -81,7 +69,7 @@
     }
 
     a {
-      color: $orange;
+      color: $orange-main;
       text-decoration: none;
 
       &:hover {
@@ -98,7 +86,7 @@
     }
 
     @media screen and (max-width: $small-view) {
-      font-size: 14px;
+      font-size: 0.875rem;
     }
   }
 </style>

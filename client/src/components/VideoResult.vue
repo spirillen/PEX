@@ -1,98 +1,64 @@
 <template>
-  <div class="video root-result">
-    <div class="thumbnail">
-      <a
-        class="img"
-        :title="watchVideoMessage"
-        target="_blank"
-        rel="nofollow noreferrer noopener"
-        :href="video.url"
-      >
-        <img
-          :src="getVideoThumbnailUrl()"
-          alt=""
-          :class="{ error: thumbnailError }"
-          @error="setThumbnailError()"
-        >
+  <div class="video search-card-result">
+    <div class="image-container">
+      <a class="img" :title="watchVideoMessage" target="_blank" rel="nofollow noreferrer noopener" :href="video.url">
+        <img :src="getVideoThumbnailUrl()" alt="" :class="{ error: thumbnailError }" @error="setThumbnailError()">
 
-        <span
-          v-if="video.isLive"
-          v-translate
-          class="live-info"
-        >LIVE</span>
-        <span
-          v-else
-          class="duration"
-        >{{ formattedDuration }}</span>
+        <span v-if="video.isLive" class="live-info">{{ $gettext('LIVE') }}</span>
+        <span v-else class="duration">{{ formattedDuration }}</span>
       </a>
     </div>
 
-    <div class="information">
-      <h5 class="title">
-        <a
-          :title="watchVideoMessage"
-          target="_blank"
-          rel="nofollow noreferrer noopener"
-          :href="video.url"
-        >{{ video.name }}</a>
-      </h5>
+    <div class="flex-grow-1">
+      <h4>
+        <strong>
+          <a class="wrap-text" :title="watchVideoMessage" target="_blank" rel="nofollow noreferrer noopener" :href="video.url">
+            {{ video.name }}
+          </a>
+        </strong>
+      </h4>
+
+      <div class="small-separator mb-3"></div>
 
       <!-- eslint-disable vue/no-v-html -->
       <div
-        class="description"
-        v-html="renderMarkdown(video.description)"
-      />
+        class="description wrap-text mb-3"
+        v-html="descriptionHTML"
+      ></div>
       <!-- eslint-enable -->
 
       <div class="metadata">
-        <div class="by-account">
-          <label v-translate>Created by</label>
-          <actor-miniature
-            type="account"
-            :actor="video.account"
-          />
+        <div>
+          <label>{{ $gettext('Published by') }}</label>
+          <ActorMiniature type="account" :actor="video.account" />
+
+          <span class="secondary-color ms-1">on</span>
+
+          {{ publicationDate }}
         </div>
 
-        <div class="by-channel">
-          <label v-translate>In</label>
+        <div>
+          <label>{{ $gettext('In channel') }}</label>
 
-          <actor-miniature
-            type="channel"
-            :actor="video.channel"
-          />
+          <ActorMiniature type="channel" :actor="video.channel" />
         </div>
 
-        <div class="publishedAt">
-          <label v-translate>On</label>
+        <div class="mb-3">
+          <label>{{ $gettext('On platform') }}</label>
 
-          <div class="value">
-            {{ publicationDate }}
-          </div>
+          <a class="peertube-link" target="_blank" rel="nofollow noreferrer noopener" :href="platformUrl">{{ host }}</a>
         </div>
 
-        <div class="language">
-          <label v-translate>Language</label>
+        <div v-if="video.language.id">
+          <label>{{ $gettext('Language:') }}</label>
 
-          <div class="value">
-            {{ video.language.label }}
-          </div>
-        </div>
-
-        <div
-          v-if="video.tags && video.tags.length !== 0"
-          class="tags"
-        >
-          <label v-translate>Tags</label>
-
-          <div class="value">
-            {{ video.tags.join(', ') }}
-          </div>
+          <span>{{ video.language.label }}</span>
         </div>
       </div>
 
-      <div class="button">
+      <div class="button-link-container">
         <a
-          class="button-link"
+          class="peertube-button peertube-primary-button peertube-button-link"
           target="_blank"
           rel="nofollow noreferrer noopener"
           :href="video.url"
@@ -105,49 +71,62 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, PropType } from 'vue'
+  import { defineComponent } from 'vue'
+
+  import { durationToString } from '@/shared/utils'
   import ActorMiniature from './ActorMiniature.vue'
-  import { durationToString } from '../shared/utils'
-  import { renderMarkdown } from '../shared/markdown-render'
-  import { EnhancedVideo } from '../../../server/types/video.model'
 
   export default defineComponent({
     components: {
-      'actor-miniature': ActorMiniature
+      ActorMiniature
     },
 
     props: {
-      video: Object as PropType<EnhancedVideo>
+      video: Object
     },
 
     data () {
       return {
-        thumbnailError: false
+        thumbnailError: false,
+        descriptionHTML: ''
       }
     },
 
     computed: {
-      host (): string {
+      host () {
         const url = this.video.url
 
-        return new URL(url as string).host
+        return new URL(url).host
       },
 
-      formattedDuration (): string {
+      platformUrl () {
+        const url = this.video.url
+
+        const parsed = new URL(url)
+
+        return parsed.protocol + '//' + parsed.host
+      },
+
+      formattedDuration () {
         return durationToString(this.video.duration)
       },
 
-      windowWidth (): number {
+      windowWidth () {
         return window.innerWidth
       },
 
-      publicationDate (): string {
+      publicationDate () {
         return new Date(this.video.publishedAt).toLocaleDateString()
       },
 
-      watchVideoMessage (): string {
-        return this.$gettextInterpolate(this.$gettext('Watch the video on %{host}'), { host: this.host })
+      watchVideoMessage () {
+        return this.$gettext('Watch the video on %{host}', { host: this.host })
       }
+    },
+
+    mounted () {
+      this.lazyRenderMarkdown(this.video.description)
+        .then(html => this.descriptionHTML = html)
     },
 
     methods: {
@@ -161,36 +140,28 @@
 
       setThumbnailError () {
         this.thumbnailError = true
-      },
-
-      renderMarkdown(markdown: string) {
-        return renderMarkdown(markdown)
       }
     }
   })
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
   @import '../scss/_variables';
 
   .video {
-
-    .thumbnail {
-      margin-right: 20px;
-
-      --thumbnail-width: #{$thumbnail-width};
-      --thumbnail-height: #{$thumbnail-height};
-
+    .image-container {
       // For the duration overlay
       .img {
         position: relative;
+        display: inline-block;
       }
 
       img {
         background-color: #E5E5E5;
-        width: var(--thumbnail-width);
-        height: var(--thumbnail-height);
-        border-radius: 3px;
+        width: 275px;
+        height: 147px;
+        border-radius: 2px;
+        box-shadow: 4px 4px 0 0 $beige-700;
 
         &.error {
           border: 1px solid #E5E5E5;
@@ -200,13 +171,14 @@
       .duration,
       .live-info {
         position: absolute;
-        padding: 2px 5px;
-        right: 5px;
-        bottom: 5px;
         display: inline-block;
+        padding: 2px 5px;
+        right: 0;
+        bottom: 0;
         color: #fff;
-        font-size: 11px;
-        border-radius: 3px;
+        background-color: #000;
+        font-size: 0.75rem;
+        border-radius: 2px 0px 0px 0px;
       }
 
       .duration {
@@ -216,15 +188,6 @@
       .live-info {
         background-color: rgba(224, 8, 8 ,.8);
         font-weight: $font-semibold;
-      }
-
-      @media screen and (max-width: $small-view) {
-        --thumbnail-width: calc(100% + 10px);
-        --thumbnail-height: auto;
-
-        img {
-          border-radius: 0;
-        }
       }
     }
   }

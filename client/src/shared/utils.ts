@@ -51,9 +51,9 @@ function durationRangeToAPIParams (durationRange: string) {
 }
 
 function publishedDateRangeToAPIParams (publishedDateRange: string) {
-  if (!publishedDateRange) {
-    return { startDate: undefined, endDate: undefined }
-  }
+  const empty = { startDate: undefined, endDate: undefined }
+
+  if (!publishedDateRange) return empty
 
   // today
   const date = new Date()
@@ -75,9 +75,12 @@ function publishedDateRangeToAPIParams (publishedDateRange: string) {
       date.setDate(date.getDate() - 365)
       break
 
+    case 'any_published_date':
+      return empty
+
     default:
       console.error('Unknown published date range %s', publishedDateRange)
-      return { startDate: undefined, endDate: undefined }
+      return empty
   }
 
   return { startDate: date.toISOString(), endDate: undefined }
@@ -93,12 +96,45 @@ function extractTagsFromQuery <T> (value: T | T[]) {
   return [ { text: value } ]
 }
 
+function extractQueryToStringArray (value: string | string[]) {
+  if (!value) return undefined
+
+  if (Array.isArray(value)) return value
+
+  return [ value ]
+}
+
+function extractQueryToIntArray (value: string | string[]) {
+  if (!value) return undefined
+
+  if (Array.isArray(value)) return value.map(v => parseInt(v))
+
+  return [ parseInt(value) ]
+}
+
+function extractQueryToInt (value: string) {
+  if (!value) return undefined
+
+  return parseInt(value)
+}
+
+function extractQueryToBoolean (value: string) {
+  if (value === 'true') return true
+  if (value === 'false') return false
+
+  return undefined
+}
+
 export {
   buildApiUrl,
   durationToString,
   publishedDateRangeToAPIParams,
   pageToAPIParams,
   durationRangeToAPIParams,
-  extractTagsFromQuery
+  extractTagsFromQuery,
+  extractQueryToStringArray,
+  extractQueryToIntArray,
+  extractQueryToInt,
+  extractQueryToBoolean
 }
 

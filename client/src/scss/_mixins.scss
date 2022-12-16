@@ -1,0 +1,8 @@
+@import './_variables';
+
+@import "bootstrap/scss/mixins";
+
+@mixin all-width-block {
+  margin-left: -$main-horizontal-padding;
+  margin-right: -$main-horizontal-padding;
+}
