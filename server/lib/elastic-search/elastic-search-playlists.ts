@@ -34,6 +34,12 @@ async function queryPlaylists (search: PlaylistsSearchQuery) {
     })
   }
 
+  mustNot.push({
+    term: {
+      videosLength: 0
+    }
+  })
+
   if (search.host) {
     filter.push({
       term: {
