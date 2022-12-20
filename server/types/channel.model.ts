@@ -28,5 +28,7 @@ export interface DBChannelSummary extends VideoChannelSummary {
 
 // Results from the search API
 export interface EnhancedVideoChannel extends VideoChannel {
+  videosCount: number
+
   score: number
 }

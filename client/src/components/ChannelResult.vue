@@ -26,6 +26,10 @@
 
       <div class="metadata">
         <div>
+          <label>{{ $ngettext('%{videosCount} video', '%{videosCount} videos', channel.videosCount, { videosCount: channel.videosCount }) }}</label>
+        </div>
+
+        <div>
           <label>{{ $gettext('Channel created on platform') }}</label>
 
           <a class="peertube-link" target="_blank" rel="nofollow noreferrer noopener" :href="platformUrl">{{ host }}</a>

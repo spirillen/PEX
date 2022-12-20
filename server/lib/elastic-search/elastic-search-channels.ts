@@ -38,6 +38,12 @@ async function queryChannels (search: ChannelsSearchQuery) {
     })
   }
 
+  mustNot.push({
+    term: {
+      videosCount: 0
+    }
+  })
+
   if (search.host) {
     filter.push({
       term: {
@@ -103,6 +109,8 @@ function formatChannelForAPI (c: DBChannel, fromHost?: string): EnhancedVideoCha
     description: c.description,
     support: c.support,
     isLocal: fromHost === c.host,
+
+    videosCount: c.videosCount || 0,
 
     ownerAccount: {
       id: c.ownerAccount.id,
