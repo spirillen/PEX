@@ -17,10 +17,7 @@
     "types": [
       "node"
     ],
-    "baseUrl": ".",
-    "paths": {
-      "@shared/*": [ "PeerTube/shared/*" ]
-    }
+    "baseUrl": "."
   },
   "exclude": [
     "node_modules",

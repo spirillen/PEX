@@ -1,5 +1,5 @@
 import { IndexablePlaylist } from 'server/types/playlist.model'
-import { ResultList, Video, VideoChannel, VideoDetails, VideoPlaylist } from '@shared/models'
+import { ResultList, Video, VideoChannel, VideoDetails, VideoPlaylist } from '@peertube/peertube-types'
 import { doRequestWithRetries } from '../../helpers/requests'
 import { INDEXER_COUNT, REQUESTS } from '../../initializers/constants'
 import { IndexableChannel } from '../../types/channel.model'

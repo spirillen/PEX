@@ -373,7 +373,7 @@ function buildVideosMapping () {
 }
 
 function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails {
-  return {
+  const video = {
     id: v.id,
     uuid: v.uuid,
     shortUUID: v.shortUUID,
@@ -402,13 +402,21 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
     },
 
     name: v.name,
+
+    truncatedDescription: v.truncatedDescription,
     description: v.description,
+
+    waitTranscoding: v.waitTranscoding,
+
     duration: v.duration,
+
     thumbnailPath: v.thumbnailPath,
     previewPath: v.previewPath,
     embedPath: v.embedPath,
 
+
     views: v.views,
+    viewers: v.viewers,
     likes: v.likes,
     dislikes: v.dislikes,
 
@@ -418,11 +426,30 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
     host: v.host,
     url: v.url,
 
+    files: v.files,
+    streamingPlaylists: v.streamingPlaylists,
+
     tags: (v as IndexableVideoDetails).tags ? (v as IndexableVideoDetails).tags : undefined,
 
     account: formatActorForDB(v.account),
     channel: formatActorForDB(v.channel)
   }
+
+  if (isVideoDetails(v)) {
+    return {
+      ...video,
+      trackerUrls: v.trackerUrls,
+
+      descriptionPath: v.descriptionPath,
+
+      support: v.support,
+
+      commentsEnabled: v.commentsEnabled,
+      downloadEnabled: v.downloadEnabled,
+    }
+  }
+
+  return video
 }
 
 function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): EnhancedVideo {
@@ -457,6 +484,7 @@ function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): EnhancedVideo
 
     name: v.name,
     description: v.description,
+    truncatedDescription: v.truncatedDescription,
     duration: v.duration,
 
     tags: v.tags,
@@ -475,6 +503,7 @@ function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): EnhancedVideo
     isLocal: fromHost && fromHost === v.host,
 
     views: v.views,
+    viewers: v.viewers,
     likes: v.likes,
     dislikes: v.dislikes,
 
@@ -491,4 +520,10 @@ export {
   formatVideoForDB,
   formatVideoForAPI,
   buildVideosMapping
+}
+
+// ---------------------------------------------------------------------------
+
+function isVideoDetails (video: IndexableVideo | IndexableVideoDetails): video is IndexableVideoDetails {
+  return (video as IndexableVideoDetails).commentsEnabled !== undefined
 }

@@ -1,7 +1,5 @@
 import axios from 'axios'
-import { ResultList, VideoPlaylistsSearchQuery } from '../../../PeerTube/shared/models'
-import { VideoChannelsSearchQuery } from '../../../PeerTube/shared/models/search/video-channels-search-query.model'
-import { VideosSearchQuery } from '../../../PeerTube/shared/models/search/videos-search-query.model'
+import { ResultList, VideoChannelsSearchQuery, VideoPlaylistsSearchQuery, VideosSearchQuery } from '@peertube/peertube-types'
 import { EnhancedVideoChannel } from '../../../server/types/channel.model'
 import { EnhancedPlaylist } from '../../../server/types/playlist.model'
 import { EnhancedVideo } from '../../../server/types/video.model'

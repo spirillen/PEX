@@ -1,4 +1,4 @@
-import { ActorImage } from '../../PeerTube/shared/models'
+import { ActorImage } from '@peertube/peertube-types'
 
 export type AdditionalActorAttributes = {
   handle: string

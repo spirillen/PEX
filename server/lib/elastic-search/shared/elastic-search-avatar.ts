@@ -1,5 +1,5 @@
 import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
-import { ActorImage } from '../../../../PeerTube/shared/models'
+import { ActorImage } from '@peertube/peertube-types'
 import { buildUrl } from '../../../helpers/utils'
 
 function formatActorImageForAPI (image?: ActorImage) {

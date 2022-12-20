@@ -1,5 +1,4 @@
-
-import { Account, AccountSummary, Video, VideoChannel, VideoChannelSummary, VideoDetails } from '../../PeerTube/shared/models'
+import { Account, AccountSummary, Video, VideoChannel, VideoChannelSummary, VideoDetails } from '@peertube/peertube-types'
 import { AdditionalActorAttributes } from './actor.model'
 import { IndexableDoc } from './indexable-doc.model'
 

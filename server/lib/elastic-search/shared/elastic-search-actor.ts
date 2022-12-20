@@ -1,5 +1,5 @@
 import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
-import { AccountSummary, VideoChannelSummary } from '../../../../PeerTube/shared/models'
+import { AccountSummary, VideoChannelSummary } from '@peertube/peertube-types'
 import { AdditionalActorAttributes } from '../../../types/actor.model'
 import { formatActorImageForDB } from './'
 import { buildActorImageMapping, formatActorImageForAPI, formatActorImagesForAPI, formatActorImagesForDB } from './elastic-search-avatar'

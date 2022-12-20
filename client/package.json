@@ -13,6 +13,7 @@
   "dependencies": {},
   "devDependencies": {
     "@babel/types": "^7.20.5",
+    "@peertube/peertube-types": "^5.0.0",
     "@popperjs/core": "^2.11.6",
     "@sipec/vue3-tags-input": "^3.0.4",
     "@types/axios": "^0.14.0",

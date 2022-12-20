@@ -45,6 +45,7 @@
     "source-map-support": "^0.5.21"
   },
   "devDependencies": {
+    "@peertube/peertube-types": "^5.0.0",
     "@types/async": "^3.2.13",
     "@types/body-parser": "^1.19.2",
     "@types/config": "^3.3.0",

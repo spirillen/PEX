@@ -1,4 +1,4 @@
-import { ResultList } from '../../../PeerTube/shared/models'
+import { ResultList } from '@peertube/peertube-types'
 import { CONFIG } from '../../initializers/constants'
 import { CommonSearch } from '../../types/search-query/common-search.model'
 
