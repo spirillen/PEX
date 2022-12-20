@@ -38,7 +38,6 @@ Install dependencies:
 ```terminal
 $ git clone https://framagit.org/framasoft/peertube/search-index.git /var/www/peertube-search-index
 $ cd /var/www/peertube-search-index
-$ git submodule update --init --recursive
 $ yarn install --pure-lockfile
 $ npm run build
 $ cp config/default.yaml config/production.yaml
