@@ -13,7 +13,7 @@
 
       <a class="peertube-link text-center mx-3" href="https://framagit.org/framasoft/peertube/search-index/" target="_blank">{{ $gettext('Search Index source code') }}</a>
 
-      <a v-if="legalNoticesUrl" :href="legalNoticesUrl" target="_blank">{{ $gettext('Legal notices') }}</a>
+      <a v-if="legalNoticesUrl" class="peertube-link text-center mx-3" :href="legalNoticesUrl" target="_blank">{{ $gettext('Legal notices') }}</a>
     </div>
   </footer>
 </template>
