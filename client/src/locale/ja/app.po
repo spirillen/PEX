@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2022-11-25 18:25+0000\n"
 "Last-Translator: DignifiedSilence <5Dd12Ck@protonmail.com>\n"
-"Language-Team: Japanese <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/ja/>\n"
+"Language-Team: Japanese <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,127 +13,134 @@ msgstr ""
 "X-Generator: Weblate 4.14.1\n"
 "Generated-By: easygettext\n"
 
-#: src/components/ChannelResult.vue:83
-msgid "%{ n } follower"
-msgid_plural "%{ n } followers"
-msgstr[0] "%{ n } フォロワー"
-
-#: src/views/Search.vue:488
-msgid "%{resultsCount} result found"
-msgid_plural "%{resultsCount} results found"
+#: src/views/Search.vue:41 src/views/Search.vue:42 src/views/Search.vue:45
+#, fuzzy
+msgid "%{resultsCount} result found:"
+msgid_plural "%{resultsCount} results found:"
 msgstr[0] "次の検索ワードにマッチしたコンテンツが、%{resultsCount}件ありました"
 
-#: src/components/PlaylistResult.vue:109
-msgid "%{videosLength} videos"
-msgstr "%{videosLength}動画"
+#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
+#: src/components/ChannelResult.vue:29
+#, fuzzy
+msgid "%{videosCount} video"
+msgid_plural "%{videosCount} videos"
+msgstr[0] "%{videosLength}動画"
 
-#: src/components/SearchWarning.vue:11
+#: src/components/PlaylistResult.vue:118
+#, fuzzy
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength}動画"
+
+#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
+#, fuzzy
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
-"search but is not the publisher, nor the owner. If you notice any problems "
-"with a video, report it to the administrators on the PeerTube website where "
-"the video is published."
+"search but is not the publisher, nor the owner."
 msgstr ""
 "<strong>%{indexName}</strong>は検索にマッチした動画やチャンネルを表示します。"
 "Sepia Searchは動画やチャンネルの投稿者でもなければ、それらの所有者でもありま"
 "せん。動画に何か問題があると気づきましたら、動画が投稿されたPeerTubeインスタ"
 "ンスの運営者に報告してください。"
 
-#: src/components/Footer.vue:62
-msgid ">> Check all guides on joinpeertube.org <<"
-msgstr ">> joinpeertube.orgでPeerTubeのガイドをチェックする <<"
-
-#: src/components/Footer.vue:9
+#: src/components/Footer.vue:6 src/components/Footer.vue:7
 msgid "A free software to take back control of your videos"
 msgstr "あなたの動画へのコントロールを自由ソフトウェアで取り戻そう"
 
-#: src/components/Header.vue:18
+#: src/components/Header.vue:17 src/components/Header.vue:18
+#, fuzzy
 msgid ""
-"A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank"
-"\">PeerTube</a> videos, channels and playlists"
+"A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
+"org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
 "<a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>の動画、"
 "チャンネル、プレイリストの検索エンジン"
 
-#: src/views/Search.vue:674
+#: src/components/Filters.vue:271
 msgid "Activism"
 msgstr "アクティビズム"
 
-#: src/views/Search.vue:610
+#: src/components/Filters.vue:207
 msgid "Add tag"
 msgstr "タグを加える"
 
-#: src/views/Search.vue:425
+#: src/components/Filters.vue:134
 msgid "All of these tags"
 msgstr "以下の全てのタグにあてはまる動画"
 
-#: src/views/Search.vue:676
+#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
+#: src/components/PlaylistResult.vue:46
+#, fuzzy
+msgid "and updated on"
+msgstr "チャンネル更新日"
+
+#: src/components/Filters.vue:273
 msgid "Animals"
 msgstr "動物"
 
-#: src/views/Search.vue:617 src/views/Search.vue:642
+#: src/components/Filters.vue:214 src/components/Filters.vue:239
 msgid "Any"
 msgstr "全て"
 
-#: src/views/Search.vue:602
+#: src/components/Filters.vue:199
 msgid "Apply filters"
 msgstr "フィルターを適用する"
 
-#: src/views/Search.vue:664
+#: src/components/Filters.vue:261
 msgid "Art"
 msgstr "芸術"
 
-#: src/views/Search.vue:684
+#: src/components/Filters.vue:281
 msgid "Attribution"
 msgstr ""
 "CC BY (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求す"
 "る。)"
 
-#: src/views/Search.vue:686
+#: src/components/Filters.vue:283
 msgid "Attribution - No Derivatives"
 msgstr ""
 "CC BY-ND (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
 "し、非営利目的での利用に限定し、いかなる改変も禁止する)"
 
-#: src/views/Search.vue:687
+#: src/components/Filters.vue:284
 msgid "Attribution - Non Commercial"
 msgstr ""
 "CC BY-NC (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
 "し、非営利目的での利用に限定する)"
 
-#: src/views/Search.vue:689
+#: src/components/Filters.vue:286
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr ""
 "CC BY-NC-ND (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
 "し、非営利目的での利用に限定し、いかなる改変も禁止する)"
 
-#: src/views/Search.vue:688
+#: src/components/Filters.vue:285
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr ""
 "CC BY-NC-SA (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
 "し、非営利目的での利用に限定し、作品を改変・変形・加工してできた作品について"
 "も、元になった作品と同じライセンスを継承させた上で頒布を認める)"
 
-#: src/views/Search.vue:685
+#: src/components/Filters.vue:282
 msgid "Attribution - Share Alike"
 msgstr ""
 "CC BY-SA (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
 "し、作品を改変・変形・加工してできた作品についても、元になった作品と同じライ"
 "センスを継承させた上で頒布を認める)"
 
-#: src/views/Search.vue:116
+#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
 msgid "Best match"
 msgstr "最も合った動画"
 
-#: src/views/Search.vue:700
+#: src/components/Filters.vue:297
 msgid "Català"
 msgstr "カタルーニャ語"
 
-#: src/views/Search.vue:299
+#: src/components/Filters.vue:71
 msgid "Category"
 msgstr "カテゴリー"
 
-#: src/views/Search.vue:701
+#: src/components/Filters.vue:298
 msgid "Čeština"
 msgstr "セルビア・クロアチア語"
 
@@ -141,369 +148,438 @@ msgstr "セルビア・クロアチア語"
 msgid "Change interface language"
 msgstr "言語を変える"
 
-#: src/views/Search.vue:669
+#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
+#: src/components/ChannelResult.vue:33
+msgid "Channel created on platform"
+msgstr ""
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr ""
+
+#: src/components/Filters.vue:266
 msgid "Comedy"
 msgstr "コメディー"
 
-#: src/components/Footer.vue:40
-msgid "Create an account to take back control of your videos"
-msgstr "あなたの動画へのコントロールを取り戻すために、アカウントを作成しよう"
-
-#: src/components/Footer.vue:53
-msgid "Create playlists"
-msgstr "プレイリストを作成する"
-
-#: src/components/PlaylistResult.vue:39 src/components/VideoResult.vue:49
+#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
+#: src/components/PlaylistResult.vue:43
 msgid "Created by"
 msgstr "アカウント"
 
-#: src/views/Search.vue:704
+#: src/components/Filters.vue:301
 msgid "Deutsch"
 msgstr "ドイツ語"
 
-#: src/components/Header.vue:25
+#: src/components/Header.vue:25 src/components/Header.vue:26
+#, fuzzy
 msgid ""
-"Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
-"a>"
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
 msgstr ""
 "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
 "a>"
 
-#: src/components/ChannelResult.vue:79
+#: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
 msgstr "%{host}でこのチャンネルを見る"
 
-#: src/views/Search.vue:318
+#: src/components/Filters.vue:78 src/components/Filters.vue:79
 msgid "Display all categories"
 msgstr "全てのカテゴリー"
 
-#: src/views/Search.vue:392
+#: src/components/Filters.vue:116 src/components/Filters.vue:117
 msgid "Display all languages"
 msgstr "全ての言語"
 
-#: src/views/Search.vue:355
+#: src/components/Filters.vue:97 src/components/Filters.vue:98
 msgid "Display all licenses"
 msgstr "全てのライセンス"
 
-#: src/views/Search.vue:190
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Display only"
 msgstr "以下の動画のみ表示"
 
-#: src/views/Search.vue:145
+#: src/components/Filters.vue:4 src/components/Filters.vue:5
 msgid "Display sensitive content"
 msgstr "センシティブなコンテンツの表示"
 
-#: src/views/Search.vue:268
+#: src/components/Filters.vue:57 src/components/Filters.vue:58
 msgid "Duration"
 msgstr "再生時間"
 
-#: src/views/Search.vue:673
+#: src/components/Filters.vue:270
 msgid "Education"
 msgstr "教育"
 
-#: src/views/Search.vue:696
+#: src/components/Filters.vue:293
 msgid "English"
 msgstr "英語"
 
-#: src/views/Search.vue:670
+#: src/components/Filters.vue:267
 msgid "Entertainment"
 msgstr "エンターテイメント"
 
-#: src/views/Search.vue:707
+#: src/components/Filters.vue:304
 msgid "Español"
 msgstr "スペイン語"
 
-#: src/views/Search.vue:702
+#: src/components/Filters.vue:299
 msgid "Esperanto"
 msgstr "エスペラント語"
 
-#: src/views/Search.vue:699
+#: src/components/Filters.vue:296
 msgid "Euskara"
 msgstr "バスク語"
 
-#: src/views/Search.vue:66
+#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
+#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
 msgid "Explore!"
 msgstr "検索！"
 
-#: src/views/Search.vue:662
+#: src/components/Filters.vue:259
 msgid "Films"
 msgstr "映画"
 
-#: src/views/Search.vue:95
+#: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "フィルター"
 
-#: src/views/Search.vue:678
+#: src/components/Filters.vue:275
 msgid "Food"
 msgstr "食べ物"
 
-#: src/views/Search.vue:697
+#: src/components/Filters.vue:294
 msgid "Français"
 msgstr "フランス語"
 
-#: src/views/Search.vue:709
+#: src/components/Filters.vue:306
 msgid "Gàidhlig"
 msgstr "スコットランド・ゲール語"
 
-#: src/views/Search.vue:667
+#: src/components/Filters.vue:264
 msgid "Gaming"
 msgstr "ゲーム"
 
-#: src/components/ActorMiniature.vue:59
+#: src/components/ActorMiniature.vue:45
 msgid "Go on this account page"
 msgstr "このアカウントのページを見る"
 
-#: src/components/ActorMiniature.vue:57
+#: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "このチャンネルのページを見る"
 
-#: src/views/Search.vue:63
-msgid "Go!"
-msgstr "検索！"
-
-#: src/views/Search.vue:672
+#: src/components/Filters.vue:269
 msgid "How To"
 msgstr "ハウツー"
 
-#: src/components/PlaylistResult.vue:47 src/components/VideoResult.vue:57
-msgid "In"
-msgstr "チャンネル"
+#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
+#, fuzzy
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"<strong>%{indexName}</strong>は検索にマッチした動画やチャンネルを表示します。"
+"Sepia Searchは動画やチャンネルの投稿者でもなければ、それらの所有者でもありま"
+"せん。動画に何か問題があると気づきましたら、動画が投稿されたPeerTubeインスタ"
+"ンスの運営者に報告してください。"
 
-#: src/components/Footer.vue:26
-msgid "Install PeerTube"
-msgstr "PeerTubeをインストールする"
+#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
+#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
+#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
+msgid "In channel"
+msgstr ""
 
-#: src/views/Search.vue:705
+#: src/components/Filters.vue:302
 msgid "Italiano"
 msgstr "イタリア語"
 
-#: src/views/Search.vue:606
+#: src/components/Filters.vue:203 src/components/SearchInput.vue:59
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "キーワード、チャンネル名、動画名、プレイリスト名など。"
 
-#: src/views/Search.vue:677
+#: src/components/Filters.vue:274
 msgid "Kids"
 msgstr "子ども向け"
 
-#: src/components/VideoResult.vue:74 src/views/Search.vue:373
+#: src/components/Filters.vue:109
 msgid "Language"
 msgstr "言語"
 
-#: src/views/Search.vue:629
+#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
+#: src/components/VideoResult.vue:53
+#, fuzzy
+msgid "Language:"
+msgstr "言語"
+
+#: src/components/Filters.vue:226
 msgid "Last 30 days"
 msgstr "過去30日間"
 
-#: src/views/Search.vue:633
+#: src/components/Filters.vue:230
 msgid "Last 365 days"
 msgstr "過去1年間"
 
-#: src/views/Search.vue:625
+#: src/components/Filters.vue:222
 msgid "Last 7 days"
 msgstr "過去7日間"
 
-#: src/views/Search.vue:128
+#: src/components/Footer.vue:11 src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr ""
+
+#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
 msgid "Least recent"
 msgstr "過去の動画から順に"
 
-#: src/components/Footer.vue:76
+#: src/components/Footer.vue:15 src/components/Footer.vue:16
 msgid "Legal notices"
 msgstr "法的通知"
 
-#: src/views/Search.vue:336
+#: src/components/Filters.vue:90
 msgid "Licence"
 msgstr "ライセンス"
 
-#: src/components/VideoResult.vue:18
+#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
 msgid "LIVE"
 msgstr "生放送"
 
-#: src/views/Search.vue:210
+#: src/components/Filters.vue:32
 msgid "Live videos"
 msgstr "ライブ動画"
 
-#: src/views/Search.vue:654
+#: src/components/Filters.vue:251
 msgid "Long (> 10 min)"
 msgstr "長い（10分以上）"
 
-#: src/views/Search.vue:650
+#: src/components/Filters.vue:247
 msgid "Medium (4-10 min)"
 msgstr "中間 (4～10 分)"
 
-#: src/views/Search.vue:122
+#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
 msgid "Most recent"
 msgstr "最新の動画"
 
-#: src/views/Search.vue:661
+#: src/components/Filters.vue:258
 msgid "Music"
 msgstr "音楽"
 
-#: src/views/Search.vue:706
+#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
+msgid "My search"
+msgstr ""
+
+#: src/components/Filters.vue:303
 msgid "Nederlands"
 msgstr "オランダ語"
 
-#: src/views/Search.vue:671
+#: src/components/Filters.vue:268
 msgid "News & Politics"
 msgstr "ニュースや政治"
 
-#: src/components/Pagination.vue:37
+#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
 msgid "Next page"
 msgstr "次のページ"
 
-#: src/views/Search.vue:180
+#: src/components/Filters.vue:19
 msgid "No"
 msgstr "いいえ"
 
-#: src/views/Search.vue:484
-msgid "No results found"
+#: src/views/Search.vue:37 src/views/Search.vue:38 src/views/Search.vue:41
+#, fuzzy
+msgid "No results found."
 msgstr "次の検索ワードに該当する動画はありませんでした"
 
-#: src/views/Search.vue:708
+#: src/components/Filters.vue:305
 msgid "Occitan"
 msgstr "オック語"
 
-#: src/components/VideoResult.vue:66
-msgid "On"
-msgstr "投稿日"
+#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
+#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
+#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
+msgid "On platform"
+msgstr ""
 
-#: src/views/Search.vue:447
+#: src/components/Filters.vue:146
 msgid "One of these tags"
 msgstr "以下のタグのうち、一つでもあてはまる動画"
 
-#: src/components/Footer.vue:47
-msgid "Open an account on a PeerTube website"
-msgstr "PeerTubeインスタンスでアカウントを作成する"
-
-#: src/components/Footer.vue:19
-msgid "Open your own videos website with PeerTube!"
-msgstr "PeerTubeであなただけの動画インスタンスを建てよう！"
-
-#: src/views/Search.vue:410
+#: src/components/Filters.vue:128
 msgid "PeerTube instance"
 msgstr "PeerTubeインスタンスのドメイン名"
 
-#: src/views/Search.vue:668
+#: src/components/Filters.vue:265
 msgid "People"
 msgstr "人物"
 
-#: src/views/Search.vue:713
+#: src/components/Filters.vue:310
 msgid "Polski"
 msgstr "ポーランド語"
 
-#: src/views/Search.vue:711
+#: src/components/Filters.vue:308
 msgid "Português (Portugal)"
 msgstr "ポルトガル語"
 
-#: src/components/Pagination.vue:7
+#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
 msgid "Previous page"
 msgstr "前のページ"
 
-#: src/views/Search.vue:690
+#: src/components/Filters.vue:287
 msgid "Public Domain Dedication"
 msgstr "パブリックドメイン公開"
 
-#: src/views/Search.vue:235
+#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
+#: src/components/VideoResult.vue:32
+#, fuzzy
+msgid "Published by"
+msgstr "投稿日"
+
+#: src/components/Filters.vue:42 src/components/Filters.vue:43
 msgid "Published date"
 msgstr "投稿日"
 
-#: src/views/Search.vue:147 src/views/Search.vue:192 src/views/Search.vue:237
-#: src/views/Search.vue:269 src/views/Search.vue:303 src/views/Search.vue:340
-#: src/views/Search.vue:377 src/views/Search.vue:429 src/views/Search.vue:451
+#: src/components/Filters.vue:110 src/components/Filters.vue:111
+#: src/components/Filters.vue:135 src/components/Filters.vue:136
+#: src/components/Filters.vue:144 src/components/Filters.vue:145
+#: src/components/Filters.vue:148 src/components/Filters.vue:26
+#: src/components/Filters.vue:27 src/components/Filters.vue:45
+#: src/components/Filters.vue:46 src/components/Filters.vue:59
+#: src/components/Filters.vue:60 src/components/Filters.vue:7
+#: src/components/Filters.vue:72 src/components/Filters.vue:73
+#: src/components/Filters.vue:8 src/components/Filters.vue:91
+#: src/components/Filters.vue:92
 msgid "Reset"
 msgstr "リセット"
 
-#: src/views/Search.vue:675
+#: src/components/Filters.vue:272
 msgid "Science & Technology"
 msgstr "科学やテクノロジー"
 
-#: src/views/Search.vue:71
+#: src/views/Home.vue:15 src/views/Home.vue:16
+#, fuzzy
 msgid ""
-"Search for your favorite videos, channels and playlists on <a href="
-"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
-"websites</a> indexed by %{indexName}!"
+"Search for your favorite videos, channels and playlists on <a "
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
+"target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
+"%{indexName}!"
 msgstr ""
-"好きな動画やチャンネルやプレイリストを%{indexName}に登録された、<a href="
-"\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount}のPeerTubeイン"
-"スタンス</a>の中から検索しましょう!"
+"好きな動画やチャンネルやプレイリストを%{indexName}に登録された、<a "
+"href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount}のPeerTube"
+"インスタンス</a>の中から検索しましょう!"
 
-#: src/views/Search.vue:646
+#: src/components/Footer.vue:13 src/components/Footer.vue:14
+#, fuzzy
+msgid "Search Index source code"
+msgstr "ソースコード"
+
+#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
+#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr ""
+
+#: src/components/Filters.vue:243
 msgid "Short (< 4 min)"
 msgstr "短い（4分以下）"
 
-#: src/views/Search.vue:106
+#: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr "並び替え："
 
-#: src/components/Footer.vue:70
-msgid "Source code"
-msgstr "ソースコード"
-
-#: src/views/Search.vue:665
+#: src/components/Filters.vue:262
 msgid "Sports"
 msgstr "スポーツ"
 
-#: src/views/Search.vue:714
+#: src/components/Filters.vue:311
 msgid "suomi"
 msgstr "フィンランド語"
 
-#: src/views/Search.vue:712
+#: src/components/Filters.vue:309
 msgid "svenska"
 msgstr "スウェーデン語"
 
-#: src/components/VideoResult.vue:85
-msgid "Tags"
-msgstr "タグ"
-
-#: src/views/Search.vue:621
+#: src/components/Filters.vue:218
 msgid "Today"
 msgstr "今日"
 
-#: src/views/Search.vue:666
+#: src/views/Search.vue:10 src/views/Search.vue:9
+msgid "Toggle warning information"
+msgstr ""
+
+#: src/components/Filters.vue:263
 msgid "Travels"
 msgstr "旅行"
 
-#: src/components/PlaylistResult.vue:56
-msgid "Updated on"
-msgstr "チャンネル更新日"
-
-#: src/views/Search.vue:663
+#: src/components/Filters.vue:260
 msgid "Vehicles"
 msgstr "乗り物"
 
-#: src/views/Search.vue:225
+#: src/components/Filters.vue:37
 msgid "VOD videos"
 msgstr "ビデオ・オン・デマンド動画"
 
-#: src/components/PlaylistResult.vue:105
+#: src/components/PlaylistResult.vue:114
 msgid "Watch the playlist on %{host}"
 msgstr "%{host}でプレイリストを見る"
 
-#: src/components/VideoResult.vue:149
+#: src/components/VideoResult.vue:123
 msgid "Watch the video on %{host}"
 msgstr "%{host}で動画を見る"
 
-#: src/components/Footer.vue:32
-msgid "Why should I have my own PeerTube website?"
-msgstr "なぜ自分だけのPeerTubeインスタンスを持つべきなのでしょうか？"
-
-#: src/views/Search.vue:165
+#: src/components/Filters.vue:14
 msgid "Yes"
 msgstr "はい"
 
-#: src/views/Search.vue:703
+#: src/components/Filters.vue:300
 msgid "ελληνικά"
 msgstr "ギリシア語"
 
-#: src/views/Search.vue:715
+#: src/components/Filters.vue:312
 msgid "русский"
 msgstr "ロシア語"
 
-#: src/views/Search.vue:698
+#: src/components/Filters.vue:295
 msgid "日本語"
 msgstr "日本語"
 
-#: src/views/Search.vue:710
+#: src/components/Filters.vue:307
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#~ msgid "%{ n } follower"
+#~ msgid_plural "%{ n } followers"
+#~ msgstr[0] "%{ n } フォロワー"
+
+#~ msgid ">> Check all guides on joinpeertube.org <<"
+#~ msgstr ">> joinpeertube.orgでPeerTubeのガイドをチェックする <<"
+
+#~ msgid "Create an account to take back control of your videos"
+#~ msgstr ""
+#~ "あなたの動画へのコントロールを取り戻すために、アカウントを作成しよう"
+
+#~ msgid "Create playlists"
+#~ msgstr "プレイリストを作成する"
+
+#~ msgid "Go!"
+#~ msgstr "検索！"
+
+#~ msgid "In"
+#~ msgstr "チャンネル"
+
+#~ msgid "Install PeerTube"
+#~ msgstr "PeerTubeをインストールする"
+
+#~ msgid "On"
+#~ msgstr "投稿日"
+
+#~ msgid "Open an account on a PeerTube website"
+#~ msgstr "PeerTubeインスタンスでアカウントを作成する"
+
+#~ msgid "Open your own videos website with PeerTube!"
+#~ msgstr "PeerTubeであなただけの動画インスタンスを建てよう！"
+
+#~ msgid "Tags"
+#~ msgstr "タグ"
+
+#~ msgid "Why should I have my own PeerTube website?"
+#~ msgstr "なぜ自分だけのPeerTubeインスタンスを持つべきなのでしょうか？"
 
 #~ msgid "Display homepage"
 #~ msgstr "インスタンスを表示する"
