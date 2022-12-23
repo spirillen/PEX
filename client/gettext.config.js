@@ -24,7 +24,8 @@ module.exports = {
       'it',
       'pt_BR',
       'uk',
-      'cs'
+      'cs',
+      'zh_Hant'
     ]
   }
 }

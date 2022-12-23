@@ -33,7 +33,8 @@ const availableLanguages = {
   pt_BR: 'Português (Brasil)',
   bn: 'বাংলা',
   pl: 'Polski',
-  uk: 'Українська'
+  uk: 'Українська',
+  zh_Hant: '繁體中文（台灣）'
 }
 const aliasesLanguages = {
   en: 'en_US',
