@@ -25,6 +25,10 @@ body {
 
 img {
   max-width: 100%;
+
+  &[src=""] {
+    visibility: hidden;
+  }
 }
 
 .container {
