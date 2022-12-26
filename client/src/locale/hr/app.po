@@ -1,64 +1,57 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-11-20 22:25+0000\n"
+"PO-Revision-Date: 2022-12-27 03:11+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
-"Language-Team: Croatian <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/hr/>\n"
+"Language-Team: Croatian <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/hr/>\n"
 "Language: hr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 4.14.1\n"
 
 #: src/views/Search.vue:41 src/views/Search.vue:42 src/views/Search.vue:45
-#, fuzzy
 msgid "%{resultsCount} result found:"
 msgid_plural "%{resultsCount} results found:"
-msgstr[0] "%{resultsCount} rezultat pronađen"
-msgstr[1] "%{resultsCount} rezultata pronađena"
-msgstr[2] "%{resultsCount} rezultata pronađeno"
+msgstr[0] "%{resultsCount} rezultat pronađen:"
+msgstr[1] "%{resultsCount} rezultata pronađena:"
+msgstr[2] "%{resultsCount} rezultata pronađeno:"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
-#, fuzzy
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] "%{videosLength} videa"
-msgstr[1] "%{videosLength} videa"
-msgstr[2] "%{videosLength} videa"
+msgstr[0] "%{videosCount} video"
+msgstr[1] "%{videosCount} videa"
+msgstr[2] "%{videosCount} videa"
 
 #: src/components/PlaylistResult.vue:118
-#, fuzzy
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} videa"
+msgstr[0] "%{videosLength} video"
 msgstr[1] "%{videosLength} videa"
 msgstr[2] "%{videosLength} videa"
 
 #: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-#, fuzzy
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner."
 msgstr ""
 "<strong>%{indexName}</strong> prikazuje videa i kanale koji odgovaraju "
-"tvojoj pretrazi, ali nije izdavač niti vlasnik. Ako primijetiš probleme s "
-"videom, prijavi to administratorima na PeerTube web-stranici na kojoj je "
-"video objavljen."
+"tvojoj pretrazi, ali nije izdavač niti vlasnik."
 
 #: src/components/Footer.vue:6 src/components/Footer.vue:7
 msgid "A free software to take back control of your videos"
 msgstr "Slobodan softver za preuzimanje kontrole nad tvojim videima"
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
-#, fuzzy
 msgid ""
 "A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
 "org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Tražilica <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</"
-"a> videa, kanala i playlista"
+"Tražilica <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a> videa, kanala i playlista"
 
 #: src/components/Filters.vue:271
 msgid "Activism"
@@ -74,9 +67,8 @@ msgstr "Sve ove oznake"
 
 #: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
 #: src/components/PlaylistResult.vue:46
-#, fuzzy
 msgid "and updated on"
-msgstr "Aktualizirano"
+msgstr "i aktualizirano"
 
 #: src/components/Filters.vue:273
 msgid "Animals"
@@ -141,11 +133,11 @@ msgstr "Promijeni jezik korisničkog sučelja"
 #: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
 #: src/components/ChannelResult.vue:33
 msgid "Channel created on platform"
-msgstr ""
+msgstr "Kanal stvoren na platformi"
 
 #: src/components/Header.vue:7
 msgid "Come back to homepage"
-msgstr ""
+msgstr "Vrati se na početnu stranicu"
 
 #: src/components/Filters.vue:266
 msgid "Comedy"
@@ -161,13 +153,12 @@ msgid "Deutsch"
 msgstr "Deutsch"
 
 #: src/components/Header.vue:25 src/components/Header.vue:26
-#, fuzzy
 msgid ""
 "Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
 "target=\"_blank\">Framasoft</a>"
 msgstr ""
-"Razvijeno od <a href=\"https://framasoft.org\" target=\"_blank\">Framasofta</"
-"a>"
+"Razvijeno od <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasofta</a>"
 
 #: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
@@ -263,21 +254,18 @@ msgid "How To"
 msgstr "Upute"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-#, fuzzy
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
 "the PeerTube website where the video is published."
 msgstr ""
-"<strong>%{indexName}</strong> prikazuje videa i kanale koji odgovaraju "
-"tvojoj pretrazi, ali nije izdavač niti vlasnik. Ako primijetiš probleme s "
-"videom, prijavi to administratorima na PeerTube web-stranici na kojoj je "
-"video objavljen."
+"Ako primijetiš probleme s videom, prijavi to administratorima na PeerTube "
+"web-stranici na kojoj je video objavljen."
 
 #: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
 #: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
 #: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
 msgid "In channel"
-msgstr ""
+msgstr "U kanalu"
 
 #: src/components/Filters.vue:302
 msgid "Italiano"
@@ -297,9 +285,8 @@ msgstr "Jezik"
 
 #: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
 #: src/components/VideoResult.vue:53
-#, fuzzy
 msgid "Language:"
-msgstr "Jezik"
+msgstr "Jezik:"
 
 #: src/components/Filters.vue:226
 msgid "Last 30 days"
@@ -315,7 +302,7 @@ msgstr "Zadnjih 7 dana"
 
 #: src/components/Footer.vue:11 src/components/Footer.vue:12
 msgid "Learn more about PeerTube"
-msgstr ""
+msgstr "Saznaj više o PeerTubeu"
 
 #: src/components/SortButton.vue:10 src/components/SortButton.vue:11
 msgid "Least recent"
@@ -355,7 +342,7 @@ msgstr "Glazba"
 
 #: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
 msgid "My search"
-msgstr ""
+msgstr "Moja pretraga"
 
 #: src/components/Filters.vue:303
 msgid "Nederlands"
@@ -374,9 +361,8 @@ msgid "No"
 msgstr "Ne"
 
 #: src/views/Search.vue:37 src/views/Search.vue:38 src/views/Search.vue:41
-#, fuzzy
 msgid "No results found."
-msgstr "Nije pronađen nijedan rezultat"
+msgstr "Nije pronađen nijedan rezultat."
 
 #: src/components/Filters.vue:305
 msgid "Occitan"
@@ -386,7 +372,7 @@ msgstr "Occitan"
 #: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
 #: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
 msgid "On platform"
-msgstr ""
+msgstr "Na platformi"
 
 #: src/components/Filters.vue:146
 msgid "One of these tags"
@@ -418,9 +404,8 @@ msgstr "Javno vlasništvo"
 
 #: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
 #: src/components/VideoResult.vue:32
-#, fuzzy
 msgid "Published by"
-msgstr "Datum objavljivanja"
+msgstr "Autor objavljivanja"
 
 #: src/components/Filters.vue:42 src/components/Filters.vue:43
 msgid "Published date"
@@ -444,26 +429,24 @@ msgid "Science & Technology"
 msgstr "Znanost i tehnologija"
 
 #: src/views/Home.vue:15 src/views/Home.vue:16
-#, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
 "target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
 "%{indexName}!"
 msgstr ""
-"Traži svoja omiljena videa, kanale i playliste na <a "
-"href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
-"web-stranica</a> indeksirani od %{indexName}!"
+"Traži svoja omiljena videa, kanale i playliste na <a class=\"peertube-link\" "
+"href=\"%{indexedInstancesUrl}\" target=\"_blank\">ma%{instancesCount} "
+"PeerTube web-stranicama</a> indeksirani od %{indexName}!"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
-#, fuzzy
 msgid "Search Index source code"
-msgstr "Izvorni kod"
+msgstr "Pretraži izvorni kod indeksa"
 
 #: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
 #: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
 msgid "Search!"
-msgstr ""
+msgstr "Traži!"
 
 #: src/components/Filters.vue:243
 msgid "Short (< 4 min)"
@@ -491,7 +474,7 @@ msgstr "Danas"
 
 #: src/views/Search.vue:10 src/views/Search.vue:9
 msgid "Toggle warning information"
-msgstr ""
+msgstr "Uključi/isključi informacije upozorenja"
 
 #: src/components/Filters.vue:263
 msgid "Travels"
