@@ -1,42 +1,40 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-12-27 03:11+0000\n"
+"PO-Revision-Date: 2022-12-29 01:09+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
-"Language-Team: Croatian <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/hr/>\n"
+"Language-Team: Croatian <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/hr/>\n"
 "Language: hr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 4.14.1\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%{totalChannels} kanal"
+msgstr[1] "%{totalChannels} kanala"
+msgstr[2] "%{totalChannels} kanala"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%{totalPlaylists} playlista"
+msgstr[1] "%{totalPlaylists} playliste"
+msgstr[2] "%{totalPlaylists} playlista"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{resultsCount} rezultat pronađen:"
-msgstr[1] "%{resultsCount} rezultata pronađena:"
-msgstr[2] "%{resultsCount} rezultata pronađeno:"
+msgstr[0] "%{totalResults} rezultat pronađen:"
+msgstr[1] "%{totalResults} rezultata pronađena:"
+msgstr[2] "%{totalResults} rezultata pronađeno:"
 
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-#, fuzzy
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
 msgstr[0] "%{videosCount} video"
@@ -203,20 +201,17 @@ msgstr "Prikaži sve licence"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "Prikaži samo"
+msgstr "Prikaži još kanala"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "Prikaži samo"
+msgstr "Prikaži još playlista"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "Prikaži sve kategorije"
+msgstr "Prikaži još videa"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
@@ -265,7 +260,7 @@ msgstr "Filmovi"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "Filtriraj po vrsti rezultata"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -425,19 +420,16 @@ msgid "One of these tags"
 msgstr "Jedna od ovih oznaka"
 
 #: src/components/Filters.vue:37
-#, fuzzy
 msgid "Only channels"
-msgstr "U kanalu"
+msgstr "Samo kanale"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "Stvori playlistu"
+msgstr "Samo playliste"
 
 #: src/components/Filters.vue:32
-#, fuzzy
 msgid "Only videos"
-msgstr "„Video na zahtjev” videa"
+msgstr "Samo videa"
 
 #: src/components/Filters.vue:175
 msgid "PeerTube instance"
