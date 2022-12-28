@@ -11,6 +11,8 @@ export interface SearchUrl {
   tagsAllOf?: string[]
   tagsOneOf?: string[]
 
+  resultType?: 'videos' | 'channels' | 'playlists'
+
   isLive?: string
 
   sort?: string

@@ -17,7 +17,7 @@
   [type=radio]:checked + label,
   [type=radio]:not(:checked) + label {
     position: relative;
-    padding-left: 28px;
+    padding-left: 20px;
     cursor: pointer;
     line-height: 20px;
     display: inline-block;
@@ -29,7 +29,7 @@
     content: '';
     position: absolute;
     left: 0;
-    top: 0;
+    top: 2px;
     width: 14px;
     height: 14px;
     border: 1px solid #C6C6C6;
@@ -44,7 +44,7 @@
     height: 8px;
     background: $orange-main;
     position: absolute;
-    top: 3px;
+    top: 5px;
     left: 3px;
     border-radius: 100%;
     transition: all 0.2s ease;

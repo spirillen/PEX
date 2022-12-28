@@ -22,6 +22,29 @@
 
     <div class="form-group small-height">
       <div class="radio-label label-container">
+        <label>{{ $gettext('Filter by result type') }}</label>
+
+        <button v-if="formResultType !== undefined" class="reset-button" @click="resetField('resultType')">{{ $gettext('Reset') }}</button>
+      </div>
+
+      <div class="peertube-radio-container">
+        <input id="resultTypeVideos" v-model="formResultType" type="radio" name="resultType" value="videos">
+        <label for="resultTypeVideos" class="radio">{{ $gettext('Only videos') }}</label>
+      </div>
+
+      <div class="peertube-radio-container">
+        <input id="resultTypeChannels" v-model="formResultType" type="radio" name="resultType" value="channels">
+        <label for="resultTypeChannels" class="radio">{{ $gettext('Only channels') }}</label>
+      </div>
+
+      <div class="peertube-radio-container">
+        <input id="resultTypePlaylists" v-model="formResultType" type="radio" name="resultType" value="playlists">
+        <label for="resultTypePlaylists" class="radio">{{ $gettext('Only playlists') }}</label>
+      </div>
+    </div>
+
+    <div class="form-group small-height">
+      <div class="radio-label label-container">
         <label>{{ $gettext('Display only') }}</label>
 
         <button v-if="formIsLive !== undefined" class="reset-button" @click="resetField('isLive')">{{ $gettext('Reset') }}</button>
@@ -125,12 +148,6 @@
     </div>
 
     <div class="form-group">
-      <label for="host">{{ $gettext('PeerTube instance') }}</label>
-
-      <input id="host" v-model="formHost" type="text" name="host" class="classic-input-text" />
-    </div>
-
-    <div class="form-group">
       <label for="tagsAllOf">{{ $gettext('All of these tags') }}</label>
       <button v-if="formTagsAllOf.length !== 0" class="reset-button" @click="resetField('tagsAllOf')">
         {{ $gettext('Reset') }}
@@ -152,6 +169,12 @@
         v-model="formTagOneOf" :placeholder="tagsPlaceholder" :tags="formTagsOneOf"
         @tags-changed="newTags => formTagsOneOf = newTags"
       />
+    </div>
+
+    <div class="form-group">
+      <label for="host">{{ $gettext('PeerTube instance') }}</label>
+
+      <input id="host" v-model="formHost" type="text" name="host" class="classic-input-text" />
     </div>
 
     <div class="button-block mt-3">
@@ -189,6 +212,8 @@
         formTagsOneOf: [],
 
         formIsLive: undefined,
+
+        formResultType: undefined,
 
         activeFilters: 0
       }
@@ -326,6 +351,7 @@
           nsfw: this.formNSFW,
           host: this.formHost || undefined,
           isLive: this.formIsLive,
+          resultType: this.formResultType,
           publishedDateRange: this.formPublishedDateRange,
           durationRange: this.formDurationRange,
           categoryOneOf: this.formCategoryOneOf,
@@ -366,6 +392,9 @@
         if (query.isLive) this.formIsLive = query.isLive
         else this.formIsLive = undefined
 
+        if (query.resultType) this.formResultType = query.resultType
+        else this.formResultType = undefined
+
         if (query.host) this.formHost = query.host
         else this.formHost = ''
       },
@@ -378,6 +407,7 @@
         else if (field === 'licenceOneOf') this.formLicenceOneOf = undefined
         else if (field === 'languageOneOf') this.formLanguageOneOf = undefined
         else if (field === 'isLive') this.formIsLive = undefined
+        else if (field === 'resultType') this.formResultType = undefined
         else if (field === 'tagsAllOf') this.formTagsAllOf = []
         else if (field === 'tagsOneOf') this.formTagsOneOf = []
         else if (field === 'host') this.formHost = ''
