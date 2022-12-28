@@ -2,28 +2,40 @@ import axios from 'axios'
 import { buildApiUrl } from './utils'
 import { ServerConfig } from '../../../shared'
 
-const basePath = '/api/v1/config'
-let serverConfigPromise: Promise<ServerConfig>
-
-function getConfigHttp () {
-  return axios.get<ServerConfig>(buildApiUrl(basePath))
-}
+let config: ServerConfig
 
 async function loadServerConfig () {
-  const res = await getConfigHttp()
+  const fallback = async function () {
+    const res = await getConfigHttp()
 
-  return res.data
+    config = res.data
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const windowAny = (window as any)
+  if (windowAny.PeerTubeServerConfig) {
+    try {
+      config = JSON.parse(windowAny.PeerTubeServerConfig)
+    } catch (err) {
+      console.error(err)
+      await fallback()
+    }
+  } else {
+    await fallback()
+  }
 }
 
 function getConfig () {
-  if (serverConfigPromise) return serverConfigPromise
-
-  serverConfigPromise = loadServerConfig()
-
-  return serverConfigPromise
+  return config
 }
 
 export {
   getConfig,
   loadServerConfig
+}
+
+// ---------------------------------------------------------------------------
+
+function getConfigHttp () {
+  return axios.get<ServerConfig>(buildApiUrl('/api/v1/config'))
 }

@@ -140,7 +140,7 @@
       }
     },
 
-    async mounted () {
+    mounted () {
       // eslint-disable-next-line no-new
       import('bootstrap/js/dist/popover')
         .then(Popover => {
@@ -150,7 +150,7 @@
           })
         })
 
-      const config = await getConfig()
+      const config = getConfig()
 
       this.indexName = config.searchInstanceName
 

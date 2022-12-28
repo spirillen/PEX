@@ -29,8 +29,8 @@
       }
     },
 
-    async mounted () {
-      const config = await getConfig()
+    mounted () {
+      const config = getConfig()
 
       this.legalNoticesUrl = config.legalNoticesUrl
     }

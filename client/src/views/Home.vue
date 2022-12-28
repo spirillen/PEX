@@ -56,8 +56,8 @@
       }
     },
 
-    async mounted () {
-      const config = await getConfig()
+    mounted () {
+      const config = getConfig()
 
       this.instancesCount = config.indexedHostsCount
       this.indexedInstancesUrl = config.indexedInstancesUrl

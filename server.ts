@@ -14,6 +14,7 @@ import { API_VERSION, CONFIG, getWebserverUrl } from './server/initializers/cons
 import { IndexationScheduler } from './server/lib/schedulers/indexation-scheduler'
 import { join } from 'path'
 import { readFile } from 'fs-extra'
+import { getConfig } from './server/controllers/api/config'
 
 const app = express()
 const url = getWebserverUrl()
@@ -84,6 +85,10 @@ app.use('/*', async function (req, res) {
     ? `<style type="text/css">${bufferCSS.toString()}</style>`
     : ''
 
+  // Stringify the JSON object, and then stringify the string object so we can inject it into the HTML
+  const serverConfigString = JSON.stringify(JSON.stringify(getConfig()))
+  const configJS = `<script type="application/javascript">window.PeerTubeServerConfig = ${serverConfigString}</script>`
+
   const tags = `
   <title>${title}</title>
   <meta name="description" content="${description}">
@@ -103,7 +108,8 @@ app.use('/*', async function (req, res) {
 
   <link rel="search" type="application/opensearchdescription+xml" title="${title}" href="${url}/opensearch.xml" />
 
-  ${styleCSS}`
+  ${styleCSS}
+  ${configJS}`
 
   const buffer = await readFile(join(__dirname, '../client/dist/index.html'))
 

@@ -5,7 +5,7 @@
 
       <h1>
         <router-link to="/" :title="$gettext('Come back to homepage')">
-          <span v-if="configLoaded && !titleImageUrl">{{ indexName }}</span>
+          <span v-if="!titleImageUrl">{{ indexName }}</span>
 
           <img v-else class="title-image" :src="titleImageUrl" :alt="indexName" />
         </router-link>
@@ -50,19 +50,16 @@
 
     data () {
       return {
-        configLoaded: false,
         titleImageUrl: '',
       }
     },
 
-    async mounted () {
-      const config = await getConfig()
+    mounted () {
+      const config = getConfig()
 
       this.titleImageUrl = config.searchInstanceNameImage
         ? buildApiUrl(config.searchInstanceNameImage)
         : ''
-
-      this.configLoaded = true
     }
   })
 </script>
@@ -90,7 +87,7 @@
       @include font-size(3rem);
 
       // Because it's loaded dynamically
-      min-height: 70px;
+      min-height: 80px;
 
       margin: 0;
       text-align: center;
@@ -99,6 +96,8 @@
     .title-image {
       width: 500px;
       height: 78px;
+
+      color: transparent;
     }
 
     h4 {

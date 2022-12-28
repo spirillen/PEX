@@ -8,6 +8,7 @@ import Home from './views/Home.vue'
 import Search from './views/Search.vue'
 import CommonMixins from './mixins/CommonMixins'
 import SafeHTML from './components/SafeHTML.vue'
+import { loadServerConfig } from './shared/config'
 
 const app = createApp(App)
 
@@ -68,7 +69,8 @@ if (allLocales.includes(localePath)) {
   currentLanguage = aliasesLanguages[snakeCaseLanguage] ? aliasesLanguages[snakeCaseLanguage] : snakeCaseLanguage
 }
 
-buildTranslationsPromise(defaultLanguage, currentLanguage)
+loadServerConfig()
+  .then(() => buildTranslationsPromise(defaultLanguage, currentLanguage))
   .catch(err => {
     console.error('Cannot load translations.', err)
 
