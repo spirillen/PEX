@@ -62,14 +62,8 @@
         this.showMenu = !this.showMenu;
       },
 
-      buildLanguageRoute(locale: string | number) {
-        const paths = this.$route.fullPath.split('/')
-
-        if (paths.length > 0 && Object.prototype.hasOwnProperty.call(this.availableLanguages, paths[0])) {
-          return '/' + locale + '/' + paths.slice(1).join('/')
-        }
-
-        return '/' + locale + this.$route.fullPath
+      buildLanguageRoute (locale: string | number) {
+        return '/' + locale
       }
     }
   })
@@ -85,6 +79,7 @@
     }
 
     .menu {
+      z-index: 10;
       background-color: #fff;
       background-clip: padding-box;
       border: 1px solid rgba(0,0,0,.15);
