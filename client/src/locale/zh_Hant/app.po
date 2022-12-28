@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2022-12-24 19:48+0000\n"
+"PO-Revision-Date: 2022-12-28 14:23+0000\n"
 "Last-Translator: 李奕寯 <eugenelego88@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/zh_Hant/>\n"
@@ -14,25 +14,23 @@ msgstr ""
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
+msgstr[0] "%{totalChannels} 個頻道"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
+msgstr[0] "%{totalPlaylists} 條播放清單"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] "找到 %{resultsCount} 個結果："
+msgstr[0] "找到 %{totalResults} 個結果："
 
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-#, fuzzy
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosCount} 部影片"
+msgstr[0] "%{totalVideos} 部影片"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
@@ -190,20 +188,17 @@ msgstr "顯示所有授權"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "僅顯示"
+msgstr "顯示更多頻道"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "僅顯示"
+msgstr "顯示更多播放清單"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "顯示所有分類"
+msgstr "顯示更多影片"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
@@ -252,7 +247,7 @@ msgstr "電影"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "要顯示的類型"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -411,19 +406,16 @@ msgid "One of these tags"
 msgstr "標籤之中包含"
 
 #: src/components/Filters.vue:37
-#, fuzzy
 msgid "Only channels"
-msgstr "所屬頻道"
+msgstr "只有頻道"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "建立播放清單"
+msgstr "只有播放清單"
 
 #: src/components/Filters.vue:32
-#, fuzzy
 msgid "Only videos"
-msgstr "隨選影片"
+msgstr "只有影片"
 
 #: src/components/Filters.vue:175
 msgid "PeerTube instance"
