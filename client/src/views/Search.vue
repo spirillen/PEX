@@ -409,7 +409,7 @@
           return Promise.resolve({ data: [], total: 0 })
         }
 
-        const query = this.buildChannelSearchQuery()
+        const query = this.buildPlaylistSearchQuery()
 
         return searchVideoPlaylists(query)
       },
