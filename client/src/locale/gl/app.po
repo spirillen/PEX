@@ -1,45 +1,43 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-12-27 21:48+0000\n"
+"PO-Revision-Date: 2023-01-06 09:38+0000\n"
 "Last-Translator: josé m. <correoxm@disroot.org>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14.1\n"
+"X-Generator: Weblate 4.15\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels} canle"
+msgstr[1] "%{totalChannels} canles"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalPlaylists} lista"
+msgstr[1] "%{totalPlaylists} listas"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] "atopamos %{resultsCount} resultado:"
-msgstr[1] "atopamos %{resultsCount} resultados:"
+msgstr[0] "atopamos %{totalResults} resultado:"
+msgstr[1] "atopamos %{totalResults} resultados:"
 
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-#, fuzzy
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosLength} vídeo"
-msgstr[1] "%{videosLength} vídeos"
+msgstr[0] "%{totalVideos} vídeo"
+msgstr[1] "%{totalVideos} vídeos"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
@@ -199,20 +197,17 @@ msgstr "Mostrar todas as licenzas"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "Mostrar só"
+msgstr "Mostrar máis Canles"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "Mostrar só"
+msgstr "Mostrar máis listas"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "Mostra tódalas categorías"
+msgstr "Mostrar máis vídeos"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
@@ -261,7 +256,7 @@ msgstr "Películas"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "Filtrar por tipo de resultado"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -421,19 +416,16 @@ msgid "One of these tags"
 msgstr "Unha destas etiquetas"
 
 #: src/components/Filters.vue:37
-#, fuzzy
 msgid "Only channels"
-msgstr "Na canle"
+msgstr "Só canles"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "Crear listas"
+msgstr "Só listas"
 
 #: src/components/Filters.vue:32
-#, fuzzy
 msgid "Only videos"
-msgstr "Vídeos baixo demanda"
+msgstr "Só vídeos"
 
 #: src/components/Filters.vue:175
 msgid "PeerTube instance"
