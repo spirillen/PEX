@@ -1,63 +1,58 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-05-04 07:18+0000\n"
-"Last-Translator: Quentin PAGÈS <quentinantonin@free.fr>\n"
-"Language-Team: Occitan <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/oc/>\n"
+"PO-Revision-Date: 2023-01-08 01:33+0000\n"
+"Last-Translator: Unetelle Inconnue <unetelleinconnue@gmx.fr>\n"
+"Language-Team: Occitan <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/oc/>\n"
 "Language: oc\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.12\n"
+"X-Generator: Weblate 4.15\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels} cadena"
+msgstr[1] "%{totalChannels} cadenas"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalPlaylists} lista de lectura"
+msgstr[1] "%{totalPlaylists} listas de lectura"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{resultsCount} resultat trobat per"
-msgstr[1] "%{resultsCount} resultats trobats per"
+msgstr[0] "%{resultsCount} resultat trobat per :"
+msgstr[1] "%{resultsCount} resultats trobats per :"
 
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-#, fuzzy
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosLength} vidèos"
+msgstr[0] "%{videosLength} vidèo"
 msgstr[1] "%{videosLength} vidèos"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
-#, fuzzy
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] "%{videosLength} vidèos"
+msgstr[0] "%{videosLength} vidèo"
 msgstr[1] "%{videosLength} vidèos"
 
 #: src/components/PlaylistResult.vue:118
-#, fuzzy
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} vidèos"
+msgstr[0] "%{videosLength} vidèo"
 msgstr[1] "%{videosLength} vidèos"
 
 #: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-#, fuzzy
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner."
@@ -72,13 +67,12 @@ msgid "A free software to take back control of your videos"
 msgstr "Un logicial liure per reprendre lo contraròtle de vòstras vidèos"
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
-#, fuzzy
 msgid ""
 "A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
 "org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Un motor de recèrca <a href=\"https://joinpeertube.org\" "
-"target=\"_blank\">PeerTube</a> per las vidèos, cadenas e lista de lectura"
+"Un motor de recèrca <a href=\"https://joinpeertube.org\" target=\"_blank\""
+">PeerTube</a> per las vidèos, cadenas e lista de lectura"
 
 #: src/components/Filters.vue:296
 msgid "Activism"
@@ -94,7 +88,6 @@ msgstr "Totas aquestas etiquetas"
 
 #: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
 #: src/components/PlaylistResult.vue:46
-#, fuzzy
 msgid "and updated on"
 msgstr "Mesa a jorn lo"
 
@@ -161,11 +154,11 @@ msgstr "Cambiar la lenga de l’interfàcia"
 #: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
 #: src/components/ChannelResult.vue:33
 msgid "Channel created on platform"
-msgstr ""
+msgstr "Cadena creada sus la plataforma"
 
 #: src/components/Header.vue:7
 msgid "Come back to homepage"
-msgstr ""
+msgstr "Tornar a l'acuèlh"
 
 #: src/components/Filters.vue:291
 msgid "Comedy"
@@ -181,13 +174,12 @@ msgid "Deutsch"
 msgstr "Alemand"
 
 #: src/components/Header.vue:25 src/components/Header.vue:26
-#, fuzzy
 msgid ""
 "Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
 "target=\"_blank\">Framasoft</a>"
 msgstr ""
-"Desvolopat per <a href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
+"Desvolopat per <a href=\"https://framasoft.org\" target=\"_blank\""
+">Framasoft</a>"
 
 #: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
@@ -207,20 +199,17 @@ msgstr "Mostrar totas las licéncias"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "Afichar sonque"
+msgstr "Afichar mai cadenas"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "Afichar sonque"
+msgstr "Afichar mai listas de lectura"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "Mostrar totas las categorias"
+msgstr "Mostrar mai videos"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
@@ -269,7 +258,7 @@ msgstr "Films"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "Filtrar per tipe de resultat"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -318,7 +307,7 @@ msgstr ""
 #: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
 #: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
 msgid "In channel"
-msgstr ""
+msgstr "Sus la cadena"
 
 #: src/components/Filters.vue:327
 msgid "Italiano"
@@ -356,7 +345,7 @@ msgstr "Darrièrs 7 jorns"
 
 #: src/components/Footer.vue:11 src/components/Footer.vue:12
 msgid "Learn more about PeerTube"
-msgstr ""
+msgstr "Apren mai suu PeerTube"
 
 #: src/components/SortButton.vue:10 src/components/SortButton.vue:11
 msgid "Least recent"
@@ -396,7 +385,7 @@ msgstr "Musica"
 
 #: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
 msgid "My search"
-msgstr ""
+msgstr "Ma recèrca"
 
 #: src/components/Filters.vue:328
 msgid "Nederlands"
@@ -415,9 +404,8 @@ msgid "No"
 msgstr "Non"
 
 #: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-#, fuzzy
 msgid "No results found."
-msgstr "Cap de resultat pas trobat"
+msgstr "N'i a pas cap de resultat"
 
 #: src/components/Filters.vue:330
 msgid "Occitan"
@@ -427,7 +415,7 @@ msgstr "Occitan"
 #: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
 #: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
 msgid "On platform"
-msgstr ""
+msgstr "Suu la plataforma"
 
 #: src/components/Filters.vue:163
 msgid "One of these tags"
@@ -435,17 +423,15 @@ msgstr "Una d’aquestas etiquetas"
 
 #: src/components/Filters.vue:37
 msgid "Only channels"
-msgstr ""
+msgstr "Sonque las cadenas"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "Crear listas de lectura"
+msgstr "Sonque listas de lectura"
 
 #: src/components/Filters.vue:32
-#, fuzzy
 msgid "Only videos"
-msgstr "Vidèos en VOD"
+msgstr "Sonque videos"
 
 #: src/components/Filters.vue:175
 msgid "PeerTube instance"
@@ -473,9 +459,8 @@ msgstr "Domeni public"
 
 #: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
 #: src/components/VideoResult.vue:32
-#, fuzzy
 msgid "Published by"
-msgstr "Data de publicacion"
+msgstr "Publicat per"
 
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
@@ -519,7 +504,7 @@ msgstr "Còdi font"
 #: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
 #: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
 msgid "Search!"
-msgstr ""
+msgstr "Cèrca !"
 
 #: src/components/Filters.vue:268
 msgid "Short (< 4 min)"
