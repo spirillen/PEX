@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-12-27 21:48+0000\n"
+"PO-Revision-Date: 2023-01-26 16:38+0000\n"
 "Last-Translator: Jiri Podhorecky <j.podhorecky@gmail.com>\n"
-"Language-Team: Czech <https://weblate.framasoft.org/projects/peertube-search-"
-"index/client/cs/>\n"
+"Language-Team: Czech <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 4.14.1\n"
+"X-Generator: Weblate 4.15.2\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -205,20 +205,17 @@ msgstr "Zobrazit všechny licence"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "Zobrazit pouze"
+msgstr "Zobrazit více kanálů"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "Zobrazit pouze"
+msgstr "Zobrazit další seznamy skladeb"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "Zobrazit všechny kategorie"
+msgstr "Zobrazit více videí"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
@@ -267,7 +264,7 @@ msgstr "Filmy"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "Filtrovat podle typu výsledku"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -427,19 +424,16 @@ msgid "One of these tags"
 msgstr "Jeden z těchto štítků"
 
 #: src/components/Filters.vue:37
-#, fuzzy
 msgid "Only channels"
-msgstr "V kanálu"
+msgstr "Pouze kanály"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "Vytvořit playlist"
+msgstr "Pouze seznamy skladeb"
 
 #: src/components/Filters.vue:32
-#, fuzzy
 msgid "Only videos"
-msgstr "VOD videa"
+msgstr "Pouze videa"
 
 #: src/components/Filters.vue:175
 msgid "PeerTube instance"
