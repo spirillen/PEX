@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-01-03 22:51+0000\n"
-"Last-Translator: Jorge Paulo Malveira Pimentel Dos Santos <jpmpds@yahoo.fr>\n"
+"PO-Revision-Date: 2023-01-27 18:56+0000\n"
+"Last-Translator: Jayme Soares Almeida Cruz <jayme.soaress@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -10,22 +10,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.10\n"
+"X-Generator: Weblate 4.15.2\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Canal"
+msgstr[1] "Canais"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lista de Reprodução"
+msgstr[1] "Listas de Reprodução"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
 #, fuzzy
