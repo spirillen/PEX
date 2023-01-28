@@ -1,31 +1,31 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-12-03 18:22+0000\n"
+"PO-Revision-Date: 2023-01-28 20:53+0000\n"
 "Last-Translator: Vodoyo Kamal <vodoyo2327@psk3n.com>\n"
-"Language-Team: Bengali <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/bn/>\n"
+"Language-Team: Bengali <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/bn/>\n"
 "Language: bn\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.9.1\n"
+"X-Generator: Weblate 4.15.2\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels}টি চ্যানেল"
+msgstr[1] "%{totalChannels}টি চ্যানেল"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels}টি তালিকা"
+msgstr[1] "%{totalChannels}টি তালিকা"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
 #, fuzzy
@@ -164,7 +164,7 @@ msgstr ""
 
 #: src/components/Header.vue:7
 msgid "Come back to homepage"
-msgstr ""
+msgstr "মূল পাতায় ফিরত আসো"
 
 #: src/components/Filters.vue:291
 msgid "Comedy"
@@ -267,7 +267,7 @@ msgstr "চলচিত্র"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "ফলাফলের ভিত্তিতে ছাঁক"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -315,7 +315,7 @@ msgstr ""
 #: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
 #: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
 msgid "In channel"
-msgstr ""
+msgstr "চ্যানেলে"
 
 #: src/components/Filters.vue:327
 msgid "Italiano"
