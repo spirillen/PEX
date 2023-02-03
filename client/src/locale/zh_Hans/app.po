@@ -1,8 +1,14 @@
 msgid ""
 msgstr ""
+"PO-Revision-Date: 2023-02-04 01:35+0000\n"
+"Last-Translator: imgradeone Yan <imgradeone@outlook.com>\n"
+"Language-Team: Chinese (Simplified) <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/zh_Hans/>\n"
 "Language: zh_Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 4.15.2\n"
 
 #: src/views/Search.vue:64
 #: src/views/Search.vue:65
@@ -10,8 +16,7 @@ msgstr ""
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels} 个频道"
 
 #: src/views/Search.vue:84
 #: src/views/Search.vue:85
@@ -19,92 +24,90 @@ msgstr[1] ""
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalPlaylists} 个播放列表"
 
 #: src/views/Search.vue:38
 #: src/views/Search.vue:39
 #: src/views/Search.vue:42
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "找到 %{totalResults} 条结果："
 
 #: src/views/Search.vue:44
 #: src/views/Search.vue:45
 #: src/views/Search.vue:48
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalVideos} 个视频"
 
 #: src/components/ChannelResult.vue:25
 #: src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{videosCount} 个视频"
 
 #: src/components/PlaylistResult.vue:118
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{videosLength} 的视频"
 
 #: src/components/SearchWarning.vue:7
 #: src/components/SearchWarning.vue:8
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner."
-msgstr ""
+msgstr "<strong>%{indexName}</strong> "
+"会显示符合搜索的视频与频道，但不是发布者或拥有者。"
 
 #: src/components/Footer.vue:6
 #: src/components/Footer.vue:7
 msgid "A free software to take back control of your videos"
-msgstr ""
+msgstr "一款让你找回视频自主控制权的自由软件"
 
 #: src/components/Header.vue:17
 #: src/components/Header.vue:18
 msgid "A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
+"挖掘 <a class=\"peertube-link\" href=\"https://joinpeertube.org\" target="
+"\"_blank\">PeerTube</a> 视频、频道和播放列表的搜索引擎"
 
 #: src/components/Filters.vue:296
 msgid "Activism"
-msgstr ""
+msgstr "行动主义"
 
 #: src/components/Filters.vue:232
 msgid "Add tag"
-msgstr ""
+msgstr "新增标签"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
-msgstr ""
+msgstr "所有标签"
 
 #: src/components/PlaylistResult.vue:42
 #: src/components/PlaylistResult.vue:43
 #: src/components/PlaylistResult.vue:46
 msgid "and updated on"
-msgstr ""
+msgstr "更新于"
 
 #: src/components/Filters.vue:298
 msgid "Animals"
-msgstr ""
+msgstr "动物"
 
 #: src/components/Filters.vue:239
 #: src/components/Filters.vue:264
 msgid "Any"
-msgstr ""
+msgstr "任何"
 
 #: src/components/Filters.vue:224
 msgid "Apply filters"
-msgstr ""
+msgstr "应用筛选"
 
 #: src/components/Filters.vue:286
 msgid "Art"
-msgstr ""
+msgstr "艺术"
 
 #: src/components/Filters.vue:306
 msgid "Attribution"
-msgstr ""
+msgstr "署名"
 
 #: src/components/Filters.vue:308
 msgid "Attribution - No Derivatives"
