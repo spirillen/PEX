@@ -214,7 +214,8 @@
         .then(Popover => {
           new Popover.default(this.$el.querySelector('.popover-button'), {
             content: document.querySelector('.popover-content'),
-            sanitize: false
+            sanitize: false,
+            trigger: 'focus'
           })
         })
 
