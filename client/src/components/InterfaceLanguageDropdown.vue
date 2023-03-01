@@ -1,12 +1,13 @@
 <template>
   <div class="interface-language-dropdown">
-    <img
-      :title="imgTitle"
-      class="interface-language"
-      src="/img/interface-languages.svg"
-      alt="Change interface language"
-      @click="toggleShow()"
-    >
+    <button @click="toggleShow()">
+      <img
+        :title="imgTitle"
+        class="interface-language"
+        src="/img/interface-languages.svg"
+        alt="Change interface language"
+      >
+    </button>
 
     <div
       v-if="showMenu"
@@ -57,9 +58,15 @@
       }
     },
 
+    mounted () {
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') this.showMenu = false
+      });
+    },
+
     methods: {
       toggleShow () {
-        this.showMenu = !this.showMenu;
+        this.showMenu = !this.showMenu
       },
 
       buildLanguageRoute (locale: string | number) {
@@ -73,9 +80,17 @@
   @import '../scss/_variables';
 
   .interface-language-dropdown {
-    img {
-      cursor: pointer;
-      opacity: .7;
+
+    > button {
+      border: none;
+      padding: 0;
+      background: transparent;
+      width: inherit;
+
+      img {
+        cursor: pointer;
+        opacity: .7;
+      }
     }
 
     .menu {
