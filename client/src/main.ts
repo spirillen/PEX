@@ -146,6 +146,8 @@ loadServerConfig()
       })
     }
 
+    document.documentElement.lang = currentLanguage.split('_')[0]
+
     app.use(router)
 
     app.mount('#app')
