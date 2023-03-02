@@ -254,6 +254,16 @@
     font-size: 0.875rem;
   }
 
+  .description {
+    a {
+      text-decoration: underline;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
   .metadata {
     label {
       color: $secondary-font-color;
