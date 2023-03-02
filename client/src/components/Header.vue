@@ -12,7 +12,7 @@
       </h1>
 
       <template v-if="!smallFormat">
-        <h4>
+        <h2>
           <SafeHTML>
             {{
               $gettext('A search engine of <a class="peertube-link" href="https://joinpeertube.org" target="_blank">PeerTube</a> videos, channels and playlists', {}, true)
@@ -26,7 +26,7 @@
               $gettext('Developed by <a class="peertube-link" href="https://framasoft.org" target="_blank">Framasoft</a>', {}, true)
             }}
           </SafeHTML>
-        </h4>
+        </h2>
       </template>
     </header>
   </div>
@@ -100,7 +100,7 @@
       color: transparent;
     }
 
-    h4 {
+    h2 {
       @include font-size(1.25rem);
 
       font-weight: normal;
