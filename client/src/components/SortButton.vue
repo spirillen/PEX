@@ -75,7 +75,7 @@
       cursor: pointer;
       padding: 0.5rem 2rem 0.5rem 1rem;
 
-      &:focus + span {
+      &:focus-visible + span {
         position: absolute;
         top: -2px;
         left: -2px;

@@ -57,6 +57,10 @@
     opacity: 1;
     transform: scale(1);
   }
+
+  [type=radio]:focus-visible + label::before {
+    outline: 2px solid $main-font-color;
+  }
 }
 
 // ---------------------------------------------------------------------------
