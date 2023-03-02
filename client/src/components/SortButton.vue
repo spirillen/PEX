@@ -77,11 +77,11 @@
 
       &:focus + span {
         position: absolute;
-        top: -1px;
-        left: -1px;
-        right: -1px;
-        bottom: -1px;
-        border: 2px solid var(--select-focus);
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        border: 3px solid $main-font-color;
         border-radius: inherit;
       }
     }
