@@ -136,7 +136,7 @@ msgstr "分類"
 msgid "Čeština"
 msgstr "捷克文（Čeština）"
 
-#: src/components/InterfaceLanguageDropdown.vue:50
+#: src/components/InterfaceLanguageDropdown.vue:51
 msgid "Change interface language"
 msgstr "變更介面語言"
 

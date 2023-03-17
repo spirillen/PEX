@@ -141,7 +141,7 @@ msgstr ""
 msgid "Čeština"
 msgstr ""
 
-#: src/components/InterfaceLanguageDropdown.vue:50
+#: src/components/InterfaceLanguageDropdown.vue:51
 msgid "Change interface language"
 msgstr ""
 

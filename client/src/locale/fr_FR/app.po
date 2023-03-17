@@ -69,9 +69,9 @@ msgid ""
 "A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
 "org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"Un moteur de recherche de vidéos, chaînes et listes de lecture <a class"
-"=\"peertube-link\" href=\"https://joinpeertube.org\" target=\"_blank\""
-">PeerTube</a>"
+"Un moteur de recherche de vidéos, chaînes et listes de lecture <a "
+"class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a>"
 
 #: src/components/Filters.vue:296
 msgid "Activism"
@@ -147,7 +147,7 @@ msgstr "Catégorie"
 msgid "Čeština"
 msgstr "Tchèque"
 
-#: src/components/InterfaceLanguageDropdown.vue:50
+#: src/components/InterfaceLanguageDropdown.vue:51
 msgid "Change interface language"
 msgstr "Changer la langue de l'interface"
 
@@ -487,9 +487,10 @@ msgid ""
 "target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
 "%{indexName}!"
 msgstr ""
-"Cherchez vos vidéos, chaînes et listes de lecture favorites sur <a class"
-"=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\""
-">%{instancesCount} sites web PeerTube</a> listés par %{indexName} !"
+"Cherchez vos vidéos, chaînes et listes de lecture favorites sur <a "
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
+"target=\"_blank\">%{instancesCount} sites web PeerTube</a> listés par "
+"%{indexName} !"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
 msgid "Search Index source code"
