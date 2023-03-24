@@ -51,7 +51,7 @@
       </div>
 
       <div class="peertube-radio-container">
-        <input id="isLiveYes" v-model="formIsLive" type="radio" name="isLive" value="both">
+        <input id="isLiveYes" v-model="formIsLive" type="radio" name="isLive" value="true">
         <label for="isLiveYes" class="radio">{{ $gettext('Live videos') }}</label>
       </div>
 
