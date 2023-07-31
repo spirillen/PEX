@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2023-07-18 14:06+0000\n"
 "Last-Translator: mskf <mskf1383@protonmail.com>\n"
-"Language-Team: Persian <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/fa/>\n"
+"Language-Team: Persian <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/fa/>\n"
 "Language: fa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,466 +13,576 @@ msgstr ""
 "X-Generator: Weblate 4.18.2\n"
 "Generated-By: easygettext\n"
 
-#: src/components/Footer.vue:28
-msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
-msgstr "&gt;&gt; همه راهنماها را در joinpeertube.org بررسی کنید &lt;&lt;"
+#: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
+#: src/views/Search.vue:72
+msgid "%{totalChannels} channel"
+msgid_plural "%{totalChannels} channels"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/components/ChannelResult.vue
-msgid "%{ n } follower"
-msgid_plural "%{ n } followers"
-msgstr[0] "%{ n } دنبال کننده"
-msgstr[1] "%{ n }  دنبال کننده ها"
+#: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
+#: src/views/Search.vue:96
+msgid "%{totalPlaylists} playlist"
+msgid_plural "%{totalPlaylists} playlists"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/views/Search.vue:199
-msgid "%{resultsCount} result found"
-msgid_plural "%{resultsCount} results found"
+#: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
+#, fuzzy
+msgid "%{totalResults} result found:"
+msgid_plural "%{totalResults} results found:"
 msgstr[0] "%{resultsCount} نتیجه پیدا شد."
 msgstr[1] "%{resultsCount} نتیجه پیدا شد."
 
-#: src/components/PlaylistResult.vue
-msgid "%{videosLength} videos"
-msgstr "%{videosLength} ویدئو"
+#: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
+#, fuzzy
+msgid "%{totalVideos} video"
+msgid_plural "%{totalVideos} videos"
+msgstr[0] "%{videosLength} ویدئو"
+msgstr[1] "%{videosLength} ویدئو"
 
-#: src/components/SearchWarning.vue:4
-msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner. If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
+#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
+#: src/components/ChannelResult.vue:29
+#, fuzzy
+msgid "%{videosCount} video"
+msgid_plural "%{videosCount} videos"
+msgstr[0] "%{videosLength} ویدئو"
+msgstr[1] "%{videosLength} ویدئو"
+
+#: src/components/PlaylistResult.vue:118
+#, fuzzy
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength} ویدئو"
+msgstr[1] "%{videosLength} ویدئو"
+
+#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
+#, fuzzy
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner."
 msgstr ""
-"<strong>%{indexName}</strong> ویدیوها و کانال‌هایی را نشان می‌دهد که با "
-"جستجوی شما مطابقت دارند، اما ناشر و مالک آن نیستند. اگر متوجه هر گونه مشکلی "
-"در یک ویدیو شدید، آن را به مدیران در وب سایت PeerTube که ویدیو در آن منتشر "
-"شده است گزارش دهید."
+"<strong>%{indexName}</strong> ویدیوها و کانال‌هایی را نشان می‌دهد که با جستجوی "
+"شما مطابقت دارند، اما ناشر و مالک آن نیستند. اگر متوجه هر گونه مشکلی در یک "
+"ویدیو شدید، آن را به مدیران در وب سایت PeerTube که ویدیو در آن منتشر شده است "
+"گزارش دهید."
 
-#: src/components/Footer.vue:6
+#: src/components/Footer.vue:6 src/components/Footer.vue:7
 msgid "A free software to take back control of your videos"
 msgstr "نرم‌افزاری آزاد برای پس گرفتن کنترل ویدیوهایتان"
 
-#: src/components/Header.vue:13 src/components/Header.vue:2
-msgid "A search engine of <a href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+#: src/components/Header.vue:17 src/components/Header.vue:18
+#, fuzzy
+msgid ""
+"A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
+"org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
 msgstr ""
-"موتور جستجوی <a href=\"https://joinpeertube.org\" target=\"_blank\""
-">PeerTube</a> ویدیوها، کانال‌ها و فهرست‌های پخش"
+"موتور جستجوی <a href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a> ویدیوها، کانال‌ها و فهرست‌های پخش"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:296
 msgid "Activism"
 msgstr "فعالیت"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:232
 msgid "Add tag"
 msgstr "افزودن برچسب"
 
-#: src/views/Search.vue:170
+#: src/components/Filters.vue:151
 msgid "All of these tags"
 msgstr "تمام برچسب‌ها"
 
-#: src/views/Search.vue
+#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
+#: src/components/PlaylistResult.vue:46
+msgid "and updated on"
+msgstr ""
+
+#: src/components/Filters.vue:298
 msgid "Animals"
 msgstr "حیوانات"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:239 src/components/Filters.vue:264
 msgid "Any"
 msgstr "تمام"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:224
 msgid "Apply filters"
 msgstr "اعمال پالایه‌ها"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:286
 msgid "Art"
 msgstr "هنر"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:306
 msgid "Attribution"
 msgstr "ارجاع"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:308
 msgid "Attribution - No Derivatives"
 msgstr "ارجاع - بدون مشتقات"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:309
 msgid "Attribution - Non Commercial"
 msgstr "ارجاع - غیرتجاری"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:311
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr "ارجاع - غیرتجاری - بدون مشتقات"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:310
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "ارجاع - غیرتجاری - نشر همانند"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:307
 msgid "Attribution - Share Alike"
 msgstr "ارجاع - نشر همانند"
 
-#: src/views/Search.vue:43
+#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
 msgid "Best match"
 msgstr "بهترین تطبیق"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:322
 msgid "Català"
 msgstr "کاتالا"
 
-#: src/views/Search.vue:122
+#: src/components/Filters.vue:94
 msgid "Category"
 msgstr "دسته‌بندی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:323
 msgid "Čeština"
 msgstr "چک"
 
-#: src/components/InterfaceLanguageDropdown.vue
+#: src/components/InterfaceLanguageDropdown.vue:51
 msgid "Change interface language"
 msgstr "تغییر زبان واسط"
 
-#: src/views/Search.vue
+#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
+#: src/components/ChannelResult.vue:33
+msgid "Channel created on platform"
+msgstr ""
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr ""
+
+#: src/components/Filters.vue:291
 msgid "Comedy"
 msgstr "طنز"
 
-#: src/components/Footer.vue:19
-msgid "Create an account to take back control of your videos"
-msgstr ""
-
-#: src/components/Footer.vue:23
-msgid "Create playlists"
-msgstr ""
-
-#: src/components/PlaylistResult.vue:20 src/components/VideoResult.vue:21
+#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
+#: src/components/PlaylistResult.vue:43
 msgid "Created by"
 msgstr "ایجاد شده به دست"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:326
 msgid "Deutsch"
 msgstr "آلمانی"
 
-#: src/components/Header.vue:15 src/components/Header.vue:4
-msgid "Developed by <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</a>"
+#: src/components/Header.vue:25 src/components/Header.vue:26
+msgid ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
 msgstr ""
 
-#: src/components/ChannelResult.vue
+#: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
 msgstr "این کانال را روی %{host} کشف کنید"
 
-#: src/views/Search.vue:129
+#: src/components/Filters.vue:101 src/components/Filters.vue:102
 msgid "Display all categories"
 msgstr "نمایش تمام دسته‌بندی‌ها"
 
-#: src/views/Search.vue:157
+#: src/components/Filters.vue:139 src/components/Filters.vue:140
 msgid "Display all languages"
 msgstr "نمایش تمام زبان‌ها"
 
-#: src/views/Search.vue:143
+#: src/components/Filters.vue:120 src/components/Filters.vue:121
 msgid "Display all licenses"
 msgstr "نمایش تمام پروانه‌ها"
 
-#: src/views/Search.vue:74
+#: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
+#: src/views/Search.vue:83
+#, fuzzy
+msgid "Display more channels"
+msgstr "نمایش فقط"
+
+#: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
+#: src/views/Search.vue:99
+#, fuzzy
+msgid "Display more playlists"
+msgstr "نمایش فقط"
+
+#: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
+#, fuzzy
+msgid "Display more videos"
+msgstr "نمایش تمام دسته‌بندی‌ها"
+
+#: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
 msgstr "نمایش فقط"
 
-#: src/views/Search.vue:54
+#: src/components/Filters.vue:4 src/components/Filters.vue:5
 msgid "Display sensitive content"
 msgstr "نمایش محتوای حساس"
 
-#: src/views/Search.vue:109
+#: src/components/Filters.vue:80 src/components/Filters.vue:81
 msgid "Duration"
 msgstr "مدت"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:295
 msgid "Education"
 msgstr "آموزش"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:318
 msgid "English"
 msgstr "انگلیسی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:292
 msgid "Entertainment"
 msgstr "سرگرمی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:329
 msgid "Español"
 msgstr "اسپانیایی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:324
 msgid "Esperanto"
 msgstr "اسپرانتو"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:321
 msgid "Euskara"
 msgstr "باسکی"
 
-#: src/views/Search.vue:18
+#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
+#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
 msgid "Explore!"
 msgstr "کاوش!"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:284
 msgid "Films"
 msgstr "فیلم‌ها"
 
-#: src/views/Search.vue:32
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+msgid "Filter by result type"
+msgstr ""
+
+#: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "پالایه‌ها"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:300
 msgid "Food"
 msgstr "غذا"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:319
 msgid "Français"
 msgstr "فرانسوی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:331
 msgid "Gàidhlig"
 msgstr "گالیک"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:289
 msgid "Gaming"
 msgstr "بازی"
 
-#: src/components/ActorMiniature.vue
+#: src/components/ActorMiniature.vue:45
 msgid "Go on this account page"
 msgstr "رفتن به صفحهٔ این حساب"
 
-#: src/components/ActorMiniature.vue
+#: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
 msgstr "رفتن به صفحهٔ این کانال"
 
-#: src/views/Search.vue:17
-msgid "Go!"
-msgstr ""
-
-#: src/views/Search.vue
+#: src/components/Filters.vue:294
 msgid "How To"
 msgstr "دانستنی"
 
-#: src/components/PlaylistResult.vue:25 src/components/VideoResult.vue:26
-msgid "In"
+#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
+#, fuzzy
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"<strong>%{indexName}</strong> ویدیوها و کانال‌هایی را نشان می‌دهد که با جستجوی "
+"شما مطابقت دارند، اما ناشر و مالک آن نیستند. اگر متوجه هر گونه مشکلی در یک "
+"ویدیو شدید، آن را به مدیران در وب سایت PeerTube که ویدیو در آن منتشر شده است "
+"گزارش دهید."
+
+#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
+#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
+#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
+msgid "In channel"
 msgstr ""
 
-#: src/components/Footer.vue:13
-msgid "Install PeerTube"
-msgstr ""
-
-#: src/views/Search.vue
+#: src/components/Filters.vue:327
 msgid "Italiano"
 msgstr "ایتالیایی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:228 src/components/SearchInput.vue:59
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "کلیدواژه، کامال، ویدیو، سیاههٔ پخش، غیره."
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:299
 msgid "Kids"
 msgstr "کودکان"
 
-#: src/components/VideoResult.vue:39 src/views/Search.vue:150
+#: src/components/Filters.vue:132
 msgid "Language"
 msgstr "زبان"
 
-#: src/views/Search.vue
+#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
+#: src/components/VideoResult.vue:53
+#, fuzzy
+msgid "Language:"
+msgstr "زبان"
+
+#: src/components/Filters.vue:251
 msgid "Last 30 days"
 msgstr "۳۰ روز اخیر"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:255
 msgid "Last 365 days"
 msgstr "۳۶۵ روز اخیر"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:247
 msgid "Last 7 days"
 msgstr "۷ روز اخیر"
 
-#: src/views/Search.vue:45
+#: src/components/Footer.vue:11 src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr ""
+
+#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
 msgid "Least recent"
 msgstr "قدیمی‌ترین"
 
-#: src/components/Footer.vue:34
+#: src/components/Footer.vue:15 src/components/Footer.vue:16
 msgid "Legal notices"
 msgstr "نکات قانونی"
 
-#: src/views/Search.vue:136
+#: src/components/Filters.vue:113
 msgid "Licence"
 msgstr "پروانه"
 
-#: src/components/VideoResult.vue:7
+#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
 msgid "LIVE"
 msgstr "زنده"
 
-#: src/views/Search.vue:83
+#: src/components/Filters.vue:55
 msgid "Live videos"
 msgstr "ویدیوهای زنده"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:276
 msgid "Long (> 10 min)"
 msgstr "طولانی (> ۱۰ دقیقه)"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
 msgstr "متوسط (۴ تا ۵ دقیقه)"
 
-#: src/views/Search.vue:44
+#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
 msgid "Most recent"
 msgstr "جدیدترین"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:283
 msgid "Music"
 msgstr "آهنگ"
 
-#: src/views/Search.vue
+#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
+msgid "My search"
+msgstr ""
+
+#: src/components/Filters.vue:328
 msgid "Nederlands"
 msgstr "هلند"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:293
 msgid "News & Politics"
 msgstr "اخبار و سایست"
 
-#: src/components/Pagination.vue:19
+#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
 msgid "Next page"
 msgstr "صفحهٔ بعد"
 
-#: src/views/Search.vue:68
+#: src/components/Filters.vue:19
 msgid "No"
 msgstr "خیر"
 
-#: src/views/Search.vue:196
-msgid "No results found"
-msgstr ""
+#: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
+#, fuzzy
+msgid "No results found."
+msgstr "%{resultsCount} نتیجه پیدا شد."
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:330
 msgid "Occitan"
 msgstr "اکسیتان"
 
-#: src/components/VideoResult.vue:32
-msgid "On"
+#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
+#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
+#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
+msgid "On platform"
 msgstr ""
 
-#: src/views/Search.vue:179
+#: src/components/Filters.vue:163
 msgid "One of these tags"
 msgstr "یکی از این برچسب‌ها"
 
-#: src/components/Footer.vue:21
-msgid "Open an account on a PeerTube website"
+#: src/components/Filters.vue:37
+msgid "Only channels"
 msgstr ""
 
-#: src/components/Footer.vue:11
-msgid "Open your own videos website with PeerTube!"
+#: src/components/Filters.vue:42
+msgid "Only playlists"
 msgstr ""
 
-#: src/views/Search.vue:164
+#: src/components/Filters.vue:32
+#, fuzzy
+msgid "Only videos"
+msgstr "ویدیوهای VOD"
+
+#: src/components/Filters.vue:175
 msgid "PeerTube instance"
 msgstr "نمونهٔ پیرتیوب"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:290
 msgid "People"
 msgstr "مردم"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:335
 msgid "Polski"
 msgstr "لهستانی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:333
 msgid "Português (Portugal)"
 msgstr "پرتغالی"
 
-#: src/components/Pagination.vue:3
+#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
 msgid "Previous page"
 msgstr "صفحهٔ قبل"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:312
 msgid "Public Domain Dedication"
 msgstr "در مالکیت عمومی"
 
-#: src/views/Search.vue:94
+#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
+#: src/components/VideoResult.vue:32
+#, fuzzy
+msgid "Published by"
+msgstr "تاریخ انتشار"
+
+#: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "تاریخ انتشار"
 
-#: src/views/Search.vue:56 src/views/Search.vue:76 src/views/Search.vue:96
-#: src/views/Search.vue:110 src/views/Search.vue:123 src/views/Search.vue:137
-#: src/views/Search.vue:151 src/views/Search.vue:171 src/views/Search.vue:180
+#: src/components/Filters.vue:114 src/components/Filters.vue:115
+#: src/components/Filters.vue:133 src/components/Filters.vue:134
+#: src/components/Filters.vue:152 src/components/Filters.vue:153
+#: src/components/Filters.vue:161 src/components/Filters.vue:162
+#: src/components/Filters.vue:165 src/components/Filters.vue:26
+#: src/components/Filters.vue:27 src/components/Filters.vue:49
+#: src/components/Filters.vue:50 src/components/Filters.vue:68
+#: src/components/Filters.vue:69 src/components/Filters.vue:7
+#: src/components/Filters.vue:8 src/components/Filters.vue:82
+#: src/components/Filters.vue:83 src/components/Filters.vue:95
+#: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "بازنشانی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:297
 msgid "Science & Technology"
 msgstr "علم و فناوری"
 
-#: src/views/Search.vue:22
-msgid "Search for your favorite videos, channels and playlists on <a href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
+#: src/views/Home.vue:15 src/views/Home.vue:16
+msgid ""
+"Search for your favorite videos, channels and playlists on <a "
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
+"target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
+"%{indexName}!"
 msgstr ""
 
-#: src/views/Search.vue
+#: src/components/Footer.vue:13 src/components/Footer.vue:14
+msgid "Search Index source code"
+msgstr ""
+
+#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
+#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr ""
+
+#: src/components/Filters.vue:268
 msgid "Short (< 4 min)"
 msgstr "کوتاه (< ۴ دقیقه)"
 
-#: src/views/Search.vue:40
+#: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr "چینش بر اساس:"
 
-#: src/components/Footer.vue:32
-msgid "Source code"
-msgstr ""
-
-#: src/views/Search.vue
+#: src/components/Filters.vue:287
 msgid "Sports"
 msgstr "ورزش"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:336
 msgid "suomi"
 msgstr "فنلاند"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:334
 msgid "svenska"
 msgstr "سوئدی"
 
-#: src/components/VideoResult.vue:45
-msgid "Tags"
-msgstr ""
-
-#: src/views/Search.vue
+#: src/components/Filters.vue:243
 msgid "Today"
 msgstr "امروز"
 
-#: src/views/Search.vue
+#: src/views/Search.vue:10 src/views/Search.vue:9
+msgid "Toggle warning information"
+msgstr ""
+
+#: src/components/Filters.vue:288
 msgid "Travels"
 msgstr "سفر"
 
-#: src/components/PlaylistResult.vue:31
-msgid "Updated on"
-msgstr ""
-
-#: src/views/Search.vue
+#: src/components/Filters.vue:285
 msgid "Vehicles"
 msgstr "خودرو"
 
-#: src/views/Search.vue:88
+#: src/components/Filters.vue:60
 msgid "VOD videos"
 msgstr "ویدیوهای VOD"
 
-#: src/components/PlaylistResult.vue
+#: src/components/PlaylistResult.vue:114
 msgid "Watch the playlist on %{host}"
 msgstr "دیدن سیاههٔ پخش روی %{host}"
 
-#: src/components/VideoResult.vue
+#: src/components/VideoResult.vue:123
 msgid "Watch the video on %{host}"
 msgstr "دیدن ویدیو روی %{host}"
 
-#: src/components/Footer.vue:15
-msgid "Why should I have my own PeerTube website?"
-msgstr ""
-
-#: src/views/Search.vue:63
+#: src/components/Filters.vue:14
 msgid "Yes"
 msgstr "بله"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:325
 msgid "ελληνικά"
 msgstr "یونانی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:337
 msgid "русский"
 msgstr "روسی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:320
 msgid "日本語"
 msgstr "ژاپنی"
 
-#: src/views/Search.vue
+#: src/components/Filters.vue:332
 msgid "简体中文（中国）"
 msgstr "چینی ساده شده"
+
+#~ msgid "&gt;&gt; Check all guides on joinpeertube.org &lt;&lt;"
+#~ msgstr "&gt;&gt; همه راهنماها را در joinpeertube.org بررسی کنید &lt;&lt;"
+
+#~ msgid "%{ n } follower"
+#~ msgid_plural "%{ n } followers"
+#~ msgstr[0] "%{ n } دنبال کننده"
+#~ msgstr[1] "%{ n }  دنبال کننده ها"
