@@ -7,7 +7,8 @@ import { logger } from '../../helpers/logger'
 async function removeNotExistingIdsFromHost (indexName: string, host: string, existingIds: Set<number>) {
   const idsFromDB = await getIdsOf(indexName, host)
 
-  const idsToRemove = difference(idsFromDB, Array.from(existingIds))
+  // Elastic Search limits max terms amount
+  const idsToRemove = difference(idsFromDB, Array.from(existingIds)).splice(0, 50000)
 
   logger.info({ idsToRemove }, 'Will remove %d entries from %s of host %s.', idsToRemove.length, indexName, host)
 

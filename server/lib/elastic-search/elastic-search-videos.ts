@@ -414,7 +414,6 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
     previewPath: v.previewPath,
     embedPath: v.embedPath,
 
-
     views: v.views,
     viewers: v.viewers,
     likes: v.likes,
@@ -445,7 +444,7 @@ function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo |
       support: v.support,
 
       commentsEnabled: v.commentsEnabled,
-      downloadEnabled: v.downloadEnabled,
+      downloadEnabled: v.downloadEnabled
     }
   }
 
