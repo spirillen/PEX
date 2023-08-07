@@ -1,5 +1,5 @@
 import { IndexablePlaylist } from 'server/types/playlist.model'
-import { ResultList, Video, VideoChannel, VideoDetails, VideoPlaylist } from '@peertube/peertube-types'
+import { ResultList, Video, VideoChannel, VideoDetails, VideoPlaylist, VideosCommonQuery } from '@peertube/peertube-types'
 import { doRequestWithRetries } from '../../helpers/requests'
 import { INDEXER_COUNT, REQUESTS } from '../../initializers/constants'
 import { IndexableChannel } from '../../types/channel.model'
@@ -60,7 +60,7 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
       nsfw: 'both',
       skipCount: true,
       count: INDEXER_COUNT
-    },
+    } as VideosCommonQuery,
     json: true
   }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
 
