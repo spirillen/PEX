@@ -28,6 +28,7 @@ const availableLanguages = {
   ru: 'русский',
   it: 'Italiano',
   ja: '日本語',
+  sr_Cyrl: 'Српска ћирилица',
   sv: 'svenska',
   nl: 'Nederlands',
   oc: 'Occitan',

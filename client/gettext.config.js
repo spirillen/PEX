@@ -17,6 +17,7 @@ module.exports = {
       'hr',
       'nl',
       'fa',
+      'sr_Cyrl',
       'pl',
       'sq',
       'gd',
