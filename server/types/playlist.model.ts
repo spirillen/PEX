@@ -1,24 +1,26 @@
-import { AccountSummary, VideoChannelSummary, VideoPlaylist } from '@peertube/peertube-types'
-import { AdditionalActorAttributes } from './actor.model'
+import { VideoPlaylist } from '@peertube/peertube-types'
 import { IndexableDoc } from './indexable-doc.model'
+import { DBAccountSummary } from './account.model'
+import { DBChannelSummary } from './channel.model'
 
 export interface IndexablePlaylist extends VideoPlaylist, IndexableDoc {
-  url: string
 }
 
-export interface DBPlaylist extends Omit<VideoPlaylist, 'isLocal'> {
-  indexedAt: Date
+export interface DBPlaylist extends Omit<VideoPlaylist, 'isLocal' | 'createdAt' | 'updatedAt' | 'ownerAccount' | 'videoChannel'> {
+  indexedAt: number
+  createdAt: number
+  updatedAt: number
 
   host: string
 
   // Added by the query
-  score?: number
+  _rankingScore?: number
 
-  ownerAccount: AccountSummary & AdditionalActorAttributes
-  videoChannel: VideoChannelSummary & AdditionalActorAttributes
+  ownerAccount: DBAccountSummary
+  videoChannel: DBChannelSummary
 }
 
 // Results from the search API
-export interface EnhancedPlaylist extends VideoPlaylist {
+export interface APIPlaylist extends VideoPlaylist {
   score: number
 }

@@ -1,20 +1,21 @@
-import { CONFIG } from '../../initializers/constants'
+import { CONFIG, SORTABLE_COLUMNS } from '../../initializers/constants'
 import { DBPlaylist, IndexablePlaylist } from '../../types/playlist.model'
-import { buildPlaylistsMapping, formatPlaylistForDB } from '../elastic-search/elastic-search-playlists'
+import { formatPlaylistForDB } from '../meilisearch/meilisearch-playlists'
 import { AbstractIndexer } from './shared'
 
 export class PlaylistIndexer extends AbstractIndexer <IndexablePlaylist, DBPlaylist> {
+  protected readonly primaryKey = 'uuid'
+  protected readonly filterableAttributes = [ 'uuid', 'host', 'videosLength' ]
+  protected readonly sortableAttributes = SORTABLE_COLUMNS.PLAYLISTS_SEARCH
+  // Keep the order, most important first
+  protected readonly searchableAttributes = [ 'displayName', 'videoChannel.displayName', 'ownerAccount.displayName', 'description' ]
 
   constructor () {
-    super(CONFIG.ELASTIC_SEARCH.INDEXES.PLAYLISTS, formatPlaylistForDB)
+    super(CONFIG.MEILISEARCH.INDEXES.PLAYLISTS, formatPlaylistForDB)
   }
 
   async indexSpecificElement (host: string, uuid: string) {
     // We don't need to index a specific element yet, since we have all playlist information in the list endpoint
     throw new Error('Not implemented')
-  }
-
-  buildMapping () {
-    return buildPlaylistsMapping()
   }
 }

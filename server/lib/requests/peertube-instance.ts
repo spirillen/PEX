@@ -1,10 +1,10 @@
-import { IndexablePlaylist } from 'server/types/playlist.model'
 import { ResultList, Video, VideoChannel, VideoDetails, VideoPlaylist, VideosCommonQuery } from '@peertube/peertube-types'
 import { doRequestWithRetries } from '../../helpers/requests'
 import { INDEXER_COUNT, REQUESTS } from '../../initializers/constants'
 import { IndexableChannel } from '../../types/channel.model'
 import { IndexableDoc } from '../../types/indexable-doc.model'
 import { IndexableVideo } from '../../types/video.model'
+import { IndexablePlaylist } from '../../types/playlist.model'
 
 async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
   const url = 'https://' + host + '/api/v1/videos/' + uuid
@@ -92,7 +92,6 @@ async function getPlaylistsOf (host: string, handle: string, start: number): Pro
 
 function prepareVideoForDB <T extends Video> (video: T, host: string): T & IndexableDoc {
   return Object.assign(video, {
-    elasticSearchId: host + video.id,
     host,
     url: 'https://' + host + '/videos/watch/' + video.uuid
   })
@@ -100,7 +99,6 @@ function prepareVideoForDB <T extends Video> (video: T, host: string): T & Index
 
 function prepareChannelForDB (channel: VideoChannel, host: string, videosCount: number): IndexableChannel {
   return Object.assign(channel, {
-    elasticSearchId: host + channel.id,
     host,
     videosCount,
     url: 'https://' + host + '/video-channels/' + channel.name
@@ -109,7 +107,6 @@ function prepareChannelForDB (channel: VideoChannel, host: string, videosCount: 
 
 function preparePlaylistForDB (playlist: VideoPlaylist, host: string): IndexablePlaylist {
   return Object.assign(playlist, {
-    elasticSearchId: host + playlist.id,
     host,
     url: 'https://' + host + '/videos/watch/playlist/' + playlist.uuid
   })

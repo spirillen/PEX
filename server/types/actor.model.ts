@@ -1,11 +1,7 @@
 import { ActorImage } from '@peertube/peertube-types'
 
-export type AdditionalActorAttributes = {
-  handle: string
+export type DBActorImage = Omit<ActorImage, 'createdAt' | 'updatedAt'> & {
   url: string
-
-  avatar: ActorImageExtended
-  avatars: ActorImageExtended[]
+  createdAt: number
+  updatedAt: number
 }
-
-export type ActorImageExtended = ActorImage & { url: string }

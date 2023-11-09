@@ -1,15 +1,17 @@
 import Bluebird from 'bluebird'
-import { IndexablePlaylist } from 'server/types/playlist.model'
 import { inspect } from 'util'
 import { logger } from '../../helpers/logger'
 import { INDEXER_HOST_CONCURRENCY, INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
 import { IndexableVideo } from '../../types/video.model'
-import { buildInstanceHosts } from '../elastic-search/elastic-search-instances'
+import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
 import { ChannelIndexer } from '../indexers/channel-indexer'
 import { PlaylistIndexer } from '../indexers/playlist-indexer'
 import { VideoIndexer } from '../indexers/video-indexer'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
+import { IndexablePlaylist } from '../../types/playlist.model'
+import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
+import { getVideosUpdatedAt } from '../meilisearch/meilisearch-videos'
 
 export class IndexationScheduler extends AbstractScheduler {
 
@@ -70,17 +72,13 @@ export class IndexationScheduler extends AbstractScheduler {
       }
     }, { concurrency: INDEXER_HOST_CONCURRENCY })
 
-    for (const o of this.indexers) {
-      await o.refreshIndex()
-    }
-
     logger.info('Indexer ended.')
   }
 
   private async indexHost (host: string) {
     const channelsToSync = new Set<string>()
-    const existingChannelsId = new Set<number>()
-    const existingVideosId = new Set<number>()
+    const existingChannelsId = new Set<string>()
+    const existingVideosId = new Set<string>()
 
     let videos: IndexableVideo[] = []
     let start = 0
@@ -96,21 +94,27 @@ export class IndexationScheduler extends AbstractScheduler {
       start += videos.length
 
       if (videos.length !== 0) {
-        const { created } = await this.videoIndexer.indexElements(videos)
+        const videosFromDB = await getVideosUpdatedAt(videos.map(v => v.uuid))
+
+        await this.videoIndexer.indexElements(videos)
 
         logger.debug('Indexed %d videos from %s.', videos.length, host)
 
-        // Fetch complete video foreach created video (to get tags)
-        for (const c of created) {
-          this.videoIndexer.scheduleIndexation(host, c.uuid)
+        // Fetch complete video foreach created video (to get tags) if needed
+        for (const video of videos) {
+          const videoDB = videosFromDB.find(v => v.uuid === video.uuid)
+
+          if (!videoDB || videoDB.updatedAt !== new Date(video.updatedAt).getTime()) {
+            this.videoIndexer.scheduleIndexation(host, video.uuid)
+          }
         }
       }
 
       for (const video of videos) {
         channelsToSync.add(video.channel.name)
 
-        existingChannelsId.add(video.channel.id)
-        existingVideosId.add(video.id)
+        existingChannelsId.add(buildDBChannelPrimaryKey(video.channel))
+        existingVideosId.add(video.uuid)
       }
     } while (videos.length === INDEXER_COUNT && start < INDEXER_LIMIT)
 
@@ -120,6 +124,7 @@ export class IndexationScheduler extends AbstractScheduler {
       this.channelIndexer.scheduleIndexation(host, c)
     }
 
+    logger.info('Removing non-existing channels and videos from ' + host)
     await this.channelIndexer.removeNotExisting(host, existingChannelsId)
     await this.videoIndexer.removeNotExisting(host, existingVideosId)
 
@@ -127,7 +132,7 @@ export class IndexationScheduler extends AbstractScheduler {
   }
 
   private async indexPlaylists (host: string, channelHandles: string[]) {
-    const existingPlaylistsId = new Set<number>()
+    const existingPlaylistsId = new Set<string>()
 
     logger.info('Adding playlist data from %s.', host)
 
@@ -150,7 +155,7 @@ export class IndexationScheduler extends AbstractScheduler {
         }
 
         for (const playlist of playlists) {
-          existingPlaylistsId.add(playlist.id)
+          existingPlaylistsId.add(playlist.uuid)
         }
       } while (playlists.length === INDEXER_COUNT && start < INDEXER_LIMIT)
     }

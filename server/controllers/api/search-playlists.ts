@@ -1,6 +1,6 @@
 import express from 'express'
 import { Searcher } from '../../lib/controllers/searcher'
-import { formatPlaylistForAPI, queryPlaylists } from '../../lib/elastic-search/elastic-search-playlists'
+import { formatPlaylistForAPI, queryPlaylists } from '../../lib/meilisearch/meilisearch-playlists'
 import { asyncMiddleware } from '../../middlewares/async'
 import { setDefaultPagination } from '../../middlewares/pagination'
 import { setDefaultSearchSort } from '../../middlewares/sort'

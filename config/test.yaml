@@ -1,4 +1,7 @@
-elastic-search:
+meilisearch:
+  # You can put this key as master key when starting meilisearch
+  api_key: '4kMeZtP0QsgE3QCDSEMYUt_WFusGjq5JgOc9atujpKw'
+
   indexes:
     videos: 'peertube-index-videos-test1'
     channels: 'peertube-index-channels-test1'
@@ -25,9 +28,7 @@ instances-index:
       - 'thinkerview.video'
       - 'replay.jres.org'
       - 'tube.nah.re'
-      - 'peertube.parleur.net'
       - 'video.passageenseine.fr'
-      - 'exode.me'
 
 api:
   blacklist:

@@ -22,7 +22,6 @@
     "i18n:update": "cd client && git fetch weblate && git merge weblate/master && npm run gettext:extract && npm run gettext:compile"
   },
   "dependencies": {
-    "@elastic/elasticsearch": "^8.2.1",
     "async": "^3.2.3",
     "bluebird": "^3.5.3",
     "body-parser": "^1.20.0",
@@ -33,6 +32,7 @@
     "fs-extra": "^11.1.0",
     "js-yaml": "^4.1.0",
     "lodash": "^4.17.15",
+    "meilisearch": "^0.35.0",
     "mkdirp": "^1.0.4",
     "morgan": "^1.9.1",
     "multer": "^1.4.5-lts.1",
@@ -59,7 +59,6 @@
     "@types/node": "^18.11.15",
     "@types/pino": "^7.0.5",
     "@types/request": "^2.48.8",
-    "@types/sequelize": "^4.28.13",
     "@types/validator": "^13.7.2",
     "@typescript-eslint/eslint-plugin": "^5.27.0",
     "@typescript-eslint/parser": "^5.27.0",

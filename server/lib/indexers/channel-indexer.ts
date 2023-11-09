@@ -1,20 +1,19 @@
 import { logger } from '../../helpers/logger'
-import { CONFIG } from '../../initializers/constants'
+import { CONFIG, SORTABLE_COLUMNS } from '../../initializers/constants'
 import { DBChannel, IndexableChannel } from '../../types/channel.model'
-import { buildChannelsMapping, formatChannelForDB } from '../elastic-search/elastic-search-channels'
+import { formatChannelForDB } from '../meilisearch/meilisearch-channels'
 import { getChannel } from '../requests/peertube-instance'
 import { AbstractIndexer } from './shared'
 
 export class ChannelIndexer extends AbstractIndexer <IndexableChannel, DBChannel> {
+  protected readonly primaryKey = 'primaryKey'
+  protected readonly filterableAttributes = [ 'url', 'host', 'videosCount', 'ownerAccount.handle', 'handle' ]
+  protected readonly sortableAttributes = SORTABLE_COLUMNS.CHANNELS_SEARCH
+  // Keep the order, most important first
+  protected readonly searchableAttributes = [ 'name', 'displayName', 'ownerAccount.displayName', 'description' ]
 
   constructor () {
-    super(CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS, formatChannelForDB)
-
-    this.indexQueue.drain(async () => {
-      logger.info('Refresh channels index.')
-
-      await this.refreshIndex()
-    })
+    super(CONFIG.MEILISEARCH.INDEXES.CHANNELS, formatChannelForDB)
   }
 
   async indexSpecificElement (host: string, name: string) {
@@ -22,10 +21,6 @@ export class ChannelIndexer extends AbstractIndexer <IndexableChannel, DBChannel
 
     logger.info('Indexing specific channel %s@%s.', name, host)
 
-    return this.indexElements([ channel ], true)
-  }
-
-  buildMapping () {
-    return buildChannelsMapping()
+    return this.indexElements([ channel ])
   }
 }

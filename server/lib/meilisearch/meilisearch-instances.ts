@@ -1,8 +1,6 @@
-import { AggregationsStringTermsAggregate } from '@elastic/elasticsearch/lib/api/types'
-import { elasticSearch } from '../../helpers/elastic-search'
 import { CONFIG } from '../../initializers/constants'
 import { listIndexInstancesHost } from '../requests/instances-index'
-import { extractBucketsFromAggregation } from './elastic-search-queries'
+import { client } from '../../helpers/meilisearch'
 
 async function buildInstanceHosts () {
   let indexHosts = await listIndexInstancesHost()
@@ -30,28 +28,15 @@ export {
 async function listDBInstances () {
   const setResult = new Set<string>()
   const indexes = [
-    CONFIG.ELASTIC_SEARCH.INDEXES.VIDEOS,
-    CONFIG.ELASTIC_SEARCH.INDEXES.CHANNELS
+    CONFIG.MEILISEARCH.INDEXES.VIDEOS,
+    CONFIG.MEILISEARCH.INDEXES.CHANNELS
   ]
 
   for (const index of indexes) {
-    const res = await elasticSearch.search<unknown, Record<'hosts', AggregationsStringTermsAggregate>>({
-      index,
-      body: {
-        size: 0,
-        aggs: {
-          hosts: {
-            terms: {
-              size: 5000,
-              field: 'host'
-            }
-          }
-        }
-      }
-    })
+    const result = await client.index(index).searchForFacetValues({ facetName: 'host' })
 
-    for (const b of extractBucketsFromAggregation<string>(res.aggregations.hosts.buckets)) {
-      setResult.add(b.key)
+    for (const b of result.facetHits) {
+      setResult.add(b.value)
     }
   }
 

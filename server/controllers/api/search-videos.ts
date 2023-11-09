@@ -1,6 +1,6 @@
 import express from 'express'
 import { Searcher } from '../../lib/controllers/searcher'
-import { formatVideoForAPI, queryVideos } from '../../lib/elastic-search/elastic-search-videos'
+import { formatVideoForAPI, queryVideos } from '../../lib/meilisearch/meilisearch-videos'
 import { asyncMiddleware } from '../../middlewares/async'
 import { setDefaultPagination } from '../../middlewares/pagination'
 import { setDefaultSearchSort } from '../../middlewares/sort'

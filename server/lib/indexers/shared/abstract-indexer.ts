@@ -1,11 +1,10 @@
 import { AsyncQueue, queue } from 'async'
 import { inspect } from 'util'
-import { MappingProperty, PropertyName } from '@elastic/elasticsearch/lib/api/types'
 import { logger } from '../../../helpers/logger'
 import { INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
-import { buildIndex, indexDocuments, refreshIndex } from '../../../lib/elastic-search/elastic-search-index'
-import { removeFromHosts, removeNotExistingIdsFromHost } from '../../../lib/elastic-search/elastic-search-queries'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
+import { client } from '../../../helpers/meilisearch'
+import { buildInValuesArray } from '../../meilisearch/meilisearch-queries'
 
 // identifier could be an uuid, an handle or a url for example
 export type QueueParam = { host: string, identifier: string }
@@ -13,8 +12,14 @@ export type QueueParam = { host: string, identifier: string }
 export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
   protected readonly indexQueue: AsyncQueue<QueueParam>
 
+  protected abstract readonly primaryKey: keyof DB
+  protected abstract readonly filterableAttributes: string[]
+  protected abstract readonly sortableAttributes: string[]
+  protected abstract readonly searchableAttributes: string[]
+
+  protected readonly rankingRules: string[]
+
   abstract indexSpecificElement (host: string, uuid: string): Promise<any>
-  abstract buildMapping (): Record<PropertyName, MappingProperty>
 
   constructor (
     protected readonly indexName: string,
@@ -33,8 +38,25 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
     }, INDEXER_QUEUE_CONCURRENCY)
   }
 
-  initIndex () {
-    return buildIndex(this.indexName, this.buildMapping())
+  async initIndex () {
+    const { results } = await client.getIndexes()
+
+    if (results.some(r => r.uid === this.indexName)) {
+      logger.info(this.indexName + ' already exists, skipping configuration')
+      return
+    }
+
+    logger.info('Creating and configuring index ' + this.indexName)
+
+    await client.index(this.indexName).updateSearchableAttributes(this.searchableAttributes)
+    await client.index(this.indexName).updateFilterableAttributes(this.filterableAttributes)
+    await client.index(this.indexName).updateSortableAttributes(this.sortableAttributes)
+    await client.index(this.indexName).updateFaceting({ maxValuesPerFacet: 10_000 })
+    await client.index(this.indexName).updatePagination({ maxTotalHits: 10_000 })
+
+    if (this.rankingRules) {
+      await client.index(this.indexName).updateRankingRules(this.rankingRules)
+    }
   }
 
   scheduleIndexation (host: string, identifier: string) {
@@ -42,24 +64,22 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
       .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
   }
 
-  refreshIndex () {
-    return refreshIndex(this.indexName)
-  }
-
-  removeNotExisting (host: string, existingIds: Set<number>) {
-    return removeNotExistingIdsFromHost(this.indexName, host, existingIds)
+  removeNotExisting (host: string, existingPrimaryKeys: Set<string>) {
+    return client.index(this.indexName).deleteDocuments({
+      filter: `${this.primaryKey.toString()} NOT IN ${buildInValuesArray(Array.from(existingPrimaryKeys))} AND host = ${host}`
+    })
   }
 
   removeFromHosts (hosts: string[]) {
-    return removeFromHosts(this.indexName, hosts)
+    return client.index(this.indexName).deleteDocuments({
+      filter: 'host IN ' + buildInValuesArray(Array.from(hosts))
+    })
   }
 
-  indexElements (elements: T[], replace = false) {
-    return indexDocuments({
-      objects: elements,
-      formatter: v => this.formatterFn(v),
-      replace,
-      index: this.indexName
-    })
+  async indexElements (elements: T[]) {
+    const documents = elements.map(e => this.formatterFn(e))
+
+    const result = await client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
+    logger.debug(result, 'Indexed ' + documents.length + ' documents in ' + this.indexName)
   }
 }
