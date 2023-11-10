@@ -59,7 +59,7 @@ async function queryVideos (search: VideosSearchQuery) {
     filter.push({
       range: {
         originallyPublishedAt: {
-          gte: search.startDate
+          gte: search.originallyPublishedStartDate
         }
       }
     })
@@ -69,7 +69,7 @@ async function queryVideos (search: VideosSearchQuery) {
     filter.push({
       range: {
         originallyPublishedAt: {
-          lte: search.endDate
+          lte: search.originallyPublishedEndDate
         }
       }
     })
