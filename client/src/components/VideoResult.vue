@@ -149,6 +149,13 @@
   @import '../scss/_variables';
 
   .video {
+    .description {
+      display: -webkit-box;
+      -webkit-line-clamp: 7;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     .image-container {
       // For the duration overlay
       .img {
