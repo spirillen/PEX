@@ -19,7 +19,7 @@ function formatActorImagesForAPI (images?: ActorImage[], image?: ActorImage) {
   if (!images) {
     if (!image) return []
 
-    return [ image ]
+    return [ formatActorImageForAPI(image) ]
   }
 
   return images.map(a => formatActorImageForAPI(a))

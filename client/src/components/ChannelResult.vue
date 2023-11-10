@@ -105,7 +105,7 @@
           return this.channel.avatar.url
         }
 
-        if (this.channel.avatar.length === 0) return ''
+        if (this.channel.avatars.length === 0) return ''
 
         const biggestAvatar = [ ...this.channel.avatars ].sort((a1, a2) => {
           if (a1.width < a2.width) return 1
