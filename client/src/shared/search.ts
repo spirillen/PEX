@@ -1,8 +1,8 @@
 import axios from 'axios'
 import { ResultList, VideoChannelsSearchQuery, VideoPlaylistsSearchQuery, VideosSearchQuery } from '@peertube/peertube-types'
-import { EnhancedVideoChannel } from '../../../server/types/channel.model'
-import { EnhancedPlaylist } from '../../../server/types/playlist.model'
-import { EnhancedVideo } from '../../../server/types/video.model'
+import { APIVideoChannel } from '../../../server/types/channel.model'
+import { APIPlaylist } from '../../../server/types/playlist.model'
+import { APIVideo } from '../../../server/types/video.model'
 import { buildApiUrl } from './utils'
 
 const baseVideosPath = '/api/v1/search/videos'
@@ -18,7 +18,7 @@ function searchVideos (options: VideosSearchQuery) {
     }
   }
 
-  return axios.get<ResultList<EnhancedVideo>>(buildApiUrl(baseVideosPath), axiosOptions)
+  return axios.get<ResultList<APIVideo>>(buildApiUrl(baseVideosPath), axiosOptions)
     .then(res => res.data)
 }
 
@@ -31,7 +31,7 @@ function searchVideoChannels (options: VideoChannelsSearchQuery) {
     }
   }
 
-  return axios.get<ResultList<EnhancedVideoChannel>>(buildApiUrl(baseVideoChannelsPath), axiosOptions)
+  return axios.get<ResultList<APIVideoChannel>>(buildApiUrl(baseVideoChannelsPath), axiosOptions)
     .then(res => res.data)
 }
 
@@ -44,7 +44,7 @@ function searchVideoPlaylists (options: VideoPlaylistsSearchQuery) {
     }
   }
 
-  return axios.get<ResultList<EnhancedPlaylist>>(buildApiUrl(baseVideoPlaylistsPath), axiosOptions)
+  return axios.get<ResultList<APIPlaylist>>(buildApiUrl(baseVideoPlaylistsPath), axiosOptions)
     .then(res => res.data)
 }
 

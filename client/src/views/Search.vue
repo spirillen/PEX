@@ -133,14 +133,14 @@
   import { getConfig } from '../shared/config'
   import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery, extractQueryToIntArray, extractQueryToStringArray, extractQueryToInt, extractQueryToBoolean } from '../shared/utils'
   import { SearchUrl } from '../models'
-  import { EnhancedVideo } from '../../../server/types/video.model'
-  import { EnhancedVideoChannel } from '../../../server/types/channel.model'
+  import { APIVideo } from '../../../server/types/video.model'
+  import { APIVideoChannel } from '../../../server/types/channel.model'
   import Pagination from '../components/Pagination.vue'
   import SearchInput from '../components/SearchInput.vue'
   import SortButton from '../components/SortButton.vue'
   import { VideoChannelsSearchQuery, ResultList, VideosSearchQuery } from '@peertube/peertube-types'
   import Nprogress from 'nprogress'
-  import { EnhancedPlaylist } from '../../../server/types/playlist.model'
+  import { APIPlaylist } from '../../../server/types/playlist.model'
   import { PlaylistsSearchQuery } from '../../../server/types/search-query/playlist-search.model'
 
   export default defineComponent({
@@ -166,13 +166,13 @@
         totalResults: null as number,
 
         totalVideos: null as number,
-        videos: null as EnhancedVideo[],
+        videos: null as APIVideo[],
 
         totalChannels: null as number,
-        channels: null as EnhancedVideoChannel[],
+        channels: null as APIVideoChannel[],
 
         totalPlaylists: null as number,
-        playlists: null as EnhancedPlaylist[],
+        playlists: null as APIPlaylist[],
 
         currentPage: 1,
         pages: [],
@@ -385,7 +385,7 @@
         } as PlaylistsSearchQuery
       },
 
-      searchVideos (): Promise<ResultList<EnhancedVideo>> {
+      searchVideos (): Promise<ResultList<APIVideo>> {
         if (this.isVideoSearchDisabled()) {
           return Promise.resolve({ total: 0, data: [] })
         }
@@ -395,7 +395,7 @@
         return searchVideos(query)
       },
 
-      searchChannels (): Promise<ResultList<EnhancedVideoChannel>> {
+      searchChannels (): Promise<ResultList<APIVideoChannel>> {
         if (this.isChannelSearchDisabled()) {
           return Promise.resolve({ data: [], total: 0 })
         }
@@ -405,7 +405,7 @@
         return searchVideoChannels(query)
       },
 
-      searchPlaylists (): Promise<ResultList<EnhancedPlaylist>> {
+      searchPlaylists (): Promise<ResultList<APIPlaylist>> {
         if (this.isPlaylistSearchDisabled()) {
           return Promise.resolve({ data: [], total: 0 })
         }
