@@ -5,7 +5,6 @@ import { CONFIG, SORTABLE_COLUMNS } from '../../initializers/constants'
 import { formatVideoForDB } from '../meilisearch/meilisearch-videos'
 import { getVideo } from '../requests/peertube-instance'
 import { DBVideo, IndexableVideo } from '../../types/video.model'
-import { client } from '../../helpers/meilisearch'
 
 export class VideoIndexer extends AbstractIndexer <IndexableVideo, DBVideo> {
   protected readonly indexQueue: QueueObject<QueueParam>
@@ -34,7 +33,7 @@ export class VideoIndexer extends AbstractIndexer <IndexableVideo, DBVideo> {
     'tags',
     'account.displayName',
     'channel.displayName',
-    'description'
+    'searchableDescription'
   ]
 
   protected readonly rankingRules = [

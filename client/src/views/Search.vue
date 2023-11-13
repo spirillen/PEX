@@ -138,7 +138,7 @@
   import Pagination from '../components/Pagination.vue'
   import SearchInput from '../components/SearchInput.vue'
   import SortButton from '../components/SortButton.vue'
-  import { VideoChannelsSearchQuery, ResultList, VideosSearchQuery } from '@peertube/peertube-types'
+  import type { VideoChannelsSearchQuery, ResultList, VideosSearchQuery } from '@peertube/peertube-types'
   import Nprogress from 'nprogress'
   import { APIPlaylist } from '../../../server/types/playlist.model'
   import { PlaylistsSearchQuery } from '../../../server/types/search-query/playlist-search.model'

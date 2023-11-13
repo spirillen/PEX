@@ -3,9 +3,9 @@ meilisearch:
   api_key: '4kMeZtP0QsgE3QCDSEMYUt_WFusGjq5JgOc9atujpKw'
 
   indexes:
-    videos: 'peertube-index-videos-test1'
-    channels: 'peertube-index-channels-test1'
-    playlists: 'peertube-index-playlists-test1'
+    videos: 'peertube-index-videos-test2'
+    channels: 'peertube-index-channels-test2'
+    playlists: 'peertube-index-playlists-test2'
 
 search-instance:
   name_image: '/theme/framasoft/img/title.svg'

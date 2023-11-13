@@ -21,6 +21,8 @@ interface DBVideoShared {
 
   host: string
   url: string
+
+  searchableDescription: string
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {
