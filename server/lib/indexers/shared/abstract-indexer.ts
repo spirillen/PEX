@@ -1,4 +1,4 @@
-import { AsyncQueue, queue } from 'async'
+import { QueueObject, queue } from 'async'
 import { inspect } from 'util'
 import { logger } from '../../../helpers/logger'
 import { INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
@@ -10,7 +10,7 @@ import { buildInValuesArray } from '../../meilisearch/meilisearch-queries'
 export type QueueParam = { host: string, identifier: string }
 
 export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
-  protected readonly indexQueue: AsyncQueue<QueueParam>
+  protected readonly indexQueue: QueueObject<QueueParam>
 
   protected abstract readonly primaryKey: keyof DB
   protected abstract readonly filterableAttributes: string[]
@@ -19,22 +19,25 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
 
   protected readonly rankingRules: string[]
 
-  abstract indexSpecificElement (host: string, uuid: string): Promise<any>
+  abstract indexSpecificElement (host: string, uuid: string): Promise<{ taskUid: number }>
 
   constructor (
     protected readonly indexName: string,
     protected readonly formatterFn: (o: T) => DB
   ) {
-    this.indexQueue = queue<QueueParam, Error>((task, cb) => {
-      this.indexSpecificElement(task.host, task.identifier)
-        .then(() => cb())
-        .catch(err => {
-          logger.error(
-            { err: inspect(err) },
-            'Error in index specific element %s of %s in index %s.', task.identifier, task.host, this.indexName
-          )
-          cb()
-        })
+    this.indexQueue = queue<QueueParam, Error>(async (task, cb) => {
+      try {
+        const { taskUid } = await this.indexSpecificElement(task.host, task.identifier)
+        await client.index(this.indexName).waitForTask(taskUid)
+
+        return cb()
+      } catch (err) {
+        logger.error(
+          { err: inspect(err) },
+          'Error in index specific element %s of %s in index %s.', task.identifier, task.host, this.indexName
+        )
+        cb()
+      }
     }, INDEXER_QUEUE_CONCURRENCY)
   }
 
@@ -81,5 +84,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
 
     const result = await client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
     logger.debug(result, 'Indexed ' + documents.length + ' documents in ' + this.indexName)
+
+    return result
   }
 }
