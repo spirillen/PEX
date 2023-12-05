@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2023-01-06 09:38+0000\n"
-"Last-Translator: josé m. <correoxm@disroot.org>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"PO-Revision-Date: 2023-12-06 10:37+0000\n"
+"Last-Translator: \"josé m.\" <correoxm@disroot.org>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15\n"
+"X-Generator: Weblate 5.2.1\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -43,8 +43,8 @@ msgstr[1] "%{totalVideos} vídeos"
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] "%{videosLength} vídeo"
-msgstr[1] "%{videosLength} vídeos"
+msgstr[0] "%{videosCount} vídeo"
+msgstr[1] "%{videosCount} vídeos"
 
 #: src/components/PlaylistResult.vue:118
 msgid "%{videosLength} video"
