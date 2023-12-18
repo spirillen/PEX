@@ -63,6 +63,8 @@ export class IndexationScheduler extends AbstractScheduler {
       await o.removeFromHosts(removedHosts)
     }
 
+    logger.info({ indexHosts }, 'Will index %s hosts', indexHosts.length)
+
     await Bluebird.map(indexHosts, async host => {
       try {
         await this.indexHost(host)

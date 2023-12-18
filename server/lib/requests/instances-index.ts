@@ -1,7 +1,7 @@
 import { CONFIG } from '../../initializers/constants'
 import { doRequest } from '../../helpers/requests'
 
-async function listIndexInstancesHost (): Promise<string[]> {
+export async function listIndexInstancesHost (): Promise<string[]> {
   const uri = CONFIG.INSTANCES_INDEX.URL
 
   const qs = {
@@ -14,6 +14,14 @@ async function listIndexInstancesHost (): Promise<string[]> {
   return body.data.map(o => o.host as string)
 }
 
-export {
-  listIndexInstancesHost
+export async function getMajorInstanceVersion (host: string): Promise<number> {
+  const { body } = await doRequest<any>({ uri: `https://${host}/api/v1/config`, json: true })
+
+  const version = body.serverVersion
+
+  const majorVersion = parseInt(version.split('.')[0])
+
+  return isNaN(majorVersion)
+    ? 0
+    : majorVersion
 }
