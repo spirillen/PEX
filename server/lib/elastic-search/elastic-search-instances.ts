@@ -1,8 +1,9 @@
 import { AggregationsStringTermsAggregate } from '@elastic/elasticsearch/lib/api/types'
 import { elasticSearch } from '../../helpers/elastic-search'
 import { CONFIG } from '../../initializers/constants'
-import { listIndexInstancesHost } from '../requests/instances-index'
+import { getMajorInstanceVersion, listIndexInstancesHost } from '../requests/instances-index'
 import { extractBucketsFromAggregation } from './elastic-search-queries'
+import { logger } from '../../helpers/logger'
 
 async function buildInstanceHosts () {
   let indexHosts = await listIndexInstancesHost()
@@ -13,6 +14,16 @@ async function buildInstanceHosts () {
       : []
 
     indexHosts = indexHosts.filter(h => whitelistHosts.includes(h))
+  }
+
+  for (const indexHost of indexHosts) {
+    const instanceVersion = await getMajorInstanceVersion(indexHost)
+
+    if (instanceVersion < 4) {
+      logger.info(`Do not index ${indexHost} because the major version is too low (v${instanceVersion} < v4)`)
+
+      indexHosts = indexHosts.filter(h => h === indexHost)
+    }
   }
 
   const dbHosts = await listDBInstances()

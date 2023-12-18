@@ -10,6 +10,7 @@ import { PlaylistIndexer } from '../indexers/playlist-indexer'
 import { VideoIndexer } from '../indexers/video-indexer'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
+import { getMajorInstanceVersion } from '../requests/instances-index'
 
 export class IndexationScheduler extends AbstractScheduler {
 

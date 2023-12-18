@@ -55,7 +55,6 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
     uri: url,
     qs: {
       start,
-      filter: 'local', // Deprecated filter for old PeerTube instances
       isLocal: true,
       nsfw: 'both',
       skipCount: true,
