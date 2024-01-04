@@ -29,6 +29,7 @@ instances-index:
       - 'replay.jres.org'
       - 'tube.nah.re'
       - 'video.passageenseine.fr'
+      - 'peertube.luga.at'
 
 api:
   blacklist:
