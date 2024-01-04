@@ -1,7 +1,7 @@
 import Bluebird from 'bluebird'
 import { inspect } from 'util'
 import { logger } from '../../helpers/logger'
-import { INDEXER_HOST_CONCURRENCY, INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
+import { INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS, CONFIG } from '../../initializers/constants'
 import { IndexableVideo } from '../../types/video.model'
 import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
 import { ChannelIndexer } from '../indexers/channel-indexer'
@@ -72,7 +72,7 @@ export class IndexationScheduler extends AbstractScheduler {
         console.error(inspect(err, { depth: 10 }))
         logger.warn({ err: inspect(err) }, 'Cannot index videos from %s.', host)
       }
-    }, { concurrency: INDEXER_HOST_CONCURRENCY })
+    }, { concurrency: CONFIG.INDEXER.HOST_CONCURRENCY })
 
     logger.info('Indexer ended.')
   }

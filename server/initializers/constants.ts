@@ -45,6 +45,10 @@ const CONFIG = {
       ENABLED: config.get<boolean>('api.blacklist.enabled'),
       HOSTS: config.get<string[]>('api.blacklist.hosts')
     }
+  },
+  INDEXER: {
+    HOST_CONCURRENCY: config.get<number>('indexer.host_concurrency'),
+    BULK_INDEXATION_INTERVAL_MS: config.get<number>('indexer.bulk_indexation_interval_ms')
   }
 }
 
@@ -70,10 +74,7 @@ const SCHEDULER_INTERVALS_MS = {
 const INDEXER_COUNT = 20
 const INDEXER_LIMIT = 500000
 
-const INDEXER_HOST_CONCURRENCY = 3
 const INDEXER_QUEUE_CONCURRENCY = 3
-
-const INDEXER_BULK_INDEXATION_MS = 10000
 
 const REQUESTS = {
   MAX_RETRIES: 10,
@@ -102,9 +103,7 @@ export {
   SORTABLE_COLUMNS,
   INDEXER_QUEUE_CONCURRENCY,
   SCHEDULER_INTERVALS_MS,
-  INDEXER_HOST_CONCURRENCY,
   INDEXER_COUNT,
   INDEXER_LIMIT,
-  INDEXER_BULK_INDEXATION_MS,
   REQUESTS
 }

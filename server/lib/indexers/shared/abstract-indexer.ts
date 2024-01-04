@@ -1,7 +1,7 @@
 import { QueueObject, queue } from 'async'
 import { inspect } from 'util'
 import { logger } from '../../../helpers/logger'
-import { INDEXER_BULK_INDEXATION_MS, INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
+import { CONFIG, INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
 import { client } from '../../../helpers/meilisearch'
 import { buildInValuesArray } from '../../meilisearch/meilisearch-queries'
@@ -117,7 +117,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
       } catch (err) {
         logger.error({ err }, 'Cannot schedule bulk indexation')
       }
-    }, INDEXER_BULK_INDEXATION_MS)
+    }, CONFIG.INDEXER.BULK_INDEXATION_INTERVAL_MS)
   }
 
   private async indexElements (elements: T[]) {
