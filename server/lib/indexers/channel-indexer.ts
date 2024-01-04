@@ -17,10 +17,12 @@ export class ChannelIndexer extends AbstractIndexer <IndexableChannel, DBChannel
   }
 
   async indexSpecificElement (host: string, name: string) {
+    await this.waitForBulkIndexation()
+
     const channel = await getChannel(host, name)
 
     logger.info('Indexing specific channel %s@%s.', name, host)
 
-    return this.indexElements([ channel ])
+    this.addElementsToBulkIndex([ channel ])
   }
 }

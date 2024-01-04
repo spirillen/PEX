@@ -1,10 +1,11 @@
 import { QueueObject, queue } from 'async'
 import { inspect } from 'util'
 import { logger } from '../../../helpers/logger'
-import { INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
+import { INDEXER_BULK_INDEXATION_MS, INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
 import { client } from '../../../helpers/meilisearch'
 import { buildInValuesArray } from '../../meilisearch/meilisearch-queries'
+import { EnqueuedTask } from 'meilisearch'
 
 // identifier could be an uuid, an handle or a url for example
 export type QueueParam = { host: string, identifier: string }
@@ -19,7 +20,11 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
 
   protected readonly rankingRules: string[]
 
-  abstract indexSpecificElement (host: string, uuid: string): Promise<{ taskUid: number }>
+  private elementsToBulkIndex: T[] = []
+  private bulkIndexationTimer: any
+  private bulkProcessEnqueuedTask: EnqueuedTask
+
+  abstract indexSpecificElement (host: string, uuid: string): Promise<void>
 
   constructor (
     protected readonly indexName: string,
@@ -27,8 +32,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
   ) {
     this.indexQueue = queue<QueueParam, Error>(async (task, cb) => {
       try {
-        const { taskUid } = await this.indexSpecificElement(task.host, task.identifier)
-        await client.index(this.indexName).waitForTask(taskUid, { timeOutMs: 1000 * 60 * 5 }) // 5 minutes timeout
+        await this.indexSpecificElement(task.host, task.identifier)
 
         return cb()
       } catch (err) {
@@ -62,10 +66,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
     }
   }
 
-  scheduleIndexation (host: string, identifier: string) {
-    this.indexQueue.push({ identifier, host })
-      .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
-  }
+  // ---------------------------------------------------------------------------
 
   removeNotExisting (host: string, existingPrimaryKeys: Set<string>) {
     return client.index(this.indexName).deleteDocuments({
@@ -79,12 +80,54 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
     })
   }
 
-  async indexElements (elements: T[]) {
+  // ---------------------------------------------------------------------------
+
+  scheduleParallelIndexation (host: string, identifier: string) {
+    this.indexQueue.push({ identifier, host })
+      .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
+  }
+
+  async waitForBulkIndexation () {
+    if (!this.bulkProcessEnqueuedTask) return
+
+    await this.waitForTask(this.bulkProcessEnqueuedTask.taskUid, 1000)
+
+    this.bulkProcessEnqueuedTask = undefined
+  }
+
+  addElementsToBulkIndex (elements: T[]) {
+    this.elementsToBulkIndex = this.elementsToBulkIndex.concat(elements)
+
+    this.scheduleBulkIndexationProcess()
+  }
+
+  private scheduleBulkIndexationProcess () {
+    if (this.bulkIndexationTimer) return
+
+    this.bulkIndexationTimer = setTimeout(async () => {
+      try {
+        const elements = this.elementsToBulkIndex
+        this.elementsToBulkIndex = []
+
+        this.bulkProcessEnqueuedTask = await this.indexElements(elements)
+      } catch (err) {
+        logger.error({ err }, 'Cannot schedule bulk indexation')
+      }
+    }, INDEXER_BULK_INDEXATION_MS)
+  }
+
+  private async indexElements (elements: T[]) {
     const documents = elements.map(e => this.formatterFn(e))
 
     const result = await client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
     logger.debug(result, 'Indexed ' + documents.length + ' documents in ' + this.indexName)
 
     return result
+  }
+
+  // ---------------------------------------------------------------------------
+
+  private waitForTask (taskId: number, intervalMs?: number) {
+    return client.index(this.indexName).waitForTask(taskId, { timeOutMs: 1000 * 60 * 5, intervalMs })
   }
 }

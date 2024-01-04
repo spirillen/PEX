@@ -88,6 +88,8 @@ export class IndexationScheduler extends AbstractScheduler {
     logger.info('Adding video data from %s.', host)
 
     do {
+      await this.videoIndexer.waitForBulkIndexation()
+
       logger.debug('Getting video results from %s (from = %d).', host, start)
 
       videos = await getVideos(host, start)
@@ -98,16 +100,15 @@ export class IndexationScheduler extends AbstractScheduler {
       if (videos.length !== 0) {
         const videosFromDB = await getVideosUpdatedAt(videos.map(v => v.uuid))
 
-        await this.videoIndexer.indexElements(videos)
-
-        logger.debug('Indexed %d videos from %s.', videos.length, host)
+        logger.debug('Indexing %d videos from %s.', videos.length, host)
+        this.videoIndexer.addElementsToBulkIndex(videos)
 
         // Fetch complete video foreach created video (to get tags) if needed
         for (const video of videos) {
           const videoDB = videosFromDB.find(v => v.uuid === video.uuid)
 
           if (!videoDB || videoDB.updatedAt !== new Date(video.updatedAt).getTime()) {
-            this.videoIndexer.scheduleIndexation(host, video.uuid)
+            this.videoIndexer.scheduleParallelIndexation(host, video.uuid)
           }
         }
       }
@@ -123,7 +124,7 @@ export class IndexationScheduler extends AbstractScheduler {
     logger.info('Added video data from %s.', host)
 
     for (const c of channelsToSync) {
-      this.channelIndexer.scheduleIndexation(host, c)
+      this.channelIndexer.scheduleParallelIndexation(host, c)
     }
 
     logger.info('Removing non-existing channels and videos from ' + host)
@@ -143,6 +144,8 @@ export class IndexationScheduler extends AbstractScheduler {
       let start = 0
 
       do {
+        await this.playlistIndexer.waitForBulkIndexation()
+
         logger.debug('Getting playlist results from %s (from = %d, channelHandle = %s).', host, start, channelHandle)
 
         playlists = await getPlaylistsOf(host, channelHandle, start)
@@ -151,7 +154,7 @@ export class IndexationScheduler extends AbstractScheduler {
         start += playlists.length
 
         if (playlists.length !== 0) {
-          await this.playlistIndexer.indexElements(playlists)
+          this.playlistIndexer.addElementsToBulkIndex(playlists)
 
           logger.debug('Indexed %d playlists from %s.', playlists.length, host)
         }
