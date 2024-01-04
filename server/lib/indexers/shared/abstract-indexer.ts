@@ -109,7 +109,11 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
         const elements = this.elementsToBulkIndex
         this.elementsToBulkIndex = []
 
+        logger.info(`Bulk indexing ${elements.length} elements in ${this.indexName}`)
+
         this.bulkProcessEnqueuedTask = await this.indexElements(elements)
+
+        this.bulkIndexationTimer = undefined
       } catch (err) {
         logger.error({ err }, 'Cannot schedule bulk indexation')
       }
