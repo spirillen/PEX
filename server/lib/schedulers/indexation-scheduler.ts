@@ -56,18 +56,15 @@ export class IndexationScheduler extends AbstractScheduler {
   private async runIndexer () {
     logger.info('Running indexer.')
 
-    const { indexHosts, removedHosts } = await buildInstanceHosts()
-    this.indexedHosts = indexHosts
+    this.indexedHosts = await buildInstanceHosts()
 
-    logger.info({ removedHosts }, `Will remove ${removedHosts.length} hosts that do not exist anymore`)
+    logger.info({ indexHosts: this.indexedHosts }, `Will index ${this.indexedHosts.length} hosts and remove non existing hosts`)
 
     for (const o of this.indexers) {
-      await o.removeFromHosts(removedHosts)
+      await o.removeFromHosts(this.indexedHosts)
     }
 
-    logger.info({ indexHosts }, `Will index ${indexHosts.length} hosts`)
-
-    await Bluebird.map(indexHosts, async host => {
+    await Bluebird.map(this.indexedHosts, async host => {
       try {
         await this.indexHost(host)
       } catch (err) {

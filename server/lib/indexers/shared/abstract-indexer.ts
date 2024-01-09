@@ -74,9 +74,9 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
     })
   }
 
-  removeFromHosts (hosts: string[]) {
+  removeFromHosts (existingHosts: string[]) {
     return client.index(this.indexName).deleteDocuments({
-      filter: 'host IN ' + buildInValuesArray(Array.from(hosts))
+      filter: 'host NOT IN ' + buildInValuesArray(Array.from(existingHosts))
     })
   }
 
