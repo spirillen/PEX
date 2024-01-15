@@ -37,12 +37,12 @@ export class VideoIndexer extends AbstractIndexer <IndexableVideo, DBVideo> {
   ]
 
   protected readonly rankingRules = [
-    "words",
-    "typo",
-    "proximity",
-    "attribute",
-    "sort",
-    "exactness",
+    'words',
+    'typo',
+    'proximity',
+    'attribute',
+    'sort',
+    'exactness',
     'language:asc',
     'views:desc'
   ]

@@ -7,6 +7,8 @@ meilisearch:
     channels: 'peertube-index-channels-test2'
     playlists: 'peertube-index-playlists-test2'
 
+  force_settings_update_at_startup: true
+
 search-instance:
   name_image: '/theme/framasoft/img/title.svg'
   theme: 'framasoft'
@@ -30,6 +32,7 @@ instances-index:
       - 'tube.nah.re'
       - 'video.passageenseine.fr'
       - 'peertube.luga.at'
+      - 'peertube.ch'
 
 api:
   blacklist:

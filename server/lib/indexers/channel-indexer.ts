@@ -10,7 +10,17 @@ export class ChannelIndexer extends AbstractIndexer <IndexableChannel, DBChannel
   protected readonly filterableAttributes = [ 'url', 'host', 'videosCount', 'ownerAccount.handle', 'handle' ]
   protected readonly sortableAttributes = SORTABLE_COLUMNS.CHANNELS_SEARCH
   // Keep the order, most important first
-  protected readonly searchableAttributes = [ 'name', 'displayName', 'ownerAccount.displayName', 'description' ]
+  protected readonly searchableAttributes = [ 'name', 'displayName', 'ownerAccount.name', 'ownerAccount.displayName', 'description' ]
+
+  protected readonly rankingRules = [
+    'words',
+    'typo',
+    'proximity',
+    'attribute',
+    'sort',
+    'exactness',
+    'followersCount:desc'
+  ]
 
   constructor () {
     super(CONFIG.MEILISEARCH.INDEXES.CHANNELS, formatChannelForDB)
