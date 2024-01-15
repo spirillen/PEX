@@ -19,7 +19,8 @@ const CONFIG = {
       VIDEOS: config.get<string>('meilisearch.indexes.videos'),
       CHANNELS: config.get<string>('meilisearch.indexes.channels'),
       PLAYLISTS: config.get<string>('meilisearch.indexes.playlists')
-    }
+    },
+    FORCE_SETTINGS_UPDATE_AT_STARTUP: config.get<boolean>('meilisearch.force_settings_update_at_startup')
   },
   LOG: {
     LEVEL: config.get<string>('log.level')

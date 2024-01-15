@@ -17,6 +17,10 @@ meilisearch:
     channels: 'peertube-index-channels'
     playlists: 'peertube-index-playlists'
 
+  # Avoid updating index settings at startup
+  # Set to true when a new release of the search index updates index settings
+  force_settings_update_at_startup: false
+
 log:
   level: 'debug' # debug/info/warning/error
 

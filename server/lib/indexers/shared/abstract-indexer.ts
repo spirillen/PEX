@@ -48,12 +48,12 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
   async initIndex () {
     const { results } = await client.getIndexes()
 
-    if (results.some(r => r.uid === this.indexName)) {
+    if (!CONFIG.MEILISEARCH.FORCE_SETTINGS_UPDATE_AT_STARTUP && results.some(r => r.uid === this.indexName)) {
       logger.info(this.indexName + ' already exists, skipping configuration')
       return
     }
 
-    logger.info('Creating and configuring index ' + this.indexName)
+    logger.info(`Creating/updating "${this.indexName}" index settings`)
 
     await client.index(this.indexName).updateSearchableAttributes(this.searchableAttributes)
     await client.index(this.indexName).updateFilterableAttributes(this.filterableAttributes)
