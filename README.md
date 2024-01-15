@@ -12,7 +12,7 @@ Indexes in Meilisearch are automatically created by PeerTube at startup.
 Run simultaneously (for example with 3 terminals):
 
 ```terminal
-$ tsc -w
+$ npm run tsc -- -w
 ```
 
 ```terminal
