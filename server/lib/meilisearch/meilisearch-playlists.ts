@@ -14,8 +14,15 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
   ]
 
   if (search.host) filter.push(`ownerAccount.host = '${search.host}'`)
-  if (search.blockedAccounts) filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
-  if (search.blockedHosts) filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
+
+  if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
+    filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
+  }
+
+  if (search.blockedHosts && search.blockedHosts.length !== 0) {
+    filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
+  }
+
   if (search.uuids) addUUIDFilters(filter, search.uuids)
 
   logger.debug({ filter }, 'Will query Meilisearch for playlists.')

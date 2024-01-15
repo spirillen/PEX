@@ -16,9 +16,18 @@ export async function queryChannels (search: ChannelsSearchQuery) {
   const filter: string[] = [ 'videosCount != 0' ]
 
   if (search.host) filter.push(`host = '${search.host}'`)
-  if (search.blockedAccounts) filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
-  if (search.handles) filter.push(`handle IN ${buildInValuesArray(search.handles)}`)
-  if (search.blockedHosts) filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
+
+  if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
+    filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
+  }
+
+  if (search.handles && search.handles.length !== 0) {
+    filter.push(`handle IN ${buildInValuesArray(search.handles)}`)
+  }
+
+  if (search.blockedHosts && search.blockedHosts.length !== 0) {
+    filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
+  }
 
   logger.debug({ filter }, 'Will query Meilisearch for channels.')
 
