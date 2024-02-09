@@ -91,6 +91,11 @@ export async function getVideosUpdatedAt (uuids: string[]): Promise<{ updatedAt:
 }
 
 export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails {
+  if (!v.category) return undefined
+  if (!v.licence) return undefined
+  if (!v.language) return undefined
+  if (!v.privacy) return undefined
+
   const video = {
     id: v.id,
     uuid: v.uuid,

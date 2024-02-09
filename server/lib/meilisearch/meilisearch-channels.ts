@@ -89,6 +89,8 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
 }
 
 export function formatChannelForDB (c: IndexableChannel): DBChannel {
+  if (!c.ownerAccount) return undefined
+
   return {
     primaryKey: buildDBChannelPrimaryKey(c),
 

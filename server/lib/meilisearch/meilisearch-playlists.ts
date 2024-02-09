@@ -39,6 +39,11 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
 }
 
 export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlaylist {
+  if (!p.ownerAccount) return undefined
+  if (!p.videoChannel) return undefined
+  if (!p.privacy) return undefined
+  if (!p.type) return undefined
+
   return {
     id: p.id,
     uuid: p.uuid,
