@@ -7,6 +7,11 @@ export interface IndexableVideo extends Video, IndexableDoc {
 }
 
 export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
+  // TODO: remove when upgrading types to v6.2
+  commentsPolicy: {
+    id: number
+    label: string
+  }
 }
 
 type IgnoredVideoFields = 'isLocal' | 'createdAt' | 'updatedAt' | 'publishedAt' | 'originallyPublishedAt' | 'channel' | 'account'
@@ -35,6 +40,12 @@ export interface DBVideoDetails extends Omit<VideoDetails, IgnoredVideoFields>, 
   channel: DBChannel
 
   _rankingScore?: number
+
+  // TODO: remove when upgrading types to v6.2
+  commentsPolicy: {
+    id: number
+    label: string
+  }
 }
 
 // Results from the search API

@@ -169,6 +169,10 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
       support: v.support,
 
       commentsEnabled: v.commentsEnabled,
+      commentsPolicy: v.commentsPolicy
+        ? { id: v.commentsPolicy.id, label: v.commentsPolicy.label }
+        : undefined,
+
       downloadEnabled: v.downloadEnabled
     }
   }
@@ -242,5 +246,5 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 // ---------------------------------------------------------------------------
 
 export function isVideoDetails (video: IndexableVideo | IndexableVideoDetails): video is IndexableVideoDetails {
-  return (video as IndexableVideoDetails).commentsEnabled !== undefined
+  return (video as IndexableVideoDetails).support !== undefined
 }
