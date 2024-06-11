@@ -128,7 +128,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
     truncatedDescription: v.truncatedDescription,
     description: v.description,
-    searchableDescription: (v.description || v.truncatedDescription || '').slice(0, 250),
+    searchableDescription: (v.description || v.truncatedDescription || '').slice(0, CONFIG.INDEXER.VIDEOS.MAX_DESCRIPTION_CHARACTERS),
 
     waitTranscoding: v.waitTranscoding,
 

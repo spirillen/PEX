@@ -65,3 +65,6 @@ indexer:
 
   # How much time to wait before bulk indexing in Meilisearch data
   bulk_indexation_interval_ms: 10000
+
+  videos:
+    max_description_characters: 250

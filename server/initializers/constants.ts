@@ -49,7 +49,10 @@ const CONFIG = {
   },
   INDEXER: {
     HOST_CONCURRENCY: config.get<number>('indexer.host_concurrency'),
-    BULK_INDEXATION_INTERVAL_MS: config.get<number>('indexer.bulk_indexation_interval_ms')
+    BULK_INDEXATION_INTERVAL_MS: config.get<number>('indexer.bulk_indexation_interval_ms'),
+    VIDEOS: {
+      MAX_DESCRIPTION_CHARACTERS: config.get<number>('indexer.videos.max_description_characters')
+    }
   }
 }
 
