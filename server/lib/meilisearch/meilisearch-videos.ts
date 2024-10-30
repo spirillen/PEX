@@ -48,7 +48,7 @@ export async function queryVideos (search: VideosSearchQuery) {
   if (search.nsfw && search.nsfw !== 'both') filter.push(`nsfw = ${search.nsfw}`)
 
   if (exists(search.isLive)) filter.push(`isLive = ${search.isLive}`)
-  if (search.host) filter.push(`account.host = '${search.host}'`)
+  if (search.host) filter.push(`host = '${search.host}'`)
   if (search.uuids) addUUIDFilters(filter, search.uuids)
 
   if (search.tagsOneOf && search.tagsOneOf.length !== 0) {
@@ -61,6 +61,10 @@ export async function queryVideos (search: VideosSearchQuery) {
     const clause = tagsAllOf.map(tag => `tags = '${tag}'`).join(' AND ')
 
     filter.push(clause)
+  }
+
+  if (search.hosts && search.hosts.length !== 0) {
+    filter.push(`host IN ${buildInValuesArray(search.hosts)}`)
   }
 
   logger.debug({ filter }, 'Will query Meilisearch for videos.')

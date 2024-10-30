@@ -13,7 +13,7 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
     'videosLength != 0'
   ]
 
-  if (search.host) filter.push(`ownerAccount.host = '${search.host}'`)
+  if (search.host) filter.push(`host = '${search.host}'`)
 
   if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
     filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
@@ -21,6 +21,10 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
 
   if (search.blockedHosts && search.blockedHosts.length !== 0) {
     filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
+  }
+
+  if (search.hosts && search.hosts.length !== 0) {
+    filter.push(`host IN ${buildInValuesArray(search.hosts)}`)
   }
 
   if (search.uuids) addUUIDFilters(filter, search.uuids)

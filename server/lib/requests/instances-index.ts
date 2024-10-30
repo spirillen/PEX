@@ -1,5 +1,7 @@
 import { CONFIG } from '../../initializers/constants'
 import { doRequest } from '../../helpers/requests'
+import memoizee from 'memoizee'
+import { logger } from '../../helpers/logger'
 
 export async function listIndexInstancesHost (): Promise<string[]> {
   const uri = CONFIG.INSTANCES_INDEX.URL
@@ -29,3 +31,21 @@ export async function getMajorInstanceVersion (host: string): Promise<number> {
     return 0
   }
 }
+
+export const listFilteredInstanceHostsMemoized = memoizee(async (filterTag: string) => {
+  const uri = CONFIG.INSTANCES_INDEX.URL
+
+  const qs = {
+    healthy: true,
+    count: 5000,
+    filterTag
+  }
+
+  const { body } = await doRequest<any>({ uri, qs, json: true })
+
+  const hosts = body.data.map(o => o.host as string)
+
+  logger.info({ hosts }, 'Getting filtered instance hosts for tag ' + filterTag)
+
+  return hosts
+}, { maxAge: 60000 }) // 1 minute

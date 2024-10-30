@@ -3,7 +3,6 @@
 ## Dev
 
 ```terminal
-$ git submodule update --init --recursive
 $ yarn install --pure-lockfile
 ```
 

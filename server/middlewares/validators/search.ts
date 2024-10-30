@@ -14,6 +14,8 @@ const commonFiltersValidators = [
     .optional()
     .customSanitizer(toArray)
     .custom(isStringArray).withMessage('Should have a valid hosts array'),
+  check('filterTag')
+    .optional(),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking commons filters query')

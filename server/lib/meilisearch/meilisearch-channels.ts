@@ -25,6 +25,10 @@ export async function queryChannels (search: ChannelsSearchQuery) {
     filter.push(`handle IN ${buildInValuesArray(search.handles)}`)
   }
 
+  if (search.hosts && search.hosts.length !== 0) {
+    filter.push(`host IN ${buildInValuesArray(search.hosts)}`)
+  }
+
   if (search.blockedHosts && search.blockedHosts.length !== 0) {
     filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
   }
