@@ -4,4 +4,5 @@ export type CommonSearch = {
   fromHost?: string
   hosts?: string[]
   filterTag?: string
+  filterTagAdditionalHosts?: string[]
 }

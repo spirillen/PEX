@@ -24,6 +24,10 @@ export class Searcher <T extends CommonSearch, R, F> {
     if (queryArg.filterTag) {
       if (!Array.isArray(query.hosts)) query.hosts = []
 
+      if (Array.isArray(query.filterTagAdditionalHosts)) {
+        query.hosts = query.hosts.concat(query.filterTagAdditionalHosts)
+      }
+
       query.hosts = query.hosts.concat(await listFilteredInstanceHostsMemoized(query.filterTag))
 
       if (query.hosts.length === 0) {
