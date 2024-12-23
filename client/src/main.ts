@@ -17,6 +17,7 @@ const app = createApp(App)
 const availableLanguages = {
   en_US: 'English',
   fr_FR: 'Français',
+  ca: 'Català',
   cs: 'Čeština',
   de: 'Deutsch',
   el: 'ελληνικά',
