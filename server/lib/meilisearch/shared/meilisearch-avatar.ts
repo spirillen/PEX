@@ -8,6 +8,7 @@ export function formatActorImageForAPI (image?: DBActorImage) {
   return {
     url: image.url,
     path: image.path,
+    fileUrl: image.fileUrl,
     width: image.width,
     createdAt: new Date(image.createdAt),
     updatedAt: new Date(image.updatedAt)
@@ -27,19 +28,20 @@ export function formatActorImagesForAPI (images?: DBActorImage[], image?: DBActo
 
 // ---------------------------------------------------------------------------
 
-export function formatActorImageForDB (image: ActorImage, host: string) {
+export function formatActorImageForDB (image: ActorImage & { fileUrl?: string }, host: string) {
   if (!image) return null
 
   return {
     url: buildUrl(host, image.path),
     path: image.path,
+    fileUrl: image.fileUrl,
     width: image.width,
     createdAt: new Date(image.createdAt).getTime(),
     updatedAt: new Date(image.updatedAt).getTime()
   }
 }
 
-export function formatActorImagesForDB (images: ActorImage[], host: string) {
+export function formatActorImagesForDB (images: (ActorImage & { fileUrl?: string })[], host: string) {
   if (!images) return null
 
   return images.map(image => formatActorImageForDB(image, host))
