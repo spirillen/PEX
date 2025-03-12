@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2025-01-05 07:50+0000\n"
 "Last-Translator: Jiří Podhorecký <j.podhorecky@gmail.com>\n"
-"Language-Team: Czech <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/cs/>\n"
+"Language-Team: Czech <https://weblate.framasoft.org/projects/peertube-search-"
+"index/client/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -72,8 +72,9 @@ msgstr "Svobodný software navracející vám kontrolu nad vašimi videy"
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
 msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
 msgstr ""
 "Vyhledávač <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
 "target=\"_blank\">PeerTube</a> videí, kanálů a playlistů"
@@ -173,7 +174,7 @@ msgstr "Komedie"
 msgid "Created by"
 msgstr "Vytvořeno od"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:324
 msgid "Deutsch"
 msgstr "Němčina"
 
@@ -239,15 +240,15 @@ msgstr "Angličtina"
 msgid "Entertainment"
 msgstr "Zábava"
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:327
 msgid "Español"
 msgstr "Španělština"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:326
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "Euskara"
 msgstr "Euskara"
 
@@ -280,6 +281,10 @@ msgstr "Francouzština"
 msgid "Gàidhlig"
 msgstr "Gàidhlig"
 
+#: src/components/Filters.vue:332
+msgid "Galego"
+msgstr ""
+
 #: src/components/Filters.vue:289
 msgid "Gaming"
 msgstr "Hry"
@@ -296,6 +301,10 @@ msgstr "Přejít na tuto stránku kanálu"
 msgid "How To"
 msgstr "Jak na"
 
+#: src/components/Filters.vue:333
+msgid "Hrvatski"
+msgstr ""
+
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
@@ -310,7 +319,12 @@ msgstr ""
 msgid "In channel"
 msgstr "V kanálu"
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:335
+#, fuzzy
+msgid "Íslenska"
+msgstr "Švédština"
+
+#: src/components/Filters.vue:336
 msgid "Italiano"
 msgstr "Italština"
 
@@ -371,6 +385,10 @@ msgstr "Živá videa"
 msgid "Long (> 10 min)"
 msgstr "Dlouhé (>10 min)"
 
+#: src/components/Filters.vue:334
+msgid "Magyar"
+msgstr ""
+
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
 msgstr "Střední (4-10 min)"
@@ -387,7 +405,7 @@ msgstr "Hudba"
 msgid "My search"
 msgstr "Moje hledání"
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:340
 msgid "Nederlands"
 msgstr "Holandština"
 
@@ -407,7 +425,15 @@ msgstr "Ne"
 msgid "No results found."
 msgstr "Nenalezeny žádné výsledky."
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:339
+msgid "Norsk bokmål"
+msgstr ""
+
+#: src/components/Filters.vue:341
+msgid "Norsk nynorsk"
+msgstr ""
+
+#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "Occitanština"
 
@@ -441,11 +467,16 @@ msgstr "Instance PeerTube"
 msgid "People"
 msgstr "Lidé"
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:343
 msgid "Polski"
 msgstr "Polština"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:344
+#, fuzzy
+msgid "Português (Brasil)"
+msgstr "Portugalština"
+
+#: src/components/Filters.vue:345
 msgid "Português (Portugal)"
 msgstr "Portugalština"
 
@@ -465,6 +496,11 @@ msgstr "Zveřejnil"
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "Datum zveřejnění"
+
+#: src/components/Filters.vue:346
+#, fuzzy
+msgid "Pусский"
+msgstr "Ruština"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -487,13 +523,12 @@ msgstr "Věda a technika"
 #: src/views/Home.vue:15 src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
-"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
-"target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
-"%{indexName}!"
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
+"{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
 "Hledejte svá oblíbená videa, kanály a seznamy videí na <a class=\"peertube-"
-"link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">webech PeerTube "
-"%{instancesCount}</a> indexovaných %{indexName}!"
+"link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">webech PeerTube %"
+"{instancesCount}</a> indexovaných %{indexName}!"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
 msgid "Search Index source code"
@@ -508,6 +543,14 @@ msgstr "Hledej!"
 msgid "Short (< 4 min)"
 msgstr "Krátké (< 4 min)"
 
+#: src/components/Filters.vue:348
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:347
+msgid "Slovenčina"
+msgstr ""
+
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr "Řadit podle:"
@@ -516,13 +559,23 @@ msgstr "Řadit podle:"
 msgid "Sports"
 msgstr "Sport"
 
-#: src/components/Filters.vue:336
-msgid "suomi"
+#: src/components/Filters.vue:330
+#, fuzzy
+msgid "Suomi"
 msgstr "Finština"
 
-#: src/components/Filters.vue:334
-msgid "svenska"
+#: src/components/Filters.vue:349
+#, fuzzy
+msgid "Svenska"
 msgstr "Švédština"
+
+#: src/components/Filters.vue:338
+msgid "Taqbaylit"
+msgstr ""
+
+#: src/components/Filters.vue:354
+msgid "Tiếng Việt"
+msgstr ""
 
 #: src/components/Filters.vue:243
 msgid "Today"
@@ -532,9 +585,17 @@ msgstr "Dnes"
 msgid "Toggle warning information"
 msgstr "Přepínání výstražných informací"
 
+#: src/components/Filters.vue:351
+msgid "Toki Pona"
+msgstr ""
+
 #: src/components/Filters.vue:288
 msgid "Travels"
 msgstr "Cestování"
+
+#: src/components/Filters.vue:352
+msgid "Türkçe"
+msgstr ""
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
@@ -560,17 +621,33 @@ msgstr "Ano"
 msgid "ελληνικά"
 msgstr "Řečtina"
 
-#: src/components/Filters.vue:337
-msgid "русский"
-msgstr "Ruština"
+#: src/components/Filters.vue:353
+msgid "украї́нська мо́ва"
+msgstr ""
 
-#: src/components/Filters.vue:320
+#: src/components/Filters.vue:321
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "فارسی"
+msgstr ""
+
+#: src/components/Filters.vue:350
+msgid "ไทย"
+msgstr ""
+
+#: src/components/Filters.vue:337
 msgid "日本語"
 msgstr "Japonština"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:355
 msgid "简体中文（中国）"
 msgstr "Čínština"
+
+#: src/components/Filters.vue:356
+msgid "繁體中文（台灣）"
+msgstr ""
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

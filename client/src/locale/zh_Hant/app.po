@@ -57,8 +57,9 @@ msgstr "一款可讓您取回影片主導權的自由軟體"
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
 msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
 msgstr ""
 "發覺 <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
 "target=\"_blank\">PeerTube</a> 影片、頻道和播放清單的搜尋引擎"
@@ -158,7 +159,7 @@ msgstr "喜劇"
 msgid "Created by"
 msgstr "由"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:324
 msgid "Deutsch"
 msgstr "德文（Deutsch）"
 
@@ -224,15 +225,15 @@ msgstr "英文（English）"
 msgid "Entertainment"
 msgstr "娛樂"
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:327
 msgid "Español"
 msgstr "西班牙文（Español）"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:326
 msgid "Esperanto"
 msgstr "世界文（Esperanto）"
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "Euskara"
 msgstr "巴斯克文（Euskara）"
 
@@ -265,6 +266,10 @@ msgstr "法文（Français）"
 msgid "Gàidhlig"
 msgstr "蓋爾文（Gàidhlig）"
 
+#: src/components/Filters.vue:332
+msgid "Galego"
+msgstr ""
+
 #: src/components/Filters.vue:289
 msgid "Gaming"
 msgstr "遊戲"
@@ -281,6 +286,10 @@ msgstr "前往這個頻道頁面"
 msgid "How To"
 msgstr "教學"
 
+#: src/components/Filters.vue:333
+msgid "Hrvatski"
+msgstr ""
+
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
@@ -294,7 +303,12 @@ msgstr ""
 msgid "In channel"
 msgstr "所屬頻道"
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:335
+#, fuzzy
+msgid "Íslenska"
+msgstr "瑞典文（svenska）"
+
+#: src/components/Filters.vue:336
 msgid "Italiano"
 msgstr "義大利文（Italiano）"
 
@@ -355,6 +369,10 @@ msgstr "直播影片"
 msgid "Long (> 10 min)"
 msgstr "長（＞10 分鐘）"
 
+#: src/components/Filters.vue:334
+msgid "Magyar"
+msgstr ""
+
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
 msgstr "中（4～10 分鐘）"
@@ -371,7 +389,7 @@ msgstr "音樂"
 msgid "My search"
 msgstr "我要搜尋"
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:340
 msgid "Nederlands"
 msgstr "荷蘭文（Nederlands）"
 
@@ -391,7 +409,15 @@ msgstr "否"
 msgid "No results found."
 msgstr "找不到結果。"
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:339
+msgid "Norsk bokmål"
+msgstr ""
+
+#: src/components/Filters.vue:341
+msgid "Norsk nynorsk"
+msgstr ""
+
+#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "奧克西坦文（Occitan）"
 
@@ -425,11 +451,16 @@ msgstr "PeerTube 實例"
 msgid "People"
 msgstr "人文"
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:343
 msgid "Polski"
 msgstr "波蘭文（Polski）"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:344
+#, fuzzy
+msgid "Português (Brasil)"
+msgstr "葡萄牙文（Português）"
+
+#: src/components/Filters.vue:345
 msgid "Português (Portugal)"
 msgstr "葡萄牙文（Português）"
 
@@ -449,6 +480,11 @@ msgstr "發布者"
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "發布日期"
+
+#: src/components/Filters.vue:346
+#, fuzzy
+msgid "Pусский"
+msgstr "俄文（русский）"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -471,9 +507,8 @@ msgstr "科技"
 #: src/views/Home.vue:15 src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
-"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
-"target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
-"%{indexName}!"
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
+"{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
 "在收錄了 <a class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
 "target=\"_blank\"> 個 PeerTube 網站</a>的 Sephia Search 索引上搜尋您最喜歡的"
@@ -492,6 +527,14 @@ msgstr "搜尋！"
 msgid "Short (< 4 min)"
 msgstr "短（＜4 分鐘）"
 
+#: src/components/Filters.vue:348
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:347
+msgid "Slovenčina"
+msgstr ""
+
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr "排序方式："
@@ -500,13 +543,23 @@ msgstr "排序方式："
 msgid "Sports"
 msgstr "運動"
 
-#: src/components/Filters.vue:336
-msgid "suomi"
+#: src/components/Filters.vue:330
+#, fuzzy
+msgid "Suomi"
 msgstr "芬蘭文（suomi）"
 
-#: src/components/Filters.vue:334
-msgid "svenska"
+#: src/components/Filters.vue:349
+#, fuzzy
+msgid "Svenska"
 msgstr "瑞典文（svenska）"
+
+#: src/components/Filters.vue:338
+msgid "Taqbaylit"
+msgstr ""
+
+#: src/components/Filters.vue:354
+msgid "Tiếng Việt"
+msgstr ""
 
 #: src/components/Filters.vue:243
 msgid "Today"
@@ -516,9 +569,17 @@ msgstr "今天"
 msgid "Toggle warning information"
 msgstr "觸發警告資訊"
 
+#: src/components/Filters.vue:351
+msgid "Toki Pona"
+msgstr ""
+
 #: src/components/Filters.vue:288
 msgid "Travels"
 msgstr "旅遊"
+
+#: src/components/Filters.vue:352
+msgid "Türkçe"
+msgstr ""
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
@@ -544,17 +605,33 @@ msgstr "是"
 msgid "ελληνικά"
 msgstr "希臘文（ελληνικά）"
 
-#: src/components/Filters.vue:337
-msgid "русский"
-msgstr "俄文（русский）"
+#: src/components/Filters.vue:353
+msgid "украї́нська мо́ва"
+msgstr ""
 
-#: src/components/Filters.vue:320
+#: src/components/Filters.vue:321
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "فارسی"
+msgstr ""
+
+#: src/components/Filters.vue:350
+msgid "ไทย"
+msgstr ""
+
+#: src/components/Filters.vue:337
 msgid "日本語"
 msgstr "日文（日本語）"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:355
 msgid "简体中文（中国）"
 msgstr "簡體中文"
+
+#: src/components/Filters.vue:356
+msgid "繁體中文（台灣）"
+msgstr ""
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

@@ -71,8 +71,9 @@ msgstr "A free software to take back control of your videos"
 #: src/components/Header.vue:17 src/components/Header.vue:18
 #, fuzzy
 msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
 msgstr ""
 "A search engine of <a href=\"https://joinpeertube.org\" "
 "target=\"_blank\">PeerTube</a> videos, channels and playlists"
@@ -173,7 +174,7 @@ msgstr "Comedy"
 msgid "Created by"
 msgstr "Created by"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:324
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -243,15 +244,15 @@ msgstr "English"
 msgid "Entertainment"
 msgstr "Entertainment"
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:327
 msgid "Español"
 msgstr "Español"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:326
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "Euskara"
 msgstr "Euskara"
 
@@ -284,6 +285,10 @@ msgstr "Français"
 msgid "Gàidhlig"
 msgstr "Gàidhlig"
 
+#: src/components/Filters.vue:332
+msgid "Galego"
+msgstr ""
+
 #: src/components/Filters.vue:289
 msgid "Gaming"
 msgstr "Gaming"
@@ -299,6 +304,10 @@ msgstr "Go on this channel page"
 #: src/components/Filters.vue:294
 msgid "How To"
 msgstr "How To"
+
+#: src/components/Filters.vue:333
+msgid "Hrvatski"
+msgstr ""
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 #, fuzzy
@@ -317,7 +326,12 @@ msgstr ""
 msgid "In channel"
 msgstr ""
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:335
+#, fuzzy
+msgid "Íslenska"
+msgstr "svenska"
+
+#: src/components/Filters.vue:336
 msgid "Italiano"
 msgstr "Italiano"
 
@@ -379,6 +393,10 @@ msgstr "Live videos"
 msgid "Long (> 10 min)"
 msgstr "Long (> 10 min)"
 
+#: src/components/Filters.vue:334
+msgid "Magyar"
+msgstr ""
+
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
 msgstr "Medium (4-10 min)"
@@ -395,7 +413,7 @@ msgstr "Music"
 msgid "My search"
 msgstr ""
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:340
 msgid "Nederlands"
 msgstr "Nederlands"
 
@@ -416,7 +434,15 @@ msgstr "No"
 msgid "No results found."
 msgstr "No results found"
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:339
+msgid "Norsk bokmål"
+msgstr ""
+
+#: src/components/Filters.vue:341
+msgid "Norsk nynorsk"
+msgstr ""
+
+#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "Occitan"
 
@@ -452,11 +478,16 @@ msgstr "PeerTube instance"
 msgid "People"
 msgstr "People"
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:343
 msgid "Polski"
 msgstr "Polski"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:344
+#, fuzzy
+msgid "Português (Brasil)"
+msgstr "Português (Portugal)"
+
+#: src/components/Filters.vue:345
 msgid "Português (Portugal)"
 msgstr "Português (Portugal)"
 
@@ -477,6 +508,11 @@ msgstr "Published date"
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "Published date"
+
+#: src/components/Filters.vue:346
+#, fuzzy
+msgid "Pусский"
+msgstr "русский"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -500,12 +536,11 @@ msgstr "Science & Technology"
 #, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
-"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
-"target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
-"%{indexName}!"
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
+"{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
-"Search for your favorite videos, channels and playlists on <a "
-"href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
+"Search for your favorite videos, channels and playlists on <a href=\"%"
+"{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube "
 "websites</a> indexed by %{indexName}!"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
@@ -522,6 +557,14 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr "Short (< 4 min)"
 
+#: src/components/Filters.vue:348
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:347
+msgid "Slovenčina"
+msgstr ""
+
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr "Sort by:"
@@ -530,13 +573,23 @@ msgstr "Sort by:"
 msgid "Sports"
 msgstr "Sports"
 
-#: src/components/Filters.vue:336
-msgid "suomi"
+#: src/components/Filters.vue:330
+#, fuzzy
+msgid "Suomi"
 msgstr "suomi"
 
-#: src/components/Filters.vue:334
-msgid "svenska"
+#: src/components/Filters.vue:349
+#, fuzzy
+msgid "Svenska"
 msgstr "svenska"
+
+#: src/components/Filters.vue:338
+msgid "Taqbaylit"
+msgstr ""
+
+#: src/components/Filters.vue:354
+msgid "Tiếng Việt"
+msgstr ""
 
 #: src/components/Filters.vue:243
 msgid "Today"
@@ -546,9 +599,17 @@ msgstr "Today"
 msgid "Toggle warning information"
 msgstr ""
 
+#: src/components/Filters.vue:351
+msgid "Toki Pona"
+msgstr ""
+
 #: src/components/Filters.vue:288
 msgid "Travels"
 msgstr "Travels"
+
+#: src/components/Filters.vue:352
+msgid "Türkçe"
+msgstr ""
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
@@ -574,17 +635,33 @@ msgstr "Yes"
 msgid "ελληνικά"
 msgstr "ελληνικά"
 
-#: src/components/Filters.vue:337
-msgid "русский"
-msgstr "русский"
+#: src/components/Filters.vue:353
+msgid "украї́нська мо́ва"
+msgstr ""
 
-#: src/components/Filters.vue:320
+#: src/components/Filters.vue:321
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "فارسی"
+msgstr ""
+
+#: src/components/Filters.vue:350
+msgid "ไทย"
+msgstr ""
+
+#: src/components/Filters.vue:337
 msgid "日本語"
 msgstr "日本語"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:355
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
+
+#: src/components/Filters.vue:356
+msgid "繁體中文（台灣）"
+msgstr ""
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

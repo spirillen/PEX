@@ -165,7 +165,7 @@ msgstr ""
 msgid "Created by"
 msgstr ""
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:324
 msgid "Deutsch"
 msgstr ""
 
@@ -240,15 +240,15 @@ msgstr ""
 msgid "Entertainment"
 msgstr ""
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:327
 msgid "Español"
 msgstr ""
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:326
 msgid "Esperanto"
 msgstr ""
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "Euskara"
 msgstr ""
 
@@ -285,6 +285,10 @@ msgstr ""
 msgid "Gàidhlig"
 msgstr ""
 
+#: src/components/Filters.vue:332
+msgid "Galego"
+msgstr ""
+
 #: src/components/Filters.vue:289
 msgid "Gaming"
 msgstr ""
@@ -301,6 +305,10 @@ msgstr ""
 msgid "How To"
 msgstr ""
 
+#: src/components/Filters.vue:333
+msgid "Hrvatski"
+msgstr ""
+
 #: src/components/SearchWarning.vue:15
 #: src/components/SearchWarning.vue:16
 msgid "If you notice any problems with a video, report it to the administrators on the PeerTube website where the video is published."
@@ -315,7 +323,11 @@ msgstr ""
 msgid "In channel"
 msgstr ""
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:335
+msgid "Íslenska"
+msgstr ""
+
+#: src/components/Filters.vue:336
 msgid "Italiano"
 msgstr ""
 
@@ -382,6 +394,10 @@ msgstr ""
 msgid "Long (> 10 min)"
 msgstr ""
 
+#: src/components/Filters.vue:334
+msgid "Magyar"
+msgstr ""
+
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
 msgstr ""
@@ -400,7 +416,7 @@ msgstr ""
 msgid "My search"
 msgstr ""
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:340
 msgid "Nederlands"
 msgstr ""
 
@@ -423,7 +439,15 @@ msgstr ""
 msgid "No results found."
 msgstr ""
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:339
+msgid "Norsk bokmål"
+msgstr ""
+
+#: src/components/Filters.vue:341
+msgid "Norsk nynorsk"
+msgstr ""
+
+#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr ""
 
@@ -460,11 +484,15 @@ msgstr ""
 msgid "People"
 msgstr ""
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:343
 msgid "Polski"
 msgstr ""
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:344
+msgid "Português (Brasil)"
+msgstr ""
+
+#: src/components/Filters.vue:345
 msgid "Português (Portugal)"
 msgstr ""
 
@@ -486,6 +514,10 @@ msgstr ""
 #: src/components/Filters.vue:65
 #: src/components/Filters.vue:66
 msgid "Published date"
+msgstr ""
+
+#: src/components/Filters.vue:346
+msgid "Pусский"
 msgstr ""
 
 #: src/components/Filters.vue:114
@@ -537,6 +569,14 @@ msgstr ""
 msgid "Short (< 4 min)"
 msgstr ""
 
+#: src/components/Filters.vue:348
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:347
+msgid "Slovenčina"
+msgstr ""
+
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr ""
@@ -545,12 +585,20 @@ msgstr ""
 msgid "Sports"
 msgstr ""
 
-#: src/components/Filters.vue:336
-msgid "suomi"
+#: src/components/Filters.vue:330
+msgid "Suomi"
 msgstr ""
 
-#: src/components/Filters.vue:334
-msgid "svenska"
+#: src/components/Filters.vue:349
+msgid "Svenska"
+msgstr ""
+
+#: src/components/Filters.vue:338
+msgid "Taqbaylit"
+msgstr ""
+
+#: src/components/Filters.vue:354
+msgid "Tiếng Việt"
 msgstr ""
 
 #: src/components/Filters.vue:243
@@ -562,8 +610,16 @@ msgstr ""
 msgid "Toggle warning information"
 msgstr ""
 
+#: src/components/Filters.vue:351
+msgid "Toki Pona"
+msgstr ""
+
 #: src/components/Filters.vue:288
 msgid "Travels"
+msgstr ""
+
+#: src/components/Filters.vue:352
+msgid "Türkçe"
 msgstr ""
 
 #: src/components/Filters.vue:285
@@ -590,14 +646,30 @@ msgstr ""
 msgid "ελληνικά"
 msgstr ""
 
-#: src/components/Filters.vue:337
-msgid "русский"
+#: src/components/Filters.vue:353
+msgid "украї́нська мо́ва"
 msgstr ""
 
-#: src/components/Filters.vue:320
+#: src/components/Filters.vue:321
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "فارسی"
+msgstr ""
+
+#: src/components/Filters.vue:350
+msgid "ไทย"
+msgstr ""
+
+#: src/components/Filters.vue:337
 msgid "日本語"
 msgstr ""
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:355
 msgid "简体中文（中国）"
+msgstr ""
+
+#: src/components/Filters.vue:356
+msgid "繁體中文（台灣）"
 msgstr ""

@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2023-10-30 11:37+0000\n"
 "Last-Translator: 0que <0que@users.noreply.weblate.framasoft.org>\n"
-"Language-Team: Russian <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/ru/>\n"
+"Language-Team: Russian <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -73,11 +73,12 @@ msgstr "Свободное программное обеспечение, воз
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
 msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://joinpeertube."
-"org\" target=\"_blank\">PeerTube</a> videos, channels and playlists"
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
 msgstr ""
-"Поисковый движок для видео, каналов и плейлистов в <a class=\"peertube-link\""
-" href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
+"Поисковый движок для видео, каналов и плейлистов в <a class=\"peertube-"
+"link\" href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
 #: src/components/Filters.vue:296
 msgid "Activism"
@@ -174,7 +175,7 @@ msgstr "Комедия"
 msgid "Created by"
 msgstr "Создано"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:324
 msgid "Deutsch"
 msgstr "Немецкий"
 
@@ -183,8 +184,8 @@ msgid ""
 "Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
 "target=\"_blank\">Framasoft</a>"
 msgstr ""
-"Разработано <a class=\"peertube-link\" href=\"https://framasoft.org\" target="
-"\"_blank\">Framasoft</a>"
+"Разработано <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
@@ -240,15 +241,15 @@ msgstr "Английский"
 msgid "Entertainment"
 msgstr "Развлечения"
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:327
 msgid "Español"
 msgstr "Испанский"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:326
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "Euskara"
 msgstr "Баскский"
 
@@ -281,6 +282,10 @@ msgstr "Французский"
 msgid "Gàidhlig"
 msgstr "Гэльский"
 
+#: src/components/Filters.vue:332
+msgid "Galego"
+msgstr ""
+
 #: src/components/Filters.vue:289
 msgid "Gaming"
 msgstr "Игры"
@@ -297,6 +302,10 @@ msgstr "Перейти на страницу канала"
 msgid "How To"
 msgstr "Учебники"
 
+#: src/components/Filters.vue:333
+msgid "Hrvatski"
+msgstr ""
+
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
@@ -311,7 +320,12 @@ msgstr ""
 msgid "In channel"
 msgstr "На канале"
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:335
+#, fuzzy
+msgid "Íslenska"
+msgstr "Шведский"
+
+#: src/components/Filters.vue:336
 msgid "Italiano"
 msgstr "Итальянский"
 
@@ -372,6 +386,10 @@ msgstr "Трансляции"
 msgid "Long (> 10 min)"
 msgstr "Долгие (> 10 мин.)"
 
+#: src/components/Filters.vue:334
+msgid "Magyar"
+msgstr ""
+
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
 msgstr "Средние (4-10 мин.)"
@@ -388,7 +406,7 @@ msgstr "Музыка"
 msgid "My search"
 msgstr "Мой поиск"
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:340
 msgid "Nederlands"
 msgstr "Нидерландский"
 
@@ -408,7 +426,15 @@ msgstr "Нет"
 msgid "No results found."
 msgstr "Ничего не нашлось."
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:339
+msgid "Norsk bokmål"
+msgstr ""
+
+#: src/components/Filters.vue:341
+msgid "Norsk nynorsk"
+msgstr ""
+
+#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "Окситанский"
 
@@ -442,11 +468,16 @@ msgstr "Сервер PeerTube"
 msgid "People"
 msgstr "Люди"
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:343
 msgid "Polski"
 msgstr "Польский"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:344
+#, fuzzy
+msgid "Português (Brasil)"
+msgstr "Português (Португальский)"
+
+#: src/components/Filters.vue:345
 msgid "Português (Portugal)"
 msgstr "Português (Португальский)"
 
@@ -466,6 +497,11 @@ msgstr "Опубликовано"
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "Дата публикации"
+
+#: src/components/Filters.vue:346
+#, fuzzy
+msgid "Pусский"
+msgstr "Русский"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -488,9 +524,8 @@ msgstr "Наука & Технология"
 #: src/views/Home.vue:15 src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
-"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" "
-"target=\"_blank\">%{instancesCount} PeerTube websites</a> indexed by "
-"%{indexName}!"
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
+"{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
 "Ищите ваши любимые видео, каналы и плейлисты на <a class=\"peertube-link\" "
 "href=\"%{indexedInstancesUrl}\" target=\"_blank\">серверах PeerTube</a>, "
@@ -509,6 +544,14 @@ msgstr "Искать!"
 msgid "Short (< 4 min)"
 msgstr "Коротко (< 4 мин)"
 
+#: src/components/Filters.vue:348
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:347
+msgid "Slovenčina"
+msgstr ""
+
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
 msgstr "Упорядочить по:"
@@ -517,13 +560,23 @@ msgstr "Упорядочить по:"
 msgid "Sports"
 msgstr "Спорт"
 
-#: src/components/Filters.vue:336
-msgid "suomi"
+#: src/components/Filters.vue:330
+#, fuzzy
+msgid "Suomi"
 msgstr "Финский"
 
-#: src/components/Filters.vue:334
-msgid "svenska"
+#: src/components/Filters.vue:349
+#, fuzzy
+msgid "Svenska"
 msgstr "Шведский"
+
+#: src/components/Filters.vue:338
+msgid "Taqbaylit"
+msgstr ""
+
+#: src/components/Filters.vue:354
+msgid "Tiếng Việt"
+msgstr ""
 
 #: src/components/Filters.vue:243
 msgid "Today"
@@ -533,9 +586,17 @@ msgstr "Сегодня"
 msgid "Toggle warning information"
 msgstr "Переключить предупреждение"
 
+#: src/components/Filters.vue:351
+msgid "Toki Pona"
+msgstr ""
+
 #: src/components/Filters.vue:288
 msgid "Travels"
 msgstr "Путешествия"
+
+#: src/components/Filters.vue:352
+msgid "Türkçe"
+msgstr ""
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
@@ -561,17 +622,33 @@ msgstr "Да"
 msgid "ελληνικά"
 msgstr "Греческий"
 
-#: src/components/Filters.vue:337
-msgid "русский"
-msgstr "Русский"
+#: src/components/Filters.vue:353
+msgid "украї́нська мо́ва"
+msgstr ""
 
-#: src/components/Filters.vue:320
+#: src/components/Filters.vue:321
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "فارسی"
+msgstr ""
+
+#: src/components/Filters.vue:350
+msgid "ไทย"
+msgstr ""
+
+#: src/components/Filters.vue:337
 msgid "日本語"
 msgstr "Японский"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:355
 msgid "简体中文（中国）"
 msgstr "Китайский (упрощенный)"
+
+#: src/components/Filters.vue:356
+msgid "繁體中文（台灣）"
+msgstr ""
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"
