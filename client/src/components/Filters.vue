@@ -337,7 +337,7 @@
           { id: 'ja', label: this.$gettext('日本語') },
           { id: 'kab', label: this.$gettext('Taqbaylit') },
           { id: 'nl', label: this.$gettext('Nederlands') },
-          { id: 'no', label: this.$gettext('Norsk') },
+          { id: 'no', label: this.$gettext('Norwegian') },
           { id: 'oc', label: this.$gettext('Occitan') },
           { id: 'pl', label: this.$gettext('Polski') },
           { id: 'pt', label: this.$gettext('Português (Brasil)') },
