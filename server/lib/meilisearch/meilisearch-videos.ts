@@ -38,10 +38,6 @@ export async function queryVideos (search: VideosSearchQuery) {
     filter.push(`licence.id IN ${buildInValuesArray(search.licenceOneOf)}`)
   }
 
-  if (search.languageOneOf && search.languageOneOf.length !== 0) {
-    filter.push(`language.id IN ${buildInValuesArray(search.languageOneOf)}`)
-  }
-
   if (search.durationMin) filter.push(`duration >= ${search.durationMin}`)
   if (search.durationMax) filter.push(`duration <= ${search.durationMax}`)
 
@@ -67,12 +63,14 @@ export async function queryVideos (search: VideosSearchQuery) {
     filter.push(`host IN ${buildInValuesArray(search.hosts)}`)
   }
 
-  logger.debug({ filter }, 'Will query Meilisearch for videos.')
-
-  if (search.boostLanguages && search.boostLanguages.length !== 0) {
+  if (search.languageOneOf && search.languageOneOf.length !== 0) {
+    filter.push(`language.id IN ${buildInValuesArray(search.languageOneOf)}`)
+  } else if (search.boostLanguages && search.boostLanguages.length !== 0) {
     // No linguistic content
     filter.push(`language.id IN ${buildInValuesArray([ ...search.boostLanguages, 'zxx' ])} OR language.id IS NULL`)
   }
+
+  logger.debug({ filter }, 'Will query Meilisearch for videos.')
 
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).search(search.search, {
     offset: search.start,
