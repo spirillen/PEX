@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2023-12-06 10:37+0000\n"
+"PO-Revision-Date: 2025-03-14 16:56+0000\n"
 "Last-Translator: \"josé m.\" <correoxm@disroot.org>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.2.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 5.10.3\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -278,7 +278,7 @@ msgstr "Gàidhlig"
 
 #: src/components/Filters.vue:332
 msgid "Galego"
-msgstr ""
+msgstr "Galego"
 
 #: src/components/Filters.vue:289
 msgid "Gaming"
@@ -315,9 +315,8 @@ msgid "In channel"
 msgstr "Na canle"
 
 #: src/components/Filters.vue:335
-#, fuzzy
 msgid "Íslenska"
-msgstr "Sueco"
+msgstr "Islandés"
 
 #: src/components/Filters.vue:336
 msgid "Italiano"
@@ -382,7 +381,7 @@ msgstr "Longo (>10min)"
 
 #: src/components/Filters.vue:334
 msgid "Magyar"
-msgstr ""
+msgstr "Húngaro"
 
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
@@ -422,11 +421,11 @@ msgstr "Non hai resultados."
 
 #: src/components/Filters.vue:339
 msgid "Norsk bokmål"
-msgstr ""
+msgstr "Noruegués bokmål"
 
 #: src/components/Filters.vue:341
 msgid "Norsk nynorsk"
-msgstr ""
+msgstr "Noruegués nynorsk"
 
 #: src/components/Filters.vue:342
 msgid "Occitan"
@@ -467,9 +466,8 @@ msgid "Polski"
 msgstr "Polaco"
 
 #: src/components/Filters.vue:344
-#, fuzzy
 msgid "Português (Brasil)"
-msgstr "Portugués (Portugal)"
+msgstr "Portugués (Brasil)"
 
 #: src/components/Filters.vue:345
 msgid "Português (Portugal)"
@@ -555,9 +553,8 @@ msgid "Sports"
 msgstr "Deportes"
 
 #: src/components/Filters.vue:330
-#, fuzzy
 msgid "Suomi"
-msgstr "suomi"
+msgstr "Suomi"
 
 #: src/components/Filters.vue:349
 #, fuzzy
@@ -590,7 +587,7 @@ msgstr "Viaxes"
 
 #: src/components/Filters.vue:352
 msgid "Türkçe"
-msgstr ""
+msgstr "Turco"
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
