@@ -1,8 +1,18 @@
 msgid ""
 msgstr ""
+"PO-Revision-Date: 2025-03-16 16:37+0000\n"
+"Last-Translator: AP <apiau@protonmail.com>\n"
+"Language-Team: Breton <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/br/>\n"
 "Language: br\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=(n % 10 == 1 && n % 100 != 11 && n % 100 != "
+"71 && n % 100 != 91) ? 0 : ((n % 10 == 2 && n % 100 != 12 && n % 100 != 72 "
+"&& n % 100 != 92) ? 1 : ((((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && ("
+"n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 "
+"< 90 || n % 100 > 99)) ? 2 : ((n != 0 && n % 1000000 == 0) ? 3 : 4)));\n"
+"X-Generator: Weblate 5.10.3\n"
 
 #: src/views/Search.vue:64
 #: src/views/Search.vue:65
@@ -10,8 +20,11 @@ msgstr ""
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels} sanell"
+msgstr[1] "%{totalChannels} sanell"
+msgstr[2] "%{totalChannels} sanell"
+msgstr[3] "%{totalChannels} sanell"
+msgstr[4] "%{totalChannels} sanell"
 
 #: src/views/Search.vue:84
 #: src/views/Search.vue:85
@@ -27,40 +40,55 @@ msgstr[1] ""
 #: src/views/Search.vue:42
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalResults} disoc'h bet kavet:"
+msgstr[1] "%{totalResults} zisoc'h bet kavet:"
+msgstr[2] "%{totalResults} disoc'h bet kavet:"
+msgstr[3] "%{totalResults} disoc'h bet kavet:"
+msgstr[4] "%{totalResults} disoc'h bet kavet:"
 
 #: src/views/Search.vue:44
 #: src/views/Search.vue:45
 #: src/views/Search.vue:48
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalVideos} video"
+msgstr[1] "%{totalVideos} video"
+msgstr[2] "%{totalVideos} video"
+msgstr[3] "%{totalVideos} video"
+msgstr[4] "%{totalVideos} video"
 
 #: src/components/ChannelResult.vue:25
 #: src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{videosCount} video"
+msgstr[1] "%{videosCount} video"
+msgstr[2] "%{videosCount} video"
+msgstr[3] "%{videosCount} video"
+msgstr[4] "%{videosCount} video"
 
 #: src/components/PlaylistResult.vue:118
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{videosLength} video"
+msgstr[1] "%{videosLength} video"
+msgstr[2] "%{videosLength} video"
+msgstr[3] "%{videosLength} video"
+msgstr[4] "%{videosLength} video"
 
 #: src/components/SearchWarning.vue:7
 #: src/components/SearchWarning.vue:8
 msgid "<strong>%{indexName}</strong> displays videos and channels that match your search but is not the publisher, nor the owner."
 msgstr ""
+"Skrammañ a ra <strong>%{indexName}</strong> videoioù ha sanelloù a genglot "
+"gant ho enklask met hemañ n'eo nag an embanner nag ar perc'henn."
 
 #: src/components/Footer.vue:6
 #: src/components/Footer.vue:7
+#, fuzzy
 msgid "A free software to take back control of your videos"
-msgstr ""
+msgstr "Ur meziant dieub evit adkemer reolerezh eus ho videoioù"
 
 #: src/components/Header.vue:17
 #: src/components/Header.vue:18
@@ -69,7 +97,7 @@ msgstr ""
 
 #: src/components/Filters.vue:296
 msgid "Activism"
-msgstr ""
+msgstr "Difreterezh"
 
 #: src/components/Filters.vue:232
 msgid "Add tag"
