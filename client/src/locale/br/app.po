@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-03-16 23:41+0000\n"
+"PO-Revision-Date: 2025-03-17 15:01+0000\n"
 "Last-Translator: AP <apiau@protonmail.com>\n"
-"Language-Team: Breton <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/br/>\n"
+"Language-Team: Breton <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/br/>\n"
 "Language: br\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=5; plural=(n % 10 == 1 && n % 100 != 11 && n % 100 != "
 "71 && n % 100 != 91) ? 0 : ((n % 10 == 2 && n % 100 != 12 && n % 100 != 72 "
-"&& n % 100 != 92) ? 1 : ((((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && "
-"(n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 "
+"&& n % 100 != 92) ? 1 : ((((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && ("
+"n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 "
 "< 90 || n % 100 > 99)) ? 2 : ((n != 0 && n % 1000000 == 0) ? 3 : 4)));\n"
 "X-Generator: Weblate 5.10.3\n"
 
@@ -100,11 +100,11 @@ msgstr "Difreterezh"
 
 #: src/components/Filters.vue:232
 msgid "Add tag"
-msgstr ""
+msgstr "Ouzhpennañ ur ger-alc'hwez"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
-msgstr ""
+msgstr "An holl c'herioù-alc'hwez-mañ"
 
 #: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
 #: src/components/PlaylistResult.vue:46
@@ -170,7 +170,7 @@ msgstr "Čeština (Tchekeg)"
 
 #: src/components/InterfaceLanguageDropdown.vue:51
 msgid "Change interface language"
-msgstr "Kemmañ yezh ar c'hetal"
+msgstr "Kemmañ yezh an etrefas"
 
 #: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
 #: src/components/ChannelResult.vue:33
@@ -322,10 +322,13 @@ msgid "Hrvatski"
 msgstr "Hrvatski (Kroateg)"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
+#, fuzzy
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
 "the PeerTube website where the video is published."
 msgstr ""
+"Ma c'hoarvez ur gudenn bennak gant ur video, danevellit anezhi d'an ardeaded "
+"al lec'hienn PeerTube lec'h vez embannet ar video."
 
 #: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
 #: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
@@ -440,7 +443,7 @@ msgstr "Disoc'h ebet bet kavet."
 
 #: src/components/Filters.vue:340
 msgid "Norwegian"
-msgstr ""
+msgstr "Norvegeg"
 
 #: src/components/Filters.vue:341
 msgid "Occitan"
@@ -454,7 +457,7 @@ msgstr "War ar savenn"
 
 #: src/components/Filters.vue:163
 msgid "One of these tags"
-msgstr ""
+msgstr "Unan eus ar gerioù-alc'hwez-mañ"
 
 #: src/components/Filters.vue:37
 msgid "Only channels"
@@ -528,15 +531,19 @@ msgid "Science & Technology"
 msgstr "Skiantoù ha Teknologiezh"
 
 #: src/views/Home.vue:15 src/views/Home.vue:16
+#, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
+"Klask ho videoioù, chadennoù ha rolloù-lenn ar muiañ-karet war <a class"
+"=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\""
+">%{instancesCount} lec'hienn PeerTube</a> ibiliet gant %{indexName}!"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
 msgid "Search Index source code"
-msgstr ""
+msgstr "Boneg tarzh an ibil klask"
 
 #: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
 #: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
