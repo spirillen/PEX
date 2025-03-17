@@ -66,7 +66,7 @@
 
     methods: {
       getUrlQuery (): SearchUrl {
-        return { ...this.$route.query, search: this.formSearch || '' }
+        return { ...this.$route.query, search: this.formSearch || '', page: 1 }
       },
 
       loadUrl () {
