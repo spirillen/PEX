@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2025-03-13 08:45+0000\n"
 "Last-Translator: Besnik Bleta <besnik@programeshqip.org>\n"
-"Language-Team: Albanian <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/sq/>\n"
+"Language-Team: Albanian <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/sq/>\n"
 "Language: sq\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -398,7 +398,7 @@ msgstr "Muzikë"
 msgid "My search"
 msgstr "Kërkimi im"
 
-#: src/components/Filters.vue:340
+#: src/components/Filters.vue:339
 msgid "Nederlands"
 msgstr "Hollandisht"
 
@@ -418,15 +418,11 @@ msgstr "Jo"
 msgid "No results found."
 msgstr "S’u gjetën përfundime."
 
-#: src/components/Filters.vue:339
-msgid "Norsk bokmål"
+#: src/components/Filters.vue:340
+msgid "Norwegian"
 msgstr ""
 
 #: src/components/Filters.vue:341
-msgid "Norsk nynorsk"
-msgstr ""
-
-#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "Oçitanisht"
 
@@ -460,15 +456,15 @@ msgstr "Instancë PeerTube"
 msgid "People"
 msgstr "Njerëz"
 
-#: src/components/Filters.vue:343
+#: src/components/Filters.vue:342
 msgid "Polski"
 msgstr "Polonisht"
 
-#: src/components/Filters.vue:344
+#: src/components/Filters.vue:343
 msgid "Português (Brasil)"
 msgstr "Portugalisht (Portugali)"
 
-#: src/components/Filters.vue:345
+#: src/components/Filters.vue:344
 msgid "Português (Portugal)"
 msgstr "Portugalisht (Portugali)"
 
@@ -489,7 +485,7 @@ msgstr "Publikuar nga"
 msgid "Published date"
 msgstr "Datë botimi"
 
-#: src/components/Filters.vue:346
+#: src/components/Filters.vue:345
 msgid "Pусский"
 msgstr "Rusisht"
 
@@ -534,11 +530,11 @@ msgstr "Kërkim!"
 msgid "Short (< 4 min)"
 msgstr "E shkurtër (< 4 min)"
 
-#: src/components/Filters.vue:348
+#: src/components/Filters.vue:347
 msgid "Shqip"
 msgstr ""
 
-#: src/components/Filters.vue:347
+#: src/components/Filters.vue:346
 msgid "Slovenčina"
 msgstr ""
 
@@ -554,7 +550,7 @@ msgstr "Sporte"
 msgid "Suomi"
 msgstr "Finlandisht"
 
-#: src/components/Filters.vue:349
+#: src/components/Filters.vue:348
 msgid "Svenska"
 msgstr "Suedisht"
 
@@ -562,7 +558,7 @@ msgstr "Suedisht"
 msgid "Taqbaylit"
 msgstr ""
 
-#: src/components/Filters.vue:354
+#: src/components/Filters.vue:353
 msgid "Tiếng Việt"
 msgstr ""
 
@@ -574,7 +570,7 @@ msgstr "Sot"
 msgid "Toggle warning information"
 msgstr "Shfaq/fshih hollësi sinjalizimi"
 
-#: src/components/Filters.vue:351
+#: src/components/Filters.vue:350
 msgid "Toki Pona"
 msgstr ""
 
@@ -582,7 +578,7 @@ msgstr ""
 msgid "Travels"
 msgstr "Udhëtime"
 
-#: src/components/Filters.vue:352
+#: src/components/Filters.vue:351
 msgid "Türkçe"
 msgstr ""
 
@@ -610,7 +606,7 @@ msgstr "Po"
 msgid "ελληνικά"
 msgstr "Greqisht"
 
-#: src/components/Filters.vue:353
+#: src/components/Filters.vue:352
 msgid "украї́нська мо́ва"
 msgstr ""
 
@@ -622,7 +618,7 @@ msgstr ""
 msgid "فارسی"
 msgstr ""
 
-#: src/components/Filters.vue:350
+#: src/components/Filters.vue:349
 msgid "ไทย"
 msgstr ""
 
@@ -630,11 +626,11 @@ msgstr ""
 msgid "日本語"
 msgstr "日本語"
 
-#: src/components/Filters.vue:355
+#: src/components/Filters.vue:354
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
 
-#: src/components/Filters.vue:356
+#: src/components/Filters.vue:355
 msgid "繁體中文（台灣）"
 msgstr ""
 

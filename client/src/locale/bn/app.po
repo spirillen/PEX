@@ -400,7 +400,7 @@ msgstr "সংগীত"
 msgid "My search"
 msgstr "আমার অনুসন্ধান"
 
-#: src/components/Filters.vue:340
+#: src/components/Filters.vue:339
 msgid "Nederlands"
 msgstr "নেদারল্যান্ড"
 
@@ -420,15 +420,11 @@ msgstr "না"
 msgid "No results found."
 msgstr "কোনো ফলাফল পাওয়া যায়নি।"
 
-#: src/components/Filters.vue:339
-msgid "Norsk bokmål"
+#: src/components/Filters.vue:340
+msgid "Norwegian"
 msgstr ""
 
 #: src/components/Filters.vue:341
-msgid "Norsk nynorsk"
-msgstr ""
-
-#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "অক্সিটান"
 
@@ -462,16 +458,16 @@ msgstr "পিয়ারটিউব সার্ভার"
 msgid "People"
 msgstr "মানুষ"
 
-#: src/components/Filters.vue:343
+#: src/components/Filters.vue:342
 msgid "Polski"
 msgstr "পোলিশ"
 
-#: src/components/Filters.vue:344
+#: src/components/Filters.vue:343
 #, fuzzy
 msgid "Português (Brasil)"
 msgstr "পর্তুগিজ (পর্তুগাল)"
 
-#: src/components/Filters.vue:345
+#: src/components/Filters.vue:344
 msgid "Português (Portugal)"
 msgstr "পর্তুগিজ (পর্তুগাল)"
 
@@ -492,7 +488,7 @@ msgstr "প্রকাশক"
 msgid "Published date"
 msgstr "ছাপানোর তারিখ"
 
-#: src/components/Filters.vue:346
+#: src/components/Filters.vue:345
 #, fuzzy
 msgid "Pусский"
 msgstr "রুশ"
@@ -538,11 +534,11 @@ msgstr "অনুসন্ধান!"
 msgid "Short (< 4 min)"
 msgstr "ছোটো (< ৪ মি.)"
 
-#: src/components/Filters.vue:348
+#: src/components/Filters.vue:347
 msgid "Shqip"
 msgstr ""
 
-#: src/components/Filters.vue:347
+#: src/components/Filters.vue:346
 msgid "Slovenčina"
 msgstr ""
 
@@ -559,7 +555,7 @@ msgstr "খেলাধুলা"
 msgid "Suomi"
 msgstr "সুয়োমি"
 
-#: src/components/Filters.vue:349
+#: src/components/Filters.vue:348
 #, fuzzy
 msgid "Svenska"
 msgstr "স্ভেনস্কা"
@@ -568,7 +564,7 @@ msgstr "স্ভেনস্কা"
 msgid "Taqbaylit"
 msgstr ""
 
-#: src/components/Filters.vue:354
+#: src/components/Filters.vue:353
 msgid "Tiếng Việt"
 msgstr ""
 
@@ -580,7 +576,7 @@ msgstr "আজকে"
 msgid "Toggle warning information"
 msgstr "সতর্কতা বিজ্ঞপ্তি চালু/বন্ধ"
 
-#: src/components/Filters.vue:351
+#: src/components/Filters.vue:350
 msgid "Toki Pona"
 msgstr ""
 
@@ -588,7 +584,7 @@ msgstr ""
 msgid "Travels"
 msgstr "ভ্রমণ"
 
-#: src/components/Filters.vue:352
+#: src/components/Filters.vue:351
 msgid "Türkçe"
 msgstr ""
 
@@ -616,7 +612,7 @@ msgstr "হ্যাঁ"
 msgid "ελληνικά"
 msgstr "গ্রিক"
 
-#: src/components/Filters.vue:353
+#: src/components/Filters.vue:352
 msgid "украї́нська мо́ва"
 msgstr ""
 
@@ -628,7 +624,7 @@ msgstr ""
 msgid "فارسی"
 msgstr ""
 
-#: src/components/Filters.vue:350
+#: src/components/Filters.vue:349
 msgid "ไทย"
 msgstr ""
 
@@ -636,11 +632,11 @@ msgstr ""
 msgid "日本語"
 msgstr "জাপানী"
 
-#: src/components/Filters.vue:355
+#: src/components/Filters.vue:354
 msgid "简体中文（中国）"
 msgstr "সহজ চীনা ভাষা (চীন)"
 
-#: src/components/Filters.vue:356
+#: src/components/Filters.vue:355
 msgid "繁體中文（台灣）"
 msgstr ""
 

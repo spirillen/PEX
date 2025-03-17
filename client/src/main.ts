@@ -22,6 +22,7 @@ const availableLanguages = {
   de: 'Deutsch',
   el: 'ελληνικά',
   es: 'Español',
+  br: 'Brezhoneg',
   gd: 'Gàidhlig',
   gl: 'galego',
   fa: 'فارسی',

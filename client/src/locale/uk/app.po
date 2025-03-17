@@ -407,7 +407,7 @@ msgstr "Музика"
 msgid "My search"
 msgstr "Мій пошук"
 
-#: src/components/Filters.vue:340
+#: src/components/Filters.vue:339
 msgid "Nederlands"
 msgstr "Нідерландська"
 
@@ -427,15 +427,11 @@ msgstr "Ні"
 msgid "No results found."
 msgstr "Результатів не знайдено."
 
-#: src/components/Filters.vue:339
-msgid "Norsk bokmål"
+#: src/components/Filters.vue:340
+msgid "Norwegian"
 msgstr ""
 
 #: src/components/Filters.vue:341
-msgid "Norsk nynorsk"
-msgstr ""
-
-#: src/components/Filters.vue:342
 msgid "Occitan"
 msgstr "Окситанська"
 
@@ -469,16 +465,16 @@ msgstr "Сервер PeerTube"
 msgid "People"
 msgstr "Люди"
 
-#: src/components/Filters.vue:343
+#: src/components/Filters.vue:342
 msgid "Polski"
 msgstr "Polski"
 
-#: src/components/Filters.vue:344
+#: src/components/Filters.vue:343
 #, fuzzy
 msgid "Português (Brasil)"
 msgstr "Português (Portugal)"
 
-#: src/components/Filters.vue:345
+#: src/components/Filters.vue:344
 msgid "Português (Portugal)"
 msgstr "Português (Portugal)"
 
@@ -499,7 +495,7 @@ msgstr "Опубліковано"
 msgid "Published date"
 msgstr "Дата публікації"
 
-#: src/components/Filters.vue:346
+#: src/components/Filters.vue:345
 #, fuzzy
 msgid "Pусский"
 msgstr "русский"
@@ -545,11 +541,11 @@ msgstr "Пошук!"
 msgid "Short (< 4 min)"
 msgstr "Короткі (<4 хв)"
 
-#: src/components/Filters.vue:348
+#: src/components/Filters.vue:347
 msgid "Shqip"
 msgstr ""
 
-#: src/components/Filters.vue:347
+#: src/components/Filters.vue:346
 msgid "Slovenčina"
 msgstr ""
 
@@ -566,7 +562,7 @@ msgstr "Спорт"
 msgid "Suomi"
 msgstr "suomi"
 
-#: src/components/Filters.vue:349
+#: src/components/Filters.vue:348
 #, fuzzy
 msgid "Svenska"
 msgstr "svenska"
@@ -575,7 +571,7 @@ msgstr "svenska"
 msgid "Taqbaylit"
 msgstr ""
 
-#: src/components/Filters.vue:354
+#: src/components/Filters.vue:353
 msgid "Tiếng Việt"
 msgstr ""
 
@@ -587,7 +583,7 @@ msgstr "Сьогодні"
 msgid "Toggle warning information"
 msgstr "Перемкнути попереджувальну інформацію"
 
-#: src/components/Filters.vue:351
+#: src/components/Filters.vue:350
 msgid "Toki Pona"
 msgstr ""
 
@@ -595,7 +591,7 @@ msgstr ""
 msgid "Travels"
 msgstr "Подорожі"
 
-#: src/components/Filters.vue:352
+#: src/components/Filters.vue:351
 msgid "Türkçe"
 msgstr ""
 
@@ -623,7 +619,7 @@ msgstr "Так"
 msgid "ελληνικά"
 msgstr "ελληνικά"
 
-#: src/components/Filters.vue:353
+#: src/components/Filters.vue:352
 msgid "украї́нська мо́ва"
 msgstr ""
 
@@ -635,7 +631,7 @@ msgstr ""
 msgid "فارسی"
 msgstr ""
 
-#: src/components/Filters.vue:350
+#: src/components/Filters.vue:349
 msgid "ไทย"
 msgstr ""
 
@@ -643,11 +639,11 @@ msgstr ""
 msgid "日本語"
 msgstr "日本語"
 
-#: src/components/Filters.vue:355
+#: src/components/Filters.vue:354
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
 
-#: src/components/Filters.vue:356
+#: src/components/Filters.vue:355
 msgid "繁體中文（台灣）"
 msgstr ""
 

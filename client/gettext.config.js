@@ -8,6 +8,7 @@ module.exports = {
       'en_US',
       'fr_FR',
       'ca',
+      'br',
       'de',
       'es',
       'gl',
