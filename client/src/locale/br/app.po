@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-03-17 15:01+0000\n"
+"PO-Revision-Date: 2025-03-18 16:24+0000\n"
 "Last-Translator: AP <apiau@protonmail.com>\n"
 "Language-Team: Breton <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/br/>\n"
@@ -136,7 +136,6 @@ msgid "Attribution - No Derivatives"
 msgstr "Deroadenn - Diarroudenn ebet"
 
 #: src/components/Filters.vue:309
-#, fuzzy
 msgid "Attribution - Non Commercial"
 msgstr "Deroadenn - Digenwerzhel"
 
@@ -531,13 +530,12 @@ msgid "Science & Technology"
 msgstr "Skiantoù ha Teknologiezh"
 
 #: src/views/Home.vue:15 src/views/Home.vue:16
-#, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
-"Klask ho videoioù, chadennoù ha rolloù-lenn ar muiañ-karet war <a class"
+"Klask ho videoioù, chadennoù ha rolloù-lenn muiañ-karet war <a class"
 "=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\""
 ">%{instancesCount} lec'hienn PeerTube</a> ibiliet gant %{indexName}!"
 
