@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-03-14 16:56+0000\n"
+"PO-Revision-Date: 2025-03-18 14:22+0000\n"
 "Last-Translator: \"josé m.\" <correoxm@disroot.org>\n"
-"Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/gl/>\n"
+"Language-Team: Galician <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/gl/>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -297,8 +297,9 @@ msgid "How To"
 msgstr "Manuais"
 
 #: src/components/Filters.vue:333
+#, fuzzy
 msgid "Hrvatski"
-msgstr ""
+msgstr "Hrvatski"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
@@ -421,7 +422,7 @@ msgstr "Non hai resultados."
 
 #: src/components/Filters.vue:340
 msgid "Norwegian"
-msgstr ""
+msgstr "Noruegués"
 
 #: src/components/Filters.vue:341
 msgid "Occitan"
@@ -533,8 +534,9 @@ msgid "Short (< 4 min)"
 msgstr "Curto (< 4 min)"
 
 #: src/components/Filters.vue:347
+#, fuzzy
 msgid "Shqip"
-msgstr ""
+msgstr "Shqip"
 
 #: src/components/Filters.vue:346
 msgid "Slovenčina"
@@ -553,17 +555,18 @@ msgid "Suomi"
 msgstr "Suomi"
 
 #: src/components/Filters.vue:348
-#, fuzzy
 msgid "Svenska"
 msgstr "Sueco"
 
 #: src/components/Filters.vue:338
+#, fuzzy
 msgid "Taqbaylit"
-msgstr ""
+msgstr "Taqbaylit"
 
 #: src/components/Filters.vue:353
+#, fuzzy
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Tiếng Việt"
 
 #: src/components/Filters.vue:243
 msgid "Today"
@@ -575,7 +578,7 @@ msgstr "Cambiar información de avisos"
 
 #: src/components/Filters.vue:350
 msgid "Toki Pona"
-msgstr ""
+msgstr "Toki Pona"
 
 #: src/components/Filters.vue:288
 msgid "Travels"
@@ -611,19 +614,22 @@ msgstr "ελληνικά"
 
 #: src/components/Filters.vue:352
 msgid "украї́нська мо́ва"
-msgstr ""
+msgstr "украї́нська мо́ва"
 
 #: src/components/Filters.vue:321
+#, fuzzy
 msgid "العربية"
-msgstr ""
+msgstr "العربية"
 
 #: src/components/Filters.vue:329
+#, fuzzy
 msgid "فارسی"
-msgstr ""
+msgstr "فارسی"
 
 #: src/components/Filters.vue:349
+#, fuzzy
 msgid "ไทย"
-msgstr ""
+msgstr "ไทย"
 
 #: src/components/Filters.vue:337
 msgid "日本語"
@@ -634,8 +640,9 @@ msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
 
 #: src/components/Filters.vue:355
+#, fuzzy
 msgid "繁體中文（台灣）"
-msgstr ""
+msgstr "繁體中文（台灣）"
 
 #~ msgid "Norsk bokmål"
 #~ msgstr "Noruegués bokmål"
