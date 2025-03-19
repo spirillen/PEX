@@ -57,7 +57,18 @@ const CONFIG = {
 }
 
 const SORTABLE_COLUMNS = {
-  VIDEOS_SEARCH: [ '_rankingScore', 'match', 'name', 'duration', 'createdAt', 'publishedAt', 'originallyPublishedAt', 'views', 'likes' ],
+  VIDEOS_SEARCH: [
+    '_rankingScore',
+    'match',
+    'name',
+    'duration',
+    'createdAt',
+    'publishedAt',
+    'originallyPublishedAt',
+    'views',
+    'likes',
+    'hot'
+  ],
   CHANNELS_SEARCH: [ '_rankingScore', 'match', 'displayName', 'createdAt' ],
   PLAYLISTS_SEARCH: [ '_rankingScore', 'match', 'displayName', 'createdAt' ]
 }
@@ -99,7 +110,6 @@ if (isTestInstance()) {
 
 export {
   getWebserverUrl,
-
   CONFIG,
   API_VERSION,
   PAGINATION_COUNT,

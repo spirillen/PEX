@@ -28,6 +28,8 @@ interface DBVideoShared {
   url: string
 
   searchableDescription: string
+
+  hot: number
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {

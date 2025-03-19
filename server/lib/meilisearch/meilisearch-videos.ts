@@ -144,6 +144,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     viewers: v.viewers,
     likes: v.likes,
     dislikes: v.dislikes,
+    hot: buildHotScore(v),
 
     isLive: v.isLive || false,
     nsfw: v.nsfw,
@@ -180,6 +181,19 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
   }
 
   return video
+}
+
+function buildHotScore (video: IndexableVideo) {
+  const weights = {
+    like: 3 * 50,
+    dislike: -3 * 50,
+    view: Math.floor((1 / 3) * 50)
+  }
+
+  return Math.log(Math.max(1, video.likes - 1)) * weights.like + // likes (+)
+    Math.log(Math.max(1, video.dislikes - 1)) * weights.dislike + // dislikes (-)
+    Math.log(video.views + 1) * weights.view + // views (+)
+    (((new Date(video.publishedAt).getTime() / 1000) - 1446156582) / 47000) // base score (in number of half-days)
 }
 
 export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVideo {
