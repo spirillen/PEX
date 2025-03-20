@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-12-28 12:58+0000\n"
-"Last-Translator: chocobozzz <chocobozzz@framasoft.org>\n"
+"PO-Revision-Date: 2025-03-20 21:02+0000\n"
+"Last-Translator: AP <apiau@protonmail.com>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr_FR/>\n"
 "Language: fr_FR\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.14.1\n"
+"X-Generator: Weblate 5.10.4\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -427,7 +427,7 @@ msgstr ""
 
 #: src/components/Filters.vue:341
 msgid "Occitan"
-msgstr "Occitane"
+msgstr "Occitan"
 
 #: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
 #: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
