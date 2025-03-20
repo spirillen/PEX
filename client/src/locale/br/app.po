@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-03-18 16:24+0000\n"
+"PO-Revision-Date: 2025-03-20 21:02+0000\n"
 "Last-Translator: AP <apiau@protonmail.com>\n"
 "Language-Team: Breton <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/br/>\n"
@@ -12,7 +12,7 @@ msgstr ""
 "&& n % 100 != 92) ? 1 : ((((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && ("
 "n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 "
 "< 90 || n % 100 > 99)) ? 2 : ((n != 0 && n % 1000000 == 0) ? 3 : 4)));\n"
-"X-Generator: Weblate 5.10.3\n"
+"X-Generator: Weblate 5.10.4\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
@@ -422,7 +422,7 @@ msgstr "Ma c'hlask"
 
 #: src/components/Filters.vue:339
 msgid "Nederlands"
-msgstr "Izelvroioù"
+msgstr "Nederlands (Izelvroeg)"
 
 #: src/components/Filters.vue:293
 msgid "News & Politics"
@@ -442,11 +442,11 @@ msgstr "Disoc'h ebet bet kavet."
 
 #: src/components/Filters.vue:340
 msgid "Norwegian"
-msgstr "Norvegeg"
+msgstr "Norsk (Norvegeg)"
 
 #: src/components/Filters.vue:341
 msgid "Occitan"
-msgstr "Okitaneg"
+msgstr "Occitan (Okitaneg)"
 
 #: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
 #: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
