@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-03-20 21:02+0000\n"
+"PO-Revision-Date: 2025-03-20 22:25+0000\n"
 "Last-Translator: AP <apiau@protonmail.com>\n"
 "Language-Team: Breton <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/br/>\n"
@@ -650,11 +650,11 @@ msgstr "日本語 (Japaneg)"
 
 #: src/components/Filters.vue:354
 msgid "简体中文（中国）"
-msgstr "简体中文（中国）(Sinaeg eeunaet)"
+msgstr "简体中文（中国）(Sinalunioù eeunaet)"
 
 #: src/components/Filters.vue:355
 msgid "繁體中文（台灣）"
-msgstr "繁體中文（台灣）(Sinaeg hengounel)"
+msgstr "繁體中文（台灣）(Sinalunioù hengounel)"
 
 #~ msgid "Norsk bokmål"
 #~ msgstr "Norsk bokmål (Norvegeg bokmål)"
