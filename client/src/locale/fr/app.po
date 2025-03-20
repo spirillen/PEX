@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2022-01-03 22:51+0000\n"
-"Last-Translator: Jorge Paulo Malveira Pimentel Dos Santos <jpmpds@yahoo.fr>\n"
+"PO-Revision-Date: 2025-03-20 21:02+0000\n"
+"Last-Translator: AP <apiau@protonmail.com>\n"
 "Language-Team: French <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/fr/>\n"
 "Language: fr\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.10\n"
+"X-Generator: Weblate 5.10.4\n"
 "Generated-By: easygettext\n"
 
 #: src/components/Footer.vue:28
@@ -319,7 +319,7 @@ msgstr "Musique"
 
 #: src/views/Search.vue
 msgid "Nederlands"
-msgstr "Pays-Bas"
+msgstr "Néerlandais"
 
 #: src/views/Search.vue
 msgid "News & Politics"
