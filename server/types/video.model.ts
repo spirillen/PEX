@@ -6,6 +6,8 @@ import { DBAccount, DBAccountSummary } from './account.model'
 export interface IndexableVideo extends Video, IndexableDoc {
   // TODO: remove when upgrading types to v7.2
   comments?: number
+  nsfwFlags?: number
+  nsfwSummary?: string
 }
 
 export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
@@ -17,6 +19,8 @@ export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
 
   // TODO: remove when upgrading types to v7.2
   comments?: number
+  nsfwFlags?: number
+  nsfwSummary?: string
 }
 
 type IgnoredVideoFields = 'isLocal' | 'createdAt' | 'updatedAt' | 'publishedAt' | 'originallyPublishedAt' | 'channel' | 'account'
@@ -38,6 +42,8 @@ interface DBVideoShared {
 
   // TODO: remove when upgrading types to v7.2
   comments: number
+  nsfwFlagsArray: number[]
+  nsfwSummary: string
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {
@@ -61,6 +67,11 @@ export interface DBVideoDetails extends Omit<VideoDetails, IgnoredVideoFields>, 
 // Results from the search API
 export interface APIVideo extends Video {
   tags: VideoDetails['tags']
+
+  // TODO: remove when upgrading types to v7.2
+  comments: number
+  nsfwFlags: number
+  nsfwSummary: string
 
   score: number
 }

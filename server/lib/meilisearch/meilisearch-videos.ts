@@ -41,7 +41,31 @@ export async function queryVideos (search: VideosSearchQuery) {
   if (search.durationMin) filter.push(`duration >= ${search.durationMin}`)
   if (search.durationMax) filter.push(`duration <= ${search.durationMax}`)
 
-  if (search.nsfw && search.nsfw !== 'both') filter.push(`nsfw = ${search.nsfw}`)
+  if (search.nsfw === 'true') {
+    let nsfwFilter = `nsfw = true`
+
+    const nsfwFlagsExcluded = nsfwFlagsToArray(search.nsfwFlagsExcluded)
+    if (nsfwFlagsExcluded.length !== 0) {
+      nsfwFilter += ` AND nsfwFlagsArray NOT IN ${buildInValuesArray(nsfwFlagsExcluded)}`
+    }
+
+    filter.push(nsfwFilter)
+  } else if (search.nsfw === 'false') {
+    let nsfwFilter = `nsfw = false`
+
+    const nsfwFlagsIncluded = nsfwFlagsToArray(search.nsfwFlagsIncluded)
+    if (nsfwFlagsIncluded.length !== 0) {
+      nsfwFilter += ` OR nsfwFlagsArray IN ${buildInValuesArray(nsfwFlagsIncluded)}`
+    }
+
+    filter.push(nsfwFilter)
+  } else if (search.nsfwFlagsExcluded) {
+    const nsfwFlagsExcluded = nsfwFlagsToArray(search.nsfwFlagsExcluded)
+
+    if (nsfwFlagsExcluded.length !== 0) {
+      filter.push(`nsfwFlagsArray NOT IN ${buildInValuesArray(nsfwFlagsExcluded)}`)
+    }
+  }
 
   if (exists(search.isLive)) filter.push(`isLive = ${search.isLive}`)
   if (search.host) filter.push(`host = '${search.host}'`)
@@ -149,6 +173,8 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
     isLive: v.isLive || false,
     nsfw: v.nsfw,
+    nsfwFlagsArray: nsfwFlagsToArray(v.nsfwFlags),
+    nsfwSummary: v.nsfwSummary || null,
 
     host: v.host,
     url: v.url,
@@ -258,9 +284,12 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     viewers: v.viewers,
     likes: v.likes,
     dislikes: v.dislikes,
+    comments: v.comments,
 
     isLive: v.isLive,
     nsfw: v.nsfw,
+    nsfwFlags: arrayToNSFWFlags(v.nsfwFlagsArray),
+    nsfwSummary: v.nsfwSummary,
 
     account: formatActorSummaryForAPI(v.account),
     channel: formatActorSummaryForAPI(v.channel)
@@ -271,4 +300,26 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 
 export function isVideoDetails (video: IndexableVideo | IndexableVideoDetails): video is IndexableVideoDetails {
   return (video as IndexableVideoDetails).support !== undefined
+}
+
+function nsfwFlagsToArray (nsfwFlags: number): number[] {
+  if (!nsfwFlags) return []
+
+  const flags = []
+
+  for (let i = 1; i <= 8; i *= 2) {
+    if ((nsfwFlags & i) === i) flags.push(i)
+  }
+
+  return flags
+}
+
+function arrayToNSFWFlags (nsfwFlags: number[]): number {
+  let flags = 0
+
+  for (const flag of nsfwFlags) {
+    flags |= flag
+  }
+
+  return flags
 }

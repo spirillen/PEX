@@ -6,7 +6,7 @@ import { formatVideoForDB } from '../meilisearch/meilisearch-videos'
 import { getVideo } from '../requests/peertube-instance'
 import { DBVideo, IndexableVideo } from '../../types/video.model'
 
-export class VideoIndexer extends AbstractIndexer <IndexableVideo, DBVideo> {
+export class VideoIndexer extends AbstractIndexer<IndexableVideo, DBVideo> {
   protected readonly indexQueue: QueueObject<QueueParam>
   protected readonly primaryKey = 'uuid'
   protected readonly filterableAttributes = [
@@ -17,6 +17,7 @@ export class VideoIndexer extends AbstractIndexer <IndexableVideo, DBVideo> {
     'publishedAt',
     'originallyPublishedAt',
     'nsfw',
+    'nsfwFlagsArray',
     'category.id',
     'licence.id',
     'language.id',

@@ -1,6 +1,6 @@
 import express from 'express'
 import { check } from 'express-validator'
-import { isDateValid, toArray } from '../../helpers/custom-validators/misc'
+import { isDateValid, toArray, toIntOrNull } from '../../helpers/custom-validators/misc'
 import { isNSFWQueryValid, isNumberArray, isStringArray } from '../../helpers/custom-validators/search-videos'
 import { logger } from '../../helpers/logger'
 import { areValidationErrors } from './utils'
@@ -60,6 +60,12 @@ const commonVideosFiltersValidator = [
   check('isLive')
     .optional()
     .toBoolean(),
+  check('nsfwFlagsIncluded')
+    .optional()
+    .customSanitizer(toIntOrNull),
+  check('nsfwFlagsExcluded')
+    .optional()
+    .customSanitizer(toIntOrNull),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (areValidationErrors(req, res)) return
@@ -135,9 +141,9 @@ const videoPlaylistsSearchValidator = [
 // ---------------------------------------------------------------------------
 
 export {
-  videoChannelsSearchValidator,
   commonFiltersValidators,
   commonVideosFiltersValidator,
+  videoChannelsSearchValidator,
   videoPlaylistsSearchValidator,
   videosSearchValidator
 }
