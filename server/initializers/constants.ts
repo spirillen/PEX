@@ -1,5 +1,5 @@
 import config from 'config'
-import { isTestInstance } from '../helpers/core-utils'
+import { isDevInstance } from '../helpers/core-utils'
 
 const API_VERSION = 'v1'
 
@@ -67,6 +67,7 @@ const SORTABLE_COLUMNS = {
     'originallyPublishedAt',
     'views',
     'likes',
+    'comments',
     'hot'
   ],
   CHANNELS_SEARCH: [ '_rankingScore', 'match', 'displayName', 'createdAt' ],
@@ -104,7 +105,7 @@ function getWebserverUrl () {
   return CONFIG.WEBSERVER.SCHEME + '://' + CONFIG.WEBSERVER.HOSTNAME + ':' + CONFIG.WEBSERVER.PORT
 }
 
-if (isTestInstance()) {
+if (isDevInstance()) {
   SCHEDULER_INTERVALS_MS.indexation = 1000 * 60 * 5 // 5 minutes
 }
 

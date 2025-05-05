@@ -315,7 +315,8 @@
         const boostLanguages = this.boostLanguagesQuery
 
         let sort: string
-        if (query.sort === '-matched') sort = '-matched'
+        if (!query.search && (!query.sort || query.sort === '-matched')) sort = '-hot'
+        else if (query.sort === '-matched') sort = '-matched'
         else if (query.sort === '-createdAt') sort = '-publishedAt'
         else if (query.sort === 'createdAt') sort = 'publishedAt'
 

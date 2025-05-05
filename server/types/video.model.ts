@@ -4,6 +4,8 @@ import { DBChannel, DBChannelSummary } from './channel.model'
 import { DBAccount, DBAccountSummary } from './account.model'
 
 export interface IndexableVideo extends Video, IndexableDoc {
+  // TODO: remove when upgrading types to v7.2
+  comments?: number
 }
 
 export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
@@ -12,6 +14,9 @@ export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
     id: number
     label: string
   }
+
+  // TODO: remove when upgrading types to v7.2
+  comments?: number
 }
 
 type IgnoredVideoFields = 'isLocal' | 'createdAt' | 'updatedAt' | 'publishedAt' | 'originallyPublishedAt' | 'channel' | 'account'
@@ -30,6 +35,9 @@ interface DBVideoShared {
   searchableDescription: string
 
   hot: number
+
+  // TODO: remove when upgrading types to v7.2
+  comments: number
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {

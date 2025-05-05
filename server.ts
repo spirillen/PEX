@@ -1,6 +1,6 @@
-import { isTestInstance } from './server/helpers/core-utils'
+import { isDevInstance } from './server/helpers/core-utils'
 
-if (isTestInstance()) {
+if (isDevInstance()) {
   require('source-map-support').install()
 }
 
@@ -71,7 +71,6 @@ app.use('/*', async function (req, res) {
 
   let bufferCSS: Buffer
   if (CONFIG.SEARCH_INSTANCE.THEME !== 'default') {
-
     try {
       bufferCSS = await readFile(join(__dirname, 'themes', CONFIG.SEARCH_INSTANCE.THEME, 'index.css'))
     } catch (err) {
