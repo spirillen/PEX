@@ -315,6 +315,8 @@ function nsfwFlagsToArray (nsfwFlags: number): number[] {
 }
 
 function arrayToNSFWFlags (nsfwFlags: number[]): number {
+  if (!nsfwFlags) return 0
+
   let flags = 0
 
   for (const flag of nsfwFlags) {
