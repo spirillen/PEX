@@ -56,7 +56,7 @@
 
     computed: {
       inputPlaceholder (): string {
-        return this.$gettext('Keyword, channel, video, playlist, etc.')
+        return this.$gettext('Keyword, channel, video, playlist, etc.');
       }
     },
 

@@ -12,7 +12,8 @@ import { ChannelsSearchQuery } from '../../types/search-query/channel-search.mod
 
 const searchChannelsRouter = express.Router()
 
-searchChannelsRouter.all('/search/video-channels',
+searchChannelsRouter.all(
+  '/search/video-channels',
   methodsValidator([ 'POST', 'GET' ]),
   paginationValidator,
   setDefaultPagination,

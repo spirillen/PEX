@@ -1,34 +1,17 @@
 <template>
   <div class="interface-language-dropdown">
     <button @click="toggleShow()">
-      <img
-        :title="imgTitle"
-        class="interface-language"
-        src="/img/interface-languages.svg"
-        alt="Change interface language"
-      >
+      <img :title="imgTitle" class="interface-language" src="/img/interface-languages.svg" alt="Change interface language">
     </button>
 
-    <div
-      v-if="showMenu"
-      class="menu"
-    >
-      <a
-        v-for="(lang, locale) in availableLanguages"
-        :key="locale"
-        :href="buildLanguageRoute(locale)"
-        class="menu-item"
-      >
+    <div v-if="showMenu" class="menu">
+      <a v-for="(lang, locale) in availableLanguages" :key="locale" :href="buildLanguageRoute(locale)" class="menu-item">
         {{ lang }}
       </a>
 
       <hr>
 
-      <a
-        class="menu-item add-your-language"
-        target="_blank"
-        href="https://weblate.framasoft.org/projects/peertube-search-index/client/"
-      >
+      <a class="menu-item add-your-language" target="_blank" href="https://weblate.framasoft.org/projects/peertube-search-index/client/">
         Translate
       </a>
     </div>
@@ -48,7 +31,7 @@
 
     computed: {
       imgTitle () {
-        return this.$gettext('Change interface language');
+        return this.$gettext('Change interface language')
       },
 
       availableLanguages (): Record<string, string> {
@@ -61,7 +44,7 @@
     mounted () {
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape') this.showMenu = false
-      });
+      })
     },
 
     methods: {
@@ -77,10 +60,9 @@
 </script>
 
 <style lang="scss">
-  @import '../scss/_variables';
+  @import "../scss/_variables";
 
   .interface-language-dropdown {
-
     > button {
       border: none;
       padding: 0;
@@ -89,7 +71,7 @@
 
       img {
         cursor: pointer;
-        opacity: .7;
+        opacity: 0.7;
       }
     }
 
@@ -97,13 +79,13 @@
       z-index: 10;
       background-color: #fff;
       background-clip: padding-box;
-      border: 1px solid rgba(0,0,0,.15);
-      border-radius: .25rem;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 0.25rem;
       color: #212529;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      padding: .5rem 0;
+      padding: 0.5rem 0;
       position: absolute;
       text-align: left;
       font-size: 0.875rem;
@@ -126,8 +108,8 @@
 
     .menu-item {
       color: #212529;
-      padding: .25rem 1.5rem;
-      transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+      padding: 0.25rem 1.5rem;
+      transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
     }
 
     .menu-item:hover {

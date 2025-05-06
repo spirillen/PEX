@@ -16,6 +16,7 @@
     "@peertube/peertube-types": "^5.0.0",
     "@popperjs/core": "^2.11.6",
     "@sipec/vue3-tags-input": "^3.0.4",
+    "@stylistic/eslint-plugin": "^4.2.0",
     "@types/axios": "^0.14.0",
     "@types/markdown-it": "^12.2.3",
     "@vitejs/plugin-vue": "^4.0.0",

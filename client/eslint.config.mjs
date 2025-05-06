@@ -3,6 +3,7 @@ import tseslint from 'typescript-eslint'
 import js from '@eslint/js'
 import pluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
+import stylistic from '@stylistic/eslint-plugin'
 
 export default defineConfig([
   {
@@ -15,10 +16,14 @@ export default defineConfig([
       pluginVue.configs['flat/recommended']
     ],
 
+    plugins: {
+      '@stylistic': stylistic
+    },
+
     files: [ 'src/**/*.ts', 'src/**/*.js', 'src/**/*.vue' ],
 
     rules: {
-      // '@typescript-eslint/semi': ['error', 'never'],
+      '@stylistic/semi': [ 'error', 'never' ],
 
       '@typescript-eslint/no-unsafe-assignment': 'off',
       '@typescript-eslint/no-unsafe-member-access': 'off',
