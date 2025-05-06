@@ -47,7 +47,7 @@ function isBooleanValid (value: any) {
 function toIntOrNull (value: string) {
   if (value === 'null') return null
 
-  return validator.toInt(value)
+  return validator.toInt(value + '')
 }
 
 function toValueOrNull (value: string) {
@@ -64,9 +64,9 @@ function toArray (value: any) {
 
 function toIntArray (value: any) {
   if (!value) return []
-  if (isArray(value) === false) return [ validator.toInt(value) ]
+  if (isArray(value) === false) return [ validator.toInt(value + '') ]
 
-  return value.map(v => validator.toInt(v))
+  return value.map(v => validator.toInt(v + ''))
 }
 
 // ---------------------------------------------------------------------------
