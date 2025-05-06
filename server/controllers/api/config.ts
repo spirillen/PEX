@@ -5,9 +5,7 @@ import { IndexationScheduler } from '../../lib/schedulers/indexation-scheduler'
 
 const configRouter = express.Router()
 
-configRouter.get('/config',
-  sendConfig
-)
+configRouter.get('/config', sendConfig)
 
 function getConfig () {
   return {
@@ -29,6 +27,6 @@ export {
 
 // ---------------------------------------------------------------------------
 
-async function sendConfig (req: express.Request, res: express.Response) {
+function sendConfig (req: express.Request, res: express.Response) {
   return res.json(getConfig())
 }

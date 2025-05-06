@@ -2,7 +2,7 @@ function parseHTML (html: string) {
   const div = document.createElement('div')
   div.innerHTML = html
 
-  return div as HTMLDivElement
+  return div
 }
 
 function getChildNodes (node: HTMLElement) {
@@ -31,7 +31,6 @@ function nodeIs (node: HTMLElement, tagName: string) {
 
 export {
   parseHTML,
-
   getChildNodes,
   getClass,
   getAttribute,

@@ -204,12 +204,13 @@
     watch: {
       $route() {
         this.loadUrl()
+
         this.doSearch()
+          .catch(err => console.error('Error while loading search results', err))
       }
     },
 
     mounted () {
-      // eslint-disable-next-line no-new
       import('bootstrap/js/dist/popover')
         .then(Popover => {
           new Popover.default(this.$el.querySelector('.popover-button'), {
@@ -218,14 +219,17 @@
             trigger: 'focus'
           })
         })
+        .catch(err => console.error('Error while loading popover', err))
 
-      const config = getConfig()
+      const config = getConfig();
 
       this.indexName = config.searchInstanceName
 
       if (Object.keys(this.$route.query).length !== 0) {
         this.loadUrl()
+
         this.doSearch()
+          .catch(err => console.error('Error while loading search results', err))
       }
     },
 
@@ -388,7 +392,7 @@
 
       searchVideos (): Promise<ResultList<APIVideo>> {
         if (this.isVideoSearchDisabled()) {
-          return Promise.resolve({ total: 0, data: [] })
+          return Promise.resolve({ total: 0, data: [] });
         }
 
         const query = this.buildVideoSearchQuery()

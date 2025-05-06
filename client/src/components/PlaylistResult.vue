@@ -122,6 +122,7 @@
     mounted () {
       this.lazyRenderMarkdown(this.playlist.description)
         .then(html => this.descriptionHTML = html)
+        .catch(err => console.error('Error while rendering markdown', err))
     },
 
     methods: {

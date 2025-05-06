@@ -10,7 +10,7 @@ import { EnqueuedTask } from 'meilisearch'
 // identifier could be an uuid, an handle or a url for example
 export type QueueParam = { host: string, identifier: string }
 
-export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
+export abstract class AbstractIndexer<T extends IndexableDoc, DB> {
   protected readonly indexQueue: QueueObject<QueueParam>
 
   protected abstract readonly primaryKey: keyof DB
@@ -30,7 +30,7 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
     protected readonly indexName: string,
     protected readonly formatterFn: (o: T) => DB
   ) {
-    this.indexQueue = queue<QueueParam, Error>(async (task, cb) => {
+    this.indexQueue = queue<QueueParam>(async (task, cb) => {
       try {
         await this.indexSpecificElement(task.host, task.identifier)
 
@@ -38,7 +38,10 @@ export abstract class AbstractIndexer <T extends IndexableDoc, DB> {
       } catch (err) {
         logger.error(
           { err: inspect(err) },
-          'Error in index specific element %s of %s in index %s.', task.identifier, task.host, this.indexName
+          'Error in index specific element %s of %s in index %s.',
+          task.identifier,
+          task.host,
+          this.indexName
         )
         cb()
       }

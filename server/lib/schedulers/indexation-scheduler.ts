@@ -14,7 +14,6 @@ import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
 import { getVideosUpdatedAt } from '../meilisearch/meilisearch-videos'
 
 export class IndexationScheduler extends AbstractScheduler {
-
   private static instance: IndexationScheduler
 
   protected schedulerIntervalMs = SCHEDULER_INTERVALS_MS.indexation
@@ -25,7 +24,7 @@ export class IndexationScheduler extends AbstractScheduler {
   private readonly videoIndexer: VideoIndexer
   private readonly playlistIndexer: PlaylistIndexer
 
-  private readonly indexers: [ ChannelIndexer, VideoIndexer, PlaylistIndexer ]
+  private readonly indexers: [ChannelIndexer, VideoIndexer, PlaylistIndexer]
 
   private constructor () {
     super()
@@ -68,7 +67,6 @@ export class IndexationScheduler extends AbstractScheduler {
       try {
         await this.indexHost(host)
       } catch (err) {
-        console.error(inspect(err, { depth: 10 }))
         logger.warn({ err: inspect(err) }, 'Cannot index videos from %s.', host)
       }
     }, { concurrency: CONFIG.INDEXER.HOST_CONCURRENCY })

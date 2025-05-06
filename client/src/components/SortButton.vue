@@ -40,6 +40,7 @@
     methods: {
       updateUrl () {
         this.$router.push({ path: '/search', query: { ...this.$route.query, sort: this.formSort }})
+          .catch(err => console.error('Error while redirecting to search page:', err))
       },
 
       loadUrl () {

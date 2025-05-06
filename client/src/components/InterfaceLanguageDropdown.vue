@@ -48,10 +48,10 @@
 
     computed: {
       imgTitle () {
-        return this.$gettext('Change interface language')
+        return this.$gettext('Change interface language');
       },
 
-      availableLanguages (): { [id: string]: string } {
+      availableLanguages (): Record<string, string> {
         const { available } = useGettext()
 
         return available

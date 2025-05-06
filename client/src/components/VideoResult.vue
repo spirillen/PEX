@@ -127,6 +127,7 @@
     mounted () {
       this.lazyRenderMarkdown(this.video.description)
         .then(html => this.descriptionHTML = html)
+        .catch(err => console.error('Error while rendering markdown', err))
     },
 
     methods: {

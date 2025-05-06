@@ -11,7 +11,7 @@ export function buildSort (value: string) {
   if (value === '-match') return [ '_rankingScore:desc' ]
   if (value === 'match') return [ '_rankingScore:asc' ]
 
-  if (value.substring(0, 1) === '-') {
+  if (value.startsWith('-')) {
     return [ `${value.substring(1)}:desc`, '_rankingScore:desc' ]
   }
 

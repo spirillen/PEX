@@ -80,6 +80,7 @@
         event.preventDefault()
 
         this.$router.push({ path: '/search', query: { ...this.getUrlQuery() } })
+          .catch(err =>console.error('Error while redirecting to search page:', err))
       }
     }
   })

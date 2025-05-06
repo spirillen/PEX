@@ -7,9 +7,8 @@ function exists (value: any) {
 
 function isSafePath (p: string) {
   return exists(p) &&
-    (p + '').split(sep).every(part => {
-      return [ '..' ].includes(part) === false
-    })
+    (p + '').split(sep)
+      .every(part => [ '..' ].includes(part) === false)
 }
 
 function isArray (value: any) {
