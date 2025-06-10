@@ -64,11 +64,11 @@ msgstr ""
 "發覺 <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
 "target=\"_blank\">PeerTube</a> 影片、頻道和播放清單的搜尋引擎"
 
-#: src/components/Filters.vue:296
+#: src/components/Filters.vue:303
 msgid "Activism"
 msgstr "行動主義"
 
-#: src/components/Filters.vue:232
+#: src/components/Filters.vue:239
 msgid "Add tag"
 msgstr "新增標籤"
 
@@ -81,43 +81,43 @@ msgstr "包含這些標籤"
 msgid "and updated on"
 msgstr "建立並更新於"
 
-#: src/components/Filters.vue:298
+#: src/components/Filters.vue:305
 msgid "Animals"
 msgstr "動物"
 
-#: src/components/Filters.vue:239 src/components/Filters.vue:264
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
 msgid "Any"
 msgstr "任何時間"
 
-#: src/components/Filters.vue:224
+#: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "套用過濾選項"
 
-#: src/components/Filters.vue:286
+#: src/components/Filters.vue:293
 msgid "Art"
 msgstr "藝術"
 
-#: src/components/Filters.vue:306
+#: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr "姓名標示"
 
-#: src/components/Filters.vue:308
+#: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
 msgstr "姓名標示 - 禁止改作"
 
-#: src/components/Filters.vue:309
+#: src/components/Filters.vue:316
 msgid "Attribution - Non Commercial"
 msgstr "姓名標示 - 非商業性"
 
-#: src/components/Filters.vue:311
+#: src/components/Filters.vue:318
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr "姓名標示 - 非商業性 - 禁止改作"
 
-#: src/components/Filters.vue:310
+#: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "姓名標示 - 非商業性 - 相同方式分享"
 
-#: src/components/Filters.vue:307
+#: src/components/Filters.vue:314
 msgid "Attribution - Share Alike"
 msgstr "姓名標示 - 相同方式分享"
 
@@ -125,7 +125,7 @@ msgstr "姓名標示 - 相同方式分享"
 msgid "Best match"
 msgstr "最符合"
 
-#: src/components/Filters.vue:322
+#: src/components/Filters.vue:329
 msgid "Català"
 msgstr "加泰蘭文（Català）"
 
@@ -133,11 +133,11 @@ msgstr "加泰蘭文（Català）"
 msgid "Category"
 msgstr "分類"
 
-#: src/components/Filters.vue:323
+#: src/components/Filters.vue:330
 msgid "Čeština"
 msgstr "捷克文（Čeština）"
 
-#: src/components/InterfaceLanguageDropdown.vue:51
+#: src/components/InterfaceLanguageDropdown.vue:34
 msgid "Change interface language"
 msgstr "變更介面語言"
 
@@ -150,7 +150,7 @@ msgstr "頻道所屬的平臺"
 msgid "Come back to homepage"
 msgstr "回到首頁"
 
-#: src/components/Filters.vue:291
+#: src/components/Filters.vue:298
 msgid "Comedy"
 msgstr "喜劇"
 
@@ -159,7 +159,7 @@ msgstr "喜劇"
 msgid "Created by"
 msgstr "由"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:331
 msgid "Deutsch"
 msgstr "德文（Deutsch）"
 
@@ -213,27 +213,27 @@ msgstr "顯示敏感內容"
 msgid "Duration"
 msgstr "長度"
 
-#: src/components/Filters.vue:295
+#: src/components/Filters.vue:302
 msgid "Education"
 msgstr "教育"
 
-#: src/components/Filters.vue:318
+#: src/components/Filters.vue:325
 msgid "English"
 msgstr "英文（English）"
 
-#: src/components/Filters.vue:292
+#: src/components/Filters.vue:299
 msgid "Entertainment"
 msgstr "娛樂"
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:334
 msgid "Español"
 msgstr "西班牙文（Español）"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "世界文（Esperanto）"
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "巴斯克文（Euskara）"
 
@@ -242,7 +242,7 @@ msgstr "巴斯克文（Euskara）"
 msgid "Explore!"
 msgstr "探索！"
 
-#: src/components/Filters.vue:284
+#: src/components/Filters.vue:291
 msgid "Films"
 msgstr "電影"
 
@@ -254,23 +254,23 @@ msgstr "要顯示的類型"
 msgid "Filters"
 msgstr "過濾器"
 
-#: src/components/Filters.vue:300
+#: src/components/Filters.vue:307
 msgid "Food"
 msgstr "食物"
 
-#: src/components/Filters.vue:319
+#: src/components/Filters.vue:326
 msgid "Français"
 msgstr "法文（Français）"
 
-#: src/components/Filters.vue:331
+#: src/components/Filters.vue:338
 msgid "Gàidhlig"
 msgstr "蓋爾文（Gàidhlig）"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:339
 msgid "Galego"
 msgstr ""
 
-#: src/components/Filters.vue:289
+#: src/components/Filters.vue:296
 msgid "Gaming"
 msgstr "遊戲"
 
@@ -282,11 +282,11 @@ msgstr "前往這個帳號頁面"
 msgid "Go on this channel page"
 msgstr "前往這個頻道頁面"
 
-#: src/components/Filters.vue:294
+#: src/components/Filters.vue:301
 msgid "How To"
 msgstr "教學"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr ""
 
@@ -303,20 +303,20 @@ msgstr ""
 msgid "In channel"
 msgstr "所屬頻道"
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:342
 #, fuzzy
 msgid "Íslenska"
 msgstr "瑞典文（svenska）"
 
-#: src/components/Filters.vue:336
+#: src/components/Filters.vue:343
 msgid "Italiano"
 msgstr "義大利文（Italiano）"
 
-#: src/components/Filters.vue:228 src/components/SearchInput.vue:59
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "輸入關鍵字、頻道、影片、播放清單等等。"
 
-#: src/components/Filters.vue:299
+#: src/components/Filters.vue:306
 msgid "Kids"
 msgstr "兒童"
 
@@ -329,15 +329,15 @@ msgstr "語言"
 msgid "Language:"
 msgstr "語言："
 
-#: src/components/Filters.vue:251
+#: src/components/Filters.vue:258
 msgid "Last 30 days"
 msgstr "過去 30 天"
 
-#: src/components/Filters.vue:255
+#: src/components/Filters.vue:262
 msgid "Last 365 days"
 msgstr "過去 365 天"
 
-#: src/components/Filters.vue:247
+#: src/components/Filters.vue:254
 msgid "Last 7 days"
 msgstr "過去 7 天"
 
@@ -365,15 +365,15 @@ msgstr "直播"
 msgid "Live videos"
 msgstr "直播影片"
 
-#: src/components/Filters.vue:276
+#: src/components/Filters.vue:283
 msgid "Long (> 10 min)"
 msgstr "長（＞10 分鐘）"
 
-#: src/components/Filters.vue:334
+#: src/components/Filters.vue:341
 msgid "Magyar"
 msgstr ""
 
-#: src/components/Filters.vue:272
+#: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
 msgstr "中（4～10 分鐘）"
 
@@ -381,7 +381,7 @@ msgstr "中（4～10 分鐘）"
 msgid "Most recent"
 msgstr "最新"
 
-#: src/components/Filters.vue:283
+#: src/components/Filters.vue:290
 msgid "Music"
 msgstr "音樂"
 
@@ -389,11 +389,11 @@ msgstr "音樂"
 msgid "My search"
 msgstr "我要搜尋"
 
-#: src/components/Filters.vue:339
+#: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "荷蘭文（Nederlands）"
 
-#: src/components/Filters.vue:293
+#: src/components/Filters.vue:300
 msgid "News & Politics"
 msgstr "新聞與政治"
 
@@ -409,11 +409,11 @@ msgstr "否"
 msgid "No results found."
 msgstr "找不到結果。"
 
-#: src/components/Filters.vue:340
-msgid "Norwegian"
+#: src/components/Filters.vue:347
+msgid "Norsk"
 msgstr ""
 
-#: src/components/Filters.vue:341
+#: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "奧克西坦文（Occitan）"
 
@@ -423,7 +423,7 @@ msgstr "奧克西坦文（Occitan）"
 msgid "On platform"
 msgstr "所屬平臺"
 
-#: src/components/Filters.vue:163
+#: src/components/Filters.vue:165
 msgid "One of these tags"
 msgstr "標籤之中包含"
 
@@ -439,24 +439,24 @@ msgstr "只有播放清單"
 msgid "Only videos"
 msgstr "只有影片"
 
-#: src/components/Filters.vue:175
+#: src/components/Filters.vue:179
 msgid "PeerTube instance"
 msgstr "PeerTube 實例"
 
-#: src/components/Filters.vue:290
+#: src/components/Filters.vue:297
 msgid "People"
 msgstr "人文"
 
-#: src/components/Filters.vue:342
+#: src/components/Filters.vue:349
 msgid "Polski"
 msgstr "波蘭文（Polski）"
 
-#: src/components/Filters.vue:343
+#: src/components/Filters.vue:350
 #, fuzzy
 msgid "Português (Brasil)"
 msgstr "葡萄牙文（Português）"
 
-#: src/components/Filters.vue:344
+#: src/components/Filters.vue:351
 msgid "Português (Portugal)"
 msgstr "葡萄牙文（Português）"
 
@@ -464,7 +464,7 @@ msgstr "葡萄牙文（Português）"
 msgid "Previous page"
 msgstr "上一頁"
 
-#: src/components/Filters.vue:312
+#: src/components/Filters.vue:319
 msgid "Public Domain Dedication"
 msgstr "公有領域"
 
@@ -477,7 +477,7 @@ msgstr "發布者"
 msgid "Published date"
 msgstr "發布日期"
 
-#: src/components/Filters.vue:345
+#: src/components/Filters.vue:352
 #, fuzzy
 msgid "Pусский"
 msgstr "俄文（русский）"
@@ -486,7 +486,7 @@ msgstr "俄文（русский）"
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
 #: src/components/Filters.vue:152 src/components/Filters.vue:153
 #: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:165 src/components/Filters.vue:26
+#: src/components/Filters.vue:167 src/components/Filters.vue:26
 #: src/components/Filters.vue:27 src/components/Filters.vue:49
 #: src/components/Filters.vue:50 src/components/Filters.vue:68
 #: src/components/Filters.vue:69 src/components/Filters.vue:7
@@ -496,7 +496,7 @@ msgstr "俄文（русский）"
 msgid "Reset"
 msgstr "重置"
 
-#: src/components/Filters.vue:297
+#: src/components/Filters.vue:304
 msgid "Science & Technology"
 msgstr "科技"
 
@@ -519,15 +519,15 @@ msgstr "搜尋索引的原始碼"
 msgid "Search!"
 msgstr "搜尋！"
 
-#: src/components/Filters.vue:268
+#: src/components/Filters.vue:275
 msgid "Short (< 4 min)"
 msgstr "短（＜4 分鐘）"
 
-#: src/components/Filters.vue:347
+#: src/components/Filters.vue:354
 msgid "Shqip"
 msgstr ""
 
-#: src/components/Filters.vue:346
+#: src/components/Filters.vue:353
 msgid "Slovenčina"
 msgstr ""
 
@@ -535,29 +535,29 @@ msgstr ""
 msgid "Sort by:"
 msgstr "排序方式："
 
-#: src/components/Filters.vue:287
+#: src/components/Filters.vue:294
 msgid "Sports"
 msgstr "運動"
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:337
 #, fuzzy
 msgid "Suomi"
 msgstr "芬蘭文（suomi）"
 
-#: src/components/Filters.vue:348
+#: src/components/Filters.vue:355
 #, fuzzy
 msgid "Svenska"
 msgstr "瑞典文（svenska）"
 
-#: src/components/Filters.vue:338
+#: src/components/Filters.vue:345
 msgid "Taqbaylit"
 msgstr ""
 
-#: src/components/Filters.vue:353
+#: src/components/Filters.vue:360
 msgid "Tiếng Việt"
 msgstr ""
 
-#: src/components/Filters.vue:243
+#: src/components/Filters.vue:250
 msgid "Today"
 msgstr "今天"
 
@@ -565,19 +565,19 @@ msgstr "今天"
 msgid "Toggle warning information"
 msgstr "觸發警告資訊"
 
-#: src/components/Filters.vue:350
+#: src/components/Filters.vue:357
 msgid "Toki Pona"
 msgstr ""
 
-#: src/components/Filters.vue:288
+#: src/components/Filters.vue:295
 msgid "Travels"
 msgstr "旅遊"
 
-#: src/components/Filters.vue:351
+#: src/components/Filters.vue:358
 msgid "Türkçe"
 msgstr ""
 
-#: src/components/Filters.vue:285
+#: src/components/Filters.vue:292
 msgid "Vehicles"
 msgstr "交通工具"
 
@@ -597,35 +597,35 @@ msgstr "到 %{host} 上觀看影片"
 msgid "Yes"
 msgstr "是"
 
-#: src/components/Filters.vue:325
+#: src/components/Filters.vue:332
 msgid "ελληνικά"
 msgstr "希臘文（ελληνικά）"
 
-#: src/components/Filters.vue:352
+#: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
 msgstr ""
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "العربية"
 msgstr ""
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:336
 msgid "فارسی"
 msgstr ""
 
-#: src/components/Filters.vue:349
+#: src/components/Filters.vue:356
 msgid "ไทย"
 msgstr ""
 
-#: src/components/Filters.vue:337
+#: src/components/Filters.vue:344
 msgid "日本語"
 msgstr "日文（日本語）"
 
-#: src/components/Filters.vue:354
+#: src/components/Filters.vue:361
 msgid "简体中文（中国）"
 msgstr "簡體中文"
 
-#: src/components/Filters.vue:355
+#: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
 msgstr ""
 

@@ -81,11 +81,11 @@ msgstr ""
 "Μία μηχανή αναζήτησης για βίντεο, κανάλια και λίστες αναπαραγωγής <a "
 "href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
-#: src/components/Filters.vue:296
+#: src/components/Filters.vue:303
 msgid "Activism"
 msgstr "Ακτιβισμός"
 
-#: src/components/Filters.vue:232
+#: src/components/Filters.vue:239
 msgid "Add tag"
 msgstr "Προσθήκη ετικέτας"
 
@@ -99,43 +99,43 @@ msgstr "Όλες τις ετικέτες"
 msgid "and updated on"
 msgstr "Ενημερώθηκε στις"
 
-#: src/components/Filters.vue:298
+#: src/components/Filters.vue:305
 msgid "Animals"
 msgstr "Ζώα"
 
-#: src/components/Filters.vue:239 src/components/Filters.vue:264
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
 msgid "Any"
 msgstr "Οποιαδήποτε"
 
-#: src/components/Filters.vue:224
+#: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "Εφαρμογή φίλτρων"
 
-#: src/components/Filters.vue:286
+#: src/components/Filters.vue:293
 msgid "Art"
 msgstr "Τέχνη"
 
-#: src/components/Filters.vue:306
+#: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr "Αναφορά Δημιουργού"
 
-#: src/components/Filters.vue:308
+#: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
 msgstr "Αναφορά Δημιουργού - Όχι Παράγωγα Έργα"
 
-#: src/components/Filters.vue:309
+#: src/components/Filters.vue:316
 msgid "Attribution - Non Commercial"
 msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση"
 
-#: src/components/Filters.vue:311
+#: src/components/Filters.vue:318
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση - Όχι Παράγωγα Έργα"
 
-#: src/components/Filters.vue:310
+#: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση - Παρόμοια Διανομή"
 
-#: src/components/Filters.vue:307
+#: src/components/Filters.vue:314
 msgid "Attribution - Share Alike"
 msgstr "Αναφορά Δημιουργού - Παρόμοια Διανομή"
 
@@ -143,7 +143,7 @@ msgstr "Αναφορά Δημιουργού - Παρόμοια Διανομή"
 msgid "Best match"
 msgstr "Καλύτερο αποτέλεσμα"
 
-#: src/components/Filters.vue:322
+#: src/components/Filters.vue:329
 msgid "Català"
 msgstr "Català"
 
@@ -151,11 +151,11 @@ msgstr "Català"
 msgid "Category"
 msgstr "Κατηγορία"
 
-#: src/components/Filters.vue:323
+#: src/components/Filters.vue:330
 msgid "Čeština"
 msgstr "Čeština"
 
-#: src/components/InterfaceLanguageDropdown.vue:51
+#: src/components/InterfaceLanguageDropdown.vue:34
 msgid "Change interface language"
 msgstr "Αλλαγή γλώσσας διεπαφής"
 
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Come back to homepage"
 msgstr ""
 
-#: src/components/Filters.vue:291
+#: src/components/Filters.vue:298
 msgid "Comedy"
 msgstr "Κωμωδία"
 
@@ -177,7 +177,7 @@ msgstr "Κωμωδία"
 msgid "Created by"
 msgstr "Δημιουργήθηκε από"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:331
 msgid "Deutsch"
 msgstr "Deutsch"
 
@@ -235,27 +235,27 @@ msgstr "Προβολή ευαίσθητου περιεχομένου"
 msgid "Duration"
 msgstr "Διάρκεια"
 
-#: src/components/Filters.vue:295
+#: src/components/Filters.vue:302
 msgid "Education"
 msgstr "Εκπαίδευση"
 
-#: src/components/Filters.vue:318
+#: src/components/Filters.vue:325
 msgid "English"
 msgstr "English"
 
-#: src/components/Filters.vue:292
+#: src/components/Filters.vue:299
 msgid "Entertainment"
 msgstr "Ψυχαγωγία"
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:334
 msgid "Español"
 msgstr "Español"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "Euskara"
 
@@ -264,7 +264,7 @@ msgstr "Euskara"
 msgid "Explore!"
 msgstr "Εξερεύνηση!"
 
-#: src/components/Filters.vue:284
+#: src/components/Filters.vue:291
 msgid "Films"
 msgstr "Ταινίες"
 
@@ -276,23 +276,23 @@ msgstr ""
 msgid "Filters"
 msgstr "Φίλτρα"
 
-#: src/components/Filters.vue:300
+#: src/components/Filters.vue:307
 msgid "Food"
 msgstr "Φαγητό"
 
-#: src/components/Filters.vue:319
+#: src/components/Filters.vue:326
 msgid "Français"
 msgstr "Français"
 
-#: src/components/Filters.vue:331
+#: src/components/Filters.vue:338
 msgid "Gàidhlig"
 msgstr "Gàidhlig"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:339
 msgid "Galego"
 msgstr ""
 
-#: src/components/Filters.vue:289
+#: src/components/Filters.vue:296
 msgid "Gaming"
 msgstr "Βιντεοπαιχνίδια"
 
@@ -304,11 +304,11 @@ msgstr "Μετάβαση στην σελίδα του λογαριασμό"
 msgid "Go on this channel page"
 msgstr "Μετάβαση στην σελίδα του καναλιού"
 
-#: src/components/Filters.vue:294
+#: src/components/Filters.vue:301
 msgid "How To"
 msgstr "Πως να"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr ""
 
@@ -329,20 +329,20 @@ msgstr ""
 msgid "In channel"
 msgstr ""
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:342
 #, fuzzy
 msgid "Íslenska"
 msgstr "svenska"
 
-#: src/components/Filters.vue:336
+#: src/components/Filters.vue:343
 msgid "Italiano"
 msgstr "Italiano"
 
-#: src/components/Filters.vue:228 src/components/SearchInput.vue:59
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "Λέξη κλειδί, κανάλι, βίντεο, λίστα αναπαραγωγής, κλπ."
 
-#: src/components/Filters.vue:299
+#: src/components/Filters.vue:306
 msgid "Kids"
 msgstr "Παιδικά"
 
@@ -356,15 +356,15 @@ msgstr "Γλώσσα"
 msgid "Language:"
 msgstr "Γλώσσα"
 
-#: src/components/Filters.vue:251
+#: src/components/Filters.vue:258
 msgid "Last 30 days"
 msgstr "Τελευταίες 30 ημέρες"
 
-#: src/components/Filters.vue:255
+#: src/components/Filters.vue:262
 msgid "Last 365 days"
 msgstr "Τελευταίες 365 ημέρες"
 
-#: src/components/Filters.vue:247
+#: src/components/Filters.vue:254
 msgid "Last 7 days"
 msgstr "Τελευταίες 7 ημέρες"
 
@@ -392,15 +392,15 @@ msgstr "ΖΩΝΤΑΝΑ"
 msgid "Live videos"
 msgstr "Βίντεο σε ζωντανή μετάδοση"
 
-#: src/components/Filters.vue:276
+#: src/components/Filters.vue:283
 msgid "Long (> 10 min)"
 msgstr "Μεγάλα (> 10 λεπτά)"
 
-#: src/components/Filters.vue:334
+#: src/components/Filters.vue:341
 msgid "Magyar"
 msgstr ""
 
-#: src/components/Filters.vue:272
+#: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
 msgstr "Μεσαία (4-10 λεπτά)"
 
@@ -408,7 +408,7 @@ msgstr "Μεσαία (4-10 λεπτά)"
 msgid "Most recent"
 msgstr "Περισσότερο πρόσφατα"
 
-#: src/components/Filters.vue:283
+#: src/components/Filters.vue:290
 msgid "Music"
 msgstr "Μουσική"
 
@@ -416,11 +416,11 @@ msgstr "Μουσική"
 msgid "My search"
 msgstr ""
 
-#: src/components/Filters.vue:339
+#: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "Nederlands"
 
-#: src/components/Filters.vue:293
+#: src/components/Filters.vue:300
 msgid "News & Politics"
 msgstr "Νέα & Πολιτική"
 
@@ -437,11 +437,11 @@ msgstr "Όχι"
 msgid "No results found."
 msgstr "Δεν βρέθηκαν αποτελέσματα"
 
-#: src/components/Filters.vue:340
-msgid "Norwegian"
+#: src/components/Filters.vue:347
+msgid "Norsk"
 msgstr ""
 
-#: src/components/Filters.vue:341
+#: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "Occitan"
 
@@ -451,7 +451,7 @@ msgstr "Occitan"
 msgid "On platform"
 msgstr ""
 
-#: src/components/Filters.vue:163
+#: src/components/Filters.vue:165
 msgid "One of these tags"
 msgstr "Μία από τις ετικέτες"
 
@@ -469,24 +469,24 @@ msgstr "Δημιουργία λιστών αναπαραγωγής"
 msgid "Only videos"
 msgstr "Βίντεο κατ' απαίτηση (VOD)"
 
-#: src/components/Filters.vue:175
+#: src/components/Filters.vue:179
 msgid "PeerTube instance"
 msgstr "Υπόσταση PeerTube"
 
-#: src/components/Filters.vue:290
+#: src/components/Filters.vue:297
 msgid "People"
 msgstr "Άνθρωποι"
 
-#: src/components/Filters.vue:342
+#: src/components/Filters.vue:349
 msgid "Polski"
 msgstr "Polski"
 
-#: src/components/Filters.vue:343
+#: src/components/Filters.vue:350
 #, fuzzy
 msgid "Português (Brasil)"
 msgstr "Português (Portugal)"
 
-#: src/components/Filters.vue:344
+#: src/components/Filters.vue:351
 msgid "Português (Portugal)"
 msgstr "Português (Portugal)"
 
@@ -494,7 +494,7 @@ msgstr "Português (Portugal)"
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"
 
-#: src/components/Filters.vue:312
+#: src/components/Filters.vue:319
 msgid "Public Domain Dedication"
 msgstr "Εκχώρηση ως Κοινό Κτήμα"
 
@@ -508,7 +508,7 @@ msgstr "Ημερομηνία δημοσίευσης"
 msgid "Published date"
 msgstr "Ημερομηνία δημοσίευσης"
 
-#: src/components/Filters.vue:345
+#: src/components/Filters.vue:352
 #, fuzzy
 msgid "Pусский"
 msgstr "русский"
@@ -517,7 +517,7 @@ msgstr "русский"
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
 #: src/components/Filters.vue:152 src/components/Filters.vue:153
 #: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:165 src/components/Filters.vue:26
+#: src/components/Filters.vue:167 src/components/Filters.vue:26
 #: src/components/Filters.vue:27 src/components/Filters.vue:49
 #: src/components/Filters.vue:50 src/components/Filters.vue:68
 #: src/components/Filters.vue:69 src/components/Filters.vue:7
@@ -527,7 +527,7 @@ msgstr "русский"
 msgid "Reset"
 msgstr "Επαναφορά"
 
-#: src/components/Filters.vue:297
+#: src/components/Filters.vue:304
 msgid "Science & Technology"
 msgstr "Επιστήμη & Τεχνολογία"
 
@@ -552,15 +552,15 @@ msgstr "Πηγαίος κώδικας"
 msgid "Search!"
 msgstr ""
 
-#: src/components/Filters.vue:268
+#: src/components/Filters.vue:275
 msgid "Short (< 4 min)"
 msgstr "Σύντομα (< 4 λεπτά)"
 
-#: src/components/Filters.vue:347
+#: src/components/Filters.vue:354
 msgid "Shqip"
 msgstr ""
 
-#: src/components/Filters.vue:346
+#: src/components/Filters.vue:353
 msgid "Slovenčina"
 msgstr ""
 
@@ -568,29 +568,29 @@ msgstr ""
 msgid "Sort by:"
 msgstr "Ταξινόμηση κατά:"
 
-#: src/components/Filters.vue:287
+#: src/components/Filters.vue:294
 msgid "Sports"
 msgstr "Αθλητισμός"
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:337
 #, fuzzy
 msgid "Suomi"
 msgstr "suomi"
 
-#: src/components/Filters.vue:348
+#: src/components/Filters.vue:355
 #, fuzzy
 msgid "Svenska"
 msgstr "svenska"
 
-#: src/components/Filters.vue:338
+#: src/components/Filters.vue:345
 msgid "Taqbaylit"
 msgstr ""
 
-#: src/components/Filters.vue:353
+#: src/components/Filters.vue:360
 msgid "Tiếng Việt"
 msgstr ""
 
-#: src/components/Filters.vue:243
+#: src/components/Filters.vue:250
 msgid "Today"
 msgstr "Σήμερα"
 
@@ -598,19 +598,19 @@ msgstr "Σήμερα"
 msgid "Toggle warning information"
 msgstr ""
 
-#: src/components/Filters.vue:350
+#: src/components/Filters.vue:357
 msgid "Toki Pona"
 msgstr ""
 
-#: src/components/Filters.vue:288
+#: src/components/Filters.vue:295
 msgid "Travels"
 msgstr "Ταξίδια"
 
-#: src/components/Filters.vue:351
+#: src/components/Filters.vue:358
 msgid "Türkçe"
 msgstr ""
 
-#: src/components/Filters.vue:285
+#: src/components/Filters.vue:292
 msgid "Vehicles"
 msgstr "Οχήματα"
 
@@ -630,35 +630,35 @@ msgstr "Δείτε το βίντεο στο %{host}"
 msgid "Yes"
 msgstr "Ναι"
 
-#: src/components/Filters.vue:325
+#: src/components/Filters.vue:332
 msgid "ελληνικά"
 msgstr "ελληνικά"
 
-#: src/components/Filters.vue:352
+#: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
 msgstr ""
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "العربية"
 msgstr ""
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:336
 msgid "فارسی"
 msgstr ""
 
-#: src/components/Filters.vue:349
+#: src/components/Filters.vue:356
 msgid "ไทย"
 msgstr ""
 
-#: src/components/Filters.vue:337
+#: src/components/Filters.vue:344
 msgid "日本語"
 msgstr "日本語"
 
-#: src/components/Filters.vue:354
+#: src/components/Filters.vue:361
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
 
-#: src/components/Filters.vue:355
+#: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
 msgstr ""
 

@@ -2,15 +2,15 @@ msgid ""
 msgstr ""
 "PO-Revision-Date: 2025-03-20 22:25+0000\n"
 "Last-Translator: AP <apiau@protonmail.com>\n"
-"Language-Team: Breton <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/br/>\n"
+"Language-Team: Breton <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/br/>\n"
 "Language: br\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=5; plural=(n % 10 == 1 && n % 100 != 11 && n % 100 != "
 "71 && n % 100 != 91) ? 0 : ((n % 10 == 2 && n % 100 != 12 && n % 100 != 72 "
-"&& n % 100 != 92) ? 1 : ((((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && ("
-"n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 "
+"&& n % 100 != 92) ? 1 : ((((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && "
+"(n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 "
 "< 90 || n % 100 > 99)) ? 2 : ((n != 0 && n % 1000000 == 0) ? 3 : 4)));\n"
 "X-Generator: Weblate 5.10.4\n"
 
@@ -94,11 +94,11 @@ msgstr ""
 "class=\"peertube-link\" href=\"https://joinpeertube.org\" "
 "target=\"_blank\">PeerTube</a>"
 
-#: src/components/Filters.vue:296
+#: src/components/Filters.vue:303
 msgid "Activism"
 msgstr "Difreterezh"
 
-#: src/components/Filters.vue:232
+#: src/components/Filters.vue:239
 msgid "Add tag"
 msgstr "Ouzhpennañ ur ger-alc'hwez"
 
@@ -111,43 +111,43 @@ msgstr "An holl c'herioù-alc'hwez-mañ"
 msgid "and updated on"
 msgstr "hag hizivaet abaoe an/ar"
 
-#: src/components/Filters.vue:298
+#: src/components/Filters.vue:305
 msgid "Animals"
 msgstr "Loened"
 
-#: src/components/Filters.vue:239 src/components/Filters.vue:264
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
 msgid "Any"
 msgstr "Ne vern"
 
-#: src/components/Filters.vue:224
+#: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "Arloañ ar siloù"
 
-#: src/components/Filters.vue:286
+#: src/components/Filters.vue:293
 msgid "Art"
 msgstr "Arz"
 
-#: src/components/Filters.vue:306
+#: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr "Deroadenn"
 
-#: src/components/Filters.vue:308
+#: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
 msgstr "Deroadenn - Diarroudenn ebet"
 
-#: src/components/Filters.vue:309
+#: src/components/Filters.vue:316
 msgid "Attribution - Non Commercial"
 msgstr "Deroadenn - Digenwerzhel"
 
-#: src/components/Filters.vue:311
+#: src/components/Filters.vue:318
 msgid "Attribution - Non Commercial - No Derivatives"
 msgstr "Deroadenn - Digenwerzhel - Diarroudenn ebet"
 
-#: src/components/Filters.vue:310
+#: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "Deroadenn - Digenwerzhel - Rannañ gant ar memes diferadennoù"
 
-#: src/components/Filters.vue:307
+#: src/components/Filters.vue:314
 msgid "Attribution - Share Alike"
 msgstr "Deroadenn - Rannañ gant ar memes diferadennoù"
 
@@ -155,7 +155,7 @@ msgstr "Deroadenn - Rannañ gant ar memes diferadennoù"
 msgid "Best match"
 msgstr "Kenglotadenn wellañ"
 
-#: src/components/Filters.vue:322
+#: src/components/Filters.vue:329
 msgid "Català"
 msgstr "Català (Katalaneg)"
 
@@ -163,11 +163,11 @@ msgstr "Català (Katalaneg)"
 msgid "Category"
 msgstr "Rummad"
 
-#: src/components/Filters.vue:323
+#: src/components/Filters.vue:330
 msgid "Čeština"
 msgstr "Čeština (Tchekeg)"
 
-#: src/components/InterfaceLanguageDropdown.vue:51
+#: src/components/InterfaceLanguageDropdown.vue:34
 msgid "Change interface language"
 msgstr "Kemmañ yezh an etrefas"
 
@@ -180,7 +180,7 @@ msgstr "Krouet eo bet ar chadenn war ar savenn"
 msgid "Come back to homepage"
 msgstr "Distreiñ d'ar bennbajenn"
 
-#: src/components/Filters.vue:291
+#: src/components/Filters.vue:298
 msgid "Comedy"
 msgstr "Komedi"
 
@@ -189,7 +189,7 @@ msgstr "Komedi"
 msgid "Created by"
 msgstr "Krouet gant"
 
-#: src/components/Filters.vue:324
+#: src/components/Filters.vue:331
 msgid "Deutsch"
 msgstr "Deutsch (Alamaneg)"
 
@@ -243,27 +243,27 @@ msgstr "Skrammañ endalc'had kizidik"
 msgid "Duration"
 msgstr "Pad"
 
-#: src/components/Filters.vue:295
+#: src/components/Filters.vue:302
 msgid "Education"
 msgstr "Deskadurezh"
 
-#: src/components/Filters.vue:318
+#: src/components/Filters.vue:325
 msgid "English"
 msgstr "English (Saozneg)"
 
-#: src/components/Filters.vue:292
+#: src/components/Filters.vue:299
 msgid "Entertainment"
 msgstr "Diduell"
 
-#: src/components/Filters.vue:327
+#: src/components/Filters.vue:334
 msgid "Español"
 msgstr "Español / Castellano (Spagnoleg / Kastilhaneg)"
 
-#: src/components/Filters.vue:326
+#: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "Esperanto (Esperanteg)"
 
-#: src/components/Filters.vue:328
+#: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "Euskara (Euskareg)"
 
@@ -272,7 +272,7 @@ msgstr "Euskara (Euskareg)"
 msgid "Explore!"
 msgstr "Ergerzhout!"
 
-#: src/components/Filters.vue:284
+#: src/components/Filters.vue:291
 msgid "Films"
 msgstr "Filmoù"
 
@@ -284,23 +284,23 @@ msgstr "Silañ dre rizh an disoc'h"
 msgid "Filters"
 msgstr "Siloù"
 
-#: src/components/Filters.vue:300
+#: src/components/Filters.vue:307
 msgid "Food"
 msgstr "Boued"
 
-#: src/components/Filters.vue:319
+#: src/components/Filters.vue:326
 msgid "Français"
 msgstr "Français (Galleg)"
 
-#: src/components/Filters.vue:331
+#: src/components/Filters.vue:338
 msgid "Gàidhlig"
 msgstr "Gàidhlig (Gouezeleg Skos)"
 
-#: src/components/Filters.vue:332
+#: src/components/Filters.vue:339
 msgid "Galego"
 msgstr "Galego (Galizeg)"
 
-#: src/components/Filters.vue:289
+#: src/components/Filters.vue:296
 msgid "Gaming"
 msgstr "C'hoarioù video"
 
@@ -312,11 +312,11 @@ msgstr "Mont da bajenn ar gont-mañ"
 msgid "Go on this channel page"
 msgstr "Mont da bajenn ar chadenn-mañ"
 
-#: src/components/Filters.vue:294
+#: src/components/Filters.vue:301
 msgid "How To"
 msgstr "Doare implij"
 
-#: src/components/Filters.vue:333
+#: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr "Hrvatski (Kroateg)"
 
@@ -335,19 +335,19 @@ msgstr ""
 msgid "In channel"
 msgstr "er chadenn"
 
-#: src/components/Filters.vue:335
+#: src/components/Filters.vue:342
 msgid "Íslenska"
 msgstr "Íslenska (Islandeg)"
 
-#: src/components/Filters.vue:336
+#: src/components/Filters.vue:343
 msgid "Italiano"
 msgstr "Italiano (Italianeg)"
 
-#: src/components/Filters.vue:228 src/components/SearchInput.vue:59
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
 msgid "Keyword, channel, video, playlist, etc."
 msgstr "Ger-alc'hwez, chadenn, video, roll-lenn, h.a."
 
-#: src/components/Filters.vue:299
+#: src/components/Filters.vue:306
 msgid "Kids"
 msgstr "Bugale"
 
@@ -360,15 +360,15 @@ msgstr "Yezh"
 msgid "Language:"
 msgstr "Yezh:"
 
-#: src/components/Filters.vue:251
+#: src/components/Filters.vue:258
 msgid "Last 30 days"
 msgstr "An 30 deiz diwezhañ"
 
-#: src/components/Filters.vue:255
+#: src/components/Filters.vue:262
 msgid "Last 365 days"
 msgstr "An 365 deiz diwezhañ"
 
-#: src/components/Filters.vue:247
+#: src/components/Filters.vue:254
 msgid "Last 7 days"
 msgstr "Ar 7 deiz diwezhañ"
 
@@ -396,15 +396,15 @@ msgstr "WAR-EEUN"
 msgid "Live videos"
 msgstr "Videoioù war-eeun"
 
-#: src/components/Filters.vue:276
+#: src/components/Filters.vue:283
 msgid "Long (> 10 min)"
 msgstr "Hir (> 10 mun)"
 
-#: src/components/Filters.vue:334
+#: src/components/Filters.vue:341
 msgid "Magyar"
 msgstr "Magyar (Hungareg)"
 
-#: src/components/Filters.vue:272
+#: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
 msgstr "Krenn (4-10 mun)"
 
@@ -412,7 +412,7 @@ msgstr "Krenn (4-10 mun)"
 msgid "Most recent"
 msgstr "Nevesañ"
 
-#: src/components/Filters.vue:283
+#: src/components/Filters.vue:290
 msgid "Music"
 msgstr "Sonerezh"
 
@@ -420,11 +420,11 @@ msgstr "Sonerezh"
 msgid "My search"
 msgstr "Ma c'hlask"
 
-#: src/components/Filters.vue:339
+#: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "Nederlands (Izelvroeg)"
 
-#: src/components/Filters.vue:293
+#: src/components/Filters.vue:300
 msgid "News & Politics"
 msgstr "Keleier ha politikerezh"
 
@@ -440,11 +440,11 @@ msgstr "Ket"
 msgid "No results found."
 msgstr "Disoc'h ebet bet kavet."
 
-#: src/components/Filters.vue:340
-msgid "Norwegian"
-msgstr "Norsk (Norvegeg)"
+#: src/components/Filters.vue:347
+msgid "Norsk"
+msgstr ""
 
-#: src/components/Filters.vue:341
+#: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "Occitan (Okitaneg)"
 
@@ -454,7 +454,7 @@ msgstr "Occitan (Okitaneg)"
 msgid "On platform"
 msgstr "War ar savenn"
 
-#: src/components/Filters.vue:163
+#: src/components/Filters.vue:165
 msgid "One of these tags"
 msgstr "Unan eus ar gerioù-alc'hwez-mañ"
 
@@ -470,23 +470,23 @@ msgstr "Rolloù-lenn nemetken"
 msgid "Only videos"
 msgstr "Videoioù nemetken"
 
-#: src/components/Filters.vue:175
+#: src/components/Filters.vue:179
 msgid "PeerTube instance"
 msgstr "Eriol PeerTube"
 
-#: src/components/Filters.vue:290
+#: src/components/Filters.vue:297
 msgid "People"
 msgstr "Tud brudet"
 
-#: src/components/Filters.vue:342
+#: src/components/Filters.vue:349
 msgid "Polski"
 msgstr "Polski (Poloneg)"
 
-#: src/components/Filters.vue:343
+#: src/components/Filters.vue:350
 msgid "Português (Brasil)"
 msgstr "Português (Brasil) (Portugaleg (Brazil))"
 
-#: src/components/Filters.vue:344
+#: src/components/Filters.vue:351
 msgid "Português (Portugal)"
 msgstr "Português (Portugal) (Portugaleg (Portugal))"
 
@@ -494,7 +494,7 @@ msgstr "Português (Portugal) (Portugaleg (Portugal))"
 msgid "Previous page"
 msgstr "Pajenn a-raok"
 
-#: src/components/Filters.vue:312
+#: src/components/Filters.vue:319
 msgid "Public Domain Dedication"
 msgstr "Domani foran"
 
@@ -507,7 +507,7 @@ msgstr "Embannet gant"
 msgid "Published date"
 msgstr "Deiziad an embann"
 
-#: src/components/Filters.vue:345
+#: src/components/Filters.vue:352
 msgid "Pусский"
 msgstr "Pусский (Rusianeg)"
 
@@ -515,7 +515,7 @@ msgstr "Pусский (Rusianeg)"
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
 #: src/components/Filters.vue:152 src/components/Filters.vue:153
 #: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:165 src/components/Filters.vue:26
+#: src/components/Filters.vue:167 src/components/Filters.vue:26
 #: src/components/Filters.vue:27 src/components/Filters.vue:49
 #: src/components/Filters.vue:50 src/components/Filters.vue:68
 #: src/components/Filters.vue:69 src/components/Filters.vue:7
@@ -525,7 +525,7 @@ msgstr "Pусский (Rusianeg)"
 msgid "Reset"
 msgstr "Adderaouekaat"
 
-#: src/components/Filters.vue:297
+#: src/components/Filters.vue:304
 msgid "Science & Technology"
 msgstr "Skiantoù ha Teknologiezh"
 
@@ -535,9 +535,9 @@ msgid ""
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
-"Klask ho videoioù, chadennoù ha rolloù-lenn muiañ-karet war <a class"
-"=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\""
-">%{instancesCount} lec'hienn PeerTube</a> ibiliet gant %{indexName}!"
+"Klask ho videoioù, chadennoù ha rolloù-lenn muiañ-karet war <a "
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
+"{instancesCount} lec'hienn PeerTube</a> ibiliet gant %{indexName}!"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
 msgid "Search Index source code"
@@ -548,15 +548,15 @@ msgstr "Boneg tarzh an ibil klask"
 msgid "Search!"
 msgstr "Klask!"
 
-#: src/components/Filters.vue:268
+#: src/components/Filters.vue:275
 msgid "Short (< 4 min)"
 msgstr "Berr (<4 mun)"
 
-#: src/components/Filters.vue:347
+#: src/components/Filters.vue:354
 msgid "Shqip"
 msgstr "Shqip (Albaneg)"
 
-#: src/components/Filters.vue:346
+#: src/components/Filters.vue:353
 msgid "Slovenčina"
 msgstr "Slovenčina (Slovakeg)"
 
@@ -564,27 +564,27 @@ msgstr "Slovenčina (Slovakeg)"
 msgid "Sort by:"
 msgstr "Rummañ dre:"
 
-#: src/components/Filters.vue:287
+#: src/components/Filters.vue:294
 msgid "Sports"
 msgstr "Sportoù"
 
-#: src/components/Filters.vue:330
+#: src/components/Filters.vue:337
 msgid "Suomi"
 msgstr "Suomi (Finneg)"
 
-#: src/components/Filters.vue:348
+#: src/components/Filters.vue:355
 msgid "Svenska"
 msgstr "Svenska (Svedeg)"
 
-#: src/components/Filters.vue:338
+#: src/components/Filters.vue:345
 msgid "Taqbaylit"
 msgstr "Taqbaylit (Kabileg)"
 
-#: src/components/Filters.vue:353
+#: src/components/Filters.vue:360
 msgid "Tiếng Việt"
 msgstr "Tiếng Việt (Vietnameg)"
 
-#: src/components/Filters.vue:243
+#: src/components/Filters.vue:250
 msgid "Today"
 msgstr "Hiziv"
 
@@ -592,19 +592,19 @@ msgstr "Hiziv"
 msgid "Toggle warning information"
 msgstr "Trec'haoliñ an titour gouzav"
 
-#: src/components/Filters.vue:350
+#: src/components/Filters.vue:357
 msgid "Toki Pona"
 msgstr "Toki Pona"
 
-#: src/components/Filters.vue:288
+#: src/components/Filters.vue:295
 msgid "Travels"
 msgstr "Beajoù"
 
-#: src/components/Filters.vue:351
+#: src/components/Filters.vue:358
 msgid "Türkçe"
 msgstr "Türkçe (Turkeg)"
 
-#: src/components/Filters.vue:285
+#: src/components/Filters.vue:292
 msgid "Vehicles"
 msgstr "Gweturajoù"
 
@@ -624,37 +624,40 @@ msgstr "Sellout ouzh ar video war %{host}"
 msgid "Yes"
 msgstr "Ya"
 
-#: src/components/Filters.vue:325
+#: src/components/Filters.vue:332
 msgid "ελληνικά"
 msgstr "ελληνικά (Gresianeg)"
 
-#: src/components/Filters.vue:352
+#: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
 msgstr "украї́нська мо́ва (Ukraineg)"
 
-#: src/components/Filters.vue:321
+#: src/components/Filters.vue:328
 msgid "العربية"
 msgstr "(Arabeg) العربية"
 
-#: src/components/Filters.vue:329
+#: src/components/Filters.vue:336
 msgid "فارسی"
 msgstr "فارسی (Perseg)"
 
-#: src/components/Filters.vue:349
+#: src/components/Filters.vue:356
 msgid "ไทย"
 msgstr "ไทย (Taieg)"
 
-#: src/components/Filters.vue:337
+#: src/components/Filters.vue:344
 msgid "日本語"
 msgstr "日本語 (Japaneg)"
 
-#: src/components/Filters.vue:354
+#: src/components/Filters.vue:361
 msgid "简体中文（中国）"
 msgstr "简体中文（中国）(Sinalunioù eeunaet)"
 
-#: src/components/Filters.vue:355
+#: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
 msgstr "繁體中文（台灣）(Sinalunioù hengounel)"
+
+#~ msgid "Norwegian"
+#~ msgstr "Norsk (Norvegeg)"
 
 #~ msgid "Norsk bokmål"
 #~ msgstr "Norsk bokmål (Norvegeg bokmål)"
