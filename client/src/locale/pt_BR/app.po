@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2024-10-07 09:26+0000\n"
-"Last-Translator: veroandi <veroandi@posteo.net>\n"
+"PO-Revision-Date: 2025-04-10 21:06+0000\n"
+"Last-Translator: Túlio Simões Martins Padilha <appsdotulio@gmx.com>\n"
 "Language-Team: Portuguese (Brazil) <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/pt_BR/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.7.2\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Weblate 5.10.4\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -278,7 +278,7 @@ msgstr "Gaélico"
 
 #: src/components/Filters.vue:332
 msgid "Galego"
-msgstr ""
+msgstr "Galego"
 
 #: src/components/Filters.vue:289
 msgid "Gaming"
@@ -298,7 +298,7 @@ msgstr "Como fazer"
 
 #: src/components/Filters.vue:333
 msgid "Hrvatski"
-msgstr ""
+msgstr "Hrvatski"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
@@ -315,7 +315,6 @@ msgid "In channel"
 msgstr "No canal"
 
 #: src/components/Filters.vue:335
-#, fuzzy
 msgid "Íslenska"
 msgstr "Sueco"
 
@@ -382,7 +381,7 @@ msgstr "Grande (> 10 min)"
 
 #: src/components/Filters.vue:334
 msgid "Magyar"
-msgstr ""
+msgstr "Magyar"
 
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
@@ -422,7 +421,7 @@ msgstr "Nenhum resultado encontrado."
 
 #: src/components/Filters.vue:340
 msgid "Norwegian"
-msgstr ""
+msgstr "Norueguês"
 
 #: src/components/Filters.vue:341
 msgid "Occitan"
@@ -463,9 +462,8 @@ msgid "Polski"
 msgstr "Polonês"
 
 #: src/components/Filters.vue:343
-#, fuzzy
 msgid "Português (Brasil)"
-msgstr "Português (Portugal)"
+msgstr "Português (Brasil)"
 
 #: src/components/Filters.vue:344
 msgid "Português (Portugal)"
@@ -489,7 +487,6 @@ msgid "Published date"
 msgstr "Data da publicação"
 
 #: src/components/Filters.vue:345
-#, fuzzy
 msgid "Pусский"
 msgstr "Russo"
 
@@ -536,11 +533,11 @@ msgstr "Curto (< 4 min)"
 
 #: src/components/Filters.vue:347
 msgid "Shqip"
-msgstr ""
+msgstr "Shqip"
 
 #: src/components/Filters.vue:346
 msgid "Slovenčina"
-msgstr ""
+msgstr "Esloveno"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -551,22 +548,20 @@ msgid "Sports"
 msgstr "Esportes"
 
 #: src/components/Filters.vue:330
-#, fuzzy
 msgid "Suomi"
 msgstr "Finlandês (suomi)"
 
 #: src/components/Filters.vue:348
-#, fuzzy
 msgid "Svenska"
 msgstr "Sueco"
 
 #: src/components/Filters.vue:338
 msgid "Taqbaylit"
-msgstr ""
+msgstr "Taqbaylit"
 
 #: src/components/Filters.vue:353
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Tiếng Việt"
 
 #: src/components/Filters.vue:243
 msgid "Today"
@@ -578,7 +573,7 @@ msgstr "Alternar informações de alerta"
 
 #: src/components/Filters.vue:350
 msgid "Toki Pona"
-msgstr ""
+msgstr "Toki Pona"
 
 #: src/components/Filters.vue:288
 msgid "Travels"
@@ -586,7 +581,7 @@ msgstr "Turismo"
 
 #: src/components/Filters.vue:351
 msgid "Türkçe"
-msgstr ""
+msgstr "Türkçe"
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
@@ -614,19 +609,19 @@ msgstr "Grego"
 
 #: src/components/Filters.vue:352
 msgid "украї́нська мо́ва"
-msgstr ""
+msgstr "украї́нська мо́ва"
 
 #: src/components/Filters.vue:321
 msgid "العربية"
-msgstr ""
+msgstr "العربية"
 
 #: src/components/Filters.vue:329
 msgid "فارسی"
-msgstr ""
+msgstr "فارسی"
 
 #: src/components/Filters.vue:349
 msgid "ไทย"
-msgstr ""
+msgstr "ไทย"
 
 #: src/components/Filters.vue:337
 msgid "日本語"
@@ -638,7 +633,7 @@ msgstr "Chinês Simplificado (China)"
 
 #: src/components/Filters.vue:355
 msgid "繁體中文（台灣）"
-msgstr ""
+msgstr "繁體中文（台灣）"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

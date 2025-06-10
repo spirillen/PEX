@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2023-03-04 22:38+0000\n"
-"Last-Translator: Vri <vrifox@vrifox.cc>\n"
-"Language-Team: German <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/de/>\n"
+"PO-Revision-Date: 2025-06-09 10:33+0000\n"
+"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
+"Language-Team: German <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.2\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 5.11.4\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -300,7 +300,7 @@ msgstr "Anleitungen"
 
 #: src/components/Filters.vue:333
 msgid "Hrvatski"
-msgstr ""
+msgstr "Hrvatski"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
@@ -317,9 +317,8 @@ msgid "In channel"
 msgstr "Auf dem Kanal"
 
 #: src/components/Filters.vue:335
-#, fuzzy
 msgid "Íslenska"
-msgstr "svenska"
+msgstr "Íslenska"
 
 #: src/components/Filters.vue:336
 msgid "Italiano"
@@ -384,7 +383,7 @@ msgstr "Lang (> 10 min)"
 
 #: src/components/Filters.vue:334
 msgid "Magyar"
-msgstr ""
+msgstr "Magyar"
 
 #: src/components/Filters.vue:272
 msgid "Medium (4-10 min)"
@@ -465,9 +464,8 @@ msgid "Polski"
 msgstr "Polski"
 
 #: src/components/Filters.vue:343
-#, fuzzy
 msgid "Português (Brasil)"
-msgstr "Português (Portugal)"
+msgstr "Português (Brasil)"
 
 #: src/components/Filters.vue:344
 msgid "Português (Portugal)"
@@ -493,7 +491,7 @@ msgstr "Veröffentlichungsdatum"
 #: src/components/Filters.vue:345
 #, fuzzy
 msgid "Pусский"
-msgstr "русский"
+msgstr "Pусский"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -542,8 +540,9 @@ msgid "Shqip"
 msgstr ""
 
 #: src/components/Filters.vue:346
+#, fuzzy
 msgid "Slovenčina"
-msgstr ""
+msgstr "Slovenčina"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -556,12 +555,12 @@ msgstr "Sport"
 #: src/components/Filters.vue:330
 #, fuzzy
 msgid "Suomi"
-msgstr "suomi"
+msgstr "Suomi"
 
 #: src/components/Filters.vue:348
 #, fuzzy
 msgid "Svenska"
-msgstr "svenska"
+msgstr "Svenska"
 
 #: src/components/Filters.vue:338
 msgid "Taqbaylit"
@@ -588,8 +587,9 @@ msgid "Travels"
 msgstr "Reisen"
 
 #: src/components/Filters.vue:351
+#, fuzzy
 msgid "Türkçe"
-msgstr ""
+msgstr "Türkçe"
 
 #: src/components/Filters.vue:285
 msgid "Vehicles"
