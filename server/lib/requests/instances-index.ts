@@ -27,7 +27,9 @@ export async function getMajorInstanceVersion (host: string): Promise<number> {
     return isNaN(majorVersion)
       ? 0
       : majorVersion
-  } catch {
+  } catch (err) {
+    logger.debug({ err }, 'Error fetching instance version for host ' + host)
+
     return 0
   }
 }
