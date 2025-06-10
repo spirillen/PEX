@@ -154,7 +154,9 @@
       </button>
 
       <vue-tags-input
-        v-model="formTagAllOf" :placeholder="tagsPlaceholder" :tags="formTagsAllOf"
+        v-model="formTagAllOf"
+        :placeholder="tagsPlaceholder"
+        :tags="formTagsAllOf"
         @tags-changed="newTags => formTagsAllOf = newTags"
       />
     </div>
@@ -166,7 +168,9 @@
       </button>
 
       <vue-tags-input
-        v-model="formTagOneOf" :placeholder="tagsPlaceholder" :tags="formTagsOneOf"
+        v-model="formTagOneOf"
+        :placeholder="tagsPlaceholder"
+        :tags="formTagsOneOf"
         @tags-changed="newTags => formTagsOneOf = newTags"
       />
     </div>
@@ -178,7 +182,10 @@
     </div>
 
     <div class="button-block mt-3">
-      <router-link class="peertube-button peertube-button-link peertube-primary-button" :to="{ path: '/search', query: { ...getUrlQuery() } }">
+      <router-link
+        class="peertube-button peertube-button-link peertube-primary-button"
+        :to="{ path: '/search', query: { ...getUrlQuery() } }"
+      >
         {{ applyFiltersLabel }}
       </router-link>
     </div>
@@ -193,7 +200,7 @@
 
   export default defineComponent({
     components: {
-      'vue-tags-input': VueTagsInput,
+      'vue-tags-input': VueTagsInput
     },
 
     data () {
@@ -337,7 +344,7 @@
           { id: 'ja', label: this.$gettext('日本語') },
           { id: 'kab', label: this.$gettext('Taqbaylit') },
           { id: 'nl', label: this.$gettext('Nederlands') },
-          { id: 'no', label: this.$gettext('Norwegian') },
+          { id: 'no', label: this.$gettext('Norsk') },
           { id: 'oc', label: this.$gettext('Occitan') },
           { id: 'pl', label: this.$gettext('Polski') },
           { id: 'pt', label: this.$gettext('Português (Brasil)') },
@@ -352,7 +359,7 @@
           { id: 'uk', label: this.$gettext('украї́нська мо́ва') },
           { id: 'vi', label: this.$gettext('Tiếng Việt') },
           { id: 'zh-Hans', label: this.$gettext('简体中文（中国）') },
-          { id: 'zh-Hant', label: this.$gettext('繁體中文（台灣）') },
+          { id: 'zh-Hant', label: this.$gettext('繁體中文（台灣）') }
         ]
       }
     },
@@ -435,9 +442,9 @@
 </script>
 
 <style scoped lang="scss">
-  @use 'sass:math';
+  @use "sass:math";
 
-  @import '../scss/_variables';
+  @import "../scss/_variables";
 
   .filters-content {
     display: flex;
@@ -502,5 +509,4 @@
       cursor: pointer;
     }
   }
-
 </style>
