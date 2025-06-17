@@ -1,16 +1,16 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-03-24 21:26+0000\n"
-"Last-Translator: Jiří Podhorecký <j.podhorecky@gmail.com>\n"
-"Language-Team: Czech <https://weblate.framasoft.org/projects/peertube-search-"
-"index/client/cs/>\n"
+"PO-Revision-Date: 2025-06-17 04:31+0000\n"
+"Last-Translator: Dreamblaze <catelixor+weblate_framasoft@proton.me>\n"
+"Language-Team: Czech <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.10.4\n"
+"X-Generator: Weblate 5.11.4\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -85,7 +85,7 @@ msgstr "Aktivismus"
 
 #: src/components/Filters.vue:239
 msgid "Add tag"
-msgstr "Přidat tag"
+msgstr "Přidat štítek"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
@@ -114,15 +114,15 @@ msgstr "Umění"
 
 #: src/components/Filters.vue:313
 msgid "Attribution"
-msgstr "Autorství"
+msgstr "Uvedení autora"
 
 #: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
-msgstr "Uvedení autora + Žádná odvozená díla"
+msgstr "Uvedení autora - Žádná odvozená díla"
 
 #: src/components/Filters.vue:316
 msgid "Attribution - Non Commercial"
-msgstr "Uvedení autora + Pouze nekomerční užití"
+msgstr "Uvedení autora - Pouze nekomerční užití"
 
 #: src/components/Filters.vue:318
 msgid "Attribution - Non Commercial - No Derivatives"
@@ -172,7 +172,7 @@ msgstr "Komedie"
 #: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
 #: src/components/PlaylistResult.vue:43
 msgid "Created by"
-msgstr "Vytvořeno od"
+msgstr "Vytvořil(a)"
 
 #: src/components/Filters.vue:331
 msgid "Deutsch"
@@ -218,7 +218,7 @@ msgstr "Zobrazit více videí"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
-msgstr "Zobrazit pouze"
+msgstr "Pouze zobrazit"
 
 #: src/components/Filters.vue:4 src/components/Filters.vue:5
 msgid "Display sensitive content"
