@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-06-17 04:31+0000\n"
-"Last-Translator: Dreamblaze <catelixor+weblate_framasoft@proton.me>\n"
+"PO-Revision-Date: 2025-10-10 22:45+0000\n"
+"Last-Translator: Jiří Podhorecký <j.podhorecky@gmail.com>\n"
 "Language-Team: Czech <https://weblate.framasoft.org/projects/"
 "peertube-search-index/client/cs/>\n"
 "Language: cs\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.11.4\n"
+"X-Generator: Weblate 5.13.3\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -426,7 +426,7 @@ msgstr "Nenalezeny žádné výsledky."
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
-msgstr ""
+msgstr "Norština"
 
 #: src/components/Filters.vue:348
 msgid "Occitan"
