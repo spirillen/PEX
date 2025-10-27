@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2023-10-30 11:37+0000\n"
-"Last-Translator: 0que <0que@users.noreply.weblate.framasoft.org>\n"
-"Language-Team: Russian <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/ru/>\n"
+"PO-Revision-Date: 2025-10-27 23:39+0000\n"
+"Last-Translator: Victor QuQunta <filimonov3737@yandex.ru>\n"
+"Language-Team: Russian <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.1.1\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.14\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -40,24 +40,24 @@ msgstr[2] "Найдено %{resultsCount} результатов:"
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosLength} видео"
-msgstr[1] "%{videosLength} видео"
-msgstr[2] "%{videosLength} видео"
+msgstr[0] "%{totalVideos} видеоклип"
+msgstr[1] "%{totalVideos} видеоклипа"
+msgstr[2] "%{totalVideos} видеоклипов"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] "%{videosLength} видео"
-msgstr[1] "%{videosLength} видео"
-msgstr[2] "%{videosLength} видео"
+msgstr[0] "%{videosCount} видеоклип"
+msgstr[1] "%{videosCount} видеоклипа"
+msgstr[2] "%{videosCount} видеоклипов"
 
 #: src/components/PlaylistResult.vue:118
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} видео"
-msgstr[1] "%{videosLength} видео"
-msgstr[2] "%{videosLength} видео"
+msgstr[0] "%{videosLength} видеоклип"
+msgstr[1] "%{videosLength} видеоклипа"
+msgstr[2] "%{videosLength} видеоклипов"
 
 #: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
 msgid ""
@@ -193,7 +193,7 @@ msgstr "Посмотреть этот канал на %{host}"
 
 #: src/components/Filters.vue:101 src/components/Filters.vue:102
 msgid "Display all categories"
-msgstr "Любая"
+msgstr "Показывать все категории"
 
 #: src/components/Filters.vue:139 src/components/Filters.vue:140
 msgid "Display all languages"
@@ -201,7 +201,7 @@ msgstr "Любой"
 
 #: src/components/Filters.vue:120 src/components/Filters.vue:121
 msgid "Display all licenses"
-msgstr "Любая"
+msgstr "Показывать все лицензии"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
@@ -284,7 +284,7 @@ msgstr "Гэльский"
 
 #: src/components/Filters.vue:339
 msgid "Galego"
-msgstr ""
+msgstr "Галисийский"
 
 #: src/components/Filters.vue:296
 msgid "Gaming"
@@ -304,7 +304,7 @@ msgstr "Учебники"
 
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
-msgstr ""
+msgstr "Хорватский"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
@@ -321,9 +321,8 @@ msgid "In channel"
 msgstr "На канале"
 
 #: src/components/Filters.vue:342
-#, fuzzy
 msgid "Íslenska"
-msgstr "Шведский"
+msgstr "Исландский"
 
 #: src/components/Filters.vue:343
 msgid "Italiano"
@@ -388,7 +387,7 @@ msgstr "Долгие (> 10 мин.)"
 
 #: src/components/Filters.vue:341
 msgid "Magyar"
-msgstr ""
+msgstr "Венгерский"
 
 #: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
@@ -428,7 +427,7 @@ msgstr "Ничего не нашлось."
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
-msgstr ""
+msgstr "Норвежский"
 
 #: src/components/Filters.vue:348
 msgid "Occitan"
@@ -469,9 +468,8 @@ msgid "Polski"
 msgstr "Польский"
 
 #: src/components/Filters.vue:350
-#, fuzzy
 msgid "Português (Brasil)"
-msgstr "Português (Португальский)"
+msgstr "Португальский (Бразильский)"
 
 #: src/components/Filters.vue:351
 msgid "Português (Portugal)"
@@ -495,7 +493,6 @@ msgid "Published date"
 msgstr "Дата публикации"
 
 #: src/components/Filters.vue:352
-#, fuzzy
 msgid "Pусский"
 msgstr "Русский"
 
@@ -542,11 +539,11 @@ msgstr "Коротко (< 4 мин)"
 
 #: src/components/Filters.vue:354
 msgid "Shqip"
-msgstr ""
+msgstr "Албанский"
 
 #: src/components/Filters.vue:353
 msgid "Slovenčina"
-msgstr ""
+msgstr "Словенский"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -557,22 +554,20 @@ msgid "Sports"
 msgstr "Спорт"
 
 #: src/components/Filters.vue:337
-#, fuzzy
 msgid "Suomi"
-msgstr "Финский"
+msgstr "Суоми"
 
 #: src/components/Filters.vue:355
-#, fuzzy
 msgid "Svenska"
 msgstr "Шведский"
 
 #: src/components/Filters.vue:345
 msgid "Taqbaylit"
-msgstr ""
+msgstr "Такбейлит"
 
 #: src/components/Filters.vue:360
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Вьетнамский"
 
 #: src/components/Filters.vue:250
 msgid "Today"
@@ -584,7 +579,7 @@ msgstr "Переключить предупреждение"
 
 #: src/components/Filters.vue:357
 msgid "Toki Pona"
-msgstr ""
+msgstr "Токи Пона"
 
 #: src/components/Filters.vue:295
 msgid "Travels"
@@ -592,7 +587,7 @@ msgstr "Путешествия"
 
 #: src/components/Filters.vue:358
 msgid "Türkçe"
-msgstr ""
+msgstr "Турецкий"
 
 #: src/components/Filters.vue:292
 msgid "Vehicles"
@@ -620,19 +615,19 @@ msgstr "Греческий"
 
 #: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
-msgstr ""
+msgstr "Украинский"
 
 #: src/components/Filters.vue:328
 msgid "العربية"
-msgstr ""
+msgstr "Арабский"
 
 #: src/components/Filters.vue:336
 msgid "فارسی"
-msgstr ""
+msgstr "Персидский"
 
 #: src/components/Filters.vue:356
 msgid "ไทย"
-msgstr ""
+msgstr "Тайский"
 
 #: src/components/Filters.vue:344
 msgid "日本語"
@@ -644,7 +639,7 @@ msgstr "Китайский (упрощенный)"
 
 #: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
-msgstr ""
+msgstr "Китайский"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"
