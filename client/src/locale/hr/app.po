@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2023-08-03 13:06+0000\n"
+"PO-Revision-Date: 2025-10-30 13:45+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
-"Language-Team: Croatian <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/hr/>\n"
+"Language-Team: Croatian <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/hr/>\n"
 "Language: hr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.18.2\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.14\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
@@ -281,7 +281,7 @@ msgstr "Gàidhlig"
 
 #: src/components/Filters.vue:339
 msgid "Galego"
-msgstr ""
+msgstr "Galego"
 
 #: src/components/Filters.vue:296
 msgid "Gaming"
@@ -301,7 +301,7 @@ msgstr "Upute"
 
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
-msgstr ""
+msgstr "Hrvatski"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
 msgid ""
@@ -318,9 +318,8 @@ msgid "In channel"
 msgstr "U kanalu"
 
 #: src/components/Filters.vue:342
-#, fuzzy
 msgid "Íslenska"
-msgstr "svenska"
+msgstr "Íslenska"
 
 #: src/components/Filters.vue:343
 msgid "Italiano"
@@ -385,7 +384,7 @@ msgstr "Dugi (> 10 min)"
 
 #: src/components/Filters.vue:341
 msgid "Magyar"
-msgstr ""
+msgstr "Magyar"
 
 #: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
@@ -425,7 +424,7 @@ msgstr "Nije pronađen nijedan rezultat."
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
-msgstr ""
+msgstr "Norsk"
 
 #: src/components/Filters.vue:348
 msgid "Occitan"
@@ -466,7 +465,6 @@ msgid "Polski"
 msgstr "Polski"
 
 #: src/components/Filters.vue:350
-#, fuzzy
 msgid "Português (Brasil)"
 msgstr "Português (Portugal)"
 
@@ -492,9 +490,8 @@ msgid "Published date"
 msgstr "Datum objavljivanja"
 
 #: src/components/Filters.vue:352
-#, fuzzy
 msgid "Pусский"
-msgstr "русский"
+msgstr "Pусский"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -539,11 +536,11 @@ msgstr "Kratki (< 4 min)"
 
 #: src/components/Filters.vue:354
 msgid "Shqip"
-msgstr ""
+msgstr "Shqip"
 
 #: src/components/Filters.vue:353
 msgid "Slovenčina"
-msgstr ""
+msgstr "Slovenčina"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -554,22 +551,20 @@ msgid "Sports"
 msgstr "Sportovi"
 
 #: src/components/Filters.vue:337
-#, fuzzy
 msgid "Suomi"
-msgstr "suomi"
+msgstr "Suomi"
 
 #: src/components/Filters.vue:355
-#, fuzzy
 msgid "Svenska"
-msgstr "svenska"
+msgstr "Svenska"
 
 #: src/components/Filters.vue:345
 msgid "Taqbaylit"
-msgstr ""
+msgstr "Taqbaylit"
 
 #: src/components/Filters.vue:360
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Tiếng Việt"
 
 #: src/components/Filters.vue:250
 msgid "Today"
@@ -581,7 +576,7 @@ msgstr "Uključi/isključi informacije upozorenja"
 
 #: src/components/Filters.vue:357
 msgid "Toki Pona"
-msgstr ""
+msgstr "Toki Pona"
 
 #: src/components/Filters.vue:295
 msgid "Travels"
@@ -589,7 +584,7 @@ msgstr "Putovanja"
 
 #: src/components/Filters.vue:358
 msgid "Türkçe"
-msgstr ""
+msgstr "Türkçe"
 
 #: src/components/Filters.vue:292
 msgid "Vehicles"
@@ -617,19 +612,19 @@ msgstr "ελληνικά"
 
 #: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
-msgstr ""
+msgstr "украї́нська мо́ва"
 
 #: src/components/Filters.vue:328
 msgid "العربية"
-msgstr ""
+msgstr "العربية"
 
 #: src/components/Filters.vue:336
 msgid "فارسی"
-msgstr ""
+msgstr "فارسی"
 
 #: src/components/Filters.vue:356
 msgid "ไทย"
-msgstr ""
+msgstr "ไทย"
 
 #: src/components/Filters.vue:344
 msgid "日本語"
@@ -641,7 +636,7 @@ msgstr "简体中文（中国）"
 
 #: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
-msgstr ""
+msgstr "繁體中文（台灣）"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"
