@@ -5,9 +5,9 @@ import { formatChannelForDB } from '../meilisearch/meilisearch-channels'
 import { getChannel } from '../requests/peertube-instance'
 import { AbstractIndexer } from './shared'
 
-export class ChannelIndexer extends AbstractIndexer <IndexableChannel, DBChannel> {
+export class ChannelIndexer extends AbstractIndexer<IndexableChannel, DBChannel> {
   protected readonly primaryKey = 'primaryKey'
-  protected readonly filterableAttributes = [ 'url', 'host', 'videosCount', 'ownerAccount.handle', 'handle' ]
+  protected readonly filterableAttributes = [ 'primaryKey', 'url', 'host', 'videosCount', 'ownerAccount.handle', 'handle' ]
   protected readonly sortableAttributes = SORTABLE_COLUMNS.CHANNELS_SEARCH
   // Keep the order, most important first
   protected readonly searchableAttributes = [ 'name', 'displayName', 'ownerAccount.name', 'ownerAccount.displayName', 'description' ]
