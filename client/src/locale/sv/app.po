@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-11-25 07:57+0000\n"
+"PO-Revision-Date: 2025-12-13 16:45+0000\n"
 "Last-Translator: Leif-Jöran Olsson <info@friprogramvarusyndikatet.se>\n"
-"Language-Team: Swedish <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/sv/>\n"
+"Language-Team: Swedish <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.14.3\n"
 "Generated-By: easygettext\n"
 
@@ -500,9 +500,8 @@ msgid "Reset"
 msgstr "Återställ"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
-#, fuzzy
 msgid "Result type"
-msgstr "Filtrera efter resultattyp"
+msgstr "Resultattyp"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"
