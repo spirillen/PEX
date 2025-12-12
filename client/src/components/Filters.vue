@@ -22,7 +22,7 @@
 
     <div class="form-group small-height">
       <div class="radio-label label-container">
-        <label>{{ $gettext('Filter by result type') }}</label>
+        <label>{{ $gettext('Result type') }}</label>
 
         <button v-if="formResultType !== undefined" class="reset-button" @click="resetField('resultType')">{{ $gettext('Reset') }}</button>
       </div>
