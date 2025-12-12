@@ -1,82 +1,78 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2020-12-16 14:52+0000\n"
-"Last-Translator: vancha march <tjipkevdh@gmail.com>\n"
-"Language-Team: Dutch <https://weblate.framasoft.org/projects/peertube-search-"
-"index/client/nl/>\n"
+"PO-Revision-Date: 2025-12-12 14:13+0000\n"
+"Last-Translator: Tibbe Debats <weblate@weblate.framasoft.org>\n"
+"Language-Team: Dutch <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 5.14.3\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels} kanaal"
+msgstr[1] "%{totalChannels} kanalen"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalPlaylists} afspeellijst"
+msgstr[1] "%{totalPlaylists} afspeellijsten"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{resultsCount} resultaat gevonden voor"
-msgstr[1] "%{resultsCount} resultaten gevonden voor"
+msgstr[0] "%{resultsCount} resultaat gevonden:"
+msgstr[1] "%{resultsCount} resultaten gevonden:"
 
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalVideos} video"
+msgstr[1] "%{totalVideos} video's"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{videosCount} video"
+msgstr[1] "%{videosCount} video's"
 
 #: src/components/PlaylistResult.vue:118
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{videosLength} video"
+msgstr[1] "%{videosLength} video's"
 
 #: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-#, fuzzy
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner."
 msgstr ""
 "<strong>%{indexName}</strong> geeft videos en kanalen weer die overeenkomen "
-"met je zoekopdrachten, maar is niet de maker noch de uitgever er van. Als je "
-"problemen ontdekt met een video, stel dan de administrator dan de peertube "
-"website op de hoogte, waar die video zich bevind."
+"met je zoekopdrachten, maar is niet de maker noch de uitgever ervan."
 
 #: src/components/Footer.vue:6 src/components/Footer.vue:7
 msgid "A free software to take back control of your videos"
 msgstr "Vrije software om je de controle over je videos terug te geven"
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
-#, fuzzy
 msgid ""
 "A search engine of <a class=\"peertube-link\" href=\"https://"
 "joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
 "playlists"
 msgstr ""
-"Een zoekmachine voor<a href=\"https://joinpeertube.org\" "
-"target=\"_blank\">PeerTube</a> videos en kanalen"
+"Een zoekmachine voor video's, kanalen en afspeellijsten op <a class"
+"=\"peertube-link\" href=\"https://joinpeertube.org\" target=\"_blank\""
+">PeerTube</a>"
 
 #: src/components/Filters.vue:303
 msgid "Activism"
@@ -93,7 +89,7 @@ msgstr "All deze labels"
 #: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
 #: src/components/PlaylistResult.vue:46
 msgid "and updated on"
-msgstr ""
+msgstr "en bijgewerkt op"
 
 #: src/components/Filters.vue:305
 msgid "Animals"
@@ -117,23 +113,23 @@ msgstr "Naamsvermelding"
 
 #: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
-msgstr "Naamsvermelding - Geen afgeleiden"
+msgstr "Naamsvermelding - GeenAfgeleideWerken"
 
 #: src/components/Filters.vue:316
 msgid "Attribution - Non Commercial"
-msgstr "Naamsvermelding - Niet Commercieel"
+msgstr "Naamsvermelding - Niet-commercieel"
 
 #: src/components/Filters.vue:318
 msgid "Attribution - Non Commercial - No Derivatives"
-msgstr "Naamsvermelding - Niet Commercieel - Geen Afgeleiden"
+msgstr "Naamsvermelding - Niet-commercieel - GeenAfgeleideWerken"
 
 #: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
-msgstr "Naamsvermelding - Niet Commercieel - GelijkDelen"
+msgstr "Naamsvermelding - Niet-commercieel - GelijkDelen"
 
 #: src/components/Filters.vue:314
 msgid "Attribution - Share Alike"
-msgstr "GelijkDelen - GelijkDelen"
+msgstr "Naamsvermelding - GelijkDelen"
 
 #: src/components/SortButton.vue:6 src/components/SortButton.vue:7
 msgid "Best match"
@@ -153,16 +149,16 @@ msgstr "Čeština"
 
 #: src/components/InterfaceLanguageDropdown.vue:34
 msgid "Change interface language"
-msgstr "Selecteer de interface taal"
+msgstr "Selecteer de taal van de interface"
 
 #: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
 #: src/components/ChannelResult.vue:33
 msgid "Channel created on platform"
-msgstr ""
+msgstr "Kanaal gemaakt op het platform"
 
 #: src/components/Header.vue:7
 msgid "Come back to homepage"
-msgstr ""
+msgstr "Terug naar de thuispagina"
 
 #: src/components/Filters.vue:298
 msgid "Comedy"
@@ -178,12 +174,11 @@ msgid "Deutsch"
 msgstr "Deutsch"
 
 #: src/components/Header.vue:25 src/components/Header.vue:26
-#, fuzzy
 msgid ""
 "Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
 "target=\"_blank\">Framasoft</a>"
 msgstr ""
-"Ontwikkeld door <a href=\"https://framasoft.org\" "
+"Ontwikkeld door <a class=\"peertube-link\" href=\"https://framasoft.org\" "
 "target=\"_blank\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue:83
@@ -204,25 +199,21 @@ msgstr "Alle licenties weergeven"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "Homepagina weergeven"
+msgstr "Meer kanalen laten zien"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "Homepagina weergeven"
+msgstr "Meer afspeellijsten laten zien"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "Alle categorieën weergeven"
+msgstr "Meer video's weergeven"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
-#, fuzzy
 msgid "Display only"
-msgstr "Homepagina weergeven"
+msgstr "Resultaten beperken tot alleen"
 
 #: src/components/Filters.vue:4 src/components/Filters.vue:5
 msgid "Display sensitive content"
@@ -259,7 +250,7 @@ msgstr "Euskara"
 #: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
 #: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
 msgid "Explore!"
-msgstr ""
+msgstr "Ontdek!"
 
 #: src/components/Filters.vue:291
 msgid "Films"
@@ -267,7 +258,7 @@ msgstr "Films"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "Soort resultaat"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -287,7 +278,7 @@ msgstr "Gàidhlig"
 
 #: src/components/Filters.vue:339
 msgid "Galego"
-msgstr ""
+msgstr "Galego"
 
 #: src/components/Filters.vue:296
 msgid "Gaming"
@@ -295,7 +286,7 @@ msgstr "Gamen"
 
 #: src/components/ActorMiniature.vue:45
 msgid "Go on this account page"
-msgstr "Bezoek deze profiel pagina"
+msgstr "Bezoek deze profielpagina"
 
 #: src/components/ActorMiniature.vue:43
 msgid "Go on this channel page"
@@ -303,42 +294,37 @@ msgstr "Bezoek deze kanaal pagina"
 
 #: src/components/Filters.vue:301
 msgid "How To"
-msgstr "How To"
+msgstr "Instructies"
 
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
-msgstr ""
+msgstr "Hrvatski"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-#, fuzzy
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
 "the PeerTube website where the video is published."
 msgstr ""
-"<strong>%{indexName}</strong> geeft videos en kanalen weer die overeenkomen "
-"met je zoekopdrachten, maar is niet de maker noch de uitgever er van. Als je "
-"problemen ontdekt met een video, stel dan de administrator dan de peertube "
-"website op de hoogte, waar die video zich bevind."
+"Als je problemen ontdekt met een video, stel dan de administrator van het "
+"exemplaar van PeerTube waarop de video is gepubliceerd op de hoogte."
 
 #: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
 #: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
 #: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
 msgid "In channel"
-msgstr ""
+msgstr "Op het kanaal"
 
 #: src/components/Filters.vue:342
-#, fuzzy
 msgid "Íslenska"
-msgstr "svenska"
+msgstr "Íslenska"
 
 #: src/components/Filters.vue:343
 msgid "Italiano"
 msgstr "Italiano"
 
 #: src/components/Filters.vue:235 src/components/SearchInput.vue:59
-#, fuzzy
 msgid "Keyword, channel, video, playlist, etc."
-msgstr "Sleutelwoord, kanaal, video, etc."
+msgstr "Sleutelwoord, kanaal, video, afspeellijst etc."
 
 #: src/components/Filters.vue:306
 msgid "Kids"
@@ -350,9 +336,8 @@ msgstr "Taal"
 
 #: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
 #: src/components/VideoResult.vue:53
-#, fuzzy
 msgid "Language:"
-msgstr "Taal"
+msgstr "Taal:"
 
 #: src/components/Filters.vue:258
 msgid "Last 30 days"
@@ -368,7 +353,7 @@ msgstr "Laatste 7 dagen"
 
 #: src/components/Footer.vue:11 src/components/Footer.vue:12
 msgid "Learn more about PeerTube"
-msgstr ""
+msgstr "Meer leren over PeerTube"
 
 #: src/components/SortButton.vue:10 src/components/SortButton.vue:11
 msgid "Least recent"
@@ -384,11 +369,11 @@ msgstr "Licentie"
 
 #: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
 msgid "LIVE"
-msgstr ""
+msgstr "LIVE"
 
 #: src/components/Filters.vue:55
 msgid "Live videos"
-msgstr ""
+msgstr "Live-uitzendingen"
 
 #: src/components/Filters.vue:283
 msgid "Long (> 10 min)"
@@ -396,7 +381,7 @@ msgstr "Lang (> 10 min)"
 
 #: src/components/Filters.vue:341
 msgid "Magyar"
-msgstr ""
+msgstr "Magyar"
 
 #: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
@@ -412,7 +397,7 @@ msgstr "Muziek"
 
 #: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
 msgid "My search"
-msgstr ""
+msgstr "Mijn zoekopdracht"
 
 #: src/components/Filters.vue:346
 msgid "Nederlands"
@@ -431,13 +416,12 @@ msgid "No"
 msgstr "Nee"
 
 #: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-#, fuzzy
 msgid "No results found."
-msgstr "Geen resultaten gevonden voor"
+msgstr "Geen resultaten gevonden."
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
-msgstr ""
+msgstr "Norsk"
 
 #: src/components/Filters.vue:348
 msgid "Occitan"
@@ -447,7 +431,7 @@ msgstr "Occitan"
 #: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
 #: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
 msgid "On platform"
-msgstr ""
+msgstr "Op het platform"
 
 #: src/components/Filters.vue:165
 msgid "One of these tags"
@@ -455,20 +439,19 @@ msgstr "Één van deze labels"
 
 #: src/components/Filters.vue:37
 msgid "Only channels"
-msgstr ""
+msgstr "Alleen kanalen"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "Playlist aanmaken"
+msgstr "Alleen afspeellijsten"
 
 #: src/components/Filters.vue:32
 msgid "Only videos"
-msgstr ""
+msgstr "Alleen video's"
 
 #: src/components/Filters.vue:179
 msgid "PeerTube instance"
-msgstr ""
+msgstr "Exemplaar van PeerTube"
 
 #: src/components/Filters.vue:297
 msgid "People"
@@ -479,9 +462,8 @@ msgid "Polski"
 msgstr "Polski"
 
 #: src/components/Filters.vue:350
-#, fuzzy
 msgid "Português (Brasil)"
-msgstr "Português (Portugal)"
+msgstr "Português (Brasil)"
 
 #: src/components/Filters.vue:351
 msgid "Português (Portugal)"
@@ -497,16 +479,14 @@ msgstr "Toewijding aan het publieke domein"
 
 #: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
 #: src/components/VideoResult.vue:32
-#, fuzzy
 msgid "Published by"
-msgstr "Plaatsingsdatum"
+msgstr "Gepubliceerd door"
 
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "Plaatsingsdatum"
 
 #: src/components/Filters.vue:352
-#, fuzzy
 msgid "Pусский"
 msgstr "русский"
 
@@ -529,25 +509,23 @@ msgid "Science & Technology"
 msgstr "Wetenschap & Techniek"
 
 #: src/views/Home.vue:15 src/views/Home.vue:16
-#, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
-"Vind je favoriete videos en kanalen op <a href=\"%{indexedInstancesUrl}\" "
-"target=\"_blank\">%{instancesCount} PeerTube websites</a> geïndexeerd door %"
-"{indexName}!"
+"Vind je favoriete video's, kanalen en afspeellijsten op <a class=\"peertube-"
+"link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} "
+"PeerTube websites</a> geïndexeerd door %{indexName}!"
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
-#, fuzzy
 msgid "Search Index source code"
 msgstr "Broncode"
 
 #: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
 #: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
 msgid "Search!"
-msgstr ""
+msgstr "Zoeken!"
 
 #: src/components/Filters.vue:275
 msgid "Short (< 4 min)"
@@ -555,11 +533,11 @@ msgstr "Kort (< 4 min)"
 
 #: src/components/Filters.vue:354
 msgid "Shqip"
-msgstr ""
+msgstr "Shqip"
 
 #: src/components/Filters.vue:353
 msgid "Slovenčina"
-msgstr ""
+msgstr "Slovenčina"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -570,22 +548,20 @@ msgid "Sports"
 msgstr "Sport"
 
 #: src/components/Filters.vue:337
-#, fuzzy
 msgid "Suomi"
 msgstr "suomi"
 
 #: src/components/Filters.vue:355
-#, fuzzy
 msgid "Svenska"
-msgstr "svenska"
+msgstr "Svenska"
 
 #: src/components/Filters.vue:345
 msgid "Taqbaylit"
-msgstr ""
+msgstr "Taqbaylit"
 
 #: src/components/Filters.vue:360
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Tiếng Việt"
 
 #: src/components/Filters.vue:250
 msgid "Today"
@@ -593,11 +569,11 @@ msgstr "Vandaag"
 
 #: src/views/Search.vue:10 src/views/Search.vue:9
 msgid "Toggle warning information"
-msgstr ""
+msgstr "Waarschuwingsinformatie omschakelen"
 
 #: src/components/Filters.vue:357
 msgid "Toki Pona"
-msgstr ""
+msgstr "Toki Pona"
 
 #: src/components/Filters.vue:295
 msgid "Travels"
@@ -605,7 +581,7 @@ msgstr "Reizen"
 
 #: src/components/Filters.vue:358
 msgid "Türkçe"
-msgstr ""
+msgstr "Türkçe"
 
 #: src/components/Filters.vue:292
 msgid "Vehicles"
@@ -613,12 +589,11 @@ msgstr "Voertuigen"
 
 #: src/components/Filters.vue:60
 msgid "VOD videos"
-msgstr ""
+msgstr "VOD-video's"
 
 #: src/components/PlaylistResult.vue:114
-#, fuzzy
 msgid "Watch the playlist on %{host}"
-msgstr "Bekijk de video op %{host}"
+msgstr "Bekijk de afspeellijst op %{host}"
 
 #: src/components/VideoResult.vue:123
 msgid "Watch the video on %{host}"
@@ -634,19 +609,19 @@ msgstr "ελληνικά"
 
 #: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
-msgstr ""
+msgstr "украї́нська мо́ва"
 
 #: src/components/Filters.vue:328
 msgid "العربية"
-msgstr ""
+msgstr "العربية"
 
 #: src/components/Filters.vue:336
 msgid "فارسی"
-msgstr ""
+msgstr "فارسی"
 
 #: src/components/Filters.vue:356
 msgid "ไทย"
-msgstr ""
+msgstr "ไทย"
 
 #: src/components/Filters.vue:344
 msgid "日本語"
@@ -658,7 +633,7 @@ msgstr "简体中文（中国）"
 
 #: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
-msgstr ""
+msgstr "繁體中文（台灣）"
 
 #, fuzzy
 #~ msgid ">> Check all guides on joinpeertube.org <<"

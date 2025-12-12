@@ -1,85 +1,77 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2021-11-16 15:51+0000\n"
-"Last-Translator: Filip Bengtsson <filipbengtsson@live.se>\n"
-"Language-Team: Swedish <https://weblate.framasoft.org/projects/peertube-"
-"search-index/client/sv/>\n"
+"PO-Revision-Date: 2025-11-25 07:57+0000\n"
+"Last-Translator: Leif-Jöran Olsson <info@friprogramvarusyndikatet.se>\n"
+"Language-Team: Swedish <https://weblate.framasoft.org/projects/"
+"peertube-search-index/client/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.8.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 5.14.3\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
 #: src/views/Search.vue:72
 msgid "%{totalChannels} channel"
 msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalChannels} kanal"
+msgstr[1] "%{totalChannels} kanaler"
 
 #: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
 #: src/views/Search.vue:96
 msgid "%{totalPlaylists} playlist"
 msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%{totalPlaylists} spellista"
+msgstr[1] "%{totalPlaylists} spellistor"
 
 #: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
 msgid "%{totalResults} result found:"
 msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{resultsCount} resultat hittades"
-msgstr[1] "%{resultsCount} resultat hittades"
+msgstr[0] "%{totalResults} resultat hittades:"
+msgstr[1] "%{totalResults} resultat hittades:"
 
 #: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-#, fuzzy
 msgid "%{totalVideos} video"
 msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosLength} videor"
-msgstr[1] "%{videosLength} videor"
+msgstr[0] "%{totalVideos} video"
+msgstr[1] "%{totalVideos} videor"
 
 #: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
-#, fuzzy
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
-msgstr[0] "%{videosLength} videor"
-msgstr[1] "%{videosLength} videor"
+msgstr[0] "%{videosCount} video"
+msgstr[1] "%{videosCount} videor"
 
 #: src/components/PlaylistResult.vue:118
-#, fuzzy
 msgid "%{videosLength} video"
 msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} videor"
+msgstr[0] "%{videosLength} video"
 msgstr[1] "%{videosLength} videor"
 
 #: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-#, fuzzy
 msgid ""
 "<strong>%{indexName}</strong> displays videos and channels that match your "
 "search but is not the publisher, nor the owner."
 msgstr ""
 "<strong>%{indexName}</strong> visar videor och kanaler som matchar din "
-"sökning, men är varken publicenten eller ägaren. Om du upptäcker problem med "
-"någon video kan du anmäla den till administratören på den PeerTube-webbplats "
-"som publicerat videon."
+"sökning, men är varken utgivare eller ägare."
 
 #: src/components/Footer.vue:6 src/components/Footer.vue:7
 msgid "A free software to take back control of your videos"
 msgstr "Fri mjukvara för att ta tillbaka kontrollen över dina videor"
 
 #: src/components/Header.vue:17 src/components/Header.vue:18
-#, fuzzy
 msgid ""
 "A search engine of <a class=\"peertube-link\" href=\"https://"
 "joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
 "playlists"
 msgstr ""
-"En sökmotor för <a href=\"https://joinpeertube.org\" "
-"target=\"_blank\">PeerTube</a>videor, -kanaler och spellistor"
+"En sökmotor för <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a>-videor, -kanaler och -spellistor"
 
 #: src/components/Filters.vue:303
 msgid "Activism"
@@ -95,9 +87,8 @@ msgstr "Samtliga taggar"
 
 #: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
 #: src/components/PlaylistResult.vue:46
-#, fuzzy
 msgid "and updated on"
-msgstr "Uppdaterad"
+msgstr "och uppdaterad"
 
 #: src/components/Filters.vue:305
 msgid "Animals"
@@ -162,11 +153,11 @@ msgstr "Byt gränssnittets språk"
 #: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
 #: src/components/ChannelResult.vue:33
 msgid "Channel created on platform"
-msgstr ""
+msgstr "Kanal skapad på plattformen"
 
 #: src/components/Header.vue:7
 msgid "Come back to homepage"
-msgstr ""
+msgstr "Tillbaka till startsidan"
 
 #: src/components/Filters.vue:298
 msgid "Comedy"
@@ -182,13 +173,12 @@ msgid "Deutsch"
 msgstr "tyska"
 
 #: src/components/Header.vue:25 src/components/Header.vue:26
-#, fuzzy
 msgid ""
 "Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
 "target=\"_blank\">Framasoft</a>"
 msgstr ""
-"Utvecklad av <a href=\"https://framasoft.org\" target=\"_blank\">Framasoft</"
-"a>"
+"Utvecklad av <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
@@ -208,20 +198,17 @@ msgstr "Visa alla licenser"
 
 #: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
 #: src/views/Search.vue:83
-#, fuzzy
 msgid "Display more channels"
-msgstr "Visa enbart"
+msgstr "Visa fler kanaler"
 
 #: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
 #: src/views/Search.vue:99
-#, fuzzy
 msgid "Display more playlists"
-msgstr "Visa enbart"
+msgstr "Visa fler spellistor"
 
 #: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
 msgid "Display more videos"
-msgstr "Visa alla kategorier"
+msgstr "Visa fler videor"
 
 #: src/components/Filters.vue:47 src/components/Filters.vue:48
 msgid "Display only"
@@ -270,7 +257,7 @@ msgstr "Film"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
 msgid "Filter by result type"
-msgstr ""
+msgstr "Filtrera efter resultattyp"
 
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
@@ -290,7 +277,7 @@ msgstr "skotsk gäliska"
 
 #: src/components/Filters.vue:339
 msgid "Galego"
-msgstr ""
+msgstr "Galiciska"
 
 #: src/components/Filters.vue:296
 msgid "Gaming"
@@ -310,29 +297,25 @@ msgstr "Guide"
 
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
-msgstr ""
+msgstr "Kroatiska"
 
 #: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-#, fuzzy
 msgid ""
 "If you notice any problems with a video, report it to the administrators on "
 "the PeerTube website where the video is published."
 msgstr ""
-"<strong>%{indexName}</strong> visar videor och kanaler som matchar din "
-"sökning, men är varken publicenten eller ägaren. Om du upptäcker problem med "
-"någon video kan du anmäla den till administratören på den PeerTube-webbplats "
-"som publicerat videon."
+"Om du upptäcker några problem med en video, rapportera det till "
+"administratörerna på PeerTube-plattformen där videon är publicerad."
 
 #: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
 #: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
 #: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
 msgid "In channel"
-msgstr ""
+msgstr "På kanalen"
 
 #: src/components/Filters.vue:342
-#, fuzzy
 msgid "Íslenska"
-msgstr "svenska"
+msgstr "Isländska"
 
 #: src/components/Filters.vue:343
 msgid "Italiano"
@@ -352,9 +335,8 @@ msgstr "Språk"
 
 #: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
 #: src/components/VideoResult.vue:53
-#, fuzzy
 msgid "Language:"
-msgstr "Språk"
+msgstr "Språk:"
 
 #: src/components/Filters.vue:258
 msgid "Last 30 days"
@@ -370,7 +352,7 @@ msgstr "Senaste veckan"
 
 #: src/components/Footer.vue:11 src/components/Footer.vue:12
 msgid "Learn more about PeerTube"
-msgstr ""
+msgstr "Läs mer om PeerTube"
 
 #: src/components/SortButton.vue:10 src/components/SortButton.vue:11
 msgid "Least recent"
@@ -398,7 +380,7 @@ msgstr "Lång (> 10 min)"
 
 #: src/components/Filters.vue:341
 msgid "Magyar"
-msgstr ""
+msgstr "Ungerska"
 
 #: src/components/Filters.vue:279
 msgid "Medium (4-10 min)"
@@ -414,7 +396,7 @@ msgstr "Musik"
 
 #: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
 msgid "My search"
-msgstr ""
+msgstr "Min sökning"
 
 #: src/components/Filters.vue:346
 msgid "Nederlands"
@@ -433,13 +415,12 @@ msgid "No"
 msgstr "Nej"
 
 #: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-#, fuzzy
 msgid "No results found."
-msgstr "Inga resultat hittades"
+msgstr "Inga resultat hittades."
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
-msgstr ""
+msgstr "Norska"
 
 #: src/components/Filters.vue:348
 msgid "Occitan"
@@ -449,7 +430,7 @@ msgstr "occitanska"
 #: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
 #: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
 msgid "On platform"
-msgstr ""
+msgstr "På plattformen"
 
 #: src/components/Filters.vue:165
 msgid "One of these tags"
@@ -457,17 +438,15 @@ msgstr "En av följande taggar"
 
 #: src/components/Filters.vue:37
 msgid "Only channels"
-msgstr ""
+msgstr "Endast kanaler"
 
 #: src/components/Filters.vue:42
-#, fuzzy
 msgid "Only playlists"
-msgstr "Skapa spellistor"
+msgstr "Endast spellistor"
 
 #: src/components/Filters.vue:32
-#, fuzzy
 msgid "Only videos"
-msgstr "Video on demand"
+msgstr "Endast videor"
 
 #: src/components/Filters.vue:179
 msgid "PeerTube instance"
@@ -482,9 +461,8 @@ msgid "Polski"
 msgstr "polska"
 
 #: src/components/Filters.vue:350
-#, fuzzy
 msgid "Português (Brasil)"
-msgstr "portugisiska (Portugal)"
+msgstr "Portugisiska (Brasilien)"
 
 #: src/components/Filters.vue:351
 msgid "Português (Portugal)"
@@ -500,18 +478,16 @@ msgstr "Inga upphovsrättsanspråk"
 
 #: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
 #: src/components/VideoResult.vue:32
-#, fuzzy
 msgid "Published by"
-msgstr "Publiceringsdatum"
+msgstr "Publicerad av"
 
 #: src/components/Filters.vue:65 src/components/Filters.vue:66
 msgid "Published date"
 msgstr "Publiceringsdatum"
 
 #: src/components/Filters.vue:352
-#, fuzzy
 msgid "Pусский"
-msgstr "ryska"
+msgstr "Ryska"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -532,25 +508,23 @@ msgid "Science & Technology"
 msgstr "Vetenskap och teknik"
 
 #: src/views/Home.vue:15 src/views/Home.vue:16
-#, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
-"Sök efter videor, kanaler och spellistor du gillar på <a href=\"%"
-"{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} PeerTube-"
-"webbplatser</a> som indexerats av %{indexName}!"
+"Sök efter dina favoritvideor, -kanaler och -spellistor på <a class"
+"=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\""
+">%{instancesCount} PeerTube-plattformar</a> indexerade av %{indexName}."
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
-#, fuzzy
 msgid "Search Index source code"
-msgstr "Källkod"
+msgstr "Sökindexets källkod"
 
 #: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
 #: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
 msgid "Search!"
-msgstr ""
+msgstr "Sök"
 
 #: src/components/Filters.vue:275
 msgid "Short (< 4 min)"
@@ -558,11 +532,11 @@ msgstr "Kort (< 4 min)"
 
 #: src/components/Filters.vue:354
 msgid "Shqip"
-msgstr ""
+msgstr "Albanska"
 
 #: src/components/Filters.vue:353
 msgid "Slovenčina"
-msgstr ""
+msgstr "Slovenska"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -573,22 +547,20 @@ msgid "Sports"
 msgstr "Sport"
 
 #: src/components/Filters.vue:337
-#, fuzzy
 msgid "Suomi"
-msgstr "finska"
+msgstr "Finska"
 
 #: src/components/Filters.vue:355
-#, fuzzy
 msgid "Svenska"
-msgstr "svenska"
+msgstr "Svenska"
 
 #: src/components/Filters.vue:345
 msgid "Taqbaylit"
-msgstr ""
+msgstr "Kabyliska"
 
 #: src/components/Filters.vue:360
 msgid "Tiếng Việt"
-msgstr ""
+msgstr "Vietnamesiska"
 
 #: src/components/Filters.vue:250
 msgid "Today"
@@ -596,11 +568,11 @@ msgstr "Idag"
 
 #: src/views/Search.vue:10 src/views/Search.vue:9
 msgid "Toggle warning information"
-msgstr ""
+msgstr "Växla varningsinformation"
 
 #: src/components/Filters.vue:357
 msgid "Toki Pona"
-msgstr ""
+msgstr "Toki pona"
 
 #: src/components/Filters.vue:295
 msgid "Travels"
@@ -608,7 +580,7 @@ msgstr "Resor"
 
 #: src/components/Filters.vue:358
 msgid "Türkçe"
-msgstr ""
+msgstr "Turkiska"
 
 #: src/components/Filters.vue:292
 msgid "Vehicles"
@@ -616,7 +588,7 @@ msgstr "Fordon"
 
 #: src/components/Filters.vue:60
 msgid "VOD videos"
-msgstr "Video on demand"
+msgstr "Video on demand (VOD-videor)"
 
 #: src/components/PlaylistResult.vue:114
 msgid "Watch the playlist on %{host}"
@@ -636,19 +608,19 @@ msgstr "grekiska"
 
 #: src/components/Filters.vue:359
 msgid "украї́нська мо́ва"
-msgstr ""
+msgstr "Ukrainska"
 
 #: src/components/Filters.vue:328
 msgid "العربية"
-msgstr ""
+msgstr "Arabiska"
 
 #: src/components/Filters.vue:336
 msgid "فارسی"
-msgstr ""
+msgstr "Persiska"
 
 #: src/components/Filters.vue:356
 msgid "ไทย"
-msgstr ""
+msgstr "Thailändska"
 
 #: src/components/Filters.vue:344
 msgid "日本語"
@@ -660,7 +632,7 @@ msgstr "förenklad kinesiska"
 
 #: src/components/Filters.vue:362
 msgid "繁體中文（台灣）"
-msgstr ""
+msgstr "Kinesiska (Taiwan)"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"
