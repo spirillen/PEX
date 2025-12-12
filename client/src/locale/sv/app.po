@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "PO-Revision-Date: 2025-11-25 07:57+0000\n"
 "Last-Translator: Leif-Jöran Olsson <info@friprogramvarusyndikatet.se>\n"
-"Language-Team: Swedish <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/sv/>\n"
+"Language-Team: Swedish <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -255,10 +255,6 @@ msgstr "Utforska!"
 msgid "Films"
 msgstr "Film"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "Filtrera efter resultattyp"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "Filter"
@@ -503,6 +499,11 @@ msgstr "Ryska"
 msgid "Reset"
 msgstr "Återställ"
 
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Filtrera efter resultattyp"
+
 #: src/components/Filters.vue:304
 msgid "Science & Technology"
 msgstr "Vetenskap och teknik"
@@ -513,9 +514,9 @@ msgid ""
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} PeerTube websites</a> indexed by %{indexName}!"
 msgstr ""
-"Sök efter dina favoritvideor, -kanaler och -spellistor på <a class"
-"=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\""
-">%{instancesCount} PeerTube-plattformar</a> indexerade av %{indexName}."
+"Sök efter dina favoritvideor, -kanaler och -spellistor på <a "
+"class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
+"{instancesCount} PeerTube-plattformar</a> indexerade av %{indexName}."
 
 #: src/components/Footer.vue:13 src/components/Footer.vue:14
 msgid "Search Index source code"

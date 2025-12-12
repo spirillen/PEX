@@ -255,10 +255,6 @@ msgstr "Eksplorojini!"
 msgid "Films"
 msgstr "Filma"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "Filtroji sipas llojesh përfundimesh"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "Filtra"
@@ -502,6 +498,11 @@ msgstr "Rusisht"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "Zeroje"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Filtroji sipas llojesh përfundimesh"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"

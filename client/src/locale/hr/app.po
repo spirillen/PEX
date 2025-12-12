@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "PO-Revision-Date: 2025-10-30 13:45+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
-"Language-Team: Croatian <https://weblate.framasoft.org/projects/"
-"peertube-search-index/client/hr/>\n"
+"Language-Team: Croatian <https://weblate.framasoft.org/projects/peertube-"
+"search-index/client/hr/>\n"
 "Language: hr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -259,10 +259,6 @@ msgstr "Traži!"
 msgid "Films"
 msgstr "Filmovi"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "Filtriraj po vrsti rezultata"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "Filtri"
@@ -506,6 +502,11 @@ msgstr "Pусский"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "Resetiraj"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Filtriraj po vrsti rezultata"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"

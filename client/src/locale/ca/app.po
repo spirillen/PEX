@@ -240,10 +240,6 @@ msgstr ""
 msgid "Films"
 msgstr ""
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr ""
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr ""
@@ -484,6 +480,10 @@ msgstr ""
 #: src/components/Filters.vue:83 src/components/Filters.vue:95
 #: src/components/Filters.vue:96
 msgid "Reset"
+msgstr ""
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+msgid "Result type"
 msgstr ""
 
 #: src/components/Filters.vue:304

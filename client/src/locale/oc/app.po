@@ -257,10 +257,6 @@ msgstr "Explorar !"
 msgid "Films"
 msgstr "Films"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "Filtrar per tipe de resultat"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "Filtres"
@@ -507,6 +503,11 @@ msgstr "Rus"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "Reïnicializar"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Filtrar per tipe de resultat"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"

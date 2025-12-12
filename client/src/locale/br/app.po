@@ -276,10 +276,6 @@ msgstr "Ergerzhout!"
 msgid "Films"
 msgstr "Filmoù"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "Silañ dre rizh an disoc'h"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "Siloù"
@@ -524,6 +520,11 @@ msgstr "Pусский (Rusianeg)"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "Adderaouekaat"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Silañ dre rizh an disoc'h"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"

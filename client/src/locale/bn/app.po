@@ -256,10 +256,6 @@ msgstr "আবিষ্কার করো!"
 msgid "Films"
 msgstr "চলচিত্র"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "ফলাফলের ভিত্তিতে ছাঁক"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "ছাঁকনি"
@@ -506,6 +502,11 @@ msgstr "রুশ"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "পরিষ্কার"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "ফলাফলের ভিত্তিতে ছাঁক"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"

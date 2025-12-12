@@ -263,10 +263,6 @@ msgstr "検索！"
 msgid "Films"
 msgstr "映画"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "検索結果のタイプによるフィルター"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "フィルター"
@@ -513,6 +509,11 @@ msgstr "ロシア語"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "リセット"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "検索結果のタイプによるフィルター"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"

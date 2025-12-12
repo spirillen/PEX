@@ -259,10 +259,6 @@ msgstr "Истражи!"
 msgid "Films"
 msgstr "Филмови"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Filter by result type"
-msgstr "Филтрирање према врсти резултата"
-
 #: src/views/Search.vue:22 src/views/Search.vue:23
 msgid "Filters"
 msgstr "Филтери"
@@ -509,6 +505,11 @@ msgstr "руски"
 #: src/components/Filters.vue:96
 msgid "Reset"
 msgstr "Ресетовање"
+
+#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Филтрирање према врсти резултата"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"
