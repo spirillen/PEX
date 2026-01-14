@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-12-20 20:45+0000\n"
+"PO-Revision-Date: 2026-01-14 18:28+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://weblate.framasoft.org/projects/peertube-"
 "search-index/client/hr/>\n"
@@ -572,7 +572,7 @@ msgstr "Danas"
 
 #: src/views/Search.vue:10 src/views/Search.vue:9
 msgid "Toggle warning information"
-msgstr "Uključi/isključi informacije upozorenja"
+msgstr "Uključi/Isključi informacije upozorenja"
 
 #: src/components/Filters.vue:357
 msgid "Toki Pona"
