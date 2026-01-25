@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-10-10 22:45+0000\n"
+"PO-Revision-Date: 2026-01-26 19:49+0000\n"
 "Last-Translator: Jiří Podhorecký <j.podhorecky@gmail.com>\n"
 "Language-Team: Czech <https://weblate.framasoft.org/projects/peertube-search-"
 "index/client/cs/>\n"
@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.13.3\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Weblate 5.15.2\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -506,9 +506,8 @@ msgid "Reset"
 msgstr "Reset"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
-#, fuzzy
 msgid "Result type"
-msgstr "Filtrovat podle typu výsledku"
+msgstr "Typ výsledku"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"
