@@ -1,11 +1,10 @@
 import { QueueObject, queue } from 'async'
 import { inspect } from 'util'
 import { logger } from '../../../helpers/logger'
+import { client } from '../../../helpers/meilisearch'
 import { CONFIG, INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
-import { client } from '../../../helpers/meilisearch'
 import { buildInValuesArray } from '../../meilisearch/meilisearch-queries'
-import { EnqueuedTask } from 'meilisearch'
 
 // identifier could be an uuid, an handle or a url for example
 export type QueueParam = { host: string, identifier: string }
@@ -22,7 +21,6 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB> {
 
   private elementsToBulkIndex: T[] = []
   private bulkIndexationTimer: any
-  private bulkProcessEnqueuedTask: EnqueuedTask
 
   abstract indexSpecificElement (host: string, uuid: string): Promise<void>
 
@@ -90,14 +88,6 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB> {
       .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
   }
 
-  async waitForBulkIndexation () {
-    if (!this.bulkProcessEnqueuedTask) return
-
-    await this.waitForTask(this.bulkProcessEnqueuedTask.taskUid, 1000)
-
-    this.bulkProcessEnqueuedTask = undefined
-  }
-
   addElementsToBulkIndex (elements: T[]) {
     this.elementsToBulkIndex = this.elementsToBulkIndex.concat(elements)
 
@@ -114,7 +104,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB> {
       try {
         logger.info(`Bulk indexing ${elements.length} elements in ${this.indexName}`)
 
-        this.bulkProcessEnqueuedTask = await this.indexElements(elements)
+        await this.indexElements(elements)
       } catch (err) {
         logger.error({ err, elements }, 'Cannot schedule bulk indexation')
       } finally {
@@ -127,15 +117,12 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB> {
     const documents = elements.map(e => this.formatterFn(e))
       .filter(e => !!e)
 
-    const result = await client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
+    const result = await client.index(this.indexName)
+      .updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
+      .waitTask({ timeout: 1000 * 60 * 5, interval: 1000 })
+
     logger.debug(result, 'Indexed ' + documents.length + ' documents in ' + this.indexName)
 
     return result
-  }
-
-  // ---------------------------------------------------------------------------
-
-  private waitForTask (taskId: number, intervalMs?: number) {
-    return client.index(this.indexName).waitForTask(taskId, { timeOutMs: 1000 * 60 * 5, intervalMs })
   }
 }

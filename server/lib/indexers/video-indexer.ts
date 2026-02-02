@@ -53,8 +53,6 @@ export class VideoIndexer extends AbstractIndexer<IndexableVideo, DBVideo> {
   }
 
   async indexSpecificElement (host: string, uuid: string) {
-    await this.waitForBulkIndexation()
-
     const video = await getVideo(host, uuid)
 
     logger.info('Indexing specific video %s of %s.', uuid, host)

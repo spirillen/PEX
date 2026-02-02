@@ -85,8 +85,6 @@ export class IndexationScheduler extends AbstractScheduler {
     logger.info('Adding video data from %s.', host)
 
     do {
-      await this.videoIndexer.waitForBulkIndexation()
-
       logger.debug('Getting video results from %s (from = %d).', host, start)
 
       videos = await getVideos(host, start)
@@ -141,8 +139,6 @@ export class IndexationScheduler extends AbstractScheduler {
       let start = 0
 
       do {
-        await this.playlistIndexer.waitForBulkIndexation()
-
         logger.debug('Getting playlist results from %s (from = %d, channelHandle = %s).', host, start, channelHandle)
 
         playlists = await getPlaylistsOf(host, channelHandle, start)
