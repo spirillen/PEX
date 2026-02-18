@@ -36,7 +36,7 @@ function durationRangeToAPIParams (durationRange: string) {
 
   switch (durationRange) {
     case 'short':
-      return { durationMin: undefined, durationMax: fourMinutes}
+      return { durationMin: undefined, durationMax: fourMinutes }
 
     case 'medium':
       return { durationMin: fourMinutes, durationMax: tenMinutes }
@@ -86,7 +86,7 @@ function publishedDateRangeToAPIParams (publishedDateRange: string) {
   return { startDate: date.toISOString(), endDate: undefined }
 }
 
-function extractTagsFromQuery <T> (value: T | T[]) {
+function extractTagsFromQuery<T> (value: T | T[]) {
   if (!value) return []
 
   if (Array.isArray(value)) {
@@ -125,6 +125,21 @@ function extractQueryToBoolean (value: string) {
   return undefined
 }
 
+export function findAppropriateImage<T extends { width: number }> (images: T[], wantedWidth: number) {
+  if (!wantedWidth) throw new Error('Invalid width to find appropriate image')
+  if (!images || images.length === 0) return undefined
+
+  let candidate: T
+
+  for (const img of images) {
+    if (img.width >= wantedWidth && (!candidate || img.width < candidate.width)) {
+      candidate = img
+    }
+  }
+
+  return candidate || images[images.length - 1]
+}
+
 export {
   buildApiUrl,
   durationToString,
@@ -137,4 +152,3 @@ export {
   extractQueryToInt,
   extractQueryToBoolean
 }
-

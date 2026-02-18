@@ -1,7 +1,7 @@
 <template>
   <div class="playlist search-card-result">
     <div class="image-container">
-      <a class="img" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="playlist.url">
+      <a class="img" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="getPlaylistUrl()">
         <img :src="playlist.thumbnailUrl" alt="" :class="{ error: thumbnailError }" @error="setThumbnailError()">
 
         <div class="behind-1"></div>
@@ -11,7 +11,12 @@
         <span class="videos-length">
           <svg width="10" height="13" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M2.47955e-05 6.26032V0L4.75 3.13016L2.47955e-05 6.26032Z" fill="#212529" />
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.47955e-05 12.5206V6.26025L4.75 9.39041L2.47955e-05 12.5206Z" fill="#212529" />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M2.47955e-05 12.5206V6.26025L4.75 9.39041L2.47955e-05 12.5206Z"
+              fill="#212529"
+            />
             <path fill-rule="evenodd" clip-rule="evenodd" d="M4.75002 9.39045V3.13013L9.5 6.26029L4.75002 9.39045Z" fill="#212529" />
           </svg>
 
@@ -23,7 +28,7 @@
     <div class="flex-grow-1">
       <h4>
         <strong>
-          <a class="wrap-text" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="playlist.url">
+          <a class="wrap-text" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="getPlaylistUrl()">
             {{ playlist.displayName }}
           </a>
         </strong>
@@ -32,10 +37,7 @@
       <div class="small-separator mb-3"></div>
 
       <!-- eslint-disable vue/no-v-html -->
-      <div
-        class="description wrap-text mb-3"
-        v-html="descriptionHTML"
-      />
+      <div class="description wrap-text mb-3" v-html="descriptionHTML" />
       <!-- eslint-enable -->
 
       <div class="metadata">
@@ -62,7 +64,12 @@
       </div>
 
       <div class="button-link-container">
-        <a class="peertube-button peertube-primary-button peertube-button-link" target="_blank" rel="nofollow noreferrer noopener" :href="playlist.url">
+        <a
+          class="peertube-button peertube-primary-button peertube-button-link"
+          target="_blank"
+          rel="nofollow noreferrer noopener"
+          :href="playlist.url"
+        >
           {{ watchMessage }}
         </a>
       </div>
@@ -74,6 +81,7 @@
   import { defineComponent } from 'vue'
 
   import ActorMiniature from './ActorMiniature.vue'
+  import { findAppropriateImage } from '@/shared/utils'
 
   export default defineComponent({
     components: {
@@ -106,6 +114,10 @@
         return parsed.protocol + '//' + parsed.host
       },
 
+      windowWidth () {
+        return window.innerWidth
+      },
+
       updatedDate () {
         return new Date(this.playlist.updatedAt).toLocaleDateString()
       },
@@ -115,7 +127,9 @@
       },
 
       videosLengthLabel () {
-        return this.$ngettext('%{videosLength} video', '%{videosLength} videos', this.playlist.videosLength, { videosLength: this.playlist.videosLength })
+        return this.$ngettext('%{videosLength} video', '%{videosLength} videos', this.playlist.videosLength, {
+          videosLength: this.playlist.videosLength
+        })
       }
     },
 
@@ -128,13 +142,21 @@
     methods: {
       setThumbnailError () {
         this.thumbnailError = true
+      },
+
+      getPlaylistUrl () {
+        if (Array.isArray(this.playlist.thumbnails) && this.playlist.thumbnails.length > 0) {
+          return findAppropriateImage(this.playlist.thumbnails, 275).fileUrl
+        }
+
+        return this.playlist.thumbnailUrl
       }
     }
   })
 </script>
 
 <style lang="scss" scoped>
-  @import '../scss/_variables';
+  @import "../scss/_variables";
 
   .playlist {
     .image-container {
@@ -180,7 +202,7 @@
       }
 
       img {
-        width: 275px;
+        width: 275px; // Sync it with the Vue method
         height: 147px;
         border-radius: 3px;
         position: relative;

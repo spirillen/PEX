@@ -161,6 +161,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     duration: v.duration,
 
     thumbnailPath: v.thumbnailPath,
+    thumbnails: v.thumbnails,
     previewPath: v.previewPath,
     embedPath: v.embedPath,
 
@@ -272,6 +273,8 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 
     previewPath: v.previewPath,
     previewUrl: buildUrl(v.host, v.previewPath),
+
+    thumbnails: v.thumbnails,
 
     embedPath: v.embedPath,
     embedUrl: buildUrl(v.host, v.embedPath),

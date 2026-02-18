@@ -77,6 +77,8 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
     thumbnailPath: p.thumbnailPath,
     thumbnailUrl: buildUrl(p.host, p.thumbnailPath),
 
+    thumbnails: p.thumbnails,
+
     embedPath: p.embedPath,
     embedUrl: buildUrl(p.host, p.embedPath),
 
@@ -105,6 +107,8 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
     description: p.description,
 
     thumbnailPath: p.thumbnailPath,
+    thumbnails: p.thumbnails,
+
     embedPath: p.embedPath,
 
     type: {

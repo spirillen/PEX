@@ -8,6 +8,13 @@ export interface IndexableVideo extends Video, IndexableDoc {
   comments?: number
   nsfwFlags?: number
   nsfwSummary?: string
+
+  // TODO: Remove on to @peertube/typings upgrade to 8.1
+  thumbnails: {
+    height: number
+    width: number
+    fileUrl: string
+  }[]
 }
 
 export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
@@ -16,6 +23,13 @@ export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
     id: number
     label: string
   }
+
+  // TODO: Remove on to @peertube/typings upgrade to 8.1
+  thumbnails: {
+    height: number
+    width: number
+    fileUrl: string
+  }[]
 
   // TODO: remove when upgrading types to v7.2
   comments?: number
@@ -44,6 +58,13 @@ interface DBVideoShared {
   comments: number
   nsfwFlagsArray: number[]
   nsfwSummary: string
+
+  // TODO: Remove on to @peertube/typings upgrade to 8.1
+  thumbnails: {
+    height: number
+    width: number
+    fileUrl: string
+  }[]
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {
@@ -72,6 +93,13 @@ export interface APIVideo extends Video {
   comments: number
   nsfwFlags: number
   nsfwSummary: string
+
+  // TODO: Remove on to @peertube/typings upgrade to 8.1
+  thumbnails: {
+    height: number
+    width: number
+    fileUrl: string
+  }[]
 
   score: number
 }

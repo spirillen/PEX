@@ -4,7 +4,6 @@
 
     <main>
       <form id="search-anchor" role="search" onsubmit="return false;">
-
         <div class="card position-relative">
           <button class="warning-button popover-button">
             <div class="visually-hidden">{{ $gettext('Toggle warning information') }}</div>
@@ -17,11 +16,12 @@
           <search-input class="search-input" :label="true"></search-input>
         </div>
 
-
         <div class="button-rows">
           <button
             class="filters-button peertube-button peertube-primary-button"
-            :aria-expanded="displayFilters" aria-controls="filters" @click="toggleFilters()"
+            :aria-expanded="displayFilters"
+            aria-controls="filters"
+            @click="toggleFilters()"
           >
             {{ $gettext('Filters') }}
             <template v-if="activeFilters">({{ activeFilters }})</template>
@@ -39,7 +39,11 @@
         <div class="results-summary">
           <span v-if="totalResults === 0">{{ $gettext('No results found.') }}</span>
 
-          <span v-if="totalResults">{{ $ngettext('%{totalResults} result found:', '%{totalResults} results found:', totalResults, { totalResults: totalResults.toLocaleString() }) }}</span>
+          <span v-if="totalResults">{{
+            $ngettext('%{totalResults} result found:', '%{totalResults} results found:', totalResults, {
+              totalResults: totalResults.toLocaleString()
+            })
+          }}</span>
         </div>
 
         <div v-if="(!hasResultTypeFilter() || getResultTypeFilter() === 'videos') && totalResults !== 0">
@@ -69,7 +73,11 @@
         <div v-if="(!hasResultTypeFilter() || getResultTypeFilter() === 'channels') && totalResults !== 0">
           <h2>
             <strong>
-              {{ $ngettext('%{totalChannels} channel', '%{totalChannels} channels', totalChannels, { totalChannels: totalChannels + '' }) }}
+              {{
+                $ngettext('%{totalChannels} channel', '%{totalChannels} channels', totalChannels, {
+                  totalChannels: totalChannels + ''
+                })
+              }}
             </strong>
           </h2>
 
@@ -93,7 +101,11 @@
         <div v-if="(!hasResultTypeFilter() || getResultTypeFilter() === 'playlists') && totalResults !== 0">
           <h2>
             <strong>
-              {{ $ngettext('%{totalPlaylists} playlist', '%{totalPlaylists} playlists', totalPlaylists, { totalPlaylists: totalPlaylists + '' }) }}
+              {{
+                $ngettext('%{totalPlaylists} playlist', '%{totalPlaylists} playlists', totalPlaylists, {
+                  totalPlaylists: totalPlaylists + ''
+                })
+              }}
             </strong>
           </h2>
 
@@ -131,7 +143,16 @@
   import Filters from '../components/Filters.vue'
   import { searchVideos, searchVideoChannels, searchVideoPlaylists } from '../shared/search'
   import { getConfig } from '../shared/config'
-  import { pageToAPIParams, durationRangeToAPIParams, publishedDateRangeToAPIParams, extractTagsFromQuery, extractQueryToIntArray, extractQueryToStringArray, extractQueryToInt, extractQueryToBoolean } from '../shared/utils'
+  import {
+    pageToAPIParams,
+    durationRangeToAPIParams,
+    publishedDateRangeToAPIParams,
+    extractTagsFromQuery,
+    extractQueryToIntArray,
+    extractQueryToStringArray,
+    extractQueryToInt,
+    extractQueryToBoolean
+  } from '../shared/utils'
   import { SearchUrl } from '../models'
   import { APIVideo } from '../../../server/types/video.model'
   import { APIVideoChannel } from '../../../server/types/channel.model'
@@ -202,7 +223,7 @@
     },
 
     watch: {
-      $route() {
+      $route () {
         this.loadUrl()
 
         this.doSearch()
@@ -221,7 +242,7 @@
         })
         .catch(err => console.error('Error while loading popover', err))
 
-      const config = getConfig();
+      const config = getConfig()
 
       this.indexName = config.searchInstanceName
 
@@ -234,7 +255,6 @@
     },
 
     methods: {
-
       async doSearch () {
         this.videos = []
         this.channels = []
@@ -253,7 +273,6 @@
           Nprogress.done()
 
           this.activeFilters = this.countActiveFilters()
-
 
           this.totalVideos = videosResult.total
           this.videos = videosResult.data
@@ -392,7 +411,7 @@
 
       searchVideos (): Promise<ResultList<APIVideo>> {
         if (this.isVideoSearchDisabled()) {
-          return Promise.resolve({ total: 0, data: [] });
+          return Promise.resolve({ total: 0, data: [] })
         }
 
         const query = this.buildVideoSearchQuery()
@@ -509,10 +528,10 @@
 </script>
 
 <style scoped lang="scss">
-  @use 'sass:math';
+  @use "sass:math";
 
-  @import '../scss/_variables';
-  @import '../scss/bootstrap-mixins';
+  @import "../scss/_variables";
+  @import "../scss/bootstrap-mixins";
 
   .search-input {
     max-width: 700px;
@@ -583,5 +602,4 @@
   h2 {
     @include font-size(1.125rem);
   }
-
 </style>

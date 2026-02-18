@@ -3,27 +3,35 @@ import { doRequestWithRetries } from '../../helpers/requests'
 import { INDEXER_COUNT, REQUESTS } from '../../initializers/constants'
 import { IndexableChannel } from '../../types/channel.model'
 import { IndexableDoc } from '../../types/indexable-doc.model'
-import { IndexableVideo } from '../../types/video.model'
 import { IndexablePlaylist } from '../../types/playlist.model'
+import { IndexableVideo } from '../../types/video.model'
 
 async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
   const url = 'https://' + host + '/api/v1/videos/' + uuid
 
-  const res = await doRequestWithRetries<VideoDetails>({
-    uri: url,
-    json: true
-  }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
+  const res = await doRequestWithRetries<VideoDetails>(
+    {
+      uri: url,
+      json: true
+    },
+    REQUESTS.MAX_RETRIES,
+    REQUESTS.WAIT
+  )
 
-  return prepareVideoForDB(res.body, host)
+  return prepareVideoForDB(res.body, host) as IndexableVideo
 }
 
 async function getChannel (host: string, name: string): Promise<IndexableChannel> {
   const url = 'https://' + host + '/api/v1/video-channels/' + name
 
-  const res = await doRequestWithRetries<VideoChannel>({
-    uri: url,
-    json: true
-  }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
+  const res = await doRequestWithRetries<VideoChannel>(
+    {
+      uri: url,
+      json: true
+    },
+    REQUESTS.MAX_RETRIES,
+    REQUESTS.WAIT
+  )
 
   const videosCount = await getChannelVideosCount(host, name)
 
@@ -33,14 +41,18 @@ async function getChannel (host: string, name: string): Promise<IndexableChannel
 async function getChannelVideosCount (host: string, name: string): Promise<number> {
   const url = 'https://' + host + '/api/v1/video-channels/' + name + '/videos'
 
-  const res = await doRequestWithRetries<ResultList<Video>>({
-    uri: url,
-    qs: {
-      start: 0,
-      count: 0
+  const res = await doRequestWithRetries<ResultList<Video>>(
+    {
+      uri: url,
+      qs: {
+        start: 0,
+        count: 0
+      },
+      json: true
     },
-    json: true
-  }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
+    REQUESTS.MAX_RETRIES,
+    REQUESTS.WAIT
+  )
 
   const total = res.body?.total
   if (!total || typeof total !== 'number') return 0
@@ -51,36 +63,44 @@ async function getChannelVideosCount (host: string, name: string): Promise<numbe
 async function getVideos (host: string, start: number): Promise<IndexableVideo[]> {
   const url = 'https://' + host + '/api/v1/videos'
 
-  const res = await doRequestWithRetries<ResultList<Video>>({
-    uri: url,
-    qs: {
-      start,
-      isLocal: true,
-      nsfw: 'both',
-      skipCount: true,
-      count: INDEXER_COUNT
-    } as VideosCommonQuery,
-    json: true
-  }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
+  const res = await doRequestWithRetries<ResultList<Video>>(
+    {
+      uri: url,
+      qs: {
+        start,
+        isLocal: true,
+        nsfw: 'both',
+        skipCount: true,
+        count: INDEXER_COUNT
+      } as VideosCommonQuery,
+      json: true
+    },
+    REQUESTS.MAX_RETRIES,
+    REQUESTS.WAIT
+  )
 
   if (!res.body || !Array.isArray(res.body.data)) {
     throw new Error('Invalid video data from ' + url)
   }
 
-  return res.body.data.map(v => prepareVideoForDB(v, host))
+  return res.body.data.map(v => prepareVideoForDB(v, host) as IndexableVideo)
 }
 
 async function getPlaylistsOf (host: string, handle: string, start: number): Promise<IndexablePlaylist[]> {
   const url = 'https://' + host + '/api/v1/video-channels/' + handle + '/video-playlists'
 
-  const res = await doRequestWithRetries<ResultList<VideoPlaylist>>({
-    uri: url,
-    qs: {
-      start,
-      count: INDEXER_COUNT
+  const res = await doRequestWithRetries<ResultList<VideoPlaylist>>(
+    {
+      uri: url,
+      qs: {
+        start,
+        count: INDEXER_COUNT
+      },
+      json: true
     },
-    json: true
-  }, REQUESTS.MAX_RETRIES, REQUESTS.WAIT)
+    REQUESTS.MAX_RETRIES,
+    REQUESTS.WAIT
+  )
 
   if (!res.body || !Array.isArray(res.body.data)) {
     throw new Error('Invalid playlist data from ' + url)
@@ -89,14 +109,14 @@ async function getPlaylistsOf (host: string, handle: string, start: number): Pro
   return res.body.data.map(v => preparePlaylistForDB(v, host))
 }
 
-function prepareVideoForDB <T extends Video> (video: T, host: string): T & IndexableDoc {
+function prepareVideoForDB (video: any, host: string): IndexableDoc {
   return Object.assign(video, {
     host,
     url: 'https://' + host + '/videos/watch/' + video.uuid
   })
 }
 
-function prepareChannelForDB (channel: VideoChannel, host: string, videosCount: number): IndexableChannel {
+function prepareChannelForDB (channel: any, host: string, videosCount: number): IndexableChannel {
   return Object.assign(channel, {
     host,
     videosCount,
@@ -104,7 +124,7 @@ function prepareChannelForDB (channel: VideoChannel, host: string, videosCount: 
   })
 }
 
-function preparePlaylistForDB (playlist: VideoPlaylist, host: string): IndexablePlaylist {
+function preparePlaylistForDB (playlist: any, host: string): IndexablePlaylist {
   return Object.assign(playlist, {
     host,
     url: 'https://' + host + '/videos/watch/playlist/' + playlist.uuid
@@ -112,13 +132,11 @@ function preparePlaylistForDB (playlist: VideoPlaylist, host: string): Indexable
 }
 
 export {
-  getVideo,
   getChannel,
-
-  getVideos,
   getPlaylistsOf,
-
-  prepareVideoForDB,
+  getVideo,
+  getVideos,
   prepareChannelForDB,
-  preparePlaylistForDB
+  preparePlaylistForDB,
+  prepareVideoForDB
 }

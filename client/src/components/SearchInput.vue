@@ -56,7 +56,7 @@
 
     computed: {
       inputPlaceholder (): string {
-        return this.$gettext('Keyword, channel, video, playlist, etc.');
+        return this.$gettext('Keyword, channel, video, playlist, etc.')
       }
     },
 
@@ -80,17 +80,17 @@
         event.preventDefault()
 
         this.$router.push({ path: '/search', query: { ...this.getUrlQuery() } })
-          .catch(err =>console.error('Error while redirecting to search page:', err))
+          .catch(err => console.error('Error while redirecting to search page:', err))
       }
     }
   })
 </script>
 
 <style scoped lang="scss">
-  @use 'sass:math';
+  @use "sass:math";
 
-  @import '../scss/_variables';
-  @import '../scss/bootstrap-mixins';
+  @import "../scss/_variables";
+  @import "../scss/bootstrap-mixins";
 
   .input-container {
     display: flex;
@@ -105,7 +105,7 @@
     margin-bottom: 0.5rem;
   }
 
-  input[type=text] {
+  input[type="text"] {
     background-color: #fff;
     border-radius: 2px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);

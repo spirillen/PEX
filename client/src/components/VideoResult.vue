@@ -21,10 +21,7 @@
       <div class="small-separator mb-3"></div>
 
       <!-- eslint-disable vue/no-v-html -->
-      <div
-        class="description wrap-text mb-3"
-        v-html="descriptionHTML"
-      ></div>
+      <div class="description wrap-text mb-3" v-html="descriptionHTML"></div>
       <!-- eslint-enable -->
 
       <div class="metadata">
@@ -73,7 +70,7 @@
 <script lang="ts">
   import { defineComponent } from 'vue'
 
-  import { durationToString } from '@/shared/utils'
+  import { durationToString, findAppropriateImage } from '@/shared/utils'
   import ActorMiniature from './ActorMiniature.vue'
 
   export default defineComponent({
@@ -132,6 +129,14 @@
 
     methods: {
       getVideoThumbnailUrl () {
+        if (Array.isArray(this.video.thumbnails) && this.video.thumbnails.length > 0) {
+          const requestedWidth = this.windowWidth >= 900
+            ? 275
+            : this.windowWidth
+
+          return findAppropriateImage(this.video.thumbnails, requestedWidth).fileUrl
+        }
+
         if (this.windowWidth >= 900) {
           return this.video.thumbnailUrl
         }
@@ -147,7 +152,7 @@
 </script>
 
 <style lang="scss" scoped>
-  @import '../scss/_variables';
+  @import "../scss/_variables";
 
   .video {
     .description {
@@ -166,7 +171,7 @@
 
       img {
         background-color: #E5E5E5;
-        width: 275px;
+        width: 275px; // Sync it with the Vue method
         height: 147px;
         border-radius: 2px;
         box-shadow: 4px 4px 0 0 $beige-700;
@@ -194,7 +199,7 @@
       }
 
       .live-info {
-        background-color: rgba(224, 8, 8 ,.8);
+        background-color: rgba(224, 8, 8, 0.8);
         font-weight: $font-semibold;
       }
     }
