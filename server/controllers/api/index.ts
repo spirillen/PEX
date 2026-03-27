@@ -12,8 +12,7 @@ apiRouter.use('/', searchVideosRouter)
 apiRouter.use('/', searchChannelsRouter)
 apiRouter.use('/', searchPlaylistsRouter)
 apiRouter.use('/ping', pong)
-apiRouter.use('/*', badRequest)
-
+apiRouter.use('/*splat', badRequest)
 // ---------------------------------------------------------------------------
 
 export { apiRouter }

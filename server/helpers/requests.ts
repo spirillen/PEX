@@ -22,7 +22,7 @@ async function doRequestWithRetries<T> (
   msToWait: number,
   currentRetry = 0
 ): Promise<{ response: request.RequestResponse, body: T }> {
-  const updatedRequestOptions = Object.assign({}, requestOptions, { timeout: 10000 })
+  const updatedRequestOptions = { ...requestOptions, timeout: 10000}
 
   const res = await doRequest<T>(updatedRequestOptions)
 

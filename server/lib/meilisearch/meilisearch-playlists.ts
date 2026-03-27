@@ -1,8 +1,8 @@
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
 import { buildUrl } from '../../helpers/utils'
-import { CONFIG } from '../../initializers/constants'
-import { DBPlaylist, APIPlaylist, IndexablePlaylist } from '../../types/playlist.model'
+import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
+import { APIPlaylist, DBPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
 import { buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
 import { addUUIDFilters } from './shared'
@@ -32,9 +32,9 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
   logger.debug({ filter }, 'Will query Meilisearch for playlists.')
 
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.PLAYLISTS).search(search.search, {
-    offset: search.start,
-    limit: search.count,
-    sort: buildSort(search.sort),
+    offset: search.start || 0,
+    limit: search.count || PAGINATION_COUNT.DEFAULT,
+    sort: buildSort(search.sort || '-match'),
     showRankingScore: true,
     filter
   })
@@ -42,7 +42,7 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
   return extractSearchQueryResult(result)
 }
 
-export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlaylist {
+export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlaylist | undefined {
   if (!p.ownerAccount) return undefined
   if (!p.videoChannel) return undefined
   if (!p.privacy) return undefined
@@ -53,7 +53,7 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
     uuid: p.uuid,
     shortUUID: p.shortUUID,
 
-    score: p._rankingScore,
+    score: p._rankingScore || 0,
 
     isLocal: fromHost === p.host,
 
@@ -68,6 +68,8 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
     },
 
     videosLength: p.videosLength,
+
+    videoChannelPosition: p.videoChannelPosition,
 
     type: {
       id: p.type.id,
@@ -105,6 +107,8 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
 
     displayName: p.displayName,
     description: p.description,
+
+    videoChannelPosition: p.videoChannelPosition,
 
     thumbnailPath: p.thumbnailPath,
     thumbnails: p.thumbnails,

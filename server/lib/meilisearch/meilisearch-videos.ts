@@ -2,9 +2,9 @@ import { exists } from '../../helpers/custom-validators/misc'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
 import { buildUrl } from '../../helpers/utils'
-import { CONFIG } from '../../initializers/constants'
+import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
-import { DBVideo, DBVideoDetails, APIVideo, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
+import { APIVideo, DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
 import { buildInQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
 import { addUUIDFilters } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
@@ -94,12 +94,12 @@ export async function queryVideos (search: VideosSearchQuery) {
     filter.push(`language.id IN ${buildInValuesArray([ ...search.boostLanguages, 'zxx' ])} OR language.id IS NULL`)
   }
 
-  logger.debug({ filter }, 'Will query Meilisearch for videos.')
+  logger.debug({ filter, search }, 'Will query Meilisearch for videos.')
 
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).search(search.search, {
-    offset: search.start,
-    limit: search.count,
-    sort: buildSort(search.sort),
+    offset: search.start || 0,
+    limit: search.count || PAGINATION_COUNT.DEFAULT,
+    sort: buildSort(search.sort || '-match'),
     showRankingScore: true,
     filter
   })
@@ -116,7 +116,7 @@ export async function getVideosUpdatedAt (uuids: string[]): Promise<{ updatedAt:
   return result.results
 }
 
-export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails {
+export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails | undefined {
   if (!v.category) return undefined
   if (!v.licence) return undefined
   if (!v.language) return undefined
@@ -131,7 +131,9 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     createdAt: new Date(v.createdAt).getTime(),
     updatedAt: new Date(v.updatedAt).getTime(),
     publishedAt: new Date(v.publishedAt).getTime(),
-    originallyPublishedAt: new Date(v.originallyPublishedAt).getTime(),
+    originallyPublishedAt: v.originallyPublishedAt
+      ? new Date(v.originallyPublishedAt).getTime()
+      : null,
 
     category: {
       id: v.category.id,
@@ -156,12 +158,12 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     description: v.description,
     searchableDescription: (v.description || v.truncatedDescription || '').slice(0, CONFIG.INDEXER.VIDEOS.MAX_DESCRIPTION_CHARACTERS),
 
-    waitTranscoding: v.waitTranscoding,
-
     duration: v.duration,
 
+    // oxlint-disable-next-line typescript-eslint(no-deprecated)
     thumbnailPath: v.thumbnailPath,
     thumbnails: v.thumbnails,
+    // oxlint-disable-next-line typescript-eslint(no-deprecated)
     previewPath: v.previewPath,
     embedPath: v.embedPath,
 
@@ -175,19 +177,16 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     isLive: v.isLive || false,
     nsfw: v.nsfw,
     nsfwFlagsArray: nsfwFlagsToArray(v.nsfwFlags),
-    nsfwSummary: v.nsfwSummary || null,
+    nsfwSummary: v.nsfwSummary,
 
     host: v.host,
     url: v.url,
 
-    files: v.files,
-    streamingPlaylists: v.streamingPlaylists,
-
-    tags: (v as IndexableVideoDetails).tags ? (v as IndexableVideoDetails).tags : undefined,
-
     account: formatActorForDB(v.account),
-    channel: formatActorForDB(v.channel)
-  }
+    channel: formatActorForDB(v.channel),
+
+    aspectRatio: v.aspectRatio
+  } satisfies DBVideo
 
   if (isVideoDetails(v)) {
     return {
@@ -195,17 +194,28 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
       trackerUrls: v.trackerUrls,
 
-      descriptionPath: v.descriptionPath,
-
       support: v.support,
 
-      commentsEnabled: v.commentsEnabled,
+      tags: v.tags,
+
       commentsPolicy: v.commentsPolicy
         ? { id: v.commentsPolicy.id, label: v.commentsPolicy.label }
-        : undefined,
+        : null,
 
-      downloadEnabled: v.downloadEnabled
-    }
+      downloadEnabled: v.downloadEnabled,
+
+      state: v.state,
+      embedPrivacyPolicy: v.embedPrivacyPolicy,
+
+      waitTranscoding: v.waitTranscoding,
+
+      inputFileUpdatedAt: v.inputFileUpdatedAt
+        ? new Date(v.inputFileUpdatedAt).getTime()
+        : null,
+
+      files: v.files,
+      streamingPlaylists: v.streamingPlaylists
+    } satisfies DBVideoDetails
   }
 
   return video
@@ -237,12 +247,15 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     uuid: v.uuid,
     shortUUID: v.shortUUID,
 
-    score: v._rankingScore,
+    score: v._rankingScore || 0,
 
     createdAt: new Date(v.createdAt),
     updatedAt: new Date(v.updatedAt),
     publishedAt: new Date(v.publishedAt),
-    originallyPublishedAt: new Date(v.originallyPublishedAt),
+
+    originallyPublishedAt: v.originallyPublishedAt ?
+      new Date(v.originallyPublishedAt)
+      : null,
 
     category: {
       id: v.category.id,
@@ -281,7 +294,7 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 
     url: v.url,
 
-    isLocal: fromHost && fromHost === v.host,
+    isLocal: !!fromHost && fromHost === v.host,
 
     views: v.views,
     viewers: v.viewers,
@@ -294,6 +307,8 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     nsfwFlags: arrayToNSFWFlags(v.nsfwFlagsArray),
     nsfwSummary: v.nsfwSummary,
 
+    aspectRatio: v.aspectRatio,
+
     account: formatActorSummaryForAPI(v.account),
     channel: formatActorSummaryForAPI(v.channel)
   }
@@ -305,10 +320,10 @@ export function isVideoDetails (video: IndexableVideo | IndexableVideoDetails): 
   return (video as IndexableVideoDetails).support !== undefined
 }
 
-function nsfwFlagsToArray (nsfwFlags: number): number[] {
+function nsfwFlagsToArray (nsfwFlags: number | undefined): number[] {
   if (!nsfwFlags) return []
 
-  const flags = []
+  const flags: number[] = []
 
   for (let i = 1; i <= 8; i *= 2) {
     if ((nsfwFlags & i) === i) flags.push(i)

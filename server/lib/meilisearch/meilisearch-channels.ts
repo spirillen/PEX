@@ -1,16 +1,11 @@
 import { createHash } from 'crypto'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
-import { CONFIG } from '../../initializers/constants'
-import { DBChannel, APIVideoChannel, IndexableChannel } from '../../types/channel.model'
+import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
+import { APIVideoChannel, DBChannel, IndexableChannel } from '../../types/channel.model'
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
 import { buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
-import {
-  formatActorImageForAPI,
-  formatActorImageForDB,
-  formatActorImagesForAPI,
-  formatActorImagesForDB
-} from './shared/meilisearch-avatar'
+import { formatActorImagesForAPI, formatActorImagesForDB } from './shared/meilisearch-avatar'
 
 export async function queryChannels (search: ChannelsSearchQuery) {
   const filter: string[] = [ 'videosCount != 0' ]
@@ -33,12 +28,12 @@ export async function queryChannels (search: ChannelsSearchQuery) {
     filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
   }
 
-  logger.debug({ filter }, 'Will query Meilisearch for channels.')
+  logger.debug({ filter, search }, 'Will query Meilisearch for channels.')
 
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.CHANNELS).search(search.search, {
-    offset: search.start,
-    limit: search.count,
-    sort: buildSort(search.sort),
+    offset: search.start || 0,
+    limit: search.count || PAGINATION_COUNT.DEFAULT,
+    sort: buildSort(search.sort || '-match'),
     showRankingScore: true,
     filter
   })
@@ -50,7 +45,7 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
   return {
     id: c.id,
 
-    score: c._rankingScore,
+    score: c._rankingScore || 9,
 
     url: c.url,
     name: c.name,
@@ -60,11 +55,9 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
     createdAt: new Date(c.createdAt),
     updatedAt: new Date(c.updatedAt),
 
-    avatar: formatActorImageForAPI(c.avatar),
-    avatars: formatActorImagesForAPI(c.avatars, c.avatar),
+    avatars: formatActorImagesForAPI(c.avatars),
 
-    banner: formatActorImageForAPI(c.banner),
-    banners: formatActorImagesForAPI(c.banners, c.banner),
+    banners: formatActorImagesForAPI(c.banners),
 
     displayName: c.displayName,
     description: c.description,
@@ -86,13 +79,12 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
       createdAt: new Date(c.ownerAccount.createdAt),
       updatedAt: new Date(c.ownerAccount.updatedAt),
 
-      avatar: formatActorImageForAPI(c.ownerAccount.avatar),
-      avatars: formatActorImagesForAPI(c.ownerAccount.avatars, c.ownerAccount.avatar)
+      avatars: formatActorImagesForAPI(c.ownerAccount.avatars)
     }
   }
 }
 
-export function formatChannelForDB (c: IndexableChannel): DBChannel {
+export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined {
   if (!c.ownerAccount) return undefined
 
   return {
@@ -104,10 +96,8 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel {
     host: c.host,
     url: c.url,
 
-    avatar: formatActorImageForDB(c.avatar, c.host),
     avatars: formatActorImagesForDB(c.avatars, c.host),
 
-    banner: formatActorImageForDB(c.banner, c.host),
     banners: formatActorImagesForDB(c.banners, c.host),
 
     displayName: c.displayName,
@@ -140,7 +130,6 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel {
 
       handle: `${c.ownerAccount.name}@${c.ownerAccount.host}`,
 
-      avatar: formatActorImageForDB(c.ownerAccount.avatar, c.ownerAccount.host),
       avatars: formatActorImagesForDB(c.ownerAccount.avatars, c.ownerAccount.host)
     }
   }

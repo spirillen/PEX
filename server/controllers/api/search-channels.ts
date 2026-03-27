@@ -2,8 +2,6 @@ import express from 'express'
 import { Searcher } from '../../lib/controllers/searcher'
 import { formatChannelForAPI, queryChannels } from '../../lib/meilisearch/meilisearch-channels'
 import { asyncMiddleware } from '../../middlewares/async'
-import { setDefaultPagination } from '../../middlewares/pagination'
-import { setDefaultSearchSort } from '../../middlewares/sort'
 import { methodsValidator } from '../../middlewares/validators/method'
 import { paginationValidator } from '../../middlewares/validators/pagination'
 import { commonFiltersValidators, videoChannelsSearchValidator } from '../../middlewares/validators/search'
@@ -16,9 +14,7 @@ searchChannelsRouter.all(
   '/search/video-channels',
   methodsValidator([ 'POST', 'GET' ]),
   paginationValidator,
-  setDefaultPagination,
   channelsSearchSortValidator,
-  setDefaultSearchSort,
   commonFiltersValidators,
   videoChannelsSearchValidator,
   asyncMiddleware(searchChannels)

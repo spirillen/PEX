@@ -1,7 +1,7 @@
 import { VideoChannel, VideoChannelSummary } from '@peertube/peertube-types'
+import { DBAccount } from './account.model'
 import { DBActorImage } from './actor.model'
 import { IndexableDoc } from './indexable-doc.model'
-import { DBAccount } from './account.model'
 
 export interface IndexableChannel extends VideoChannel, IndexableDoc {
 }
@@ -9,7 +9,6 @@ export interface IndexableChannel extends VideoChannel, IndexableDoc {
 interface DBChannelShared {
   handle: string
 
-  avatar: DBActorImage
   avatars: DBActorImage[]
 }
 
@@ -20,9 +19,8 @@ export interface DBChannel extends DBChannelShared, Omit<VideoChannel, IgnoredCh
 
   primaryKey: string
 
-  ownerAccount?: DBAccount
+  ownerAccount: DBAccount
 
-  banner: DBActorImage
   banners: DBActorImage[]
 
   createdAt: number
@@ -32,7 +30,6 @@ export interface DBChannel extends DBChannelShared, Omit<VideoChannel, IgnoredCh
 }
 
 export interface DBChannelSummary extends DBChannelShared, Omit<VideoChannelSummary, 'avatar' | 'avatars'> {
-
 }
 
 // Results from the search API

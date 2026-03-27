@@ -1,43 +1,25 @@
 import { Video, VideoDetails } from '@peertube/peertube-types'
+import { DBAccountSummary } from './account.model'
+import { DBChannelSummary } from './channel.model'
 import { IndexableDoc } from './indexable-doc.model'
-import { DBChannel, DBChannelSummary } from './channel.model'
-import { DBAccount, DBAccountSummary } from './account.model'
 
 export interface IndexableVideo extends Video, IndexableDoc {
-  // TODO: remove when upgrading types to v7.2
-  comments?: number
-  nsfwFlags?: number
-  nsfwSummary?: string
-
-  // TODO: Remove on to @peertube/typings upgrade to 8.1
-  thumbnails: {
-    height: number
-    width: number
-    fileUrl: string
-  }[]
 }
 
 export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
-  // TODO: remove when upgrading types to v6.2
-  commentsPolicy: {
-    id: number
-    label: string
-  }
-
-  // TODO: Remove on to @peertube/typings upgrade to 8.1
-  thumbnails: {
-    height: number
-    width: number
-    fileUrl: string
-  }[]
-
-  // TODO: remove when upgrading types to v7.2
-  comments?: number
-  nsfwFlags?: number
-  nsfwSummary?: string
 }
 
-type IgnoredVideoFields = 'isLocal' | 'createdAt' | 'updatedAt' | 'publishedAt' | 'originallyPublishedAt' | 'channel' | 'account'
+type IgnoredVideoFields =
+  | 'isLocal'
+  | 'createdAt'
+  | 'updatedAt'
+  | 'publishedAt'
+  | 'originallyPublishedAt'
+  | 'channel'
+  | 'account'
+  | 'inputFileUpdatedAt'
+  | 'nsfwFlags'
+  | 'commentsPolicy'
 
 interface DBVideoShared {
   indexedAt: number
@@ -45,7 +27,7 @@ interface DBVideoShared {
   createdAt: number
   updatedAt: number
   publishedAt: number
-  originallyPublishedAt: number
+  originallyPublishedAt: number | null
 
   host: string
   url: string
@@ -54,17 +36,8 @@ interface DBVideoShared {
 
   hot: number
 
-  // TODO: remove when upgrading types to v7.2
-  comments: number
   nsfwFlagsArray: number[]
   nsfwSummary: string
-
-  // TODO: Remove on to @peertube/typings upgrade to 8.1
-  thumbnails: {
-    height: number
-    width: number
-    fileUrl: string
-  }[]
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {
@@ -73,33 +46,21 @@ export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared 
 }
 
 export interface DBVideoDetails extends Omit<VideoDetails, IgnoredVideoFields>, DBVideoShared {
-  account: DBAccount
-  channel: DBChannel
+  account: DBAccountSummary
+  channel: DBChannelSummary
+
+  inputFileUpdatedAt: number | null
+
+  commentsPolicy: VideoDetails['commentsPolicy'] | null
 
   _rankingScore?: number
-
-  // TODO: remove when upgrading types to v6.2
-  commentsPolicy: {
-    id: number
-    label: string
-  }
 }
 
 // Results from the search API
-export interface APIVideo extends Video {
+export interface APIVideo extends Omit<Video, 'originallyPublishedAt'> {
   tags: VideoDetails['tags']
 
-  // TODO: remove when upgrading types to v7.2
-  comments: number
-  nsfwFlags: number
-  nsfwSummary: string
-
-  // TODO: Remove on to @peertube/typings upgrade to 8.1
-  thumbnails: {
-    height: number
-    width: number
-    fileUrl: string
-  }[]
+  originallyPublishedAt: string | Date | null
 
   score: number
 }

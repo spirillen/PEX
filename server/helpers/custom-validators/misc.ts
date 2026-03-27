@@ -5,7 +5,7 @@ function exists (value: any) {
   return value !== undefined && value !== null
 }
 
-function isSafePath (p: string) {
+function isSafePath (p: any) {
   return exists(p) &&
     (p + '').split(sep)
       .every(part => [ '..' ].includes(part) === false)
@@ -27,11 +27,11 @@ function isDateValid (value: string) {
   return exists(value) && validator.isISO8601(value)
 }
 
-function isIdValid (value: string) {
+function isIdValid (value: any) {
   return exists(value) && validator.isInt('' + value)
 }
 
-function isUUIDValid (value: string) {
+function isUUIDValid (value: any) {
   return exists(value) && validator.isUUID('' + value, 4)
 }
 
@@ -43,7 +43,7 @@ function isBooleanValid (value: any) {
   return typeof value === 'boolean' || (typeof value === 'string' && validator.isBoolean(value))
 }
 
-function toIntOrNull (value: string) {
+function toIntOrNull (value: any) {
   if (value === 'null') return null
 
   return validator.toInt(value + '')

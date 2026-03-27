@@ -2,7 +2,7 @@ import { SearchResponse } from 'meilisearch'
 
 export function extractSearchQueryResult (result: SearchResponse<any, any>) {
   return {
-    total: result.estimatedTotalHits,
+    total: result.estimatedTotalHits || 0,
     data: result.hits
   }
 }
@@ -23,5 +23,5 @@ export function buildInQuery (term: string, values: string[] | number[]) {
 }
 
 export function buildInValuesArray (values: string[] | number[]) {
-  return '[' + values.map(v => `'${(v + '').replace(/'/g, '\\\'')}'`).join(',') + ']'
+  return '[' + values.map(v => `'${(`${v}`).replace(/'/g, `\\'`)}'`).join(',') + ']'
 }

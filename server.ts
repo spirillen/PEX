@@ -29,6 +29,11 @@ app.use(bodyParser.json({
 }))
 app.use(bodyParser.urlencoded({ extended: false }))
 
+app.use((req, res, next) => {
+  Object.defineProperty(req, 'query', { ...Object.getOwnPropertyDescriptor(req, 'query'), value: req.query, writable: true })
+  next()
+})
+
 // ----------- Views, routes and static files -----------
 
 app.use(cors())
@@ -64,12 +69,12 @@ app.use('/opensearch.xml', async function (req, res) {
 
 let indexHTML: string
 
-app.use('/*', async function (req, res) {
+app.use(async function (req, res) {
   res.set('Content-Type', 'text/html; charset=UTF-8')
 
   if (indexHTML) return res.send(indexHTML)
 
-  let bufferCSS: Buffer
+  let bufferCSS: Buffer | undefined
   if (CONFIG.SEARCH_INSTANCE.THEME !== 'default') {
     try {
       bufferCSS = await readFile(join(__dirname, 'themes', CONFIG.SEARCH_INSTANCE.THEME, 'index.css'))
@@ -145,7 +150,9 @@ app.use(function (err, req, res, next) {
 
 // ----------- Run -----------
 
-app.listen(CONFIG.LISTEN.PORT, async () => {
+app.listen(CONFIG.LISTEN.PORT, async error => {
+  if (error) throw error
+
   logger.info('Server listening on port %d', CONFIG.LISTEN.PORT)
 
   try {

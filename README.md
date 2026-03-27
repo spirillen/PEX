@@ -3,7 +3,7 @@
 ## Dev
 
 ```terminal
-$ yarn install --pure-lockfile
+$ npm ci
 ```
 
 Indexes in Meilisearch are automatically created by PeerTube at startup.
@@ -39,7 +39,7 @@ Install dependencies:
 ```terminal
 $ git clone https://framagit.org/framasoft/peertube/search-index.git /var/www/peertube-search-index
 $ cd /var/www/peertube-search-index
-$ yarn install --pure-lockfile
+$ npm ci
 $ npm run build
 $ cp config/default.yaml config/production.yaml
 $ vim config/production.yaml
@@ -51,7 +51,7 @@ $ NODE_ENV=production NODE_CONFIG_DIR=/var/www/peertube-search-index/config node
 ```
 cd /var/www/peertube-search-index && \
   git pull origin master && \
-  yarn install --pure-lockfile && \
+  npm ci && \
   npm run build && \
   sudo systemctl restart peertube-search-index.service
 ```

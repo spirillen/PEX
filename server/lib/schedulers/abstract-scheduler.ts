@@ -3,16 +3,18 @@ import Bluebird from 'bluebird'
 import { inspect } from 'util'
 
 export abstract class AbstractScheduler {
-
   protected abstract schedulerIntervalMs: number
 
-  private interval: NodeJS.Timer
+  private interval: any
   private isRunning = false
 
   enable () {
     if (!this.schedulerIntervalMs) throw new Error('Interval is not correctly set.')
 
-    this.interval = setInterval(() => this.execute(), this.schedulerIntervalMs)
+    this.interval = setInterval(() => {
+      // oxlint-disable-next-line typescript/no-floating-promises
+      this.execute()
+    }, this.schedulerIntervalMs)
   }
 
   disable () {

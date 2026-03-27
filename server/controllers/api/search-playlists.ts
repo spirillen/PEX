@@ -2,8 +2,6 @@ import express from 'express'
 import { Searcher } from '../../lib/controllers/searcher'
 import { formatPlaylistForAPI, queryPlaylists } from '../../lib/meilisearch/meilisearch-playlists'
 import { asyncMiddleware } from '../../middlewares/async'
-import { setDefaultPagination } from '../../middlewares/pagination'
-import { setDefaultSearchSort } from '../../middlewares/sort'
 import { methodsValidator } from '../../middlewares/validators/method'
 import { paginationValidator } from '../../middlewares/validators/pagination'
 import { commonFiltersValidators, videoPlaylistsSearchValidator } from '../../middlewares/validators/search'
@@ -12,12 +10,11 @@ import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.m
 
 const searchPlaylistsRouter = express.Router()
 
-searchPlaylistsRouter.all('/search/video-playlists',
+searchPlaylistsRouter.all(
+  '/search/video-playlists',
   methodsValidator([ 'POST', 'GET' ]),
   paginationValidator,
-  setDefaultPagination,
   playlistsSearchSortValidator,
-  setDefaultSearchSort,
   commonFiltersValidators,
   videoPlaylistsSearchValidator,
   asyncMiddleware(searchPlaylists)

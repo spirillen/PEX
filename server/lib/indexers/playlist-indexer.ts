@@ -9,6 +9,7 @@ export class PlaylistIndexer extends AbstractIndexer<IndexablePlaylist, DBPlayli
   protected readonly sortableAttributes = SORTABLE_COLUMNS.PLAYLISTS_SEARCH
   // Keep the order, most important first
   protected readonly searchableAttributes = [ 'displayName', 'videoChannel.displayName', 'ownerAccount.displayName', 'description' ]
+  protected readonly rankingRules = [ 'words', 'typo', 'proximity', 'attribute', 'sort', 'exactness' ]
 
   constructor () {
     super(CONFIG.MEILISEARCH.INDEXES.PLAYLISTS, formatPlaylistForDB)
