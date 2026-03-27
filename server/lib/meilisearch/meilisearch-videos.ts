@@ -287,7 +287,22 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     previewPath: v.previewPath,
     previewUrl: buildUrl(v.host, v.previewPath),
 
-    thumbnails: v.thumbnails,
+    thumbnails: v.thumbnails && v.thumbnails.length !== 0
+      ? v.thumbnails
+      : [
+        {
+          aspectRatio: '16:9',
+          width: 280,
+          height: 157,
+          fileUrl: buildUrl(v.host, v.thumbnailPath)
+        },
+        {
+          aspectRatio: '16:9',
+          width: 850,
+          height: 480,
+          fileUrl: buildUrl(v.host, v.previewPath)
+        }
+      ],
 
     embedPath: v.embedPath,
     embedUrl: buildUrl(v.host, v.embedPath),
