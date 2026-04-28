@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2025-03-18 14:22+0000\n"
+"PO-Revision-Date: 2026-03-05 04:49+0000\n"
 "Last-Translator: \"josé m.\" <correoxm@disroot.org>\n"
 "Language-Team: Galician <https://weblate.framasoft.org/projects/peertube-"
 "search-index/client/gl/>\n"
@@ -9,8 +9,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 5.10.3\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.16.1\n"
 "Generated-By: easygettext\n"
 
 #: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
@@ -293,7 +293,6 @@ msgid "How To"
 msgstr "Manuais"
 
 #: src/components/Filters.vue:340
-#, fuzzy
 msgid "Hrvatski"
 msgstr "Hrvatski"
 
@@ -418,7 +417,7 @@ msgstr "Non hai resultados."
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
-msgstr ""
+msgstr "Norsk"
 
 #: src/components/Filters.vue:348
 msgid "Occitan"
@@ -484,9 +483,8 @@ msgid "Published date"
 msgstr "Data de publicación"
 
 #: src/components/Filters.vue:352
-#, fuzzy
 msgid "Pусский"
-msgstr "русский"
+msgstr "Pусский"
 
 #: src/components/Filters.vue:114 src/components/Filters.vue:115
 #: src/components/Filters.vue:133 src/components/Filters.vue:134
@@ -503,9 +501,8 @@ msgid "Reset"
 msgstr "Restablecer"
 
 #: src/components/Filters.vue:24 src/components/Filters.vue:25
-#, fuzzy
 msgid "Result type"
-msgstr "Filtrar por tipo de resultado"
+msgstr "Tipo de resultado"
 
 #: src/components/Filters.vue:304
 msgid "Science & Technology"
@@ -535,13 +532,12 @@ msgid "Short (< 4 min)"
 msgstr "Curto (< 4 min)"
 
 #: src/components/Filters.vue:354
-#, fuzzy
 msgid "Shqip"
 msgstr "Shqip"
 
 #: src/components/Filters.vue:353
 msgid "Slovenčina"
-msgstr ""
+msgstr "Slovenčina"
 
 #: src/components/SortButton.vue:3
 msgid "Sort by:"
@@ -560,12 +556,10 @@ msgid "Svenska"
 msgstr "Sueco"
 
 #: src/components/Filters.vue:345
-#, fuzzy
 msgid "Taqbaylit"
 msgstr "Taqbaylit"
 
 #: src/components/Filters.vue:360
-#, fuzzy
 msgid "Tiếng Việt"
 msgstr "Tiếng Việt"
 
@@ -618,17 +612,14 @@ msgid "украї́нська мо́ва"
 msgstr "украї́нська мо́ва"
 
 #: src/components/Filters.vue:328
-#, fuzzy
 msgid "العربية"
 msgstr "العربية"
 
 #: src/components/Filters.vue:336
-#, fuzzy
 msgid "فارسی"
 msgstr "فارسی"
 
 #: src/components/Filters.vue:356
-#, fuzzy
 msgid "ไทย"
 msgstr "ไทย"
 
@@ -641,7 +632,6 @@ msgid "简体中文（中国）"
 msgstr "简体中文（中国）"
 
 #: src/components/Filters.vue:362
-#, fuzzy
 msgid "繁體中文（台灣）"
 msgstr "繁體中文（台灣）"
 
