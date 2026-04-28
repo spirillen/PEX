@@ -1,8 +1,8 @@
 <template>
   <div class="playlist search-card-result">
     <div class="image-container">
-      <a class="img" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="getPlaylistUrl()">
-        <img :src="playlist.thumbnailUrl" alt="" :class="{ error: thumbnailError }" @error="setThumbnailError()">
+      <a class="img" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="playlist.url">
+        <img :src="getPlaylistThumbnailUrl()" alt="" :class="{ error: thumbnailError }" @error="setThumbnailError()">
 
         <div class="behind-1"></div>
         <div class="behind-2"></div>
@@ -28,7 +28,7 @@
     <div class="flex-grow-1">
       <h4>
         <strong>
-          <a class="wrap-text" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="getPlaylistUrl()">
+          <a class="wrap-text" :title="watchMessage" target="_blank" rel="nofollow noreferrer noopener" :href="playlist.url">
             {{ playlist.displayName }}
           </a>
         </strong>
@@ -144,7 +144,7 @@
         this.thumbnailError = true
       },
 
-      getPlaylistUrl () {
+      getPlaylistThumbnailUrl () {
         if (Array.isArray(this.playlist.thumbnails) && this.playlist.thumbnails.length > 0) {
           return findAppropriateImage(this.playlist.thumbnails, 275).fileUrl
         }
