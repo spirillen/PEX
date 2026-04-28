@@ -13,98 +13,248 @@ msgstr ""
 "X-Generator: Weblate 4.18.1\n"
 "Generated-By: easygettext\n"
 
-#: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
-#: src/views/Search.vue:72
-msgid "%{totalChannels} channel"
-msgid_plural "%{totalChannels} channels"
-msgstr[0] "%{totalChannels} チャンネル"
+#: src/components/ActorMiniature.vue:43
+msgid "Go on this channel page"
+msgstr "このチャンネルのページを見る"
 
-#: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
-#: src/views/Search.vue:96
-msgid "%{totalPlaylists} playlist"
-msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] "%{totalPlaylists} プレイリスト"
+#: src/components/ActorMiniature.vue:45
+msgid "Go on this account page"
+msgstr "このアカウントのページを見る"
 
-#: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-msgid "%{totalResults} result found:"
-msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{totalResults}件の検索結果:"
-
-#: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-msgid "%{totalVideos} video"
-msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{totalVideos} 動画"
-
-#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
 msgstr[0] "%{videosCount} 動画"
 
-#: src/components/PlaylistResult.vue:118
-msgid "%{videosLength} video"
-msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} 動画"
+#: src/components/ChannelResult.vue:33
+msgid "Channel created on platform"
+msgstr "チャンネルが作成されたプラットフォーム"
 
-#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-msgid ""
-"<strong>%{indexName}</strong> displays videos and channels that match your "
-"search but is not the publisher, nor the owner."
-msgstr ""
-"<strong>%{indexName}</strong>は検索に一致した動画やチャンネルを表示しますが、"
-"それらの投稿者でもなければ所有者でもありません。"
+#: src/components/ChannelResult.vue:83
+msgid "Discover this channel on %{host}"
+msgstr "%{host}でこのチャンネルを見る"
 
-#: src/components/Footer.vue:6 src/components/Footer.vue:7
-msgid "A free software to take back control of your videos"
-msgstr "あなたの動画へのコントロールを自由ソフトウェアで取り戻そう"
+#: src/components/Filters.vue:5
+msgid "Display sensitive content"
+msgstr "センシティブなコンテンツの表示"
 
-#: src/components/Header.vue:17 src/components/Header.vue:18
-msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://"
-"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
-"playlists"
-msgstr ""
-"<a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
-"target=\"_blank\">PeerTube</a>の動画、チャンネル、プレイリストの検索エンジン"
+#: src/components/Filters.vue:8 src/components/Filters.vue:27
+#: src/components/Filters.vue:50 src/components/Filters.vue:69
+#: src/components/Filters.vue:83 src/components/Filters.vue:96
+#: src/components/Filters.vue:115 src/components/Filters.vue:134
+#: src/components/Filters.vue:153 src/components/Filters.vue:167
+msgid "Reset"
+msgstr "リセット"
 
-#: src/components/Filters.vue:303
-msgid "Activism"
-msgstr "アクティビズム"
+#: src/components/Filters.vue:14
+msgid "Yes"
+msgstr "はい"
 
-#: src/components/Filters.vue:239
-msgid "Add tag"
-msgstr "タグを加える"
+#: src/components/Filters.vue:19
+msgid "No"
+msgstr "いいえ"
+
+#: src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "検索結果のタイプによるフィルター"
+
+#: src/components/Filters.vue:32
+msgid "Only videos"
+msgstr "動画のみ"
+
+#: src/components/Filters.vue:37
+msgid "Only channels"
+msgstr "チャンネルのみ"
+
+#: src/components/Filters.vue:42
+msgid "Only playlists"
+msgstr "プレイリストのみ"
+
+#: src/components/Filters.vue:48
+msgid "Display only"
+msgstr "以下の動画のみ表示"
+
+#: src/components/Filters.vue:55
+msgid "Live videos"
+msgstr "ライブ配信"
+
+#: src/components/Filters.vue:60
+msgid "VOD videos"
+msgstr "ビデオ・オン・デマンド動画"
+
+#: src/components/Filters.vue:66
+msgid "Published date"
+msgstr "投稿日"
+
+#: src/components/Filters.vue:81
+msgid "Duration"
+msgstr "再生時間"
+
+#: src/components/Filters.vue:94
+msgid "Category"
+msgstr "カテゴリー"
+
+#: src/components/Filters.vue:102
+msgid "Display all categories"
+msgstr "全てのカテゴリー"
+
+#: src/components/Filters.vue:113
+msgid "Licence"
+msgstr "ライセンス"
+
+#: src/components/Filters.vue:121
+msgid "Display all licenses"
+msgstr "全てのライセンス"
+
+#: src/components/Filters.vue:132
+msgid "Language"
+msgstr "言語"
+
+#: src/components/Filters.vue:140
+msgid "Display all languages"
+msgstr "全ての言語"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
 msgstr "以下のタグ全て"
 
-#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
-#: src/components/PlaylistResult.vue:46
-msgid "and updated on"
-msgstr "また、次の日に更新されました"
+#: src/components/Filters.vue:165
+msgid "One of these tags"
+msgstr "以下のタグのうち1つ"
 
-#: src/components/Filters.vue:305
-msgid "Animals"
-msgstr "動物"
-
-#: src/components/Filters.vue:246 src/components/Filters.vue:271
-msgid "Any"
-msgstr "全て"
+#: src/components/Filters.vue:179
+msgid "PeerTube instance"
+msgstr "PeerTubeインスタンスのドメイン名"
 
 #: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "フィルターを適用"
 
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
+msgid "Keyword, channel, video, playlist, etc."
+msgstr "キーワード、チャンネル名、動画名、プレイリスト名など。"
+
+#: src/components/Filters.vue:239
+msgid "Add tag"
+msgstr "タグを加える"
+
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
+msgid "Any"
+msgstr "全て"
+
+#: src/components/Filters.vue:250
+msgid "Today"
+msgstr "今日"
+
+#: src/components/Filters.vue:254
+msgid "Last 7 days"
+msgstr "過去7日間"
+
+#: src/components/Filters.vue:258
+msgid "Last 30 days"
+msgstr "過去30日間"
+
+#: src/components/Filters.vue:262
+msgid "Last 365 days"
+msgstr "過去1年間"
+
+#: src/components/Filters.vue:275
+msgid "Short (< 4 min)"
+msgstr "短い(4分以下)"
+
+#: src/components/Filters.vue:279
+msgid "Medium (4-10 min)"
+msgstr "中間 (4～10 分)"
+
+#: src/components/Filters.vue:283
+msgid "Long (> 10 min)"
+msgstr "長い(10分以上)"
+
+#: src/components/Filters.vue:290
+msgid "Music"
+msgstr "音楽"
+
+#: src/components/Filters.vue:291
+msgid "Films"
+msgstr "映画"
+
+#: src/components/Filters.vue:292
+msgid "Vehicles"
+msgstr "乗り物"
+
 #: src/components/Filters.vue:293
 msgid "Art"
 msgstr "芸術"
+
+#: src/components/Filters.vue:294
+msgid "Sports"
+msgstr "スポーツ"
+
+#: src/components/Filters.vue:295
+msgid "Travels"
+msgstr "旅行"
+
+#: src/components/Filters.vue:296
+msgid "Gaming"
+msgstr "ゲーム"
+
+#: src/components/Filters.vue:297
+msgid "People"
+msgstr "人物"
+
+#: src/components/Filters.vue:298
+msgid "Comedy"
+msgstr "コメディー"
+
+#: src/components/Filters.vue:299
+msgid "Entertainment"
+msgstr "エンターテイメント"
+
+#: src/components/Filters.vue:300
+msgid "News & Politics"
+msgstr "ニュースや政治"
+
+#: src/components/Filters.vue:301
+msgid "How To"
+msgstr "ハウツー"
+
+#: src/components/Filters.vue:302
+msgid "Education"
+msgstr "教育"
+
+#: src/components/Filters.vue:303
+msgid "Activism"
+msgstr "アクティビズム"
+
+#: src/components/Filters.vue:304
+msgid "Science & Technology"
+msgstr "科学やテクノロジー"
+
+#: src/components/Filters.vue:305
+msgid "Animals"
+msgstr "動物"
+
+#: src/components/Filters.vue:306
+msgid "Kids"
+msgstr "子ども向け"
+
+#: src/components/Filters.vue:307
+msgid "Food"
+msgstr "食べ物"
 
 #: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr ""
 "CC BY (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求す"
 "る。)"
+
+#: src/components/Filters.vue:314
+msgid "Attribution - Share Alike"
+msgstr ""
+"CC BY-SA (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
+"し、作品を改変・変形・加工してできた作品についても、元になった作品と同じライ"
+"センスを継承させた上で頒布を認める)"
 
 #: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
@@ -118,12 +268,6 @@ msgstr ""
 "CC BY-NC (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
 "し、非営利目的での利用に限定する)"
 
-#: src/components/Filters.vue:318
-msgid "Attribution - Non Commercial - No Derivatives"
-msgstr ""
-"CC BY-NC-ND (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
-"し、非営利目的での利用に限定し、いかなる改変も禁止する)"
-
 #: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr ""
@@ -131,149 +275,64 @@ msgstr ""
 "し、非営利目的での利用に限定し、作品を改変・変形・加工してできた作品について"
 "も、元になった作品と同じライセンスを継承させた上で頒布を認める)"
 
-#: src/components/Filters.vue:314
-msgid "Attribution - Share Alike"
+#: src/components/Filters.vue:318
+msgid "Attribution - Non Commercial - No Derivatives"
 msgstr ""
-"CC BY-SA (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
-"し、作品を改変・変形・加工してできた作品についても、元になった作品と同じライ"
-"センスを継承させた上で頒布を認める)"
+"CC BY-NC-ND (作品を複製、頒布、展示、実演を行うにあたり、著作権者の表示を要求"
+"し、非営利目的での利用に限定し、いかなる改変も禁止する)"
 
-#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
-msgid "Best match"
-msgstr "最も合った動画"
-
-#: src/components/Filters.vue:329
-msgid "Català"
-msgstr "カタルーニャ語"
-
-#: src/components/Filters.vue:94
-msgid "Category"
-msgstr "カテゴリー"
-
-#: src/components/Filters.vue:330
-msgid "Čeština"
-msgstr "セルビア・クロアチア語"
-
-#: src/components/InterfaceLanguageDropdown.vue:34
-msgid "Change interface language"
-msgstr "言語を変える"
-
-#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
-#: src/components/ChannelResult.vue:33
-msgid "Channel created on platform"
-msgstr "チャンネルが作成されたプラットフォーム"
-
-#: src/components/Header.vue:7
-msgid "Come back to homepage"
-msgstr "ホームページに戻る"
-
-#: src/components/Filters.vue:298
-msgid "Comedy"
-msgstr "コメディー"
-
-#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
-#: src/components/PlaylistResult.vue:43
-msgid "Created by"
-msgstr "アカウント"
-
-#: src/components/Filters.vue:331
-msgid "Deutsch"
-msgstr "ドイツ語"
-
-#: src/components/Header.vue:25 src/components/Header.vue:26
-msgid ""
-"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-msgstr ""
-"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-
-#: src/components/ChannelResult.vue:83
-msgid "Discover this channel on %{host}"
-msgstr "%{host}でこのチャンネルを見る"
-
-#: src/components/Filters.vue:101 src/components/Filters.vue:102
-msgid "Display all categories"
-msgstr "全てのカテゴリー"
-
-#: src/components/Filters.vue:139 src/components/Filters.vue:140
-msgid "Display all languages"
-msgstr "全ての言語"
-
-#: src/components/Filters.vue:120 src/components/Filters.vue:121
-msgid "Display all licenses"
-msgstr "全てのライセンス"
-
-#: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
-#: src/views/Search.vue:83
-msgid "Display more channels"
-msgstr "さらにチャンネルを表示"
-
-#: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
-#: src/views/Search.vue:99
-msgid "Display more playlists"
-msgstr "さらにプレイリストを表示"
-
-#: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-msgid "Display more videos"
-msgstr "さらに動画を表示"
-
-#: src/components/Filters.vue:47 src/components/Filters.vue:48
-msgid "Display only"
-msgstr "以下の動画のみ表示"
-
-#: src/components/Filters.vue:4 src/components/Filters.vue:5
-msgid "Display sensitive content"
-msgstr "センシティブなコンテンツの表示"
-
-#: src/components/Filters.vue:80 src/components/Filters.vue:81
-msgid "Duration"
-msgstr "再生時間"
-
-#: src/components/Filters.vue:302
-msgid "Education"
-msgstr "教育"
+#: src/components/Filters.vue:319
+msgid "Public Domain Dedication"
+msgstr "パブリックドメイン公開"
 
 #: src/components/Filters.vue:325
 msgid "English"
 msgstr "英語"
 
-#: src/components/Filters.vue:299
-msgid "Entertainment"
-msgstr "エンターテイメント"
+#: src/components/Filters.vue:326
+msgid "Français"
+msgstr "フランス語"
 
-#: src/components/Filters.vue:334
-msgid "Español"
-msgstr "スペイン語"
+#: src/components/Filters.vue:328
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "Català"
+msgstr "カタルーニャ語"
+
+#: src/components/Filters.vue:330
+msgid "Čeština"
+msgstr "セルビア・クロアチア語"
+
+#: src/components/Filters.vue:331
+msgid "Deutsch"
+msgstr "ドイツ語"
+
+#: src/components/Filters.vue:332
+msgid "ελληνικά"
+msgstr "ギリシア語"
 
 #: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "エスペラント語"
 
+#: src/components/Filters.vue:334
+msgid "Español"
+msgstr "スペイン語"
+
 #: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "バスク語"
 
-#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
-#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
-msgid "Explore!"
-msgstr "検索！"
+#: src/components/Filters.vue:336
+msgid "فارسی"
+msgstr ""
 
-#: src/components/Filters.vue:291
-msgid "Films"
-msgstr "映画"
-
-#: src/views/Search.vue:22 src/views/Search.vue:23
-msgid "Filters"
-msgstr "フィルター"
-
-#: src/components/Filters.vue:307
-msgid "Food"
-msgstr "食べ物"
-
-#: src/components/Filters.vue:326
-msgid "Français"
-msgstr "フランス語"
+#: src/components/Filters.vue:337
+#, fuzzy
+msgid "Suomi"
+msgstr "フィンランド語"
 
 #: src/components/Filters.vue:338
 msgid "Gàidhlig"
@@ -283,39 +342,13 @@ msgstr "スコットランド・ゲール語"
 msgid "Galego"
 msgstr ""
 
-#: src/components/Filters.vue:296
-msgid "Gaming"
-msgstr "ゲーム"
-
-#: src/components/ActorMiniature.vue:45
-msgid "Go on this account page"
-msgstr "このアカウントのページを見る"
-
-#: src/components/ActorMiniature.vue:43
-msgid "Go on this channel page"
-msgstr "このチャンネルのページを見る"
-
-#: src/components/Filters.vue:301
-msgid "How To"
-msgstr "ハウツー"
-
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr ""
 
-#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-msgid ""
-"If you notice any problems with a video, report it to the administrators on "
-"the PeerTube website where the video is published."
+#: src/components/Filters.vue:341
+msgid "Magyar"
 msgstr ""
-"動画に何か問題があると気づいたら、動画が投稿されたPeerTubeウェブサイトの管理"
-"者に報告してください。"
-
-#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
-#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
-#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
-msgid "In channel"
-msgstr "チャンネル"
 
 #: src/components/Filters.vue:342
 #, fuzzy
@@ -326,102 +359,17 @@ msgstr "スウェーデン語"
 msgid "Italiano"
 msgstr "イタリア語"
 
-#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
-msgid "Keyword, channel, video, playlist, etc."
-msgstr "キーワード、チャンネル名、動画名、プレイリスト名など。"
+#: src/components/Filters.vue:344
+msgid "日本語"
+msgstr "日本語"
 
-#: src/components/Filters.vue:306
-msgid "Kids"
-msgstr "子ども向け"
-
-#: src/components/Filters.vue:132
-msgid "Language"
-msgstr "言語"
-
-#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
-#: src/components/VideoResult.vue:53
-msgid "Language:"
-msgstr "言語:"
-
-#: src/components/Filters.vue:258
-msgid "Last 30 days"
-msgstr "過去30日間"
-
-#: src/components/Filters.vue:262
-msgid "Last 365 days"
-msgstr "過去1年間"
-
-#: src/components/Filters.vue:254
-msgid "Last 7 days"
-msgstr "過去7日間"
-
-#: src/components/Footer.vue:11 src/components/Footer.vue:12
-msgid "Learn more about PeerTube"
-msgstr "PeerTubeについて詳しく知る"
-
-#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
-msgid "Least recent"
-msgstr "過去の動画から順に"
-
-#: src/components/Footer.vue:15 src/components/Footer.vue:16
-msgid "Legal notices"
-msgstr "法的通知"
-
-#: src/components/Filters.vue:113
-msgid "Licence"
-msgstr "ライセンス"
-
-#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
-msgid "LIVE"
-msgstr "ライブ配信"
-
-#: src/components/Filters.vue:55
-msgid "Live videos"
-msgstr "ライブ配信"
-
-#: src/components/Filters.vue:283
-msgid "Long (> 10 min)"
-msgstr "長い(10分以上)"
-
-#: src/components/Filters.vue:341
-msgid "Magyar"
+#: src/components/Filters.vue:345
+msgid "Taqbaylit"
 msgstr ""
-
-#: src/components/Filters.vue:279
-msgid "Medium (4-10 min)"
-msgstr "中間 (4～10 分)"
-
-#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
-msgid "Most recent"
-msgstr "最新の動画"
-
-#: src/components/Filters.vue:290
-msgid "Music"
-msgstr "音楽"
-
-#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
-msgid "My search"
-msgstr "検索"
 
 #: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "オランダ語"
-
-#: src/components/Filters.vue:300
-msgid "News & Politics"
-msgstr "ニュースや政治"
-
-#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
-msgid "Next page"
-msgstr "次のページ"
-
-#: src/components/Filters.vue:19
-msgid "No"
-msgstr "いいえ"
-
-#: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-msgid "No results found."
-msgstr "検索結果はありませんでした。"
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
@@ -430,36 +378,6 @@ msgstr ""
 #: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "オック語"
-
-#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
-#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
-#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
-msgid "On platform"
-msgstr "プラットフォーム"
-
-#: src/components/Filters.vue:165
-msgid "One of these tags"
-msgstr "以下のタグのうち1つ"
-
-#: src/components/Filters.vue:37
-msgid "Only channels"
-msgstr "チャンネルのみ"
-
-#: src/components/Filters.vue:42
-msgid "Only playlists"
-msgstr "プレイリストのみ"
-
-#: src/components/Filters.vue:32
-msgid "Only videos"
-msgstr "動画のみ"
-
-#: src/components/Filters.vue:179
-msgid "PeerTube instance"
-msgstr "PeerTubeインスタンスのドメイン名"
-
-#: src/components/Filters.vue:297
-msgid "People"
-msgstr "人物"
 
 #: src/components/Filters.vue:349
 msgid "Polski"
@@ -474,52 +392,187 @@ msgstr "ポルトガル語"
 msgid "Português (Portugal)"
 msgstr "ポルトガル語"
 
-#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
-msgid "Previous page"
-msgstr "前のページ"
-
-#: src/components/Filters.vue:319
-msgid "Public Domain Dedication"
-msgstr "パブリックドメイン公開"
-
-#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
-#: src/components/VideoResult.vue:32
-msgid "Published by"
-msgstr "投稿者"
-
-#: src/components/Filters.vue:65 src/components/Filters.vue:66
-msgid "Published date"
-msgstr "投稿日"
-
 #: src/components/Filters.vue:352
 #, fuzzy
 msgid "Pусский"
 msgstr "ロシア語"
 
-#: src/components/Filters.vue:114 src/components/Filters.vue:115
-#: src/components/Filters.vue:133 src/components/Filters.vue:134
-#: src/components/Filters.vue:152 src/components/Filters.vue:153
-#: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:167 src/components/Filters.vue:26
-#: src/components/Filters.vue:27 src/components/Filters.vue:49
-#: src/components/Filters.vue:50 src/components/Filters.vue:68
-#: src/components/Filters.vue:69 src/components/Filters.vue:7
-#: src/components/Filters.vue:8 src/components/Filters.vue:82
-#: src/components/Filters.vue:83 src/components/Filters.vue:95
-#: src/components/Filters.vue:96
-msgid "Reset"
-msgstr "リセット"
+#: src/components/Filters.vue:353
+msgid "Slovenčina"
+msgstr ""
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#: src/components/Filters.vue:354
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:355
 #, fuzzy
-msgid "Result type"
-msgstr "検索結果のタイプによるフィルター"
+msgid "Svenska"
+msgstr "スウェーデン語"
 
-#: src/components/Filters.vue:304
-msgid "Science & Technology"
-msgstr "科学やテクノロジー"
+#: src/components/Filters.vue:356
+msgid "ไทย"
+msgstr ""
 
-#: src/views/Home.vue:15 src/views/Home.vue:16
+#: src/components/Filters.vue:357
+msgid "Toki Pona"
+msgstr ""
+
+#: src/components/Filters.vue:358
+msgid "Türkçe"
+msgstr ""
+
+#: src/components/Filters.vue:359
+msgid "украї́нська мо́ва"
+msgstr ""
+
+#: src/components/Filters.vue:360
+msgid "Tiếng Việt"
+msgstr ""
+
+#: src/components/Filters.vue:361
+msgid "简体中文（中国）"
+msgstr "简体中文（中国）"
+
+#: src/components/Filters.vue:362
+msgid "繁體中文（台灣）"
+msgstr ""
+
+#: src/components/Footer.vue:7
+msgid "A free software to take back control of your videos"
+msgstr "あなたの動画へのコントロールを自由ソフトウェアで取り戻そう"
+
+#: src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr "PeerTubeについて詳しく知る"
+
+#: src/components/Footer.vue:14
+msgid "Search Index source code"
+msgstr "検索インデックスのソースコード"
+
+#: src/components/Footer.vue:16
+msgid "Legal notices"
+msgstr "法的通知"
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr "ホームページに戻る"
+
+#: src/components/Header.vue:18
+msgid ""
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
+msgstr ""
+"<a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a>の動画、チャンネル、プレイリストの検索エンジン"
+
+#: src/components/Header.vue:26
+msgid ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+msgstr ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+
+#: src/components/InterfaceLanguageDropdown.vue:34
+msgid "Change interface language"
+msgstr "言語を変える"
+
+#: src/components/Pagination.vue:4
+msgid "Previous page"
+msgstr "前のページ"
+
+#: src/components/Pagination.vue:20
+msgid "Next page"
+msgstr "次のページ"
+
+#: src/components/PlaylistResult.vue:45
+msgid "Created by"
+msgstr "アカウント"
+
+#: src/components/PlaylistResult.vue:48
+msgid "and updated on"
+msgstr "また、次の日に更新されました"
+
+#: src/components/PlaylistResult.vue:54 src/components/VideoResult.vue:38
+msgid "In channel"
+msgstr "チャンネル"
+
+#: src/components/PlaylistResult.vue:60 src/components/VideoResult.vue:44
+msgid "On platform"
+msgstr "プラットフォーム"
+
+#: src/components/PlaylistResult.vue:126
+msgid "Watch the playlist on %{host}"
+msgstr "%{host}でプレイリストを見る"
+
+#: src/components/PlaylistResult.vue:130
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength} 動画"
+
+#: src/components/SearchInput.vue:3
+msgid "My search"
+msgstr "検索"
+
+#: src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr "検索!"
+
+#: src/components/SearchInput.vue:36
+msgid "Explore!"
+msgstr "検索！"
+
+#: src/components/SearchWarning.vue:8
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner."
+msgstr ""
+"<strong>%{indexName}</strong>は検索に一致した動画やチャンネルを表示しますが、"
+"それらの投稿者でもなければ所有者でもありません。"
+
+#: src/components/SearchWarning.vue:16
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"動画に何か問題があると気づいたら、動画が投稿されたPeerTubeウェブサイトの管理"
+"者に報告してください。"
+
+#: src/components/SortButton.vue:3
+msgid "Sort by:"
+msgstr "並び替え："
+
+#: src/components/SortButton.vue:7
+msgid "Best match"
+msgstr "最も合った動画"
+
+#: src/components/SortButton.vue:9
+msgid "Most recent"
+msgstr "最新の動画"
+
+#: src/components/SortButton.vue:11
+msgid "Least recent"
+msgstr "過去の動画から順に"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr "ライブ配信"
+
+#: src/components/VideoResult.vue:29
+msgid "Published by"
+msgstr "投稿者"
+
+#: src/components/VideoResult.vue:50
+msgid "Language:"
+msgstr "言語:"
+
+#: src/components/VideoResult.vue:120
+msgid "Watch the video on %{host}"
+msgstr "%{host}で動画を見る"
+
+#: src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
@@ -529,124 +582,49 @@ msgstr ""
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} のPeerTubeウェブサイト</a>の中から検索しましょう!"
 
-#: src/components/Footer.vue:13 src/components/Footer.vue:14
-msgid "Search Index source code"
-msgstr "検索インデックスのソースコード"
-
-#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
-#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
-msgid "Search!"
-msgstr "検索!"
-
-#: src/components/Filters.vue:275
-msgid "Short (< 4 min)"
-msgstr "短い(4分以下)"
-
-#: src/components/Filters.vue:354
-msgid "Shqip"
-msgstr ""
-
-#: src/components/Filters.vue:353
-msgid "Slovenčina"
-msgstr ""
-
-#: src/components/SortButton.vue:3
-msgid "Sort by:"
-msgstr "並び替え："
-
-#: src/components/Filters.vue:294
-msgid "Sports"
-msgstr "スポーツ"
-
-#: src/components/Filters.vue:337
-#, fuzzy
-msgid "Suomi"
-msgstr "フィンランド語"
-
-#: src/components/Filters.vue:355
-#, fuzzy
-msgid "Svenska"
-msgstr "スウェーデン語"
-
-#: src/components/Filters.vue:345
-msgid "Taqbaylit"
-msgstr ""
-
-#: src/components/Filters.vue:360
-msgid "Tiếng Việt"
-msgstr ""
-
-#: src/components/Filters.vue:250
-msgid "Today"
-msgstr "今日"
-
-#: src/views/Search.vue:10 src/views/Search.vue:9
+#: src/views/Search.vue:9
 msgid "Toggle warning information"
 msgstr "警告情報を設定"
 
-#: src/components/Filters.vue:357
-msgid "Toki Pona"
-msgstr ""
+#: src/views/Search.vue:26
+msgid "Filters"
+msgstr "フィルター"
 
-#: src/components/Filters.vue:295
-msgid "Travels"
-msgstr "旅行"
+#: src/views/Search.vue:40
+msgid "No results found."
+msgstr "検索結果はありませんでした。"
 
-#: src/components/Filters.vue:358
-msgid "Türkçe"
-msgstr ""
+#: src/views/Search.vue:43
+msgid "%{totalResults} result found:"
+msgid_plural "%{totalResults} results found:"
+msgstr[0] "%{totalResults}件の検索結果:"
 
-#: src/components/Filters.vue:292
-msgid "Vehicles"
-msgstr "乗り物"
+#: src/views/Search.vue:52
+msgid "%{totalVideos} video"
+msgid_plural "%{totalVideos} videos"
+msgstr[0] "%{totalVideos} 動画"
 
-#: src/components/Filters.vue:60
-msgid "VOD videos"
-msgstr "ビデオ・オン・デマンド動画"
+#: src/views/Search.vue:67
+msgid "Display more videos"
+msgstr "さらに動画を表示"
 
-#: src/components/PlaylistResult.vue:114
-msgid "Watch the playlist on %{host}"
-msgstr "%{host}でプレイリストを見る"
+#: src/views/Search.vue:77
+msgid "%{totalChannels} channel"
+msgid_plural "%{totalChannels} channels"
+msgstr[0] "%{totalChannels} チャンネル"
 
-#: src/components/VideoResult.vue:123
-msgid "Watch the video on %{host}"
-msgstr "%{host}で動画を見る"
+#: src/views/Search.vue:95
+msgid "Display more channels"
+msgstr "さらにチャンネルを表示"
 
-#: src/components/Filters.vue:14
-msgid "Yes"
-msgstr "はい"
+#: src/views/Search.vue:105
+msgid "%{totalPlaylists} playlist"
+msgid_plural "%{totalPlaylists} playlists"
+msgstr[0] "%{totalPlaylists} プレイリスト"
 
-#: src/components/Filters.vue:332
-msgid "ελληνικά"
-msgstr "ギリシア語"
-
-#: src/components/Filters.vue:359
-msgid "украї́нська мо́ва"
-msgstr ""
-
-#: src/components/Filters.vue:328
-msgid "العربية"
-msgstr ""
-
-#: src/components/Filters.vue:336
-msgid "فارسی"
-msgstr ""
-
-#: src/components/Filters.vue:356
-msgid "ไทย"
-msgstr ""
-
-#: src/components/Filters.vue:344
-msgid "日本語"
-msgstr "日本語"
-
-#: src/components/Filters.vue:361
-msgid "简体中文（中国）"
-msgstr "简体中文（中国）"
-
-#: src/components/Filters.vue:362
-msgid "繁體中文（台灣）"
-msgstr ""
+#: src/views/Search.vue:123
+msgid "Display more playlists"
+msgstr "さらにプレイリストを表示"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

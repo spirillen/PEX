@@ -14,45 +14,14 @@ msgstr ""
 "< 90 || n % 100 > 99)) ? 2 : ((n != 0 && n % 1000000 == 0) ? 3 : 4)));\n"
 "X-Generator: Weblate 5.10.4\n"
 
-#: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
-#: src/views/Search.vue:72
-msgid "%{totalChannels} channel"
-msgid_plural "%{totalChannels} channels"
-msgstr[0] "%{totalChannels} chadenn"
-msgstr[1] "%{totalChannels} chadenn"
-msgstr[2] "%{totalChannels} chadenn"
-msgstr[3] "%{totalChannels} chadenn"
-msgstr[4] "%{totalChannels} chadenn"
+#: src/components/ActorMiniature.vue:43
+msgid "Go on this channel page"
+msgstr "Mont da bajenn ar chadenn-mañ"
 
-#: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
-#: src/views/Search.vue:96
-msgid "%{totalPlaylists} playlist"
-msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] "%{totalPlaylists} roll-lenn"
-msgstr[1] "%{totalPlaylists} roll-lenn"
-msgstr[2] "%{totalPlaylists} roll-lenn"
-msgstr[3] "%{totalPlaylists} roll-lenn"
-msgstr[4] "%{totalPlaylists} roll-lenn"
+#: src/components/ActorMiniature.vue:45
+msgid "Go on this account page"
+msgstr "Mont da bajenn ar gont-mañ"
 
-#: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-msgid "%{totalResults} result found:"
-msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{totalResults} disoc'h bet kavet:"
-msgstr[1] "%{totalResults} zisoc'h bet kavet:"
-msgstr[2] "%{totalResults} disoc'h bet kavet:"
-msgstr[3] "%{totalResults} disoc'h bet kavet:"
-msgstr[4] "%{totalResults} disoc'h bet kavet:"
-
-#: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-msgid "%{totalVideos} video"
-msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{totalVideos} video"
-msgstr[1] "%{totalVideos} video"
-msgstr[2] "%{totalVideos} video"
-msgstr[3] "%{totalVideos} video"
-msgstr[4] "%{totalVideos} video"
-
-#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
@@ -62,397 +31,42 @@ msgstr[2] "%{videosCount} video"
 msgstr[3] "%{videosCount} video"
 msgstr[4] "%{videosCount} video"
 
-#: src/components/PlaylistResult.vue:118
-msgid "%{videosLength} video"
-msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} video"
-msgstr[1] "%{videosLength} video"
-msgstr[2] "%{videosLength} video"
-msgstr[3] "%{videosLength} video"
-msgstr[4] "%{videosLength} video"
-
-#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-msgid ""
-"<strong>%{indexName}</strong> displays videos and channels that match your "
-"search but is not the publisher, nor the owner."
-msgstr ""
-"Skrammañ a ra <strong>%{indexName}</strong> videoioù ha chadennoù a genglot "
-"gant ho enklask met hemañ n'eo nag an embanner nag ar perc'henn."
-
-#: src/components/Footer.vue:6 src/components/Footer.vue:7
-#, fuzzy
-msgid "A free software to take back control of your videos"
-msgstr "Ur meziant dieub evit adkemer reolerezh eus ho videoioù"
-
-#: src/components/Header.vue:17 src/components/Header.vue:18
-msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://"
-"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
-"playlists"
-msgstr ""
-"Ur c'heflusker enklask evit videoioù, chadennoù ha rolloù-lenn <a "
-"class=\"peertube-link\" href=\"https://joinpeertube.org\" "
-"target=\"_blank\">PeerTube</a>"
-
-#: src/components/Filters.vue:303
-msgid "Activism"
-msgstr "Difreterezh"
-
-#: src/components/Filters.vue:239
-msgid "Add tag"
-msgstr "Ouzhpennañ ur ger-alc'hwez"
-
-#: src/components/Filters.vue:151
-msgid "All of these tags"
-msgstr "An holl c'herioù-alc'hwez-mañ"
-
-#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
-#: src/components/PlaylistResult.vue:46
-msgid "and updated on"
-msgstr "hag hizivaet abaoe an/ar"
-
-#: src/components/Filters.vue:305
-msgid "Animals"
-msgstr "Loened"
-
-#: src/components/Filters.vue:246 src/components/Filters.vue:271
-msgid "Any"
-msgstr "Ne vern"
-
-#: src/components/Filters.vue:231
-msgid "Apply filters"
-msgstr "Arloañ ar siloù"
-
-#: src/components/Filters.vue:293
-msgid "Art"
-msgstr "Arz"
-
-#: src/components/Filters.vue:313
-msgid "Attribution"
-msgstr "Deroadenn"
-
-#: src/components/Filters.vue:315
-msgid "Attribution - No Derivatives"
-msgstr "Deroadenn - Diarroudenn ebet"
-
-#: src/components/Filters.vue:316
-msgid "Attribution - Non Commercial"
-msgstr "Deroadenn - Digenwerzhel"
-
-#: src/components/Filters.vue:318
-msgid "Attribution - Non Commercial - No Derivatives"
-msgstr "Deroadenn - Digenwerzhel - Diarroudenn ebet"
-
-#: src/components/Filters.vue:317
-msgid "Attribution - Non Commercial - Share Alike"
-msgstr "Deroadenn - Digenwerzhel - Rannañ gant ar memes diferadennoù"
-
-#: src/components/Filters.vue:314
-msgid "Attribution - Share Alike"
-msgstr "Deroadenn - Rannañ gant ar memes diferadennoù"
-
-#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
-msgid "Best match"
-msgstr "Kenglotadenn wellañ"
-
-#: src/components/Filters.vue:329
-msgid "Català"
-msgstr "Català (Katalaneg)"
-
-#: src/components/Filters.vue:94
-msgid "Category"
-msgstr "Rummad"
-
-#: src/components/Filters.vue:330
-msgid "Čeština"
-msgstr "Čeština (Tchekeg)"
-
-#: src/components/InterfaceLanguageDropdown.vue:34
-msgid "Change interface language"
-msgstr "Kemmañ yezh an etrefas"
-
-#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
 #: src/components/ChannelResult.vue:33
 msgid "Channel created on platform"
 msgstr "Krouet eo bet ar chadenn war ar savenn"
-
-#: src/components/Header.vue:7
-msgid "Come back to homepage"
-msgstr "Distreiñ d'ar bennbajenn"
-
-#: src/components/Filters.vue:298
-msgid "Comedy"
-msgstr "Komedi"
-
-#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
-#: src/components/PlaylistResult.vue:43
-msgid "Created by"
-msgstr "Krouet gant"
-
-#: src/components/Filters.vue:331
-msgid "Deutsch"
-msgstr "Deutsch (Alamaneg)"
-
-#: src/components/Header.vue:25 src/components/Header.vue:26
-msgid ""
-"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-msgstr ""
-"Diorroet gant <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
 
 #: src/components/ChannelResult.vue:83
 msgid "Discover this channel on %{host}"
 msgstr "Dizoloiñ ar chadenn-mañ war %{host}"
 
-#: src/components/Filters.vue:101 src/components/Filters.vue:102
-msgid "Display all categories"
-msgstr "Skrammañ an holl rummadoù"
-
-#: src/components/Filters.vue:139 src/components/Filters.vue:140
-msgid "Display all languages"
-msgstr "Skrammañ an holl yezhoù"
-
-#: src/components/Filters.vue:120 src/components/Filters.vue:121
-msgid "Display all licenses"
-msgstr "Skrammañ an holl lañvazioù"
-
-#: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
-#: src/views/Search.vue:83
-msgid "Display more channels"
-msgstr "Skrammañ muioc'h a chadennoù"
-
-#: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
-#: src/views/Search.vue:99
-msgid "Display more playlists"
-msgstr "Skrammañ muioc'h a rolloù-lenn"
-
-#: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-msgid "Display more videos"
-msgstr "Skrammañ muioc'h a videoioù"
-
-#: src/components/Filters.vue:47 src/components/Filters.vue:48
-msgid "Display only"
-msgstr "Skrammañ nemetken"
-
-#: src/components/Filters.vue:4 src/components/Filters.vue:5
+#: src/components/Filters.vue:5
 msgid "Display sensitive content"
 msgstr "Skrammañ endalc'had kizidik"
 
-#: src/components/Filters.vue:80 src/components/Filters.vue:81
-msgid "Duration"
-msgstr "Pad"
+#: src/components/Filters.vue:8 src/components/Filters.vue:27
+#: src/components/Filters.vue:50 src/components/Filters.vue:69
+#: src/components/Filters.vue:83 src/components/Filters.vue:96
+#: src/components/Filters.vue:115 src/components/Filters.vue:134
+#: src/components/Filters.vue:153 src/components/Filters.vue:167
+msgid "Reset"
+msgstr "Adderaouekaat"
 
-#: src/components/Filters.vue:302
-msgid "Education"
-msgstr "Deskadurezh"
-
-#: src/components/Filters.vue:325
-msgid "English"
-msgstr "English (Saozneg)"
-
-#: src/components/Filters.vue:299
-msgid "Entertainment"
-msgstr "Diduell"
-
-#: src/components/Filters.vue:334
-msgid "Español"
-msgstr "Español / Castellano (Spagnoleg / Kastilhaneg)"
-
-#: src/components/Filters.vue:333
-msgid "Esperanto"
-msgstr "Esperanto (Esperanteg)"
-
-#: src/components/Filters.vue:335
-msgid "Euskara"
-msgstr "Euskara (Euskareg)"
-
-#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
-#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
-msgid "Explore!"
-msgstr "Ergerzhout!"
-
-#: src/components/Filters.vue:291
-msgid "Films"
-msgstr "Filmoù"
-
-#: src/views/Search.vue:22 src/views/Search.vue:23
-msgid "Filters"
-msgstr "Siloù"
-
-#: src/components/Filters.vue:307
-msgid "Food"
-msgstr "Boued"
-
-#: src/components/Filters.vue:326
-msgid "Français"
-msgstr "Français (Galleg)"
-
-#: src/components/Filters.vue:338
-msgid "Gàidhlig"
-msgstr "Gàidhlig (Gouezeleg Skos)"
-
-#: src/components/Filters.vue:339
-msgid "Galego"
-msgstr "Galego (Galizeg)"
-
-#: src/components/Filters.vue:296
-msgid "Gaming"
-msgstr "C'hoarioù video"
-
-#: src/components/ActorMiniature.vue:45
-msgid "Go on this account page"
-msgstr "Mont da bajenn ar gont-mañ"
-
-#: src/components/ActorMiniature.vue:43
-msgid "Go on this channel page"
-msgstr "Mont da bajenn ar chadenn-mañ"
-
-#: src/components/Filters.vue:301
-msgid "How To"
-msgstr "Doare implij"
-
-#: src/components/Filters.vue:340
-msgid "Hrvatski"
-msgstr "Hrvatski (Kroateg)"
-
-#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-#, fuzzy
-msgid ""
-"If you notice any problems with a video, report it to the administrators on "
-"the PeerTube website where the video is published."
-msgstr ""
-"Ma c'hoarvez ur gudenn bennak gant ur video, danevellit anezhi d'an ardeaded "
-"al lec'hienn PeerTube lec'h vez embannet ar video."
-
-#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
-#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
-#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
-msgid "In channel"
-msgstr "er chadenn"
-
-#: src/components/Filters.vue:342
-msgid "Íslenska"
-msgstr "Íslenska (Islandeg)"
-
-#: src/components/Filters.vue:343
-msgid "Italiano"
-msgstr "Italiano (Italianeg)"
-
-#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
-msgid "Keyword, channel, video, playlist, etc."
-msgstr "Ger-alc'hwez, chadenn, video, roll-lenn, h.a."
-
-#: src/components/Filters.vue:306
-msgid "Kids"
-msgstr "Bugale"
-
-#: src/components/Filters.vue:132
-msgid "Language"
-msgstr "Yezh"
-
-#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
-#: src/components/VideoResult.vue:53
-msgid "Language:"
-msgstr "Yezh:"
-
-#: src/components/Filters.vue:258
-msgid "Last 30 days"
-msgstr "An 30 deiz diwezhañ"
-
-#: src/components/Filters.vue:262
-msgid "Last 365 days"
-msgstr "An 365 deiz diwezhañ"
-
-#: src/components/Filters.vue:254
-msgid "Last 7 days"
-msgstr "Ar 7 deiz diwezhañ"
-
-#: src/components/Footer.vue:11 src/components/Footer.vue:12
-msgid "Learn more about PeerTube"
-msgstr "Gouzout hiroc'h diwar-benn PeerTube"
-
-#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
-msgid "Least recent"
-msgstr "Koshañ"
-
-#: src/components/Footer.vue:15 src/components/Footer.vue:16
-msgid "Legal notices"
-msgstr "Menegoù lezennel"
-
-#: src/components/Filters.vue:113
-msgid "Licence"
-msgstr "Lañvaz"
-
-#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
-msgid "LIVE"
-msgstr "WAR-EEUN"
-
-#: src/components/Filters.vue:55
-msgid "Live videos"
-msgstr "Videoioù war-eeun"
-
-#: src/components/Filters.vue:283
-msgid "Long (> 10 min)"
-msgstr "Hir (> 10 mun)"
-
-#: src/components/Filters.vue:341
-msgid "Magyar"
-msgstr "Magyar (Hungareg)"
-
-#: src/components/Filters.vue:279
-msgid "Medium (4-10 min)"
-msgstr "Krenn (4-10 mun)"
-
-#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
-msgid "Most recent"
-msgstr "Nevesañ"
-
-#: src/components/Filters.vue:290
-msgid "Music"
-msgstr "Sonerezh"
-
-#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
-msgid "My search"
-msgstr "Ma c'hlask"
-
-#: src/components/Filters.vue:346
-msgid "Nederlands"
-msgstr "Nederlands (Izelvroeg)"
-
-#: src/components/Filters.vue:300
-msgid "News & Politics"
-msgstr "Keleier ha politikerezh"
-
-#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
-msgid "Next page"
-msgstr "Pajenn war-lerc'h"
+#: src/components/Filters.vue:14
+msgid "Yes"
+msgstr "Ya"
 
 #: src/components/Filters.vue:19
 msgid "No"
 msgstr "Ket"
 
-#: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-msgid "No results found."
-msgstr "Disoc'h ebet bet kavet."
+#: src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "Silañ dre rizh an disoc'h"
 
-#: src/components/Filters.vue:347
-msgid "Norsk"
-msgstr ""
-
-#: src/components/Filters.vue:348
-msgid "Occitan"
-msgstr "Occitan (Okitaneg)"
-
-#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
-#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
-#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
-msgid "On platform"
-msgstr "War ar savenn"
-
-#: src/components/Filters.vue:165
-msgid "One of these tags"
-msgstr "Unan eus ar gerioù-alc'hwez-mañ"
+#: src/components/Filters.vue:32
+msgid "Only videos"
+msgstr "Videoioù nemetken"
 
 #: src/components/Filters.vue:37
 msgid "Only channels"
@@ -462,17 +76,297 @@ msgstr "Chadennoù nemetken"
 msgid "Only playlists"
 msgstr "Rolloù-lenn nemetken"
 
-#: src/components/Filters.vue:32
-msgid "Only videos"
-msgstr "Videoioù nemetken"
+#: src/components/Filters.vue:48
+msgid "Display only"
+msgstr "Skrammañ nemetken"
+
+#: src/components/Filters.vue:55
+msgid "Live videos"
+msgstr "Videoioù war-eeun"
+
+#: src/components/Filters.vue:60
+msgid "VOD videos"
+msgstr "Videoioù VOD"
+
+#: src/components/Filters.vue:66
+msgid "Published date"
+msgstr "Deiziad an embann"
+
+#: src/components/Filters.vue:81
+msgid "Duration"
+msgstr "Pad"
+
+#: src/components/Filters.vue:94
+msgid "Category"
+msgstr "Rummad"
+
+#: src/components/Filters.vue:102
+msgid "Display all categories"
+msgstr "Skrammañ an holl rummadoù"
+
+#: src/components/Filters.vue:113
+msgid "Licence"
+msgstr "Lañvaz"
+
+#: src/components/Filters.vue:121
+msgid "Display all licenses"
+msgstr "Skrammañ an holl lañvazioù"
+
+#: src/components/Filters.vue:132
+msgid "Language"
+msgstr "Yezh"
+
+#: src/components/Filters.vue:140
+msgid "Display all languages"
+msgstr "Skrammañ an holl yezhoù"
+
+#: src/components/Filters.vue:151
+msgid "All of these tags"
+msgstr "An holl c'herioù-alc'hwez-mañ"
+
+#: src/components/Filters.vue:165
+msgid "One of these tags"
+msgstr "Unan eus ar gerioù-alc'hwez-mañ"
 
 #: src/components/Filters.vue:179
 msgid "PeerTube instance"
 msgstr "Eriol PeerTube"
 
+#: src/components/Filters.vue:231
+msgid "Apply filters"
+msgstr "Arloañ ar siloù"
+
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
+msgid "Keyword, channel, video, playlist, etc."
+msgstr "Ger-alc'hwez, chadenn, video, roll-lenn, h.a."
+
+#: src/components/Filters.vue:239
+msgid "Add tag"
+msgstr "Ouzhpennañ ur ger-alc'hwez"
+
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
+msgid "Any"
+msgstr "Ne vern"
+
+#: src/components/Filters.vue:250
+msgid "Today"
+msgstr "Hiziv"
+
+#: src/components/Filters.vue:254
+msgid "Last 7 days"
+msgstr "Ar 7 deiz diwezhañ"
+
+#: src/components/Filters.vue:258
+msgid "Last 30 days"
+msgstr "An 30 deiz diwezhañ"
+
+#: src/components/Filters.vue:262
+msgid "Last 365 days"
+msgstr "An 365 deiz diwezhañ"
+
+#: src/components/Filters.vue:275
+msgid "Short (< 4 min)"
+msgstr "Berr (<4 mun)"
+
+#: src/components/Filters.vue:279
+msgid "Medium (4-10 min)"
+msgstr "Krenn (4-10 mun)"
+
+#: src/components/Filters.vue:283
+msgid "Long (> 10 min)"
+msgstr "Hir (> 10 mun)"
+
+#: src/components/Filters.vue:290
+msgid "Music"
+msgstr "Sonerezh"
+
+#: src/components/Filters.vue:291
+msgid "Films"
+msgstr "Filmoù"
+
+#: src/components/Filters.vue:292
+msgid "Vehicles"
+msgstr "Gweturajoù"
+
+#: src/components/Filters.vue:293
+msgid "Art"
+msgstr "Arz"
+
+#: src/components/Filters.vue:294
+msgid "Sports"
+msgstr "Sportoù"
+
+#: src/components/Filters.vue:295
+msgid "Travels"
+msgstr "Beajoù"
+
+#: src/components/Filters.vue:296
+msgid "Gaming"
+msgstr "C'hoarioù video"
+
 #: src/components/Filters.vue:297
 msgid "People"
 msgstr "Tud brudet"
+
+#: src/components/Filters.vue:298
+msgid "Comedy"
+msgstr "Komedi"
+
+#: src/components/Filters.vue:299
+msgid "Entertainment"
+msgstr "Diduell"
+
+#: src/components/Filters.vue:300
+msgid "News & Politics"
+msgstr "Keleier ha politikerezh"
+
+#: src/components/Filters.vue:301
+msgid "How To"
+msgstr "Doare implij"
+
+#: src/components/Filters.vue:302
+msgid "Education"
+msgstr "Deskadurezh"
+
+#: src/components/Filters.vue:303
+msgid "Activism"
+msgstr "Difreterezh"
+
+#: src/components/Filters.vue:304
+msgid "Science & Technology"
+msgstr "Skiantoù ha Teknologiezh"
+
+#: src/components/Filters.vue:305
+msgid "Animals"
+msgstr "Loened"
+
+#: src/components/Filters.vue:306
+msgid "Kids"
+msgstr "Bugale"
+
+#: src/components/Filters.vue:307
+msgid "Food"
+msgstr "Boued"
+
+#: src/components/Filters.vue:313
+msgid "Attribution"
+msgstr "Deroadenn"
+
+#: src/components/Filters.vue:314
+msgid "Attribution - Share Alike"
+msgstr "Deroadenn - Rannañ gant ar memes diferadennoù"
+
+#: src/components/Filters.vue:315
+msgid "Attribution - No Derivatives"
+msgstr "Deroadenn - Diarroudenn ebet"
+
+#: src/components/Filters.vue:316
+msgid "Attribution - Non Commercial"
+msgstr "Deroadenn - Digenwerzhel"
+
+#: src/components/Filters.vue:317
+msgid "Attribution - Non Commercial - Share Alike"
+msgstr "Deroadenn - Digenwerzhel - Rannañ gant ar memes diferadennoù"
+
+#: src/components/Filters.vue:318
+msgid "Attribution - Non Commercial - No Derivatives"
+msgstr "Deroadenn - Digenwerzhel - Diarroudenn ebet"
+
+#: src/components/Filters.vue:319
+msgid "Public Domain Dedication"
+msgstr "Domani foran"
+
+#: src/components/Filters.vue:325
+msgid "English"
+msgstr "English (Saozneg)"
+
+#: src/components/Filters.vue:326
+msgid "Français"
+msgstr "Français (Galleg)"
+
+#: src/components/Filters.vue:328
+msgid "العربية"
+msgstr "(Arabeg) العربية"
+
+#: src/components/Filters.vue:329
+msgid "Català"
+msgstr "Català (Katalaneg)"
+
+#: src/components/Filters.vue:330
+msgid "Čeština"
+msgstr "Čeština (Tchekeg)"
+
+#: src/components/Filters.vue:331
+msgid "Deutsch"
+msgstr "Deutsch (Alamaneg)"
+
+#: src/components/Filters.vue:332
+msgid "ελληνικά"
+msgstr "ελληνικά (Gresianeg)"
+
+#: src/components/Filters.vue:333
+msgid "Esperanto"
+msgstr "Esperanto (Esperanteg)"
+
+#: src/components/Filters.vue:334
+msgid "Español"
+msgstr "Español / Castellano (Spagnoleg / Kastilhaneg)"
+
+#: src/components/Filters.vue:335
+msgid "Euskara"
+msgstr "Euskara (Euskareg)"
+
+#: src/components/Filters.vue:336
+msgid "فارسی"
+msgstr "فارسی (Perseg)"
+
+#: src/components/Filters.vue:337
+msgid "Suomi"
+msgstr "Suomi (Finneg)"
+
+#: src/components/Filters.vue:338
+msgid "Gàidhlig"
+msgstr "Gàidhlig (Gouezeleg Skos)"
+
+#: src/components/Filters.vue:339
+msgid "Galego"
+msgstr "Galego (Galizeg)"
+
+#: src/components/Filters.vue:340
+msgid "Hrvatski"
+msgstr "Hrvatski (Kroateg)"
+
+#: src/components/Filters.vue:341
+msgid "Magyar"
+msgstr "Magyar (Hungareg)"
+
+#: src/components/Filters.vue:342
+msgid "Íslenska"
+msgstr "Íslenska (Islandeg)"
+
+#: src/components/Filters.vue:343
+msgid "Italiano"
+msgstr "Italiano (Italianeg)"
+
+#: src/components/Filters.vue:344
+msgid "日本語"
+msgstr "日本語 (Japaneg)"
+
+#: src/components/Filters.vue:345
+msgid "Taqbaylit"
+msgstr "Taqbaylit (Kabileg)"
+
+#: src/components/Filters.vue:346
+msgid "Nederlands"
+msgstr "Nederlands (Izelvroeg)"
+
+#: src/components/Filters.vue:347
+msgid "Norsk"
+msgstr ""
+
+#: src/components/Filters.vue:348
+msgid "Occitan"
+msgstr "Occitan (Okitaneg)"
 
 #: src/components/Filters.vue:349
 msgid "Polski"
@@ -486,51 +380,192 @@ msgstr "Português (Brasil) (Portugaleg (Brazil))"
 msgid "Português (Portugal)"
 msgstr "Português (Portugal) (Portugaleg (Portugal))"
 
-#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
-msgid "Previous page"
-msgstr "Pajenn a-raok"
-
-#: src/components/Filters.vue:319
-msgid "Public Domain Dedication"
-msgstr "Domani foran"
-
-#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
-#: src/components/VideoResult.vue:32
-msgid "Published by"
-msgstr "Embannet gant"
-
-#: src/components/Filters.vue:65 src/components/Filters.vue:66
-msgid "Published date"
-msgstr "Deiziad an embann"
-
 #: src/components/Filters.vue:352
 msgid "Pусский"
 msgstr "Pусский (Rusianeg)"
 
-#: src/components/Filters.vue:114 src/components/Filters.vue:115
-#: src/components/Filters.vue:133 src/components/Filters.vue:134
-#: src/components/Filters.vue:152 src/components/Filters.vue:153
-#: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:167 src/components/Filters.vue:26
-#: src/components/Filters.vue:27 src/components/Filters.vue:49
-#: src/components/Filters.vue:50 src/components/Filters.vue:68
-#: src/components/Filters.vue:69 src/components/Filters.vue:7
-#: src/components/Filters.vue:8 src/components/Filters.vue:82
-#: src/components/Filters.vue:83 src/components/Filters.vue:95
-#: src/components/Filters.vue:96
-msgid "Reset"
-msgstr "Adderaouekaat"
+#: src/components/Filters.vue:353
+msgid "Slovenčina"
+msgstr "Slovenčina (Slovakeg)"
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#: src/components/Filters.vue:354
+msgid "Shqip"
+msgstr "Shqip (Albaneg)"
+
+#: src/components/Filters.vue:355
+msgid "Svenska"
+msgstr "Svenska (Svedeg)"
+
+#: src/components/Filters.vue:356
+msgid "ไทย"
+msgstr "ไทย (Taieg)"
+
+#: src/components/Filters.vue:357
+msgid "Toki Pona"
+msgstr "Toki Pona"
+
+#: src/components/Filters.vue:358
+msgid "Türkçe"
+msgstr "Türkçe (Turkeg)"
+
+#: src/components/Filters.vue:359
+msgid "украї́нська мо́ва"
+msgstr "украї́нська мо́ва (Ukraineg)"
+
+#: src/components/Filters.vue:360
+msgid "Tiếng Việt"
+msgstr "Tiếng Việt (Vietnameg)"
+
+#: src/components/Filters.vue:361
+msgid "简体中文（中国）"
+msgstr "简体中文（中国）(Sinalunioù eeunaet)"
+
+#: src/components/Filters.vue:362
+msgid "繁體中文（台灣）"
+msgstr "繁體中文（台灣）(Sinalunioù hengounel)"
+
+#: src/components/Footer.vue:7
 #, fuzzy
-msgid "Result type"
-msgstr "Silañ dre rizh an disoc'h"
+msgid "A free software to take back control of your videos"
+msgstr "Ur meziant dieub evit adkemer reolerezh eus ho videoioù"
 
-#: src/components/Filters.vue:304
-msgid "Science & Technology"
-msgstr "Skiantoù ha Teknologiezh"
+#: src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr "Gouzout hiroc'h diwar-benn PeerTube"
 
-#: src/views/Home.vue:15 src/views/Home.vue:16
+#: src/components/Footer.vue:14
+msgid "Search Index source code"
+msgstr "Boneg tarzh an ibil klask"
+
+#: src/components/Footer.vue:16
+msgid "Legal notices"
+msgstr "Menegoù lezennel"
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr "Distreiñ d'ar bennbajenn"
+
+#: src/components/Header.vue:18
+msgid ""
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
+msgstr ""
+"Ur c'heflusker enklask evit videoioù, chadennoù ha rolloù-lenn <a "
+"class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a>"
+
+#: src/components/Header.vue:26
+msgid ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+msgstr ""
+"Diorroet gant <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+
+#: src/components/InterfaceLanguageDropdown.vue:34
+msgid "Change interface language"
+msgstr "Kemmañ yezh an etrefas"
+
+#: src/components/Pagination.vue:4
+msgid "Previous page"
+msgstr "Pajenn a-raok"
+
+#: src/components/Pagination.vue:20
+msgid "Next page"
+msgstr "Pajenn war-lerc'h"
+
+#: src/components/PlaylistResult.vue:45
+msgid "Created by"
+msgstr "Krouet gant"
+
+#: src/components/PlaylistResult.vue:48
+msgid "and updated on"
+msgstr "hag hizivaet abaoe an/ar"
+
+#: src/components/PlaylistResult.vue:54 src/components/VideoResult.vue:38
+msgid "In channel"
+msgstr "er chadenn"
+
+#: src/components/PlaylistResult.vue:60 src/components/VideoResult.vue:44
+msgid "On platform"
+msgstr "War ar savenn"
+
+#: src/components/PlaylistResult.vue:126
+msgid "Watch the playlist on %{host}"
+msgstr "Sellout ouzh ar roll-lenn war %{host}"
+
+#: src/components/PlaylistResult.vue:130
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength} video"
+msgstr[1] "%{videosLength} video"
+msgstr[2] "%{videosLength} video"
+msgstr[3] "%{videosLength} video"
+msgstr[4] "%{videosLength} video"
+
+#: src/components/SearchInput.vue:3
+msgid "My search"
+msgstr "Ma c'hlask"
+
+#: src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr "Klask!"
+
+#: src/components/SearchInput.vue:36
+msgid "Explore!"
+msgstr "Ergerzhout!"
+
+#: src/components/SearchWarning.vue:8
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner."
+msgstr ""
+"Skrammañ a ra <strong>%{indexName}</strong> videoioù ha chadennoù a genglot "
+"gant ho enklask met hemañ n'eo nag an embanner nag ar perc'henn."
+
+#: src/components/SearchWarning.vue:16
+#, fuzzy
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"Ma c'hoarvez ur gudenn bennak gant ur video, danevellit anezhi d'an ardeaded "
+"al lec'hienn PeerTube lec'h vez embannet ar video."
+
+#: src/components/SortButton.vue:3
+msgid "Sort by:"
+msgstr "Rummañ dre:"
+
+#: src/components/SortButton.vue:7
+msgid "Best match"
+msgstr "Kenglotadenn wellañ"
+
+#: src/components/SortButton.vue:9
+msgid "Most recent"
+msgstr "Nevesañ"
+
+#: src/components/SortButton.vue:11
+msgid "Least recent"
+msgstr "Koshañ"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr "WAR-EEUN"
+
+#: src/components/VideoResult.vue:29
+msgid "Published by"
+msgstr "Embannet gant"
+
+#: src/components/VideoResult.vue:50
+msgid "Language:"
+msgstr "Yezh:"
+
+#: src/components/VideoResult.vue:120
+msgid "Watch the video on %{host}"
+msgstr "Sellout ouzh ar video war %{host}"
+
+#: src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
@@ -540,122 +575,65 @@ msgstr ""
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
 "{instancesCount} lec'hienn PeerTube</a> ibiliet gant %{indexName}!"
 
-#: src/components/Footer.vue:13 src/components/Footer.vue:14
-msgid "Search Index source code"
-msgstr "Boneg tarzh an ibil klask"
-
-#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
-#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
-msgid "Search!"
-msgstr "Klask!"
-
-#: src/components/Filters.vue:275
-msgid "Short (< 4 min)"
-msgstr "Berr (<4 mun)"
-
-#: src/components/Filters.vue:354
-msgid "Shqip"
-msgstr "Shqip (Albaneg)"
-
-#: src/components/Filters.vue:353
-msgid "Slovenčina"
-msgstr "Slovenčina (Slovakeg)"
-
-#: src/components/SortButton.vue:3
-msgid "Sort by:"
-msgstr "Rummañ dre:"
-
-#: src/components/Filters.vue:294
-msgid "Sports"
-msgstr "Sportoù"
-
-#: src/components/Filters.vue:337
-msgid "Suomi"
-msgstr "Suomi (Finneg)"
-
-#: src/components/Filters.vue:355
-msgid "Svenska"
-msgstr "Svenska (Svedeg)"
-
-#: src/components/Filters.vue:345
-msgid "Taqbaylit"
-msgstr "Taqbaylit (Kabileg)"
-
-#: src/components/Filters.vue:360
-msgid "Tiếng Việt"
-msgstr "Tiếng Việt (Vietnameg)"
-
-#: src/components/Filters.vue:250
-msgid "Today"
-msgstr "Hiziv"
-
-#: src/views/Search.vue:10 src/views/Search.vue:9
+#: src/views/Search.vue:9
 msgid "Toggle warning information"
 msgstr "Trec'haoliñ an titour gouzav"
 
-#: src/components/Filters.vue:357
-msgid "Toki Pona"
-msgstr "Toki Pona"
+#: src/views/Search.vue:26
+msgid "Filters"
+msgstr "Siloù"
 
-#: src/components/Filters.vue:295
-msgid "Travels"
-msgstr "Beajoù"
+#: src/views/Search.vue:40
+msgid "No results found."
+msgstr "Disoc'h ebet bet kavet."
 
-#: src/components/Filters.vue:358
-msgid "Türkçe"
-msgstr "Türkçe (Turkeg)"
+#: src/views/Search.vue:43
+msgid "%{totalResults} result found:"
+msgid_plural "%{totalResults} results found:"
+msgstr[0] "%{totalResults} disoc'h bet kavet:"
+msgstr[1] "%{totalResults} zisoc'h bet kavet:"
+msgstr[2] "%{totalResults} disoc'h bet kavet:"
+msgstr[3] "%{totalResults} disoc'h bet kavet:"
+msgstr[4] "%{totalResults} disoc'h bet kavet:"
 
-#: src/components/Filters.vue:292
-msgid "Vehicles"
-msgstr "Gweturajoù"
+#: src/views/Search.vue:52
+msgid "%{totalVideos} video"
+msgid_plural "%{totalVideos} videos"
+msgstr[0] "%{totalVideos} video"
+msgstr[1] "%{totalVideos} video"
+msgstr[2] "%{totalVideos} video"
+msgstr[3] "%{totalVideos} video"
+msgstr[4] "%{totalVideos} video"
 
-#: src/components/Filters.vue:60
-msgid "VOD videos"
-msgstr "Videoioù VOD"
+#: src/views/Search.vue:67
+msgid "Display more videos"
+msgstr "Skrammañ muioc'h a videoioù"
 
-#: src/components/PlaylistResult.vue:114
-msgid "Watch the playlist on %{host}"
-msgstr "Sellout ouzh ar roll-lenn war %{host}"
+#: src/views/Search.vue:77
+msgid "%{totalChannels} channel"
+msgid_plural "%{totalChannels} channels"
+msgstr[0] "%{totalChannels} chadenn"
+msgstr[1] "%{totalChannels} chadenn"
+msgstr[2] "%{totalChannels} chadenn"
+msgstr[3] "%{totalChannels} chadenn"
+msgstr[4] "%{totalChannels} chadenn"
 
-#: src/components/VideoResult.vue:123
-msgid "Watch the video on %{host}"
-msgstr "Sellout ouzh ar video war %{host}"
+#: src/views/Search.vue:95
+msgid "Display more channels"
+msgstr "Skrammañ muioc'h a chadennoù"
 
-#: src/components/Filters.vue:14
-msgid "Yes"
-msgstr "Ya"
+#: src/views/Search.vue:105
+msgid "%{totalPlaylists} playlist"
+msgid_plural "%{totalPlaylists} playlists"
+msgstr[0] "%{totalPlaylists} roll-lenn"
+msgstr[1] "%{totalPlaylists} roll-lenn"
+msgstr[2] "%{totalPlaylists} roll-lenn"
+msgstr[3] "%{totalPlaylists} roll-lenn"
+msgstr[4] "%{totalPlaylists} roll-lenn"
 
-#: src/components/Filters.vue:332
-msgid "ελληνικά"
-msgstr "ελληνικά (Gresianeg)"
-
-#: src/components/Filters.vue:359
-msgid "украї́нська мо́ва"
-msgstr "украї́нська мо́ва (Ukraineg)"
-
-#: src/components/Filters.vue:328
-msgid "العربية"
-msgstr "(Arabeg) العربية"
-
-#: src/components/Filters.vue:336
-msgid "فارسی"
-msgstr "فارسی (Perseg)"
-
-#: src/components/Filters.vue:356
-msgid "ไทย"
-msgstr "ไทย (Taieg)"
-
-#: src/components/Filters.vue:344
-msgid "日本語"
-msgstr "日本語 (Japaneg)"
-
-#: src/components/Filters.vue:361
-msgid "简体中文（中国）"
-msgstr "简体中文（中国）(Sinalunioù eeunaet)"
-
-#: src/components/Filters.vue:362
-msgid "繁體中文（台灣）"
-msgstr "繁體中文（台灣）(Sinalunioù hengounel)"
+#: src/views/Search.vue:123
+msgid "Display more playlists"
+msgstr "Skrammañ muioc'h a rolloù-lenn"
 
 #~ msgid "Norwegian"
 #~ msgstr "Norsk (Norvegeg)"

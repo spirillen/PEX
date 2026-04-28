@@ -10,96 +10,243 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 4.14.1\n"
 
-#: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
-#: src/views/Search.vue:72
-msgid "%{totalChannels} channel"
-msgid_plural "%{totalChannels} channels"
-msgstr[0] "%{totalChannels} 個頻道"
+#: src/components/ActorMiniature.vue:43
+msgid "Go on this channel page"
+msgstr "前往這個頻道頁面"
 
-#: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
-#: src/views/Search.vue:96
-msgid "%{totalPlaylists} playlist"
-msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] "%{totalPlaylists} 條播放清單"
+#: src/components/ActorMiniature.vue:45
+msgid "Go on this account page"
+msgstr "前往這個帳號頁面"
 
-#: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-msgid "%{totalResults} result found:"
-msgid_plural "%{totalResults} results found:"
-msgstr[0] "找到 %{totalResults} 個結果："
-
-#: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-msgid "%{totalVideos} video"
-msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{totalVideos} 部影片"
-
-#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
 msgstr[0] "%{videosCount} 部影片"
 
-#: src/components/PlaylistResult.vue:118
-msgid "%{videosLength} video"
-msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} 部影片"
+#: src/components/ChannelResult.vue:33
+msgid "Channel created on platform"
+msgstr "頻道所屬的平臺"
 
-#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-msgid ""
-"<strong>%{indexName}</strong> displays videos and channels that match your "
-"search but is not the publisher, nor the owner."
-msgstr ""
-"<strong>%{indexName}</strong> 會顯示符合您的搜尋，但不是發布者或擁有者的影片"
-"及頻道。"
+#: src/components/ChannelResult.vue:83
+msgid "Discover this channel on %{host}"
+msgstr "到 %{host} 上探索此頻道"
 
-#: src/components/Footer.vue:6 src/components/Footer.vue:7
-msgid "A free software to take back control of your videos"
-msgstr "一款可讓您取回影片主導權的自由軟體"
+#: src/components/Filters.vue:5
+msgid "Display sensitive content"
+msgstr "顯示敏感內容"
 
-#: src/components/Header.vue:17 src/components/Header.vue:18
-msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://"
-"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
-"playlists"
-msgstr ""
-"發覺 <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
-"target=\"_blank\">PeerTube</a> 影片、頻道和播放清單的搜尋引擎"
+#: src/components/Filters.vue:8 src/components/Filters.vue:27
+#: src/components/Filters.vue:50 src/components/Filters.vue:69
+#: src/components/Filters.vue:83 src/components/Filters.vue:96
+#: src/components/Filters.vue:115 src/components/Filters.vue:134
+#: src/components/Filters.vue:153 src/components/Filters.vue:167
+msgid "Reset"
+msgstr "重置"
 
-#: src/components/Filters.vue:303
-msgid "Activism"
-msgstr "行動主義"
+#: src/components/Filters.vue:14
+msgid "Yes"
+msgstr "是"
 
-#: src/components/Filters.vue:239
-msgid "Add tag"
-msgstr "新增標籤"
+#: src/components/Filters.vue:19
+msgid "No"
+msgstr "否"
+
+#: src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "要顯示的類型"
+
+#: src/components/Filters.vue:32
+msgid "Only videos"
+msgstr "只有影片"
+
+#: src/components/Filters.vue:37
+msgid "Only channels"
+msgstr "只有頻道"
+
+#: src/components/Filters.vue:42
+msgid "Only playlists"
+msgstr "只有播放清單"
+
+#: src/components/Filters.vue:48
+msgid "Display only"
+msgstr "僅顯示"
+
+#: src/components/Filters.vue:55
+msgid "Live videos"
+msgstr "直播影片"
+
+#: src/components/Filters.vue:60
+msgid "VOD videos"
+msgstr "隨選影片"
+
+#: src/components/Filters.vue:66
+msgid "Published date"
+msgstr "發布日期"
+
+#: src/components/Filters.vue:81
+msgid "Duration"
+msgstr "長度"
+
+#: src/components/Filters.vue:94
+msgid "Category"
+msgstr "分類"
+
+#: src/components/Filters.vue:102
+msgid "Display all categories"
+msgstr "顯示所有分類"
+
+#: src/components/Filters.vue:113
+msgid "Licence"
+msgstr "授權"
+
+#: src/components/Filters.vue:121
+msgid "Display all licenses"
+msgstr "顯示所有授權"
+
+#: src/components/Filters.vue:132
+msgid "Language"
+msgstr "語言"
+
+#: src/components/Filters.vue:140
+msgid "Display all languages"
+msgstr "顯示所有語言"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
 msgstr "包含這些標籤"
 
-#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
-#: src/components/PlaylistResult.vue:46
-msgid "and updated on"
-msgstr "建立並更新於"
+#: src/components/Filters.vue:165
+msgid "One of these tags"
+msgstr "標籤之中包含"
 
-#: src/components/Filters.vue:305
-msgid "Animals"
-msgstr "動物"
-
-#: src/components/Filters.vue:246 src/components/Filters.vue:271
-msgid "Any"
-msgstr "任何時間"
+#: src/components/Filters.vue:179
+msgid "PeerTube instance"
+msgstr "PeerTube 實例"
 
 #: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "套用過濾選項"
 
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
+msgid "Keyword, channel, video, playlist, etc."
+msgstr "輸入關鍵字、頻道、影片、播放清單等等。"
+
+#: src/components/Filters.vue:239
+msgid "Add tag"
+msgstr "新增標籤"
+
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
+msgid "Any"
+msgstr "任何時間"
+
+#: src/components/Filters.vue:250
+msgid "Today"
+msgstr "今天"
+
+#: src/components/Filters.vue:254
+msgid "Last 7 days"
+msgstr "過去 7 天"
+
+#: src/components/Filters.vue:258
+msgid "Last 30 days"
+msgstr "過去 30 天"
+
+#: src/components/Filters.vue:262
+msgid "Last 365 days"
+msgstr "過去 365 天"
+
+#: src/components/Filters.vue:275
+msgid "Short (< 4 min)"
+msgstr "短（＜4 分鐘）"
+
+#: src/components/Filters.vue:279
+msgid "Medium (4-10 min)"
+msgstr "中（4～10 分鐘）"
+
+#: src/components/Filters.vue:283
+msgid "Long (> 10 min)"
+msgstr "長（＞10 分鐘）"
+
+#: src/components/Filters.vue:290
+msgid "Music"
+msgstr "音樂"
+
+#: src/components/Filters.vue:291
+msgid "Films"
+msgstr "電影"
+
+#: src/components/Filters.vue:292
+msgid "Vehicles"
+msgstr "交通工具"
+
 #: src/components/Filters.vue:293
 msgid "Art"
 msgstr "藝術"
 
+#: src/components/Filters.vue:294
+msgid "Sports"
+msgstr "運動"
+
+#: src/components/Filters.vue:295
+msgid "Travels"
+msgstr "旅遊"
+
+#: src/components/Filters.vue:296
+msgid "Gaming"
+msgstr "遊戲"
+
+#: src/components/Filters.vue:297
+msgid "People"
+msgstr "人文"
+
+#: src/components/Filters.vue:298
+msgid "Comedy"
+msgstr "喜劇"
+
+#: src/components/Filters.vue:299
+msgid "Entertainment"
+msgstr "娛樂"
+
+#: src/components/Filters.vue:300
+msgid "News & Politics"
+msgstr "新聞與政治"
+
+#: src/components/Filters.vue:301
+msgid "How To"
+msgstr "教學"
+
+#: src/components/Filters.vue:302
+msgid "Education"
+msgstr "教育"
+
+#: src/components/Filters.vue:303
+msgid "Activism"
+msgstr "行動主義"
+
+#: src/components/Filters.vue:304
+msgid "Science & Technology"
+msgstr "科技"
+
+#: src/components/Filters.vue:305
+msgid "Animals"
+msgstr "動物"
+
+#: src/components/Filters.vue:306
+msgid "Kids"
+msgstr "兒童"
+
+#: src/components/Filters.vue:307
+msgid "Food"
+msgstr "食物"
+
 #: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr "姓名標示"
+
+#: src/components/Filters.vue:314
+msgid "Attribution - Share Alike"
+msgstr "姓名標示 - 相同方式分享"
 
 #: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
@@ -109,154 +256,66 @@ msgstr "姓名標示 - 禁止改作"
 msgid "Attribution - Non Commercial"
 msgstr "姓名標示 - 非商業性"
 
-#: src/components/Filters.vue:318
-msgid "Attribution - Non Commercial - No Derivatives"
-msgstr "姓名標示 - 非商業性 - 禁止改作"
-
 #: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "姓名標示 - 非商業性 - 相同方式分享"
 
-#: src/components/Filters.vue:314
-msgid "Attribution - Share Alike"
-msgstr "姓名標示 - 相同方式分享"
+#: src/components/Filters.vue:318
+msgid "Attribution - Non Commercial - No Derivatives"
+msgstr "姓名標示 - 非商業性 - 禁止改作"
 
-#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
-msgid "Best match"
-msgstr "最符合"
-
-#: src/components/Filters.vue:329
-msgid "Català"
-msgstr "加泰蘭文（Català）"
-
-#: src/components/Filters.vue:94
-msgid "Category"
-msgstr "分類"
-
-#: src/components/Filters.vue:330
-msgid "Čeština"
-msgstr "捷克文（Čeština）"
-
-#: src/components/InterfaceLanguageDropdown.vue:34
-msgid "Change interface language"
-msgstr "變更介面語言"
-
-#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
-#: src/components/ChannelResult.vue:33
-msgid "Channel created on platform"
-msgstr "頻道所屬的平臺"
-
-#: src/components/Header.vue:7
-msgid "Come back to homepage"
-msgstr "回到首頁"
-
-#: src/components/Filters.vue:298
-msgid "Comedy"
-msgstr "喜劇"
-
-#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
-#: src/components/PlaylistResult.vue:43
-msgid "Created by"
-msgstr "由"
-
-#: src/components/Filters.vue:331
-msgid "Deutsch"
-msgstr "德文（Deutsch）"
-
-#: src/components/Header.vue:25 src/components/Header.vue:26
-msgid ""
-"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-msgstr ""
-"由 <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a> 開發"
-
-#: src/components/ChannelResult.vue:83
-msgid "Discover this channel on %{host}"
-msgstr "到 %{host} 上探索此頻道"
-
-#: src/components/Filters.vue:101 src/components/Filters.vue:102
-msgid "Display all categories"
-msgstr "顯示所有分類"
-
-#: src/components/Filters.vue:139 src/components/Filters.vue:140
-msgid "Display all languages"
-msgstr "顯示所有語言"
-
-#: src/components/Filters.vue:120 src/components/Filters.vue:121
-msgid "Display all licenses"
-msgstr "顯示所有授權"
-
-#: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
-#: src/views/Search.vue:83
-msgid "Display more channels"
-msgstr "顯示更多頻道"
-
-#: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
-#: src/views/Search.vue:99
-msgid "Display more playlists"
-msgstr "顯示更多播放清單"
-
-#: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-msgid "Display more videos"
-msgstr "顯示更多影片"
-
-#: src/components/Filters.vue:47 src/components/Filters.vue:48
-msgid "Display only"
-msgstr "僅顯示"
-
-#: src/components/Filters.vue:4 src/components/Filters.vue:5
-msgid "Display sensitive content"
-msgstr "顯示敏感內容"
-
-#: src/components/Filters.vue:80 src/components/Filters.vue:81
-msgid "Duration"
-msgstr "長度"
-
-#: src/components/Filters.vue:302
-msgid "Education"
-msgstr "教育"
+#: src/components/Filters.vue:319
+msgid "Public Domain Dedication"
+msgstr "公有領域"
 
 #: src/components/Filters.vue:325
 msgid "English"
 msgstr "英文（English）"
 
-#: src/components/Filters.vue:299
-msgid "Entertainment"
-msgstr "娛樂"
+#: src/components/Filters.vue:326
+msgid "Français"
+msgstr "法文（Français）"
 
-#: src/components/Filters.vue:334
-msgid "Español"
-msgstr "西班牙文（Español）"
+#: src/components/Filters.vue:328
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "Català"
+msgstr "加泰蘭文（Català）"
+
+#: src/components/Filters.vue:330
+msgid "Čeština"
+msgstr "捷克文（Čeština）"
+
+#: src/components/Filters.vue:331
+msgid "Deutsch"
+msgstr "德文（Deutsch）"
+
+#: src/components/Filters.vue:332
+msgid "ελληνικά"
+msgstr "希臘文（ελληνικά）"
 
 #: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "世界文（Esperanto）"
 
+#: src/components/Filters.vue:334
+msgid "Español"
+msgstr "西班牙文（Español）"
+
 #: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "巴斯克文（Euskara）"
 
-#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
-#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
-msgid "Explore!"
-msgstr "探索！"
+#: src/components/Filters.vue:336
+msgid "فارسی"
+msgstr ""
 
-#: src/components/Filters.vue:291
-msgid "Films"
-msgstr "電影"
-
-#: src/views/Search.vue:22 src/views/Search.vue:23
-msgid "Filters"
-msgstr "過濾器"
-
-#: src/components/Filters.vue:307
-msgid "Food"
-msgstr "食物"
-
-#: src/components/Filters.vue:326
-msgid "Français"
-msgstr "法文（Français）"
+#: src/components/Filters.vue:337
+#, fuzzy
+msgid "Suomi"
+msgstr "芬蘭文（suomi）"
 
 #: src/components/Filters.vue:338
 msgid "Gàidhlig"
@@ -266,38 +325,13 @@ msgstr "蓋爾文（Gàidhlig）"
 msgid "Galego"
 msgstr ""
 
-#: src/components/Filters.vue:296
-msgid "Gaming"
-msgstr "遊戲"
-
-#: src/components/ActorMiniature.vue:45
-msgid "Go on this account page"
-msgstr "前往這個帳號頁面"
-
-#: src/components/ActorMiniature.vue:43
-msgid "Go on this channel page"
-msgstr "前往這個頻道頁面"
-
-#: src/components/Filters.vue:301
-msgid "How To"
-msgstr "教學"
-
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr ""
 
-#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-msgid ""
-"If you notice any problems with a video, report it to the administrators on "
-"the PeerTube website where the video is published."
+#: src/components/Filters.vue:341
+msgid "Magyar"
 msgstr ""
-"如果您發現影片有任何問題，請在發布該影片的 PeerTube 網站上向管理員報告。"
-
-#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
-#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
-#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
-msgid "In channel"
-msgstr "所屬頻道"
 
 #: src/components/Filters.vue:342
 #, fuzzy
@@ -308,102 +342,17 @@ msgstr "瑞典文（svenska）"
 msgid "Italiano"
 msgstr "義大利文（Italiano）"
 
-#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
-msgid "Keyword, channel, video, playlist, etc."
-msgstr "輸入關鍵字、頻道、影片、播放清單等等。"
+#: src/components/Filters.vue:344
+msgid "日本語"
+msgstr "日文（日本語）"
 
-#: src/components/Filters.vue:306
-msgid "Kids"
-msgstr "兒童"
-
-#: src/components/Filters.vue:132
-msgid "Language"
-msgstr "語言"
-
-#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
-#: src/components/VideoResult.vue:53
-msgid "Language:"
-msgstr "語言："
-
-#: src/components/Filters.vue:258
-msgid "Last 30 days"
-msgstr "過去 30 天"
-
-#: src/components/Filters.vue:262
-msgid "Last 365 days"
-msgstr "過去 365 天"
-
-#: src/components/Filters.vue:254
-msgid "Last 7 days"
-msgstr "過去 7 天"
-
-#: src/components/Footer.vue:11 src/components/Footer.vue:12
-msgid "Learn more about PeerTube"
-msgstr "更加了解 PeerTube"
-
-#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
-msgid "Least recent"
-msgstr "最舊"
-
-#: src/components/Footer.vue:15 src/components/Footer.vue:16
-msgid "Legal notices"
-msgstr "法律注意事項"
-
-#: src/components/Filters.vue:113
-msgid "Licence"
-msgstr "授權"
-
-#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
-msgid "LIVE"
-msgstr "直播"
-
-#: src/components/Filters.vue:55
-msgid "Live videos"
-msgstr "直播影片"
-
-#: src/components/Filters.vue:283
-msgid "Long (> 10 min)"
-msgstr "長（＞10 分鐘）"
-
-#: src/components/Filters.vue:341
-msgid "Magyar"
+#: src/components/Filters.vue:345
+msgid "Taqbaylit"
 msgstr ""
-
-#: src/components/Filters.vue:279
-msgid "Medium (4-10 min)"
-msgstr "中（4～10 分鐘）"
-
-#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
-msgid "Most recent"
-msgstr "最新"
-
-#: src/components/Filters.vue:290
-msgid "Music"
-msgstr "音樂"
-
-#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
-msgid "My search"
-msgstr "我要搜尋"
 
 #: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "荷蘭文（Nederlands）"
-
-#: src/components/Filters.vue:300
-msgid "News & Politics"
-msgstr "新聞與政治"
-
-#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
-msgid "Next page"
-msgstr "下一頁"
-
-#: src/components/Filters.vue:19
-msgid "No"
-msgstr "否"
-
-#: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-msgid "No results found."
-msgstr "找不到結果。"
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
@@ -412,36 +361,6 @@ msgstr ""
 #: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "奧克西坦文（Occitan）"
-
-#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
-#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
-#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
-msgid "On platform"
-msgstr "所屬平臺"
-
-#: src/components/Filters.vue:165
-msgid "One of these tags"
-msgstr "標籤之中包含"
-
-#: src/components/Filters.vue:37
-msgid "Only channels"
-msgstr "只有頻道"
-
-#: src/components/Filters.vue:42
-msgid "Only playlists"
-msgstr "只有播放清單"
-
-#: src/components/Filters.vue:32
-msgid "Only videos"
-msgstr "只有影片"
-
-#: src/components/Filters.vue:179
-msgid "PeerTube instance"
-msgstr "PeerTube 實例"
-
-#: src/components/Filters.vue:297
-msgid "People"
-msgstr "人文"
 
 #: src/components/Filters.vue:349
 msgid "Polski"
@@ -456,52 +375,186 @@ msgstr "葡萄牙文（Português）"
 msgid "Português (Portugal)"
 msgstr "葡萄牙文（Português）"
 
-#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
-msgid "Previous page"
-msgstr "上一頁"
-
-#: src/components/Filters.vue:319
-msgid "Public Domain Dedication"
-msgstr "公有領域"
-
-#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
-#: src/components/VideoResult.vue:32
-msgid "Published by"
-msgstr "發布者"
-
-#: src/components/Filters.vue:65 src/components/Filters.vue:66
-msgid "Published date"
-msgstr "發布日期"
-
 #: src/components/Filters.vue:352
 #, fuzzy
 msgid "Pусский"
 msgstr "俄文（русский）"
 
-#: src/components/Filters.vue:114 src/components/Filters.vue:115
-#: src/components/Filters.vue:133 src/components/Filters.vue:134
-#: src/components/Filters.vue:152 src/components/Filters.vue:153
-#: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:167 src/components/Filters.vue:26
-#: src/components/Filters.vue:27 src/components/Filters.vue:49
-#: src/components/Filters.vue:50 src/components/Filters.vue:68
-#: src/components/Filters.vue:69 src/components/Filters.vue:7
-#: src/components/Filters.vue:8 src/components/Filters.vue:82
-#: src/components/Filters.vue:83 src/components/Filters.vue:95
-#: src/components/Filters.vue:96
-msgid "Reset"
-msgstr "重置"
+#: src/components/Filters.vue:353
+msgid "Slovenčina"
+msgstr ""
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#: src/components/Filters.vue:354
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:355
 #, fuzzy
-msgid "Result type"
-msgstr "要顯示的類型"
+msgid "Svenska"
+msgstr "瑞典文（svenska）"
 
-#: src/components/Filters.vue:304
-msgid "Science & Technology"
-msgstr "科技"
+#: src/components/Filters.vue:356
+msgid "ไทย"
+msgstr ""
 
-#: src/views/Home.vue:15 src/views/Home.vue:16
+#: src/components/Filters.vue:357
+msgid "Toki Pona"
+msgstr ""
+
+#: src/components/Filters.vue:358
+msgid "Türkçe"
+msgstr ""
+
+#: src/components/Filters.vue:359
+msgid "украї́нська мо́ва"
+msgstr ""
+
+#: src/components/Filters.vue:360
+msgid "Tiếng Việt"
+msgstr ""
+
+#: src/components/Filters.vue:361
+msgid "简体中文（中国）"
+msgstr "簡體中文"
+
+#: src/components/Filters.vue:362
+msgid "繁體中文（台灣）"
+msgstr ""
+
+#: src/components/Footer.vue:7
+msgid "A free software to take back control of your videos"
+msgstr "一款可讓您取回影片主導權的自由軟體"
+
+#: src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr "更加了解 PeerTube"
+
+#: src/components/Footer.vue:14
+msgid "Search Index source code"
+msgstr "搜尋索引的原始碼"
+
+#: src/components/Footer.vue:16
+msgid "Legal notices"
+msgstr "法律注意事項"
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr "回到首頁"
+
+#: src/components/Header.vue:18
+msgid ""
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
+msgstr ""
+"發覺 <a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">PeerTube</a> 影片、頻道和播放清單的搜尋引擎"
+
+#: src/components/Header.vue:26
+msgid ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+msgstr ""
+"由 <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a> 開發"
+
+#: src/components/InterfaceLanguageDropdown.vue:34
+msgid "Change interface language"
+msgstr "變更介面語言"
+
+#: src/components/Pagination.vue:4
+msgid "Previous page"
+msgstr "上一頁"
+
+#: src/components/Pagination.vue:20
+msgid "Next page"
+msgstr "下一頁"
+
+#: src/components/PlaylistResult.vue:45
+msgid "Created by"
+msgstr "由"
+
+#: src/components/PlaylistResult.vue:48
+msgid "and updated on"
+msgstr "建立並更新於"
+
+#: src/components/PlaylistResult.vue:54 src/components/VideoResult.vue:38
+msgid "In channel"
+msgstr "所屬頻道"
+
+#: src/components/PlaylistResult.vue:60 src/components/VideoResult.vue:44
+msgid "On platform"
+msgstr "所屬平臺"
+
+#: src/components/PlaylistResult.vue:126
+msgid "Watch the playlist on %{host}"
+msgstr "到 %{host} 上觀看播放清單"
+
+#: src/components/PlaylistResult.vue:130
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength} 部影片"
+
+#: src/components/SearchInput.vue:3
+msgid "My search"
+msgstr "我要搜尋"
+
+#: src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr "搜尋！"
+
+#: src/components/SearchInput.vue:36
+msgid "Explore!"
+msgstr "探索！"
+
+#: src/components/SearchWarning.vue:8
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner."
+msgstr ""
+"<strong>%{indexName}</strong> 會顯示符合您的搜尋，但不是發布者或擁有者的影片"
+"及頻道。"
+
+#: src/components/SearchWarning.vue:16
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"如果您發現影片有任何問題，請在發布該影片的 PeerTube 網站上向管理員報告。"
+
+#: src/components/SortButton.vue:3
+msgid "Sort by:"
+msgstr "排序方式："
+
+#: src/components/SortButton.vue:7
+msgid "Best match"
+msgstr "最符合"
+
+#: src/components/SortButton.vue:9
+msgid "Most recent"
+msgstr "最新"
+
+#: src/components/SortButton.vue:11
+msgid "Least recent"
+msgstr "最舊"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr "直播"
+
+#: src/components/VideoResult.vue:29
+msgid "Published by"
+msgstr "發布者"
+
+#: src/components/VideoResult.vue:50
+msgid "Language:"
+msgstr "語言："
+
+#: src/components/VideoResult.vue:120
+msgid "Watch the video on %{host}"
+msgstr "到 %{host} 上觀看影片"
+
+#: src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
@@ -511,124 +564,49 @@ msgstr ""
 "target=\"_blank\"> 個 PeerTube 網站</a>的 Sephia Search 索引上搜尋您最喜歡的"
 "影片、頻道和播放清單！"
 
-#: src/components/Footer.vue:13 src/components/Footer.vue:14
-msgid "Search Index source code"
-msgstr "搜尋索引的原始碼"
-
-#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
-#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
-msgid "Search!"
-msgstr "搜尋！"
-
-#: src/components/Filters.vue:275
-msgid "Short (< 4 min)"
-msgstr "短（＜4 分鐘）"
-
-#: src/components/Filters.vue:354
-msgid "Shqip"
-msgstr ""
-
-#: src/components/Filters.vue:353
-msgid "Slovenčina"
-msgstr ""
-
-#: src/components/SortButton.vue:3
-msgid "Sort by:"
-msgstr "排序方式："
-
-#: src/components/Filters.vue:294
-msgid "Sports"
-msgstr "運動"
-
-#: src/components/Filters.vue:337
-#, fuzzy
-msgid "Suomi"
-msgstr "芬蘭文（suomi）"
-
-#: src/components/Filters.vue:355
-#, fuzzy
-msgid "Svenska"
-msgstr "瑞典文（svenska）"
-
-#: src/components/Filters.vue:345
-msgid "Taqbaylit"
-msgstr ""
-
-#: src/components/Filters.vue:360
-msgid "Tiếng Việt"
-msgstr ""
-
-#: src/components/Filters.vue:250
-msgid "Today"
-msgstr "今天"
-
-#: src/views/Search.vue:10 src/views/Search.vue:9
+#: src/views/Search.vue:9
 msgid "Toggle warning information"
 msgstr "觸發警告資訊"
 
-#: src/components/Filters.vue:357
-msgid "Toki Pona"
-msgstr ""
+#: src/views/Search.vue:26
+msgid "Filters"
+msgstr "過濾器"
 
-#: src/components/Filters.vue:295
-msgid "Travels"
-msgstr "旅遊"
+#: src/views/Search.vue:40
+msgid "No results found."
+msgstr "找不到結果。"
 
-#: src/components/Filters.vue:358
-msgid "Türkçe"
-msgstr ""
+#: src/views/Search.vue:43
+msgid "%{totalResults} result found:"
+msgid_plural "%{totalResults} results found:"
+msgstr[0] "找到 %{totalResults} 個結果："
 
-#: src/components/Filters.vue:292
-msgid "Vehicles"
-msgstr "交通工具"
+#: src/views/Search.vue:52
+msgid "%{totalVideos} video"
+msgid_plural "%{totalVideos} videos"
+msgstr[0] "%{totalVideos} 部影片"
 
-#: src/components/Filters.vue:60
-msgid "VOD videos"
-msgstr "隨選影片"
+#: src/views/Search.vue:67
+msgid "Display more videos"
+msgstr "顯示更多影片"
 
-#: src/components/PlaylistResult.vue:114
-msgid "Watch the playlist on %{host}"
-msgstr "到 %{host} 上觀看播放清單"
+#: src/views/Search.vue:77
+msgid "%{totalChannels} channel"
+msgid_plural "%{totalChannels} channels"
+msgstr[0] "%{totalChannels} 個頻道"
 
-#: src/components/VideoResult.vue:123
-msgid "Watch the video on %{host}"
-msgstr "到 %{host} 上觀看影片"
+#: src/views/Search.vue:95
+msgid "Display more channels"
+msgstr "顯示更多頻道"
 
-#: src/components/Filters.vue:14
-msgid "Yes"
-msgstr "是"
+#: src/views/Search.vue:105
+msgid "%{totalPlaylists} playlist"
+msgid_plural "%{totalPlaylists} playlists"
+msgstr[0] "%{totalPlaylists} 條播放清單"
 
-#: src/components/Filters.vue:332
-msgid "ελληνικά"
-msgstr "希臘文（ελληνικά）"
-
-#: src/components/Filters.vue:359
-msgid "украї́нська мо́ва"
-msgstr ""
-
-#: src/components/Filters.vue:328
-msgid "العربية"
-msgstr ""
-
-#: src/components/Filters.vue:336
-msgid "فارسی"
-msgstr ""
-
-#: src/components/Filters.vue:356
-msgid "ไทย"
-msgstr ""
-
-#: src/components/Filters.vue:344
-msgid "日本語"
-msgstr "日文（日本語）"
-
-#: src/components/Filters.vue:361
-msgid "简体中文（中国）"
-msgstr "簡體中文"
-
-#: src/components/Filters.vue:362
-msgid "繁體中文（台灣）"
-msgstr ""
+#: src/views/Search.vue:123
+msgid "Display more playlists"
+msgstr "顯示更多播放清單"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

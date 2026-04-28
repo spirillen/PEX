@@ -13,35 +13,14 @@ msgstr ""
 "X-Generator: Weblate 4.11.2\n"
 "Generated-By: easygettext\n"
 
-#: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
-#: src/views/Search.vue:72
-msgid "%{totalChannels} channel"
-msgid_plural "%{totalChannels} channels"
-msgstr[0] ""
-msgstr[1] ""
+#: src/components/ActorMiniature.vue:43
+msgid "Go on this channel page"
+msgstr "Μετάβαση στην σελίδα του καναλιού"
 
-#: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
-#: src/views/Search.vue:96
-msgid "%{totalPlaylists} playlist"
-msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] ""
-msgstr[1] ""
+#: src/components/ActorMiniature.vue:45
+msgid "Go on this account page"
+msgstr "Μετάβαση στην σελίδα του λογαριασμό"
 
-#: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-#, fuzzy
-msgid "%{totalResults} result found:"
-msgid_plural "%{totalResults} results found:"
-msgstr[0] "Βρέθηκε %{resultsCount} αποτέλεσμα"
-msgstr[1] "Βρέθηκαν %{resultsCount} αποτελέσματα"
-
-#: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-#, fuzzy
-msgid "%{totalVideos} video"
-msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosLength} βίντεο"
-msgstr[1] "%{videosLength} βίντεο"
-
-#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 #, fuzzy
 msgid "%{videosCount} video"
@@ -49,75 +28,231 @@ msgid_plural "%{videosCount} videos"
 msgstr[0] "%{videosLength} βίντεο"
 msgstr[1] "%{videosLength} βίντεο"
 
-#: src/components/PlaylistResult.vue:118
-#, fuzzy
-msgid "%{videosLength} video"
-msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength} βίντεο"
-msgstr[1] "%{videosLength} βίντεο"
-
-#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-#, fuzzy
-msgid ""
-"<strong>%{indexName}</strong> displays videos and channels that match your "
-"search but is not the publisher, nor the owner."
+#: src/components/ChannelResult.vue:33
+msgid "Channel created on platform"
 msgstr ""
-"Το <strong>%{indexName}</strong> εμφανίζει βίντεο και κανάλια που ταιριάζουν "
-"στην αναζήτηση σας αλλά δεν είναι ο εκδότης, ούτε ο ιδιοκτήτης. Εάν "
-"προσέξετε κάποιο πρόβλημα με ένα βίντεο, αναφέρετε το στους διαχειριστές της "
-"ιστοσελίδας PeerTube όπου δημοσιεύθηκε το βίντεο."
 
-#: src/components/Footer.vue:6 src/components/Footer.vue:7
-msgid "A free software to take back control of your videos"
-msgstr "Ένα ελεύθερο λογισμικό για να πάρετε πίσω τον έλεγχο των βίντεο σας"
+#: src/components/ChannelResult.vue:83
+msgid "Discover this channel on %{host}"
+msgstr "Ανακαλύψτε αυτό το κανάλι στο %{host}"
 
-#: src/components/Header.vue:17 src/components/Header.vue:18
-#, fuzzy
-msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://"
-"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
-"playlists"
+#: src/components/Filters.vue:5
+msgid "Display sensitive content"
+msgstr "Προβολή ευαίσθητου περιεχομένου"
+
+#: src/components/Filters.vue:8 src/components/Filters.vue:27
+#: src/components/Filters.vue:50 src/components/Filters.vue:69
+#: src/components/Filters.vue:83 src/components/Filters.vue:96
+#: src/components/Filters.vue:115 src/components/Filters.vue:134
+#: src/components/Filters.vue:153 src/components/Filters.vue:167
+msgid "Reset"
+msgstr "Επαναφορά"
+
+#: src/components/Filters.vue:14
+msgid "Yes"
+msgstr "Ναι"
+
+#: src/components/Filters.vue:19
+msgid "No"
+msgstr "Όχι"
+
+#: src/components/Filters.vue:25
+msgid "Result type"
 msgstr ""
-"Μία μηχανή αναζήτησης για βίντεο, κανάλια και λίστες αναπαραγωγής <a "
-"href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
 
-#: src/components/Filters.vue:303
-msgid "Activism"
-msgstr "Ακτιβισμός"
+#: src/components/Filters.vue:32
+#, fuzzy
+msgid "Only videos"
+msgstr "Βίντεο κατ' απαίτηση (VOD)"
 
-#: src/components/Filters.vue:239
-msgid "Add tag"
-msgstr "Προσθήκη ετικέτας"
+#: src/components/Filters.vue:37
+msgid "Only channels"
+msgstr ""
+
+#: src/components/Filters.vue:42
+#, fuzzy
+msgid "Only playlists"
+msgstr "Δημιουργία λιστών αναπαραγωγής"
+
+#: src/components/Filters.vue:48
+msgid "Display only"
+msgstr "Προβολή μόνο"
+
+#: src/components/Filters.vue:55
+msgid "Live videos"
+msgstr "Βίντεο σε ζωντανή μετάδοση"
+
+#: src/components/Filters.vue:60
+msgid "VOD videos"
+msgstr "Βίντεο κατ' απαίτηση (VOD)"
+
+#: src/components/Filters.vue:66
+msgid "Published date"
+msgstr "Ημερομηνία δημοσίευσης"
+
+#: src/components/Filters.vue:81
+msgid "Duration"
+msgstr "Διάρκεια"
+
+#: src/components/Filters.vue:94
+msgid "Category"
+msgstr "Κατηγορία"
+
+#: src/components/Filters.vue:102
+msgid "Display all categories"
+msgstr "Προβολή όλων των κατηγοριών"
+
+#: src/components/Filters.vue:113
+msgid "Licence"
+msgstr "Άδεια"
+
+#: src/components/Filters.vue:121
+msgid "Display all licenses"
+msgstr "Προβολή όλων των άδειων"
+
+#: src/components/Filters.vue:132
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: src/components/Filters.vue:140
+msgid "Display all languages"
+msgstr "Προβολή όλων των γλωσσών"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
 msgstr "Όλες τις ετικέτες"
 
-#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
-#: src/components/PlaylistResult.vue:46
-#, fuzzy
-msgid "and updated on"
-msgstr "Ενημερώθηκε στις"
+#: src/components/Filters.vue:165
+msgid "One of these tags"
+msgstr "Μία από τις ετικέτες"
 
-#: src/components/Filters.vue:305
-msgid "Animals"
-msgstr "Ζώα"
-
-#: src/components/Filters.vue:246 src/components/Filters.vue:271
-msgid "Any"
-msgstr "Οποιαδήποτε"
+#: src/components/Filters.vue:179
+msgid "PeerTube instance"
+msgstr "Υπόσταση PeerTube"
 
 #: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "Εφαρμογή φίλτρων"
 
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
+msgid "Keyword, channel, video, playlist, etc."
+msgstr "Λέξη κλειδί, κανάλι, βίντεο, λίστα αναπαραγωγής, κλπ."
+
+#: src/components/Filters.vue:239
+msgid "Add tag"
+msgstr "Προσθήκη ετικέτας"
+
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
+msgid "Any"
+msgstr "Οποιαδήποτε"
+
+#: src/components/Filters.vue:250
+msgid "Today"
+msgstr "Σήμερα"
+
+#: src/components/Filters.vue:254
+msgid "Last 7 days"
+msgstr "Τελευταίες 7 ημέρες"
+
+#: src/components/Filters.vue:258
+msgid "Last 30 days"
+msgstr "Τελευταίες 30 ημέρες"
+
+#: src/components/Filters.vue:262
+msgid "Last 365 days"
+msgstr "Τελευταίες 365 ημέρες"
+
+#: src/components/Filters.vue:275
+msgid "Short (< 4 min)"
+msgstr "Σύντομα (< 4 λεπτά)"
+
+#: src/components/Filters.vue:279
+msgid "Medium (4-10 min)"
+msgstr "Μεσαία (4-10 λεπτά)"
+
+#: src/components/Filters.vue:283
+msgid "Long (> 10 min)"
+msgstr "Μεγάλα (> 10 λεπτά)"
+
+#: src/components/Filters.vue:290
+msgid "Music"
+msgstr "Μουσική"
+
+#: src/components/Filters.vue:291
+msgid "Films"
+msgstr "Ταινίες"
+
+#: src/components/Filters.vue:292
+msgid "Vehicles"
+msgstr "Οχήματα"
+
 #: src/components/Filters.vue:293
 msgid "Art"
 msgstr "Τέχνη"
 
+#: src/components/Filters.vue:294
+msgid "Sports"
+msgstr "Αθλητισμός"
+
+#: src/components/Filters.vue:295
+msgid "Travels"
+msgstr "Ταξίδια"
+
+#: src/components/Filters.vue:296
+msgid "Gaming"
+msgstr "Βιντεοπαιχνίδια"
+
+#: src/components/Filters.vue:297
+msgid "People"
+msgstr "Άνθρωποι"
+
+#: src/components/Filters.vue:298
+msgid "Comedy"
+msgstr "Κωμωδία"
+
+#: src/components/Filters.vue:299
+msgid "Entertainment"
+msgstr "Ψυχαγωγία"
+
+#: src/components/Filters.vue:300
+msgid "News & Politics"
+msgstr "Νέα & Πολιτική"
+
+#: src/components/Filters.vue:301
+msgid "How To"
+msgstr "Πως να"
+
+#: src/components/Filters.vue:302
+msgid "Education"
+msgstr "Εκπαίδευση"
+
+#: src/components/Filters.vue:303
+msgid "Activism"
+msgstr "Ακτιβισμός"
+
+#: src/components/Filters.vue:304
+msgid "Science & Technology"
+msgstr "Επιστήμη & Τεχνολογία"
+
+#: src/components/Filters.vue:305
+msgid "Animals"
+msgstr "Ζώα"
+
+#: src/components/Filters.vue:306
+msgid "Kids"
+msgstr "Παιδικά"
+
+#: src/components/Filters.vue:307
+msgid "Food"
+msgstr "Φαγητό"
+
 #: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr "Αναφορά Δημιουργού"
+
+#: src/components/Filters.vue:314
+msgid "Attribution - Share Alike"
+msgstr "Αναφορά Δημιουργού - Παρόμοια Διανομή"
 
 #: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
@@ -127,158 +262,66 @@ msgstr "Αναφορά Δημιουργού - Όχι Παράγωγα Έργα"
 msgid "Attribution - Non Commercial"
 msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση"
 
-#: src/components/Filters.vue:318
-msgid "Attribution - Non Commercial - No Derivatives"
-msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση - Όχι Παράγωγα Έργα"
-
 #: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση - Παρόμοια Διανομή"
 
-#: src/components/Filters.vue:314
-msgid "Attribution - Share Alike"
-msgstr "Αναφορά Δημιουργού - Παρόμοια Διανομή"
+#: src/components/Filters.vue:318
+msgid "Attribution - Non Commercial - No Derivatives"
+msgstr "Αναφορά Δημιουργού - Μη Εμπορική Χρήση - Όχι Παράγωγα Έργα"
 
-#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
-msgid "Best match"
-msgstr "Καλύτερο αποτέλεσμα"
-
-#: src/components/Filters.vue:329
-msgid "Català"
-msgstr "Català"
-
-#: src/components/Filters.vue:94
-msgid "Category"
-msgstr "Κατηγορία"
-
-#: src/components/Filters.vue:330
-msgid "Čeština"
-msgstr "Čeština"
-
-#: src/components/InterfaceLanguageDropdown.vue:34
-msgid "Change interface language"
-msgstr "Αλλαγή γλώσσας διεπαφής"
-
-#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
-#: src/components/ChannelResult.vue:33
-msgid "Channel created on platform"
-msgstr ""
-
-#: src/components/Header.vue:7
-msgid "Come back to homepage"
-msgstr ""
-
-#: src/components/Filters.vue:298
-msgid "Comedy"
-msgstr "Κωμωδία"
-
-#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
-#: src/components/PlaylistResult.vue:43
-msgid "Created by"
-msgstr "Δημιουργήθηκε από"
-
-#: src/components/Filters.vue:331
-msgid "Deutsch"
-msgstr "Deutsch"
-
-#: src/components/Header.vue:25 src/components/Header.vue:26
-#, fuzzy
-msgid ""
-"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-msgstr ""
-"Αναπτύχθηκε από την <a href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-
-#: src/components/ChannelResult.vue:83
-msgid "Discover this channel on %{host}"
-msgstr "Ανακαλύψτε αυτό το κανάλι στο %{host}"
-
-#: src/components/Filters.vue:101 src/components/Filters.vue:102
-msgid "Display all categories"
-msgstr "Προβολή όλων των κατηγοριών"
-
-#: src/components/Filters.vue:139 src/components/Filters.vue:140
-msgid "Display all languages"
-msgstr "Προβολή όλων των γλωσσών"
-
-#: src/components/Filters.vue:120 src/components/Filters.vue:121
-msgid "Display all licenses"
-msgstr "Προβολή όλων των άδειων"
-
-#: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
-#: src/views/Search.vue:83
-#, fuzzy
-msgid "Display more channels"
-msgstr "Προβολή μόνο"
-
-#: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
-#: src/views/Search.vue:99
-#, fuzzy
-msgid "Display more playlists"
-msgstr "Προβολή μόνο"
-
-#: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-#, fuzzy
-msgid "Display more videos"
-msgstr "Προβολή όλων των κατηγοριών"
-
-#: src/components/Filters.vue:47 src/components/Filters.vue:48
-msgid "Display only"
-msgstr "Προβολή μόνο"
-
-#: src/components/Filters.vue:4 src/components/Filters.vue:5
-msgid "Display sensitive content"
-msgstr "Προβολή ευαίσθητου περιεχομένου"
-
-#: src/components/Filters.vue:80 src/components/Filters.vue:81
-msgid "Duration"
-msgstr "Διάρκεια"
-
-#: src/components/Filters.vue:302
-msgid "Education"
-msgstr "Εκπαίδευση"
+#: src/components/Filters.vue:319
+msgid "Public Domain Dedication"
+msgstr "Εκχώρηση ως Κοινό Κτήμα"
 
 #: src/components/Filters.vue:325
 msgid "English"
 msgstr "English"
 
-#: src/components/Filters.vue:299
-msgid "Entertainment"
-msgstr "Ψυχαγωγία"
+#: src/components/Filters.vue:326
+msgid "Français"
+msgstr "Français"
 
-#: src/components/Filters.vue:334
-msgid "Español"
-msgstr "Español"
+#: src/components/Filters.vue:328
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "Català"
+msgstr "Català"
+
+#: src/components/Filters.vue:330
+msgid "Čeština"
+msgstr "Čeština"
+
+#: src/components/Filters.vue:331
+msgid "Deutsch"
+msgstr "Deutsch"
+
+#: src/components/Filters.vue:332
+msgid "ελληνικά"
+msgstr "ελληνικά"
 
 #: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "Esperanto"
 
+#: src/components/Filters.vue:334
+msgid "Español"
+msgstr "Español"
+
 #: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "Euskara"
 
-#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
-#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
-msgid "Explore!"
-msgstr "Εξερεύνηση!"
+#: src/components/Filters.vue:336
+msgid "فارسی"
+msgstr ""
 
-#: src/components/Filters.vue:291
-msgid "Films"
-msgstr "Ταινίες"
-
-#: src/views/Search.vue:22 src/views/Search.vue:23
-msgid "Filters"
-msgstr "Φίλτρα"
-
-#: src/components/Filters.vue:307
-msgid "Food"
-msgstr "Φαγητό"
-
-#: src/components/Filters.vue:326
-msgid "Français"
-msgstr "Français"
+#: src/components/Filters.vue:337
+#, fuzzy
+msgid "Suomi"
+msgstr "suomi"
 
 #: src/components/Filters.vue:338
 msgid "Gàidhlig"
@@ -288,41 +331,12 @@ msgstr "Gàidhlig"
 msgid "Galego"
 msgstr ""
 
-#: src/components/Filters.vue:296
-msgid "Gaming"
-msgstr "Βιντεοπαιχνίδια"
-
-#: src/components/ActorMiniature.vue:45
-msgid "Go on this account page"
-msgstr "Μετάβαση στην σελίδα του λογαριασμό"
-
-#: src/components/ActorMiniature.vue:43
-msgid "Go on this channel page"
-msgstr "Μετάβαση στην σελίδα του καναλιού"
-
-#: src/components/Filters.vue:301
-msgid "How To"
-msgstr "Πως να"
-
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr ""
 
-#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-#, fuzzy
-msgid ""
-"If you notice any problems with a video, report it to the administrators on "
-"the PeerTube website where the video is published."
-msgstr ""
-"Το <strong>%{indexName}</strong> εμφανίζει βίντεο και κανάλια που ταιριάζουν "
-"στην αναζήτηση σας αλλά δεν είναι ο εκδότης, ούτε ο ιδιοκτήτης. Εάν "
-"προσέξετε κάποιο πρόβλημα με ένα βίντεο, αναφέρετε το στους διαχειριστές της "
-"ιστοσελίδας PeerTube όπου δημοσιεύθηκε το βίντεο."
-
-#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
-#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
-#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
-msgid "In channel"
+#: src/components/Filters.vue:341
+msgid "Magyar"
 msgstr ""
 
 #: src/components/Filters.vue:342
@@ -334,104 +348,17 @@ msgstr "svenska"
 msgid "Italiano"
 msgstr "Italiano"
 
-#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
-msgid "Keyword, channel, video, playlist, etc."
-msgstr "Λέξη κλειδί, κανάλι, βίντεο, λίστα αναπαραγωγής, κλπ."
+#: src/components/Filters.vue:344
+msgid "日本語"
+msgstr "日本語"
 
-#: src/components/Filters.vue:306
-msgid "Kids"
-msgstr "Παιδικά"
-
-#: src/components/Filters.vue:132
-msgid "Language"
-msgstr "Γλώσσα"
-
-#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
-#: src/components/VideoResult.vue:53
-#, fuzzy
-msgid "Language:"
-msgstr "Γλώσσα"
-
-#: src/components/Filters.vue:258
-msgid "Last 30 days"
-msgstr "Τελευταίες 30 ημέρες"
-
-#: src/components/Filters.vue:262
-msgid "Last 365 days"
-msgstr "Τελευταίες 365 ημέρες"
-
-#: src/components/Filters.vue:254
-msgid "Last 7 days"
-msgstr "Τελευταίες 7 ημέρες"
-
-#: src/components/Footer.vue:11 src/components/Footer.vue:12
-msgid "Learn more about PeerTube"
-msgstr ""
-
-#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
-msgid "Least recent"
-msgstr "Λιγότερο πρόσφατα"
-
-#: src/components/Footer.vue:15 src/components/Footer.vue:16
-msgid "Legal notices"
-msgstr "Νομικές ειδοποιήσεις"
-
-#: src/components/Filters.vue:113
-msgid "Licence"
-msgstr "Άδεια"
-
-#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
-msgid "LIVE"
-msgstr "ΖΩΝΤΑΝΑ"
-
-#: src/components/Filters.vue:55
-msgid "Live videos"
-msgstr "Βίντεο σε ζωντανή μετάδοση"
-
-#: src/components/Filters.vue:283
-msgid "Long (> 10 min)"
-msgstr "Μεγάλα (> 10 λεπτά)"
-
-#: src/components/Filters.vue:341
-msgid "Magyar"
-msgstr ""
-
-#: src/components/Filters.vue:279
-msgid "Medium (4-10 min)"
-msgstr "Μεσαία (4-10 λεπτά)"
-
-#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
-msgid "Most recent"
-msgstr "Περισσότερο πρόσφατα"
-
-#: src/components/Filters.vue:290
-msgid "Music"
-msgstr "Μουσική"
-
-#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
-msgid "My search"
+#: src/components/Filters.vue:345
+msgid "Taqbaylit"
 msgstr ""
 
 #: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "Nederlands"
-
-#: src/components/Filters.vue:300
-msgid "News & Politics"
-msgstr "Νέα & Πολιτική"
-
-#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
-msgid "Next page"
-msgstr "Επόμενη Σελίδα"
-
-#: src/components/Filters.vue:19
-msgid "No"
-msgstr "Όχι"
-
-#: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-#, fuzzy
-msgid "No results found."
-msgstr "Δεν βρέθηκαν αποτελέσματα"
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
@@ -440,38 +367,6 @@ msgstr ""
 #: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "Occitan"
-
-#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
-#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
-#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
-msgid "On platform"
-msgstr ""
-
-#: src/components/Filters.vue:165
-msgid "One of these tags"
-msgstr "Μία από τις ετικέτες"
-
-#: src/components/Filters.vue:37
-msgid "Only channels"
-msgstr ""
-
-#: src/components/Filters.vue:42
-#, fuzzy
-msgid "Only playlists"
-msgstr "Δημιουργία λιστών αναπαραγωγής"
-
-#: src/components/Filters.vue:32
-#, fuzzy
-msgid "Only videos"
-msgstr "Βίντεο κατ' απαίτηση (VOD)"
-
-#: src/components/Filters.vue:179
-msgid "PeerTube instance"
-msgstr "Υπόσταση PeerTube"
-
-#: src/components/Filters.vue:297
-msgid "People"
-msgstr "Άνθρωποι"
 
 #: src/components/Filters.vue:349
 msgid "Polski"
@@ -486,52 +381,201 @@ msgstr "Português (Portugal)"
 msgid "Português (Portugal)"
 msgstr "Português (Portugal)"
 
-#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
-msgid "Previous page"
-msgstr "Προηγούμενη σελίδα"
-
-#: src/components/Filters.vue:319
-msgid "Public Domain Dedication"
-msgstr "Εκχώρηση ως Κοινό Κτήμα"
-
-#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
-#: src/components/VideoResult.vue:32
-#, fuzzy
-msgid "Published by"
-msgstr "Ημερομηνία δημοσίευσης"
-
-#: src/components/Filters.vue:65 src/components/Filters.vue:66
-msgid "Published date"
-msgstr "Ημερομηνία δημοσίευσης"
-
 #: src/components/Filters.vue:352
 #, fuzzy
 msgid "Pусский"
 msgstr "русский"
 
-#: src/components/Filters.vue:114 src/components/Filters.vue:115
-#: src/components/Filters.vue:133 src/components/Filters.vue:134
-#: src/components/Filters.vue:152 src/components/Filters.vue:153
-#: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:167 src/components/Filters.vue:26
-#: src/components/Filters.vue:27 src/components/Filters.vue:49
-#: src/components/Filters.vue:50 src/components/Filters.vue:68
-#: src/components/Filters.vue:69 src/components/Filters.vue:7
-#: src/components/Filters.vue:8 src/components/Filters.vue:82
-#: src/components/Filters.vue:83 src/components/Filters.vue:95
-#: src/components/Filters.vue:96
-msgid "Reset"
-msgstr "Επαναφορά"
-
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
-msgid "Result type"
+#: src/components/Filters.vue:353
+msgid "Slovenčina"
 msgstr ""
 
-#: src/components/Filters.vue:304
-msgid "Science & Technology"
-msgstr "Επιστήμη & Τεχνολογία"
+#: src/components/Filters.vue:354
+msgid "Shqip"
+msgstr ""
 
-#: src/views/Home.vue:15 src/views/Home.vue:16
+#: src/components/Filters.vue:355
+#, fuzzy
+msgid "Svenska"
+msgstr "svenska"
+
+#: src/components/Filters.vue:356
+msgid "ไทย"
+msgstr ""
+
+#: src/components/Filters.vue:357
+msgid "Toki Pona"
+msgstr ""
+
+#: src/components/Filters.vue:358
+msgid "Türkçe"
+msgstr ""
+
+#: src/components/Filters.vue:359
+msgid "украї́нська мо́ва"
+msgstr ""
+
+#: src/components/Filters.vue:360
+msgid "Tiếng Việt"
+msgstr ""
+
+#: src/components/Filters.vue:361
+msgid "简体中文（中国）"
+msgstr "简体中文（中国）"
+
+#: src/components/Filters.vue:362
+msgid "繁體中文（台灣）"
+msgstr ""
+
+#: src/components/Footer.vue:7
+msgid "A free software to take back control of your videos"
+msgstr "Ένα ελεύθερο λογισμικό για να πάρετε πίσω τον έλεγχο των βίντεο σας"
+
+#: src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr ""
+
+#: src/components/Footer.vue:14
+#, fuzzy
+msgid "Search Index source code"
+msgstr "Πηγαίος κώδικας"
+
+#: src/components/Footer.vue:16
+msgid "Legal notices"
+msgstr "Νομικές ειδοποιήσεις"
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr ""
+
+#: src/components/Header.vue:18
+#, fuzzy
+msgid ""
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
+msgstr ""
+"Μία μηχανή αναζήτησης για βίντεο, κανάλια και λίστες αναπαραγωγής <a "
+"href=\"https://joinpeertube.org\" target=\"_blank\">PeerTube</a>"
+
+#: src/components/Header.vue:26
+#, fuzzy
+msgid ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+msgstr ""
+"Αναπτύχθηκε από την <a href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+
+#: src/components/InterfaceLanguageDropdown.vue:34
+msgid "Change interface language"
+msgstr "Αλλαγή γλώσσας διεπαφής"
+
+#: src/components/Pagination.vue:4
+msgid "Previous page"
+msgstr "Προηγούμενη σελίδα"
+
+#: src/components/Pagination.vue:20
+msgid "Next page"
+msgstr "Επόμενη Σελίδα"
+
+#: src/components/PlaylistResult.vue:45
+msgid "Created by"
+msgstr "Δημιουργήθηκε από"
+
+#: src/components/PlaylistResult.vue:48
+#, fuzzy
+msgid "and updated on"
+msgstr "Ενημερώθηκε στις"
+
+#: src/components/PlaylistResult.vue:54 src/components/VideoResult.vue:38
+msgid "In channel"
+msgstr ""
+
+#: src/components/PlaylistResult.vue:60 src/components/VideoResult.vue:44
+msgid "On platform"
+msgstr ""
+
+#: src/components/PlaylistResult.vue:126
+msgid "Watch the playlist on %{host}"
+msgstr "Δείτε την λίστα αναπαραγωγής στο %{host}"
+
+#: src/components/PlaylistResult.vue:130
+#, fuzzy
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength} βίντεο"
+msgstr[1] "%{videosLength} βίντεο"
+
+#: src/components/SearchInput.vue:3
+msgid "My search"
+msgstr ""
+
+#: src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr ""
+
+#: src/components/SearchInput.vue:36
+msgid "Explore!"
+msgstr "Εξερεύνηση!"
+
+#: src/components/SearchWarning.vue:8
+#, fuzzy
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner."
+msgstr ""
+"Το <strong>%{indexName}</strong> εμφανίζει βίντεο και κανάλια που ταιριάζουν "
+"στην αναζήτηση σας αλλά δεν είναι ο εκδότης, ούτε ο ιδιοκτήτης. Εάν "
+"προσέξετε κάποιο πρόβλημα με ένα βίντεο, αναφέρετε το στους διαχειριστές της "
+"ιστοσελίδας PeerTube όπου δημοσιεύθηκε το βίντεο."
+
+#: src/components/SearchWarning.vue:16
+#, fuzzy
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"Το <strong>%{indexName}</strong> εμφανίζει βίντεο και κανάλια που ταιριάζουν "
+"στην αναζήτηση σας αλλά δεν είναι ο εκδότης, ούτε ο ιδιοκτήτης. Εάν "
+"προσέξετε κάποιο πρόβλημα με ένα βίντεο, αναφέρετε το στους διαχειριστές της "
+"ιστοσελίδας PeerTube όπου δημοσιεύθηκε το βίντεο."
+
+#: src/components/SortButton.vue:3
+msgid "Sort by:"
+msgstr "Ταξινόμηση κατά:"
+
+#: src/components/SortButton.vue:7
+msgid "Best match"
+msgstr "Καλύτερο αποτέλεσμα"
+
+#: src/components/SortButton.vue:9
+msgid "Most recent"
+msgstr "Περισσότερο πρόσφατα"
+
+#: src/components/SortButton.vue:11
+msgid "Least recent"
+msgstr "Λιγότερο πρόσφατα"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr "ΖΩΝΤΑΝΑ"
+
+#: src/components/VideoResult.vue:29
+#, fuzzy
+msgid "Published by"
+msgstr "Ημερομηνία δημοσίευσης"
+
+#: src/components/VideoResult.vue:50
+#, fuzzy
+msgid "Language:"
+msgstr "Γλώσσα"
+
+#: src/components/VideoResult.vue:120
+msgid "Watch the video on %{host}"
+msgstr "Δείτε το βίντεο στο %{host}"
+
+#: src/views/Home.vue:16
 #, fuzzy
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
@@ -542,125 +586,59 @@ msgstr ""
 "href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount} "
 "ιστοσελίδες PeerTube</a> δεικτοδοτημένες από την %{indexName}!"
 
-#: src/components/Footer.vue:13 src/components/Footer.vue:14
-#, fuzzy
-msgid "Search Index source code"
-msgstr "Πηγαίος κώδικας"
-
-#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
-#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
-msgid "Search!"
-msgstr ""
-
-#: src/components/Filters.vue:275
-msgid "Short (< 4 min)"
-msgstr "Σύντομα (< 4 λεπτά)"
-
-#: src/components/Filters.vue:354
-msgid "Shqip"
-msgstr ""
-
-#: src/components/Filters.vue:353
-msgid "Slovenčina"
-msgstr ""
-
-#: src/components/SortButton.vue:3
-msgid "Sort by:"
-msgstr "Ταξινόμηση κατά:"
-
-#: src/components/Filters.vue:294
-msgid "Sports"
-msgstr "Αθλητισμός"
-
-#: src/components/Filters.vue:337
-#, fuzzy
-msgid "Suomi"
-msgstr "suomi"
-
-#: src/components/Filters.vue:355
-#, fuzzy
-msgid "Svenska"
-msgstr "svenska"
-
-#: src/components/Filters.vue:345
-msgid "Taqbaylit"
-msgstr ""
-
-#: src/components/Filters.vue:360
-msgid "Tiếng Việt"
-msgstr ""
-
-#: src/components/Filters.vue:250
-msgid "Today"
-msgstr "Σήμερα"
-
-#: src/views/Search.vue:10 src/views/Search.vue:9
+#: src/views/Search.vue:9
 msgid "Toggle warning information"
 msgstr ""
 
-#: src/components/Filters.vue:357
-msgid "Toki Pona"
-msgstr ""
+#: src/views/Search.vue:26
+msgid "Filters"
+msgstr "Φίλτρα"
 
-#: src/components/Filters.vue:295
-msgid "Travels"
-msgstr "Ταξίδια"
+#: src/views/Search.vue:40
+#, fuzzy
+msgid "No results found."
+msgstr "Δεν βρέθηκαν αποτελέσματα"
 
-#: src/components/Filters.vue:358
-msgid "Türkçe"
-msgstr ""
+#: src/views/Search.vue:43
+#, fuzzy
+msgid "%{totalResults} result found:"
+msgid_plural "%{totalResults} results found:"
+msgstr[0] "Βρέθηκε %{resultsCount} αποτέλεσμα"
+msgstr[1] "Βρέθηκαν %{resultsCount} αποτελέσματα"
 
-#: src/components/Filters.vue:292
-msgid "Vehicles"
-msgstr "Οχήματα"
+#: src/views/Search.vue:52
+#, fuzzy
+msgid "%{totalVideos} video"
+msgid_plural "%{totalVideos} videos"
+msgstr[0] "%{videosLength} βίντεο"
+msgstr[1] "%{videosLength} βίντεο"
 
-#: src/components/Filters.vue:60
-msgid "VOD videos"
-msgstr "Βίντεο κατ' απαίτηση (VOD)"
+#: src/views/Search.vue:67
+#, fuzzy
+msgid "Display more videos"
+msgstr "Προβολή όλων των κατηγοριών"
 
-#: src/components/PlaylistResult.vue:114
-msgid "Watch the playlist on %{host}"
-msgstr "Δείτε την λίστα αναπαραγωγής στο %{host}"
+#: src/views/Search.vue:77
+msgid "%{totalChannels} channel"
+msgid_plural "%{totalChannels} channels"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/components/VideoResult.vue:123
-msgid "Watch the video on %{host}"
-msgstr "Δείτε το βίντεο στο %{host}"
+#: src/views/Search.vue:95
+#, fuzzy
+msgid "Display more channels"
+msgstr "Προβολή μόνο"
 
-#: src/components/Filters.vue:14
-msgid "Yes"
-msgstr "Ναι"
+#: src/views/Search.vue:105
+msgid "%{totalPlaylists} playlist"
+msgid_plural "%{totalPlaylists} playlists"
+msgstr[0] ""
+msgstr[1] ""
 
-#: src/components/Filters.vue:332
-msgid "ελληνικά"
-msgstr "ελληνικά"
-
-#: src/components/Filters.vue:359
-msgid "украї́нська мо́ва"
-msgstr ""
-
-#: src/components/Filters.vue:328
-msgid "العربية"
-msgstr ""
-
-#: src/components/Filters.vue:336
-msgid "فارسی"
-msgstr ""
-
-#: src/components/Filters.vue:356
-msgid "ไทย"
-msgstr ""
-
-#: src/components/Filters.vue:344
-msgid "日本語"
-msgstr "日本語"
-
-#: src/components/Filters.vue:361
-msgid "简体中文（中国）"
-msgstr "简体中文（中国）"
-
-#: src/components/Filters.vue:362
-msgid "繁體中文（台灣）"
-msgstr ""
+#: src/views/Search.vue:123
+#, fuzzy
+msgid "Display more playlists"
+msgstr "Προβολή μόνο"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

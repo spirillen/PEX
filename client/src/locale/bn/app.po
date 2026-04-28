@@ -13,103 +13,244 @@ msgstr ""
 "X-Generator: Weblate 4.18.2\n"
 "Generated-By: easygettext\n"
 
-#: src/views/Search.vue:64 src/views/Search.vue:65 src/views/Search.vue:68
-#: src/views/Search.vue:72
-msgid "%{totalChannels} channel"
-msgid_plural "%{totalChannels} channels"
-msgstr[0] "%{totalChannels}টি চ্যানেল"
-msgstr[1] "%{totalChannels}টি চ্যানেল"
+#: src/components/ActorMiniature.vue:43
+msgid "Go on this channel page"
+msgstr "এই চ্যানেলের পাতায় যাও"
 
-#: src/views/Search.vue:84 src/views/Search.vue:85 src/views/Search.vue:88
-#: src/views/Search.vue:96
-msgid "%{totalPlaylists} playlist"
-msgid_plural "%{totalPlaylists} playlists"
-msgstr[0] "%{totalChannels}টি চালুতালিকা"
-msgstr[1] "%{totalChannels}টি চালুতালিকা"
+#: src/components/ActorMiniature.vue:45
+msgid "Go on this account page"
+msgstr "এই অ্যাকাউন্টের পাতায় যাও"
 
-#: src/views/Search.vue:38 src/views/Search.vue:39 src/views/Search.vue:42
-msgid "%{totalResults} result found:"
-msgid_plural "%{totalResults} results found:"
-msgstr[0] "%{resultsCount}টি ফলাফল পাওয়া গেছে:"
-msgstr[1] "%{resultsCount}টি ফলাফল পাওয়া গেছে:"
-
-#: src/views/Search.vue:44 src/views/Search.vue:45 src/views/Search.vue:48
-msgid "%{totalVideos} video"
-msgid_plural "%{totalVideos} videos"
-msgstr[0] "%{videosLength}টি ভিডিও"
-msgstr[1] "%{videosLength}টি ভিডিও"
-
-#: src/components/ChannelResult.vue:25 src/components/ChannelResult.vue:26
 #: src/components/ChannelResult.vue:29
 msgid "%{videosCount} video"
 msgid_plural "%{videosCount} videos"
 msgstr[0] "%{videosLength}টি ভিডিও"
 msgstr[1] "%{videosLength}টি ভিডিও"
 
-#: src/components/PlaylistResult.vue:118
-msgid "%{videosLength} video"
-msgid_plural "%{videosLength} videos"
-msgstr[0] "%{videosLength}টি ভিডিও"
-msgstr[1] "%{videosLength}টি ভিডিও"
+#: src/components/ChannelResult.vue:33
+msgid "Channel created on platform"
+msgstr "প্ল্যাটফর্মে চ্যানেল তৈরি করা হয়েছে"
 
-#: src/components/SearchWarning.vue:7 src/components/SearchWarning.vue:8
-msgid ""
-"<strong>%{indexName}</strong> displays videos and channels that match your "
-"search but is not the publisher, nor the owner."
-msgstr ""
-"<strong>%{indexName}</strong> যেসব অনুসন্ধানের ফলের সাথে তোমার লেখার মিল আছে "
-"সেসব ভিডিও এবং চ্যানেল দেখায় কিন্তু এই সেবা এই ভুক্তিগুলোর প্রকাশক বা মালিক নয়।"
+#: src/components/ChannelResult.vue:83
+msgid "Discover this channel on %{host}"
+msgstr "%{host}-এ এই চ্যানেল দেখো"
 
-#: src/components/Footer.vue:6 src/components/Footer.vue:7
-msgid "A free software to take back control of your videos"
-msgstr "নিজের ভিডিওর নিয়ন্ত্রণ নাও মুক্ত সফ্‌টওয়্যার দিয়ে"
+#: src/components/Filters.vue:5
+msgid "Display sensitive content"
+msgstr "সংবেদনশীল ফলাফল দেখাও"
 
-#: src/components/Header.vue:17 src/components/Header.vue:18
-msgid ""
-"A search engine of <a class=\"peertube-link\" href=\"https://"
-"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
-"playlists"
-msgstr ""
-"<a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
-"target=\"_blank\">পিয়ারটিউব</a> ভিডিও, চ্যানেলের ও চালু তালিকার একটি অনুসন্ধান "
-"ইঞ্জিন"
+#: src/components/Filters.vue:8 src/components/Filters.vue:27
+#: src/components/Filters.vue:50 src/components/Filters.vue:69
+#: src/components/Filters.vue:83 src/components/Filters.vue:96
+#: src/components/Filters.vue:115 src/components/Filters.vue:134
+#: src/components/Filters.vue:153 src/components/Filters.vue:167
+msgid "Reset"
+msgstr "পরিষ্কার"
 
-#: src/components/Filters.vue:303
-msgid "Activism"
-msgstr "সক্রিয়তাবাদ"
+#: src/components/Filters.vue:14
+msgid "Yes"
+msgstr "হ্যাঁ"
 
-#: src/components/Filters.vue:239
-msgid "Add tag"
-msgstr "চিরকুট(ট্যাগ) যোগ"
+#: src/components/Filters.vue:19
+msgid "No"
+msgstr "না"
+
+#: src/components/Filters.vue:25
+#, fuzzy
+msgid "Result type"
+msgstr "ফলাফলের ভিত্তিতে ছাঁক"
+
+#: src/components/Filters.vue:32
+msgid "Only videos"
+msgstr "শুধু ভিডিও"
+
+#: src/components/Filters.vue:37
+msgid "Only channels"
+msgstr "শুধু চ্যানেল"
+
+#: src/components/Filters.vue:42
+msgid "Only playlists"
+msgstr "শুধু চালুতালিকা"
+
+#: src/components/Filters.vue:48
+msgid "Display only"
+msgstr "শুধু দেখাও"
+
+#: src/components/Filters.vue:55
+msgid "Live videos"
+msgstr "সরাসরি ভিডিও"
+
+#: src/components/Filters.vue:60
+msgid "VOD videos"
+msgstr "চাহিদা অনুযায়ী ভিডিও"
+
+#: src/components/Filters.vue:66
+msgid "Published date"
+msgstr "ছাপানোর তারিখ"
+
+#: src/components/Filters.vue:81
+msgid "Duration"
+msgstr "সময়কাল"
+
+#: src/components/Filters.vue:94
+msgid "Category"
+msgstr "বিভাগ"
+
+#: src/components/Filters.vue:102
+msgid "Display all categories"
+msgstr "সব বিভাগ দেখাও"
+
+#: src/components/Filters.vue:113
+msgid "Licence"
+msgstr "অনুমতিপত্র"
+
+#: src/components/Filters.vue:121
+msgid "Display all licenses"
+msgstr "সব অনুমতিপত্র দেখাও"
+
+#: src/components/Filters.vue:132
+msgid "Language"
+msgstr "ভাষা"
+
+#: src/components/Filters.vue:140
+msgid "Display all languages"
+msgstr "সব ভাষাই দেখাও"
 
 #: src/components/Filters.vue:151
 msgid "All of these tags"
 msgstr "সবগুলো চিরকুট(ট্যাগ)"
 
-#: src/components/PlaylistResult.vue:42 src/components/PlaylistResult.vue:43
-#: src/components/PlaylistResult.vue:46
-msgid "and updated on"
-msgstr "এবং হালনাগাদের সময়"
+#: src/components/Filters.vue:165
+msgid "One of these tags"
+msgstr "এই চিরকুটগুলোর একটি"
 
-#: src/components/Filters.vue:305
-msgid "Animals"
-msgstr "পশু-পাখি"
-
-#: src/components/Filters.vue:246 src/components/Filters.vue:271
-msgid "Any"
-msgstr "যেকোনো"
+#: src/components/Filters.vue:179
+msgid "PeerTube instance"
+msgstr "পিয়ারটিউব সার্ভার"
 
 #: src/components/Filters.vue:231
 msgid "Apply filters"
 msgstr "ছাঁকনি প্রয়োগ"
 
+#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
+msgid "Keyword, channel, video, playlist, etc."
+msgstr "মূলশব্দ, চ্যানেল, ভিডিও, চালুতালিকা, ইত্যাদি।"
+
+#: src/components/Filters.vue:239
+msgid "Add tag"
+msgstr "চিরকুট(ট্যাগ) যোগ"
+
+#: src/components/Filters.vue:246 src/components/Filters.vue:271
+msgid "Any"
+msgstr "যেকোনো"
+
+#: src/components/Filters.vue:250
+msgid "Today"
+msgstr "আজকে"
+
+#: src/components/Filters.vue:254
+msgid "Last 7 days"
+msgstr "শেষ ৭ দিন"
+
+#: src/components/Filters.vue:258
+msgid "Last 30 days"
+msgstr "শেষ ৩০ দিন"
+
+#: src/components/Filters.vue:262
+msgid "Last 365 days"
+msgstr "শেষ ৩৬৫ দিন"
+
+#: src/components/Filters.vue:275
+msgid "Short (< 4 min)"
+msgstr "ছোটো (< ৪ মি.)"
+
+#: src/components/Filters.vue:279
+msgid "Medium (4-10 min)"
+msgstr "মাঝামাঝি (৪-১০ মি.)"
+
+#: src/components/Filters.vue:283
+msgid "Long (> 10 min)"
+msgstr "লম্বা (> ১০ মি.)"
+
+#: src/components/Filters.vue:290
+msgid "Music"
+msgstr "সংগীত"
+
+#: src/components/Filters.vue:291
+msgid "Films"
+msgstr "চলচিত্র"
+
+#: src/components/Filters.vue:292
+msgid "Vehicles"
+msgstr "যানবাহন"
+
 #: src/components/Filters.vue:293
 msgid "Art"
 msgstr "শিল্প"
 
+#: src/components/Filters.vue:294
+msgid "Sports"
+msgstr "খেলাধুলা"
+
+#: src/components/Filters.vue:295
+msgid "Travels"
+msgstr "ভ্রমণ"
+
+#: src/components/Filters.vue:296
+msgid "Gaming"
+msgstr "গেমিং"
+
+#: src/components/Filters.vue:297
+msgid "People"
+msgstr "মানুষ"
+
+#: src/components/Filters.vue:298
+msgid "Comedy"
+msgstr "হাস্যরস"
+
+#: src/components/Filters.vue:299
+msgid "Entertainment"
+msgstr "বিনোদন"
+
+#: src/components/Filters.vue:300
+msgid "News & Politics"
+msgstr "খবর ও রাজনীতি"
+
+#: src/components/Filters.vue:301
+msgid "How To"
+msgstr "কিভাবে"
+
+#: src/components/Filters.vue:302
+msgid "Education"
+msgstr "শিক্ষামূলক"
+
+#: src/components/Filters.vue:303
+msgid "Activism"
+msgstr "সক্রিয়তাবাদ"
+
+#: src/components/Filters.vue:304
+msgid "Science & Technology"
+msgstr "বিজ্ঞান ও প্রযুক্তি"
+
+#: src/components/Filters.vue:305
+msgid "Animals"
+msgstr "পশু-পাখি"
+
+#: src/components/Filters.vue:306
+msgid "Kids"
+msgstr "শিশুতোষ"
+
+#: src/components/Filters.vue:307
+msgid "Food"
+msgstr "খাদ্য"
+
 #: src/components/Filters.vue:313
 msgid "Attribution"
 msgstr "কৃতিত্ব"
+
+#: src/components/Filters.vue:314
+msgid "Attribution - Share Alike"
+msgstr "স্বীকৃতি - একইভাবে বণ্টন"
 
 #: src/components/Filters.vue:315
 msgid "Attribution - No Derivatives"
@@ -119,154 +260,66 @@ msgstr "স্বীকৃতি - অপরিবর্তনীয়"
 msgid "Attribution - Non Commercial"
 msgstr "স্বীকৃতি - অবাণিজ্যিক"
 
-#: src/components/Filters.vue:318
-msgid "Attribution - Non Commercial - No Derivatives"
-msgstr "স্বীকৃতি - অবাণিজ্যিক - অপরিবর্তনীয়"
-
 #: src/components/Filters.vue:317
 msgid "Attribution - Non Commercial - Share Alike"
 msgstr "স্বীকৃতি - অবাণিজ্যিক - একইভাবে বণ্টনযোগ্য"
 
-#: src/components/Filters.vue:314
-msgid "Attribution - Share Alike"
-msgstr "স্বীকৃতি - একইভাবে বণ্টন"
+#: src/components/Filters.vue:318
+msgid "Attribution - Non Commercial - No Derivatives"
+msgstr "স্বীকৃতি - অবাণিজ্যিক - অপরিবর্তনীয়"
 
-#: src/components/SortButton.vue:6 src/components/SortButton.vue:7
-msgid "Best match"
-msgstr "সর্বোত্তম মিল"
-
-#: src/components/Filters.vue:329
-msgid "Català"
-msgstr "কাটালান"
-
-#: src/components/Filters.vue:94
-msgid "Category"
-msgstr "বিভাগ"
-
-#: src/components/Filters.vue:330
-msgid "Čeština"
-msgstr "সেসটিনা"
-
-#: src/components/InterfaceLanguageDropdown.vue:34
-msgid "Change interface language"
-msgstr "ভাষা পরিবর্তন"
-
-#: src/components/ChannelResult.vue:29 src/components/ChannelResult.vue:30
-#: src/components/ChannelResult.vue:33
-msgid "Channel created on platform"
-msgstr "প্ল্যাটফর্মে চ্যানেল তৈরি করা হয়েছে"
-
-#: src/components/Header.vue:7
-msgid "Come back to homepage"
-msgstr "মূল পাতায় ফিরত আসো"
-
-#: src/components/Filters.vue:298
-msgid "Comedy"
-msgstr "হাস্যরস"
-
-#: src/components/PlaylistResult.vue:39 src/components/PlaylistResult.vue:40
-#: src/components/PlaylistResult.vue:43
-msgid "Created by"
-msgstr "বানিয়েছে"
-
-#: src/components/Filters.vue:331
-msgid "Deutsch"
-msgstr "জার্মান"
-
-#: src/components/Header.vue:25 src/components/Header.vue:26
-msgid ""
-"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">Framasoft</a>"
-msgstr ""
-"<a class=\"peertube-link\" href=\"https://framasoft.org\" "
-"target=\"_blank\">ফ্রামাসফট</a> বানিয়েছে"
-
-#: src/components/ChannelResult.vue:83
-msgid "Discover this channel on %{host}"
-msgstr "%{host}-এ এই চ্যানেল দেখো"
-
-#: src/components/Filters.vue:101 src/components/Filters.vue:102
-msgid "Display all categories"
-msgstr "সব বিভাগ দেখাও"
-
-#: src/components/Filters.vue:139 src/components/Filters.vue:140
-msgid "Display all languages"
-msgstr "সব ভাষাই দেখাও"
-
-#: src/components/Filters.vue:120 src/components/Filters.vue:121
-msgid "Display all licenses"
-msgstr "সব অনুমতিপত্র দেখাও"
-
-#: src/views/Search.vue:75 src/views/Search.vue:76 src/views/Search.vue:79
-#: src/views/Search.vue:83
-msgid "Display more channels"
-msgstr "আরো চ্যানেল দেখাও"
-
-#: src/views/Search.vue:107 src/views/Search.vue:95 src/views/Search.vue:96
-#: src/views/Search.vue:99
-msgid "Display more playlists"
-msgstr "আরো চালুতালিকা দেখাও"
-
-#: src/views/Search.vue:55 src/views/Search.vue:56 src/views/Search.vue:59
-msgid "Display more videos"
-msgstr "আরো ভিডিও দেখাও"
-
-#: src/components/Filters.vue:47 src/components/Filters.vue:48
-msgid "Display only"
-msgstr "শুধু দেখাও"
-
-#: src/components/Filters.vue:4 src/components/Filters.vue:5
-msgid "Display sensitive content"
-msgstr "সংবেদনশীল ফলাফল দেখাও"
-
-#: src/components/Filters.vue:80 src/components/Filters.vue:81
-msgid "Duration"
-msgstr "সময়কাল"
-
-#: src/components/Filters.vue:302
-msgid "Education"
-msgstr "শিক্ষামূলক"
+#: src/components/Filters.vue:319
+msgid "Public Domain Dedication"
+msgstr "জনসাধারণ ক্ষেত্রে উৎসর্গ"
 
 #: src/components/Filters.vue:325
 msgid "English"
 msgstr "ইংরেজি"
 
-#: src/components/Filters.vue:299
-msgid "Entertainment"
-msgstr "বিনোদন"
+#: src/components/Filters.vue:326
+msgid "Français"
+msgstr "ফরাসি"
 
-#: src/components/Filters.vue:334
-msgid "Español"
-msgstr "স্পেনীয়"
+#: src/components/Filters.vue:328
+msgid "العربية"
+msgstr ""
+
+#: src/components/Filters.vue:329
+msgid "Català"
+msgstr "কাটালান"
+
+#: src/components/Filters.vue:330
+msgid "Čeština"
+msgstr "সেসটিনা"
+
+#: src/components/Filters.vue:331
+msgid "Deutsch"
+msgstr "জার্মান"
+
+#: src/components/Filters.vue:332
+msgid "ελληνικά"
+msgstr "গ্রিক"
 
 #: src/components/Filters.vue:333
 msgid "Esperanto"
 msgstr "এস্পেরান্তো"
 
+#: src/components/Filters.vue:334
+msgid "Español"
+msgstr "স্পেনীয়"
+
 #: src/components/Filters.vue:335
 msgid "Euskara"
 msgstr "ইউস্কারা"
 
-#: src/components/SearchInput.vue:14 src/components/SearchInput.vue:15
-#: src/components/SearchInput.vue:26 src/components/SearchInput.vue:36
-msgid "Explore!"
-msgstr "আবিষ্কার করো!"
+#: src/components/Filters.vue:336
+msgid "فارسی"
+msgstr ""
 
-#: src/components/Filters.vue:291
-msgid "Films"
-msgstr "চলচিত্র"
-
-#: src/views/Search.vue:22 src/views/Search.vue:23
-msgid "Filters"
-msgstr "ছাঁকনি"
-
-#: src/components/Filters.vue:307
-msgid "Food"
-msgstr "খাদ্য"
-
-#: src/components/Filters.vue:326
-msgid "Français"
-msgstr "ফরাসি"
+#: src/components/Filters.vue:337
+#, fuzzy
+msgid "Suomi"
+msgstr "সুয়োমি"
 
 #: src/components/Filters.vue:338
 msgid "Gàidhlig"
@@ -276,39 +329,13 @@ msgstr "গাইধলিগ"
 msgid "Galego"
 msgstr ""
 
-#: src/components/Filters.vue:296
-msgid "Gaming"
-msgstr "গেমিং"
-
-#: src/components/ActorMiniature.vue:45
-msgid "Go on this account page"
-msgstr "এই অ্যাকাউন্টের পাতায় যাও"
-
-#: src/components/ActorMiniature.vue:43
-msgid "Go on this channel page"
-msgstr "এই চ্যানেলের পাতায় যাও"
-
-#: src/components/Filters.vue:301
-msgid "How To"
-msgstr "কিভাবে"
-
 #: src/components/Filters.vue:340
 msgid "Hrvatski"
 msgstr ""
 
-#: src/components/SearchWarning.vue:15 src/components/SearchWarning.vue:16
-msgid ""
-"If you notice any problems with a video, report it to the administrators on "
-"the PeerTube website where the video is published."
+#: src/components/Filters.vue:341
+msgid "Magyar"
 msgstr ""
-"ভিডিওতে কোনো সমস্যা দেখলে, যে পিয়ারটিউব ওয়েবসাইটটিতে ভিডিওটি দেখেছো তার "
-"ব্যবস্থাপকের কাছে একটা প্রতিবেদন পাঠাও।"
-
-#: src/components/PlaylistResult.vue:48 src/components/PlaylistResult.vue:49
-#: src/components/PlaylistResult.vue:52 src/components/VideoResult.vue:37
-#: src/components/VideoResult.vue:38 src/components/VideoResult.vue:41
-msgid "In channel"
-msgstr "চ্যানেলে"
 
 #: src/components/Filters.vue:342
 #, fuzzy
@@ -319,102 +346,17 @@ msgstr "স্ভেনস্কা"
 msgid "Italiano"
 msgstr "ইতালীয়"
 
-#: src/components/Filters.vue:235 src/components/SearchInput.vue:59
-msgid "Keyword, channel, video, playlist, etc."
-msgstr "মূলশব্দ, চ্যানেল, ভিডিও, চালুতালিকা, ইত্যাদি।"
+#: src/components/Filters.vue:344
+msgid "日本語"
+msgstr "জাপানী"
 
-#: src/components/Filters.vue:306
-msgid "Kids"
-msgstr "শিশুতোষ"
-
-#: src/components/Filters.vue:132
-msgid "Language"
-msgstr "ভাষা"
-
-#: src/components/VideoResult.vue:49 src/components/VideoResult.vue:50
-#: src/components/VideoResult.vue:53
-msgid "Language:"
-msgstr "ভাষা:"
-
-#: src/components/Filters.vue:258
-msgid "Last 30 days"
-msgstr "শেষ ৩০ দিন"
-
-#: src/components/Filters.vue:262
-msgid "Last 365 days"
-msgstr "শেষ ৩৬৫ দিন"
-
-#: src/components/Filters.vue:254
-msgid "Last 7 days"
-msgstr "শেষ ৭ দিন"
-
-#: src/components/Footer.vue:11 src/components/Footer.vue:12
-msgid "Learn more about PeerTube"
-msgstr "পিয়ারটিউব সম্পর্কে আরো জানো"
-
-#: src/components/SortButton.vue:10 src/components/SortButton.vue:11
-msgid "Least recent"
-msgstr "সবচেয়ে আগের"
-
-#: src/components/Footer.vue:15 src/components/Footer.vue:16
-msgid "Legal notices"
-msgstr "আইন বিজ্ঞপ্তি"
-
-#: src/components/Filters.vue:113
-msgid "Licence"
-msgstr "অনুমতিপত্র"
-
-#: src/components/VideoResult.vue:6 src/components/VideoResult.vue:7
-msgid "LIVE"
-msgstr "সরাসরি"
-
-#: src/components/Filters.vue:55
-msgid "Live videos"
-msgstr "সরাসরি ভিডিও"
-
-#: src/components/Filters.vue:283
-msgid "Long (> 10 min)"
-msgstr "লম্বা (> ১০ মি.)"
-
-#: src/components/Filters.vue:341
-msgid "Magyar"
+#: src/components/Filters.vue:345
+msgid "Taqbaylit"
 msgstr ""
-
-#: src/components/Filters.vue:279
-msgid "Medium (4-10 min)"
-msgstr "মাঝামাঝি (৪-১০ মি.)"
-
-#: src/components/SortButton.vue:8 src/components/SortButton.vue:9
-msgid "Most recent"
-msgstr "সবচেয়ে নতুন"
-
-#: src/components/Filters.vue:290
-msgid "Music"
-msgstr "সংগীত"
-
-#: src/components/SearchInput.vue:2 src/components/SearchInput.vue:3
-msgid "My search"
-msgstr "আমার অনুসন্ধান"
 
 #: src/components/Filters.vue:346
 msgid "Nederlands"
 msgstr "নেদারল্যান্ড"
-
-#: src/components/Filters.vue:300
-msgid "News & Politics"
-msgstr "খবর ও রাজনীতি"
-
-#: src/components/Pagination.vue:19 src/components/Pagination.vue:20
-msgid "Next page"
-msgstr "পরের পাতা"
-
-#: src/components/Filters.vue:19
-msgid "No"
-msgstr "না"
-
-#: src/views/Search.vue:36 src/views/Search.vue:37 src/views/Search.vue:40
-msgid "No results found."
-msgstr "কোনো ফলাফল পাওয়া যায়নি।"
 
 #: src/components/Filters.vue:347
 msgid "Norsk"
@@ -423,36 +365,6 @@ msgstr ""
 #: src/components/Filters.vue:348
 msgid "Occitan"
 msgstr "অক্সিটান"
-
-#: src/components/PlaylistResult.vue:54 src/components/PlaylistResult.vue:55
-#: src/components/PlaylistResult.vue:58 src/components/VideoResult.vue:43
-#: src/components/VideoResult.vue:44 src/components/VideoResult.vue:47
-msgid "On platform"
-msgstr "প্ল্যাটফর্মে"
-
-#: src/components/Filters.vue:165
-msgid "One of these tags"
-msgstr "এই চিরকুটগুলোর একটি"
-
-#: src/components/Filters.vue:37
-msgid "Only channels"
-msgstr "শুধু চ্যানেল"
-
-#: src/components/Filters.vue:42
-msgid "Only playlists"
-msgstr "শুধু চালুতালিকা"
-
-#: src/components/Filters.vue:32
-msgid "Only videos"
-msgstr "শুধু ভিডিও"
-
-#: src/components/Filters.vue:179
-msgid "PeerTube instance"
-msgstr "পিয়ারটিউব সার্ভার"
-
-#: src/components/Filters.vue:297
-msgid "People"
-msgstr "মানুষ"
 
 #: src/components/Filters.vue:349
 msgid "Polski"
@@ -467,52 +379,189 @@ msgstr "পর্তুগিজ (পর্তুগাল)"
 msgid "Português (Portugal)"
 msgstr "পর্তুগিজ (পর্তুগাল)"
 
-#: src/components/Pagination.vue:3 src/components/Pagination.vue:4
-msgid "Previous page"
-msgstr "আগের পাতা"
-
-#: src/components/Filters.vue:319
-msgid "Public Domain Dedication"
-msgstr "জনসাধারণ ক্ষেত্রে উৎসর্গ"
-
-#: src/components/VideoResult.vue:28 src/components/VideoResult.vue:29
-#: src/components/VideoResult.vue:32
-msgid "Published by"
-msgstr "প্রকাশক"
-
-#: src/components/Filters.vue:65 src/components/Filters.vue:66
-msgid "Published date"
-msgstr "ছাপানোর তারিখ"
-
 #: src/components/Filters.vue:352
 #, fuzzy
 msgid "Pусский"
 msgstr "রুশ"
 
-#: src/components/Filters.vue:114 src/components/Filters.vue:115
-#: src/components/Filters.vue:133 src/components/Filters.vue:134
-#: src/components/Filters.vue:152 src/components/Filters.vue:153
-#: src/components/Filters.vue:161 src/components/Filters.vue:162
-#: src/components/Filters.vue:167 src/components/Filters.vue:26
-#: src/components/Filters.vue:27 src/components/Filters.vue:49
-#: src/components/Filters.vue:50 src/components/Filters.vue:68
-#: src/components/Filters.vue:69 src/components/Filters.vue:7
-#: src/components/Filters.vue:8 src/components/Filters.vue:82
-#: src/components/Filters.vue:83 src/components/Filters.vue:95
-#: src/components/Filters.vue:96
-msgid "Reset"
-msgstr "পরিষ্কার"
+#: src/components/Filters.vue:353
+msgid "Slovenčina"
+msgstr ""
 
-#: src/components/Filters.vue:24 src/components/Filters.vue:25
+#: src/components/Filters.vue:354
+msgid "Shqip"
+msgstr ""
+
+#: src/components/Filters.vue:355
 #, fuzzy
-msgid "Result type"
-msgstr "ফলাফলের ভিত্তিতে ছাঁক"
+msgid "Svenska"
+msgstr "স্ভেনস্কা"
 
-#: src/components/Filters.vue:304
-msgid "Science & Technology"
-msgstr "বিজ্ঞান ও প্রযুক্তি"
+#: src/components/Filters.vue:356
+msgid "ไทย"
+msgstr ""
 
-#: src/views/Home.vue:15 src/views/Home.vue:16
+#: src/components/Filters.vue:357
+msgid "Toki Pona"
+msgstr ""
+
+#: src/components/Filters.vue:358
+msgid "Türkçe"
+msgstr ""
+
+#: src/components/Filters.vue:359
+msgid "украї́нська мо́ва"
+msgstr ""
+
+#: src/components/Filters.vue:360
+msgid "Tiếng Việt"
+msgstr ""
+
+#: src/components/Filters.vue:361
+msgid "简体中文（中国）"
+msgstr "সহজ চীনা ভাষা (চীন)"
+
+#: src/components/Filters.vue:362
+msgid "繁體中文（台灣）"
+msgstr ""
+
+#: src/components/Footer.vue:7
+msgid "A free software to take back control of your videos"
+msgstr "নিজের ভিডিওর নিয়ন্ত্রণ নাও মুক্ত সফ্‌টওয়্যার দিয়ে"
+
+#: src/components/Footer.vue:12
+msgid "Learn more about PeerTube"
+msgstr "পিয়ারটিউব সম্পর্কে আরো জানো"
+
+#: src/components/Footer.vue:14
+msgid "Search Index source code"
+msgstr "অনুসন্ধান তালিকার উৎস কোড"
+
+#: src/components/Footer.vue:16
+msgid "Legal notices"
+msgstr "আইন বিজ্ঞপ্তি"
+
+#: src/components/Header.vue:7
+msgid "Come back to homepage"
+msgstr "মূল পাতায় ফিরত আসো"
+
+#: src/components/Header.vue:18
+msgid ""
+"A search engine of <a class=\"peertube-link\" href=\"https://"
+"joinpeertube.org\" target=\"_blank\">PeerTube</a> videos, channels and "
+"playlists"
+msgstr ""
+"<a class=\"peertube-link\" href=\"https://joinpeertube.org\" "
+"target=\"_blank\">পিয়ারটিউব</a> ভিডিও, চ্যানেলের ও চালু তালিকার একটি অনুসন্ধান "
+"ইঞ্জিন"
+
+#: src/components/Header.vue:26
+msgid ""
+"Developed by <a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">Framasoft</a>"
+msgstr ""
+"<a class=\"peertube-link\" href=\"https://framasoft.org\" "
+"target=\"_blank\">ফ্রামাসফট</a> বানিয়েছে"
+
+#: src/components/InterfaceLanguageDropdown.vue:34
+msgid "Change interface language"
+msgstr "ভাষা পরিবর্তন"
+
+#: src/components/Pagination.vue:4
+msgid "Previous page"
+msgstr "আগের পাতা"
+
+#: src/components/Pagination.vue:20
+msgid "Next page"
+msgstr "পরের পাতা"
+
+#: src/components/PlaylistResult.vue:45
+msgid "Created by"
+msgstr "বানিয়েছে"
+
+#: src/components/PlaylistResult.vue:48
+msgid "and updated on"
+msgstr "এবং হালনাগাদের সময়"
+
+#: src/components/PlaylistResult.vue:54 src/components/VideoResult.vue:38
+msgid "In channel"
+msgstr "চ্যানেলে"
+
+#: src/components/PlaylistResult.vue:60 src/components/VideoResult.vue:44
+msgid "On platform"
+msgstr "প্ল্যাটফর্মে"
+
+#: src/components/PlaylistResult.vue:126
+msgid "Watch the playlist on %{host}"
+msgstr "%{host} এ চালুতালিকা দেখো"
+
+#: src/components/PlaylistResult.vue:130
+msgid "%{videosLength} video"
+msgid_plural "%{videosLength} videos"
+msgstr[0] "%{videosLength}টি ভিডিও"
+msgstr[1] "%{videosLength}টি ভিডিও"
+
+#: src/components/SearchInput.vue:3
+msgid "My search"
+msgstr "আমার অনুসন্ধান"
+
+#: src/components/SearchInput.vue:35
+msgid "Search!"
+msgstr "অনুসন্ধান!"
+
+#: src/components/SearchInput.vue:36
+msgid "Explore!"
+msgstr "আবিষ্কার করো!"
+
+#: src/components/SearchWarning.vue:8
+msgid ""
+"<strong>%{indexName}</strong> displays videos and channels that match your "
+"search but is not the publisher, nor the owner."
+msgstr ""
+"<strong>%{indexName}</strong> যেসব অনুসন্ধানের ফলের সাথে তোমার লেখার মিল আছে "
+"সেসব ভিডিও এবং চ্যানেল দেখায় কিন্তু এই সেবা এই ভুক্তিগুলোর প্রকাশক বা মালিক নয়।"
+
+#: src/components/SearchWarning.vue:16
+msgid ""
+"If you notice any problems with a video, report it to the administrators on "
+"the PeerTube website where the video is published."
+msgstr ""
+"ভিডিওতে কোনো সমস্যা দেখলে, যে পিয়ারটিউব ওয়েবসাইটটিতে ভিডিওটি দেখেছো তার "
+"ব্যবস্থাপকের কাছে একটা প্রতিবেদন পাঠাও।"
+
+#: src/components/SortButton.vue:3
+msgid "Sort by:"
+msgstr "সাজানোর পদ্ধতি:"
+
+#: src/components/SortButton.vue:7
+msgid "Best match"
+msgstr "সর্বোত্তম মিল"
+
+#: src/components/SortButton.vue:9
+msgid "Most recent"
+msgstr "সবচেয়ে নতুন"
+
+#: src/components/SortButton.vue:11
+msgid "Least recent"
+msgstr "সবচেয়ে আগের"
+
+#: src/components/VideoResult.vue:7
+msgid "LIVE"
+msgstr "সরাসরি"
+
+#: src/components/VideoResult.vue:29
+msgid "Published by"
+msgstr "প্রকাশক"
+
+#: src/components/VideoResult.vue:50
+msgid "Language:"
+msgstr "ভাষা:"
+
+#: src/components/VideoResult.vue:120
+msgid "Watch the video on %{host}"
+msgstr "%{host}-এ ভিডিও দেখো"
+
+#: src/views/Home.vue:16
 msgid ""
 "Search for your favorite videos, channels and playlists on <a "
 "class=\"peertube-link\" href=\"%{indexedInstancesUrl}\" target=\"_blank\">%"
@@ -522,124 +571,53 @@ msgstr ""
 "href=\"%{indexedInstancesUrl}\" target=\"_blank\">%{instancesCount}টি "
 "পিয়ারটিউব ওয়েবসাইটে</a>, যা এই %{indexName} তালিকাবদ্ধ!"
 
-#: src/components/Footer.vue:13 src/components/Footer.vue:14
-msgid "Search Index source code"
-msgstr "অনুসন্ধান তালিকার উৎস কোড"
-
-#: src/components/SearchInput.vue:13 src/components/SearchInput.vue:14
-#: src/components/SearchInput.vue:25 src/components/SearchInput.vue:35
-msgid "Search!"
-msgstr "অনুসন্ধান!"
-
-#: src/components/Filters.vue:275
-msgid "Short (< 4 min)"
-msgstr "ছোটো (< ৪ মি.)"
-
-#: src/components/Filters.vue:354
-msgid "Shqip"
-msgstr ""
-
-#: src/components/Filters.vue:353
-msgid "Slovenčina"
-msgstr ""
-
-#: src/components/SortButton.vue:3
-msgid "Sort by:"
-msgstr "সাজানোর পদ্ধতি:"
-
-#: src/components/Filters.vue:294
-msgid "Sports"
-msgstr "খেলাধুলা"
-
-#: src/components/Filters.vue:337
-#, fuzzy
-msgid "Suomi"
-msgstr "সুয়োমি"
-
-#: src/components/Filters.vue:355
-#, fuzzy
-msgid "Svenska"
-msgstr "স্ভেনস্কা"
-
-#: src/components/Filters.vue:345
-msgid "Taqbaylit"
-msgstr ""
-
-#: src/components/Filters.vue:360
-msgid "Tiếng Việt"
-msgstr ""
-
-#: src/components/Filters.vue:250
-msgid "Today"
-msgstr "আজকে"
-
-#: src/views/Search.vue:10 src/views/Search.vue:9
+#: src/views/Search.vue:9
 msgid "Toggle warning information"
 msgstr "সতর্কতা বিজ্ঞপ্তি চালু/বন্ধ"
 
-#: src/components/Filters.vue:357
-msgid "Toki Pona"
-msgstr ""
+#: src/views/Search.vue:26
+msgid "Filters"
+msgstr "ছাঁকনি"
 
-#: src/components/Filters.vue:295
-msgid "Travels"
-msgstr "ভ্রমণ"
+#: src/views/Search.vue:40
+msgid "No results found."
+msgstr "কোনো ফলাফল পাওয়া যায়নি।"
 
-#: src/components/Filters.vue:358
-msgid "Türkçe"
-msgstr ""
+#: src/views/Search.vue:43
+msgid "%{totalResults} result found:"
+msgid_plural "%{totalResults} results found:"
+msgstr[0] "%{resultsCount}টি ফলাফল পাওয়া গেছে:"
+msgstr[1] "%{resultsCount}টি ফলাফল পাওয়া গেছে:"
 
-#: src/components/Filters.vue:292
-msgid "Vehicles"
-msgstr "যানবাহন"
+#: src/views/Search.vue:52
+msgid "%{totalVideos} video"
+msgid_plural "%{totalVideos} videos"
+msgstr[0] "%{videosLength}টি ভিডিও"
+msgstr[1] "%{videosLength}টি ভিডিও"
 
-#: src/components/Filters.vue:60
-msgid "VOD videos"
-msgstr "চাহিদা অনুযায়ী ভিডিও"
+#: src/views/Search.vue:67
+msgid "Display more videos"
+msgstr "আরো ভিডিও দেখাও"
 
-#: src/components/PlaylistResult.vue:114
-msgid "Watch the playlist on %{host}"
-msgstr "%{host} এ চালুতালিকা দেখো"
+#: src/views/Search.vue:77
+msgid "%{totalChannels} channel"
+msgid_plural "%{totalChannels} channels"
+msgstr[0] "%{totalChannels}টি চ্যানেল"
+msgstr[1] "%{totalChannels}টি চ্যানেল"
 
-#: src/components/VideoResult.vue:123
-msgid "Watch the video on %{host}"
-msgstr "%{host}-এ ভিডিও দেখো"
+#: src/views/Search.vue:95
+msgid "Display more channels"
+msgstr "আরো চ্যানেল দেখাও"
 
-#: src/components/Filters.vue:14
-msgid "Yes"
-msgstr "হ্যাঁ"
+#: src/views/Search.vue:105
+msgid "%{totalPlaylists} playlist"
+msgid_plural "%{totalPlaylists} playlists"
+msgstr[0] "%{totalChannels}টি চালুতালিকা"
+msgstr[1] "%{totalChannels}টি চালুতালিকা"
 
-#: src/components/Filters.vue:332
-msgid "ελληνικά"
-msgstr "গ্রিক"
-
-#: src/components/Filters.vue:359
-msgid "украї́нська мо́ва"
-msgstr ""
-
-#: src/components/Filters.vue:328
-msgid "العربية"
-msgstr ""
-
-#: src/components/Filters.vue:336
-msgid "فارسی"
-msgstr ""
-
-#: src/components/Filters.vue:356
-msgid "ไทย"
-msgstr ""
-
-#: src/components/Filters.vue:344
-msgid "日本語"
-msgstr "জাপানী"
-
-#: src/components/Filters.vue:361
-msgid "简体中文（中国）"
-msgstr "সহজ চীনা ভাষা (চীন)"
-
-#: src/components/Filters.vue:362
-msgid "繁體中文（台灣）"
-msgstr ""
+#: src/views/Search.vue:123
+msgid "Display more playlists"
+msgstr "আরো চালুতালিকা দেখাও"
 
 #~ msgid "%{ n } follower"
 #~ msgid_plural "%{ n } followers"

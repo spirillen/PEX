@@ -3,6 +3,7 @@ module.exports = {
     path: './src/locale',
     jsonPath: '../translations',
     splitJson: true,
+    flat: false,
     linguas: false,
     locales: [
       'en_US',
