@@ -318,7 +318,7 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     comments: v.comments,
 
     isLive: v.isLive,
-    nsfw: v.nsfw,
+    nsfw: isNSFWForced(v),
     nsfwFlags: arrayToNSFWFlags(v.nsfwFlagsArray),
     nsfwSummary: v.nsfwSummary,
 
@@ -357,4 +357,16 @@ function arrayToNSFWFlags (nsfwFlags: number[]): number {
   }
 
   return flags
+}
+
+function isNSFWForced (video: DBVideoDetails): boolean {
+  const overrideVideos = CONFIG.API.OVERRIDE_NSFW.VIDEOS || []
+  const overrideChannels = CONFIG.API.OVERRIDE_NSFW.CHANNELS || []
+
+  if (overrideVideos.includes(video.uuid)) return true
+
+  const channelName = video.channel?.name
+  if (channelName && overrideChannels.includes(channelName)) return true
+
+  return video.nsfw
 }

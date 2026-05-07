@@ -59,6 +59,13 @@ api:
     # Array of hosts
     hosts: null
 
+  # Override NSFW flag for specific videos or channels
+  override_nsfw:
+    # Array of video UUIDs to force nsfw = true
+    videos: null
+    # Array of channel names to force nsfw = true
+    channels: null
+
 indexer:
   # How many hosts in parallel to index
   host_concurrency: 10
