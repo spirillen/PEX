@@ -116,6 +116,63 @@ export async function getVideosUpdatedAt (uuids: string[]): Promise<{ updatedAt:
   return result.results
 }
 
+export async function batchUpdateNSFW (): Promise<void> {
+  const overrideVideos = CONFIG.API.OVERRIDE_NSFW.VIDEO_UUIDS || []
+  const overrideAccounts = CONFIG.API.OVERRIDE_NSFW.ACCOUNT_HANDLES || []
+
+  if (overrideVideos.length === 0 && overrideAccounts.length === 0) {
+    logger.info('No NSFW override configured, skipping batch update.')
+    return
+  }
+
+  logger.info('Running NSFW override batch update for %d videos and %d accounts.', overrideVideos.length, overrideAccounts.length)
+
+  const tasks: Promise<any>[] = []
+
+  // Update explicit video UUIDs
+  if (overrideVideos.length !== 0) {
+    tasks.push(
+      client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).updateDocuments(
+        overrideVideos.map(uuid => ({ uuid, nsfw: true })),
+        { primaryKey: 'uuid' }
+      )
+    )
+  }
+
+  // Update videos by account handle
+  for (const accountHandle of overrideAccounts) {
+    let offset = 0
+    const pageSize = 1000
+    let totalHits = pageSize // Enter loop at least once
+
+    while (offset < totalHits) {
+      const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).search('', {
+        offset,
+        limit: pageSize,
+        filter: `account.handle = '${accountHandle}'`,
+        attributesToRetrieve: [ 'uuid' ]
+      })
+
+      const uuids = result.hits.map((h: any) => h.uuid)
+
+      if (uuids.length === 0) break
+
+      tasks.push(
+        client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).updateDocuments(
+          uuids.map(uuid => ({ uuid, nsfw: true })),
+          { primaryKey: 'uuid' }
+        )
+      )
+
+      totalHits = result.estimatedTotalHits
+      offset += pageSize
+    }
+  }
+
+  await Promise.all(tasks)
+  logger.info('NSFW override batch update completed.')
+}
+
 export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DBVideo | DBVideoDetails | undefined {
   if (!v.category) return undefined
   if (!v.licence) return undefined
@@ -175,7 +232,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     hot: buildHotScore(v),
 
     isLive: v.isLive || false,
-    nsfw: v.nsfw,
+    nsfw: buildNSFWOverride(v),
     nsfwFlagsArray: nsfwFlagsToArray(v.nsfwFlags),
     nsfwSummary: v.nsfwSummary,
 
@@ -318,7 +375,7 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     comments: v.comments,
 
     isLive: v.isLive,
-    nsfw: isNSFWForced(v),
+    nsfw: v.nsfw,
     nsfwFlags: arrayToNSFWFlags(v.nsfwFlagsArray),
     nsfwSummary: v.nsfwSummary,
 
@@ -359,14 +416,16 @@ function arrayToNSFWFlags (nsfwFlags: number[]): number {
   return flags
 }
 
-function isNSFWForced (video: DBVideoDetails): boolean {
-  const overrideVideos = CONFIG.API.OVERRIDE_NSFW.VIDEOS || []
-  const overrideChannels = CONFIG.API.OVERRIDE_NSFW.CHANNELS || []
+function buildNSFWOverride (video: IndexableVideo | IndexableVideoDetails): boolean {
+  const overrideVideos = CONFIG.API.OVERRIDE_NSFW.VIDEO_UUIDS || []
+  const overrideAccounts = CONFIG.API.OVERRIDE_NSFW.ACCOUNT_HANDLES || []
 
   if (overrideVideos.includes(video.uuid)) return true
 
-  const channelName = video.channel?.name
-  if (channelName && overrideChannels.includes(channelName)) return true
+  if (video.account) {
+    const accountHandle = video.account.name + '@' + video.account.host
+    if (overrideAccounts.includes(accountHandle)) return true
+  }
 
   return video.nsfw
 }

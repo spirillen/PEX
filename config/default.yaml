@@ -62,9 +62,9 @@ api:
   # Override NSFW flag for specific videos or channels
   override_nsfw:
     # Array of video UUIDs to force nsfw = true
-    videos: null
-    # Array of channel names to force nsfw = true
-    channels: null
+    video_uuids: null
+    # Array of account handles to force nsfw = true
+    account_handles: null
 
 indexer:
   # How many hosts in parallel to index

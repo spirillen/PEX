@@ -47,8 +47,8 @@ const CONFIG = {
       HOSTS: config.get<string[]>('api.blacklist.hosts')
     },
     OVERRIDE_NSFW: {
-      VIDEOS: config.get<string[]>('api.override_nsfw.videos'),
-      CHANNELS: config.get<string[]>('api.override_nsfw.channels')
+      VIDEO_UUIDS: config.get<string[]>('api.override_nsfw.video_uuids'),
+      ACCOUNT_HANDLES: config.get<string[]>('api.override_nsfw.account_handles')
     }
   },
   INDEXER: {

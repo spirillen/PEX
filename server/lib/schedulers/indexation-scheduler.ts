@@ -11,7 +11,7 @@ import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
 import { IndexablePlaylist } from '../../types/playlist.model'
 import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
-import { getVideosUpdatedAt } from '../meilisearch/meilisearch-videos'
+import { getVideosUpdatedAt, batchUpdateNSFW } from '../meilisearch/meilisearch-videos'
 
 export class IndexationScheduler extends AbstractScheduler {
   private static instance: IndexationScheduler
@@ -41,7 +41,9 @@ export class IndexationScheduler extends AbstractScheduler {
   }
 
   async initIndexes () {
-    return Promise.all(this.indexers.map(i => i.initIndex()))
+    await Promise.all(this.indexers.map(i => i.initIndex()))
+
+    await batchUpdateNSFW()
   }
 
   getIndexedHosts () {

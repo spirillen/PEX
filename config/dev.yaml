@@ -39,3 +39,11 @@ api:
     enabled: true
     hosts:
       - 'peertube.cpy.re'
+
+    # Override NSFW flag for specific videos or channels
+  override_nsfw:
+    # Array of video UUIDs to force nsfw = true
+    video_uuids: null
+    # Array of account handles to force nsfw = true
+    account_handles:
+      - 'framasoft@framatube.org'
