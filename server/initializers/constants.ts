@@ -73,7 +73,8 @@ const SORTABLE_COLUMNS = {
     'likes',
     'comments',
     'hot',
-    'rawHot'
+    'rawHot',
+    'trending'
   ],
   CHANNELS_SEARCH: [ '_rankingScore', 'match', 'displayName', 'createdAt' ],
   PLAYLISTS_SEARCH: [ '_rankingScore', 'match', 'displayName', 'createdAt' ]

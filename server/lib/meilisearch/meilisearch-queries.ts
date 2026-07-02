@@ -7,7 +7,11 @@ export function extractSearchQueryResult (result: SearchResponse<any, any>) {
   }
 }
 
-export function buildSort (value: string) {
+export function buildSort (valueArg: string) {
+  let value = valueArg
+  if (value === '-trending') value = '-hot'
+  else if (value === 'trending') value = 'hot'
+
   if (value === '-match') return [ '_rankingScore:desc' ]
   if (value === 'match') return [ '_rankingScore:asc' ]
 
