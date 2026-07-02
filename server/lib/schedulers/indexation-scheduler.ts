@@ -196,7 +196,7 @@ export class IndexationScheduler extends AbstractScheduler {
       start += results.length
     } while (results.length !== 0)
 
-    logger.info('Rebuilt videos host score for %s.', host)
+    logger.info('Rebuilt videos hot score for %s.', host)
   }
 
   static get Instance () {
