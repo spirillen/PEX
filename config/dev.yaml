@@ -26,13 +26,15 @@ instances-index:
       - 'peertube3.cpy.re'
       - 'framatube.org'
       - 'aperi.tube'
-      - 'peertube.datagueule.tv'
       - 'thinkerview.video'
       - 'replay.jres.org'
       - 'tube.nah.re'
       - 'video.passageenseine.fr'
       - 'peertube.luga.at'
-      - 'peertube.ch'
+      - 'tube.me.jon-e.net'
+      - 'tube.funfacts.de'
+      - 'tinkerbetter.tube'
+      - 'peertube.heise.de'
 
 api:
   blacklist:

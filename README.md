@@ -33,7 +33,7 @@ Add the locale in `client/src/main.ts` and `client/gettext.config.js` and run `n
 ### Installation
 
 Install dependencies:
-  * NodeJS (v18)
+  * NodeJS
   * MeiliSearch
 
 ```terminal

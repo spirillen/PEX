@@ -1,17 +1,17 @@
 import Bluebird from 'bluebird'
 import { inspect } from 'util'
 import { logger } from '../../helpers/logger'
-import { INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS, CONFIG } from '../../initializers/constants'
-import { IndexableVideo } from '../../types/video.model'
-import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
+import { CONFIG, INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
+import { IndexablePlaylist } from '../../types/playlist.model'
+import { DBVideo, IndexableVideo } from '../../types/video.model'
 import { ChannelIndexer } from '../indexers/channel-indexer'
 import { PlaylistIndexer } from '../indexers/playlist-indexer'
 import { VideoIndexer } from '../indexers/video-indexer'
+import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
+import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
+import { batchUpdateNSFW, getVideosUpdatedAt, listVideosOfHost } from '../meilisearch/meilisearch-videos'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
-import { IndexablePlaylist } from '../../types/playlist.model'
-import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
-import { getVideosUpdatedAt, batchUpdateNSFW } from '../meilisearch/meilisearch-videos'
 
 export class IndexationScheduler extends AbstractScheduler {
   private static instance: IndexationScheduler
@@ -129,6 +129,8 @@ export class IndexationScheduler extends AbstractScheduler {
     await this.videoIndexer.removeNotExisting(host, existingVideosId)
 
     await this.indexPlaylists(host, Array.from(channelsToSync))
+
+    await this.rebuildVideosHostScore(host)
   }
 
   private async indexPlaylists (host: string, channelHandles: string[]) {
@@ -163,6 +165,38 @@ export class IndexationScheduler extends AbstractScheduler {
     logger.info('Added playlist data from %s.', host)
 
     await this.playlistIndexer.removeNotExisting(host, existingPlaylistsId)
+  }
+
+  private async rebuildVideosHostScore (host: string) {
+    let results: DBVideo[] = []
+    let start = 0
+
+    const channelCount: Record<string, number> = {}
+    const accountCount: Record<string, number> = {}
+
+    do {
+      results = await listVideosOfHost({ start, limit: 50, host, sort: '-rawHot' })
+
+      const updatedVideos: (Partial<DBVideo> & Pick<DBVideo, 'uuid'>)[] = []
+
+      for (const video of results) {
+        const channelRank = channelCount[video.channel.id] || 0
+        const accountRank = accountCount[video.account.id] || 0
+
+        const decay = 0.5 ** channelRank * 0.8 ** accountRank
+
+        channelCount[video.channel.id] = channelRank + 1
+        accountCount[video.account.id] = accountRank + 1
+
+        updatedVideos.push({ uuid: video.uuid, hot: video.rawHot * decay })
+      }
+
+      await this.videoIndexer.updateDocuments(updatedVideos)
+
+      start += results.length
+    } while (results.length !== 0)
+
+    logger.info('Rebuilt videos host score for %s.', host)
   }
 
   static get Instance () {

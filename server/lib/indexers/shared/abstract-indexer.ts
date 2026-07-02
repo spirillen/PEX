@@ -105,6 +105,10 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     this.scheduleBulkIndexationProcess()
   }
 
+  updateDocuments (documents: Partial<DB>[]) {
+    return client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
+  }
+
   private scheduleBulkIndexationProcess () {
     if (this.bulkIndexationTimer) return
 
@@ -129,7 +133,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     const documents = elements.map(e => this.formatterFn(e))
       .filter(e => !!e)
 
-    const result = await client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
+    const result = await this.updateDocuments(documents)
     logger.debug(result, `Indexed ${documents.length} documents in ${this.indexName}`)
 
     return result

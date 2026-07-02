@@ -34,7 +34,9 @@ interface DBVideoShared {
 
   searchableDescription: string
 
-  hot: number
+  // hot calculation before the decay is applied, used for sorting
+  rawHot: number
+  hot?: number
 
   nsfwFlagsArray: number[]
   nsfwSummary: string
@@ -63,4 +65,7 @@ export interface APIVideo extends Omit<Video, 'originallyPublishedAt'> {
   originallyPublishedAt: string | Date | null
 
   score: number
+
+  hotScore?: number
+  rawHotScore?: number
 }

@@ -107,6 +107,24 @@ export async function queryVideos (search: VideosSearchQuery) {
   return extractSearchQueryResult(result)
 }
 
+export async function listVideosOfHost (options: {
+  start: number
+  limit: number
+  host: string
+  sort: string
+}) {
+  const { start, limit, host, sort } = options
+
+  const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments({
+    offset: start,
+    limit,
+    filter: `host = ${host}`,
+    sort: buildSort(sort)
+  })
+
+  return result.results as DBVideoDetails[]
+}
+
 export async function getVideosUpdatedAt (uuids: string[]): Promise<{ updatedAt: number, uuid: string }[]> {
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments({
     fields: [ 'updatedAt', 'uuid' ],
@@ -179,6 +197,8 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
   if (!v.language) return undefined
   if (!v.privacy) return undefined
 
+  const hotScore = buildHotScore(v)
+
   const video = {
     id: v.id,
     uuid: v.uuid,
@@ -229,7 +249,8 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     likes: v.likes,
     dislikes: v.dislikes,
     comments: v.comments,
-    hot: buildHotScore(v),
+
+    rawHot: hotScore,
 
     isLive: v.isLive || false,
     nsfw: buildNSFWOverride(v),
@@ -382,7 +403,10 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     aspectRatio: v.aspectRatio,
 
     account: formatActorSummaryForAPI(v.account),
-    channel: formatActorSummaryForAPI(v.channel)
+    channel: formatActorSummaryForAPI(v.channel),
+
+    hotScore: v.hot,
+    rawHotScore: v.rawHot
   }
 }
 
