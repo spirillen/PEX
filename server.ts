@@ -19,6 +19,8 @@ import { getConfig } from './server/controllers/api/config'
 const app = express()
 const url = getWebserverUrl()
 
+app.set('query parser', 'extended')
+
 app.use(morgan('combined', {
   stream: { write: logger.info.bind(logger) }
 }))
