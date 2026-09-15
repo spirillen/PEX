@@ -8,6 +8,7 @@ import bodyParser from 'body-parser'
 import express from 'express'
 import cors from 'cors'
 import morgan from 'morgan'
+import qs from 'qs'
 import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG, getWebserverUrl } from './server/initializers/constants'
@@ -19,7 +20,8 @@ import { getConfig } from './server/controllers/api/config'
 const app = express()
 const url = getWebserverUrl()
 
-app.set('query parser', 'extended')
+// Default qs arrayLimit (20) is too low for filters like tagsOneOf/languageOneOf that can hold more values
+app.set('query parser', (str: string) => qs.parse(str, { arrayLimit: 500 }))
 
 app.use(morgan('combined', {
   stream: { write: logger.info.bind(logger) }
