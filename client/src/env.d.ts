@@ -3,7 +3,7 @@
 import { Router, RouteLocation } from 'vue-router'
 import { Language } from 'vue3-gettext'
 
-declare module '@vue/runtime-core' {
+declare module 'vue' {
   interface ComponentCustomProperties extends Pick<Language, '$pgettext' | '$ngettext' | '$npgettext'> {
     $language: Language
     $router: Router

@@ -11,14 +11,14 @@ export async function listIndexInstancesHost (): Promise<string[]> {
     count: 5000
   }
 
-  const { body } = await doRequest<any>({ uri, qs, json: true })
+  const { body } = await doRequest<any>({ uri, qs })
 
   return body.data.map(o => o.host as string)
 }
 
 export async function getMajorInstanceVersion (host: string): Promise<number> {
   try {
-    const { body } = await doRequest<any>({ uri: `https://${host}/api/v1/config`, json: true })
+    const { body } = await doRequest<any>({ uri: `https://${host}/api/v1/config` })
 
     const version = body.serverVersion
 
@@ -43,7 +43,7 @@ export const listFilteredInstanceHostsMemoized = memoizee(async (filterTag: stri
     filterTag
   }
 
-  const { body } = await doRequest<any>({ uri, qs, json: true })
+  const { body } = await doRequest<any>({ uri, qs })
 
   const hosts = body.data.map(o => o.host as string)
 

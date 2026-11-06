@@ -33,7 +33,7 @@ Add the locale in `client/src/main.ts` and `client/gettext.config.js` and run `p
 ### Installation
 
 Install dependencies:
-  * NodeJS
+  * NodeJS >= 22.12
   * [pnpm](https://pnpm.io/installation) (or enable it with `corepack enable`)
   * MeiliSearch
 

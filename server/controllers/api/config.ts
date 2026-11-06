@@ -7,7 +7,7 @@ const configRouter = express.Router()
 
 configRouter.get('/config', sendConfig)
 
-function getConfig () {
+function getConfig (): ServerConfig {
   return {
     searchInstanceName: CONFIG.SEARCH_INSTANCE.NAME,
     searchInstanceNameImage: CONFIG.SEARCH_INSTANCE.NAME_IMAGE,
@@ -15,7 +15,7 @@ function getConfig () {
     legalNoticesUrl: CONFIG.SEARCH_INSTANCE.LEGAL_NOTICES_URL,
     indexedHostsCount: IndexationScheduler.Instance.getIndexedHosts().length,
     indexedInstancesUrl: CONFIG.INSTANCES_INDEX.PUBLIC_URL
-  } as ServerConfig
+  }
 }
 
 // ---------------------------------------------------------------------------

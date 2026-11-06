@@ -1,7 +1,7 @@
-import { MeiliSearch } from 'meilisearch'
+import { Meilisearch } from 'meilisearch'
 import { CONFIG } from '../initializers/constants'
 
-const client = new MeiliSearch({
+const client = new Meilisearch({
   host: CONFIG.MEILISEARCH.HOST,
   apiKey: CONFIG.MEILISEARCH.API_KEY
 })

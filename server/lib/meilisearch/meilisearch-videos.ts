@@ -246,6 +246,8 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
     views: v.views,
     viewers: v.viewers,
+    // Not provided by PeerTube < 8.2 instances, nor by documents indexed before this field was added
+    downloads: v.downloads ?? 0,
     likes: v.likes,
     dislikes: v.dislikes,
     comments: v.comments,
@@ -391,6 +393,8 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 
     views: v.views,
     viewers: v.viewers,
+    // Not provided by PeerTube < 8.2 instances, nor by documents indexed before this field was added
+    downloads: v.downloads ?? 0,
     likes: v.likes,
     dislikes: v.dislikes,
     comments: v.comments,

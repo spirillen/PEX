@@ -179,6 +179,8 @@
     },
 
     data () {
+      // These assertions type the data properties: without strictNullChecks, a bare `null` would be inferred as `any`
+      /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
       return {
         searched: false,
 
@@ -208,6 +210,7 @@
         activeFilters: 0,
         displayFilters: false
       }
+      /* eslint-enable @typescript-eslint/no-unnecessary-type-assertion */
     },
 
     computed: {
@@ -373,7 +376,7 @@
         } as VideosSearchQuery
       },
 
-      buildChannelSearchQuery () {
+      buildChannelSearchQuery (): VideoChannelsSearchQuery {
         const query = this.$route.query as SearchUrl
 
         const resultsPerPage = this.getResultTypeFilter() === 'channels'
@@ -388,10 +391,10 @@
           start,
           sort: query.sort,
           count
-        } as VideoChannelsSearchQuery
+        }
       },
 
-      buildPlaylistSearchQuery () {
+      buildPlaylistSearchQuery (): PlaylistsSearchQuery {
         const query = this.$route.query as SearchUrl
 
         const resultsPerPage = this.getResultTypeFilter() === 'playlists'
@@ -406,7 +409,7 @@
           start,
           sort: query.sort,
           count
-        } as PlaylistsSearchQuery
+        }
       },
 
       searchVideos (): Promise<ResultList<APIVideo>> {

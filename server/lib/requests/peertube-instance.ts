@@ -11,8 +11,7 @@ async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
 
   const res = await doRequestWithRetries<VideoDetails>(
     {
-      uri: url,
-      json: true
+      uri: url
     },
     REQUESTS.MAX_RETRIES,
     REQUESTS.WAIT
@@ -26,8 +25,7 @@ async function getChannel (host: string, name: string): Promise<IndexableChannel
 
   const res = await doRequestWithRetries<VideoChannel>(
     {
-      uri: url,
-      json: true
+      uri: url
     },
     REQUESTS.MAX_RETRIES,
     REQUESTS.WAIT
@@ -47,8 +45,7 @@ async function getChannelVideosCount (host: string, name: string): Promise<numbe
       qs: {
         start: 0,
         count: 0
-      },
-      json: true
+      }
     },
     REQUESTS.MAX_RETRIES,
     REQUESTS.WAIT
@@ -72,8 +69,7 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
         nsfw: 'both',
         skipCount: true,
         count: INDEXER_COUNT
-      } as VideosCommonQuery,
-      json: true
+      } satisfies VideosCommonQuery
     },
     REQUESTS.MAX_RETRIES,
     REQUESTS.WAIT
@@ -95,8 +91,7 @@ async function getPlaylistsOf (host: string, handle: string, start: number): Pro
       qs: {
         start,
         count: INDEXER_COUNT
-      },
-      json: true
+      }
     },
     REQUESTS.MAX_RETRIES,
     REQUESTS.WAIT

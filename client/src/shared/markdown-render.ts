@@ -11,11 +11,13 @@ const TEXT_RULES = [
 
 const markdownIt = new MarkdownIt('zero', { linkify: true, breaks: true, html: false })
 
+markdownIt.linkify.set({ fuzzyLink: true })
+
 for (const rule of TEXT_RULES) {
   markdownIt.enable(rule)
 }
 
-export function renderMarkdown(markdown: string) {
+export function renderMarkdown (markdown: string) {
   if (!markdown) return ''
 
   return markdownIt.render(markdown)

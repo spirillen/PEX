@@ -1,38 +1,71 @@
-import Bluebird from 'bluebird'
-import request from 'request'
+import qs from 'qs'
 import { getWebserverUrl } from '../initializers/constants'
 import { waitMs } from './core-utils'
 
-function doRequest <T> (
-  requestOptions: request.CoreOptions & request.UriOptions
-): Bluebird<{ response: request.RequestResponse, body: T }> {
-  if (!(requestOptions.headers)) requestOptions.headers = {}
+const DEFAULT_TIMEOUT_MS = 10000
 
-  requestOptions.headers['User-Agent'] = `PeerTube search index (+${getWebserverUrl()})`
-  if (!requestOptions.timeout) requestOptions.timeout = 10000
+export interface RequestOptions {
+  uri: string
 
-  return new Bluebird<{ response: request.RequestResponse, body: T }>((res, rej) => {
-    request(requestOptions, (err, response, body) => err ? rej(err) : res({ response, body }))
-  })
+  // Query string parameters, serialized with qs (same format as the former `request` library)
+  qs?: object
+
+  timeout?: number
 }
 
-async function doRequestWithRetries<T> (
-  requestOptions: request.CoreOptions & request.UriOptions,
+export interface RequestResult <T> {
+  statusCode: number
+
+  // Parsed JSON body, or the raw text if the response is not valid JSON
+  body: T
+}
+
+// Like the former `request` library, HTTP error status codes do not reject: callers check the body/status themselves
+async function doRequest <T> (options: RequestOptions): Promise<RequestResult<T>> {
+  const query = options.qs
+    ? qs.stringify(options.qs)
+    : ''
+
+  const url = query
+    ? options.uri + (options.uri.includes('?') ? '&' : '?') + query
+    : options.uri
+
+  const response = await fetch(url, {
+    headers: {
+      'Accept': 'application/json',
+      'User-Agent': `PeerTube search index (+${getWebserverUrl()})`
+    },
+    signal: AbortSignal.timeout(options.timeout ?? DEFAULT_TIMEOUT_MS)
+  })
+
+  return { statusCode: response.status, body: parseBody<T>(await response.text()) }
+}
+
+function parseBody <T> (text: string): T {
+  try {
+    return JSON.parse(text)
+  } catch (err) {
+    if (!(err instanceof SyntaxError)) throw err
+
+    return text as T
+  }
+}
+
+async function doRequestWithRetries <T> (
+  options: RequestOptions,
   maxRetries: number,
   msToWait: number,
   currentRetry = 0
-): Promise<{ response: request.RequestResponse, body: T }> {
-  const updatedRequestOptions = { ...requestOptions, timeout: 10000}
+): Promise<RequestResult<T>> {
+  const res = await doRequest<T>(options)
 
-  const res = await doRequest<T>(updatedRequestOptions)
-
-  if (res.response.statusCode === 429) {
+  if (res.statusCode === 429) {
     if (currentRetry < maxRetries) {
       await waitMs(msToWait)
-      return doRequestWithRetries(requestOptions, maxRetries, msToWait, currentRetry + 1)
+      return doRequestWithRetries(options, maxRetries, msToWait, currentRetry + 1)
     }
 
-    throw new Error('Exceeded max retries for request ' + requestOptions.uri)
+    throw new Error('Exceeded max retries for request ' + options.uri)
   }
 
   return res
