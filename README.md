@@ -3,7 +3,7 @@
 ## Dev
 
 ```terminal
-$ npm ci
+$ pnpm install --frozen-lockfile
 ```
 
 Indexes in Meilisearch are automatically created by PeerTube at startup.
@@ -11,7 +11,7 @@ Indexes in Meilisearch are automatically created by PeerTube at startup.
 Run simultaneously (for example with 3 terminals):
 
 ```terminal
-$ npm run tsc -- -w
+$ pnpm tsc -w
 ```
 
 ```terminal
@@ -19,14 +19,14 @@ $ node dist/server
 ```
 
 ```
-$ cd client && npm run dev
+$ cd client && pnpm dev
 ```
 
 Then open http://localhost:8080.
 
 ### Add locale
 
-Add the locale in `client/src/main.ts` and `client/gettext.config.js` and run `npm run i18n:update`.
+Add the locale in `client/src/main.ts` and `client/gettext.config.js` and run `pnpm i18n:update`.
 
 ## Production
 
@@ -34,13 +34,14 @@ Add the locale in `client/src/main.ts` and `client/gettext.config.js` and run `n
 
 Install dependencies:
   * NodeJS
+  * [pnpm](https://pnpm.io/installation) (or enable it with `corepack enable`)
   * MeiliSearch
 
 ```terminal
 $ git clone https://framagit.org/framasoft/peertube/search-index.git /var/www/peertube-search-index
 $ cd /var/www/peertube-search-index
-$ npm ci
-$ npm run build
+$ pnpm install --frozen-lockfile
+$ pnpm build
 $ cp config/default.yaml config/production.yaml
 $ vim config/production.yaml
 $ NODE_ENV=production NODE_CONFIG_DIR=/var/www/peertube-search-index/config node dist/server.js
@@ -51,7 +52,7 @@ $ NODE_ENV=production NODE_CONFIG_DIR=/var/www/peertube-search-index/config node
 ```
 cd /var/www/peertube-search-index && \
   git pull origin master && \
-  npm ci && \
-  npm run build && \
+  pnpm install --frozen-lockfile && \
+  pnpm build && \
   sudo systemctl restart peertube-search-index.service
 ```

@@ -8,7 +8,7 @@ Environment=NODE_ENV=production
 Environment=NODE_CONFIG_DIR=/var/www/peertube-search-index/config
 User=peertube
 Group=peertube
-ExecStart=/usr/bin/npm start
+ExecStart=/usr/bin/node dist/server.js
 WorkingDirectory=/var/www/peertube-search-index
 StandardOutput=syslog
 StandardError=syslog
