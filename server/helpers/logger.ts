@@ -3,7 +3,10 @@ import { CONFIG } from '../initializers/constants'
 
 const pino = Pino({
   transport: {
-    target: 'pino-pretty'
+    target: 'pino-pretty',
+    options: {
+      singleLine: true
+    }
   },
   level: CONFIG.LOG.LEVEL
 })
