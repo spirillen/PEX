@@ -29,7 +29,7 @@ app.use(morgan('combined', {
 
 app.use(bodyParser.json({
   type: [ 'application/json', 'application/*+json' ],
-  limit: '5mb'
+  limit: '500kb'
 }))
 app.use(bodyParser.urlencoded({ extended: false }))
 

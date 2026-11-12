@@ -1,16 +1,20 @@
-import { createHash } from 'crypto'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
+import { sanitizeHttpUrl } from '../../helpers/utils'
 import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { APIVideoChannel, DBChannel, IndexableChannel } from '../../types/channel.model'
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
-import { buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
+import { addConfigBlacklistFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
+import { buildDBPrimaryKey } from './shared/primary-key'
+import { buildLocalActorIdentity } from './shared/meilisearch-actor'
 import { formatActorImagesForAPI, formatActorImagesForDB } from './shared/meilisearch-avatar'
 
 export async function queryChannels (search: ChannelsSearchQuery) {
   const filter: string[] = [ 'videosCount != 0' ]
 
-  if (search.host) filter.push(`host = '${search.host}'`)
+  addConfigBlacklistFilter(filter)
+
+  if (search.host) filter.push(buildEqualQuery('host', search.host))
 
   if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
     filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
@@ -47,7 +51,7 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
 
     score: c._rankingScore || 9,
 
-    url: c.url,
+    url: sanitizeHttpUrl(c.url),
     name: c.name,
     host: c.host,
     followingCount: c.followingCount,
@@ -68,7 +72,7 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
 
     ownerAccount: {
       id: c.ownerAccount.id,
-      url: c.ownerAccount.url,
+      url: sanitizeHttpUrl(c.ownerAccount.url),
 
       displayName: c.ownerAccount.displayName,
       description: c.ownerAccount.description,
@@ -86,6 +90,9 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
 
 export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined {
   if (!c.ownerAccount) return undefined
+
+  // Channel owner is a local account of the indexed instance, never trust its host/URL
+  const owner = buildLocalActorIdentity(c.ownerAccount, { host: c.host, type: 'account' })
 
   return {
     primaryKey: buildDBChannelPrimaryKey(c),
@@ -117,29 +124,24 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined 
 
     ownerAccount: {
       id: c.ownerAccount.id,
-      url: c.ownerAccount.url,
+      url: owner.url,
 
       displayName: c.ownerAccount.displayName,
       description: c.ownerAccount.description,
       name: c.ownerAccount.name,
-      host: c.ownerAccount.host,
+      host: owner.host,
       followingCount: c.ownerAccount.followingCount,
       followersCount: c.ownerAccount.followersCount,
       createdAt: new Date(c.ownerAccount.createdAt).getTime(),
       updatedAt: new Date(c.ownerAccount.updatedAt).getTime(),
 
-      handle: `${c.ownerAccount.name}@${c.ownerAccount.host}`,
+      handle: owner.handle,
 
-      avatars: formatActorImagesForDB(c.ownerAccount.avatars, c.ownerAccount.host)
+      avatars: formatActorImagesForDB(c.ownerAccount.avatars, owner.host)
     }
   }
 }
 
 export function buildDBChannelPrimaryKey (c: { id: number, host: string }) {
-  return `${c.id}_${md5(c.host)}`
-}
-
-// Collisions are fine, we just want to generate a primary key in an efficient way
-function md5 (value: string) {
-  return createHash('md5').update(value).digest('hex')
+  return buildDBPrimaryKey({ id: c.id, host: c.host })
 }

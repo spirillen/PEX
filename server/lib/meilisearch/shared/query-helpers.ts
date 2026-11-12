@@ -2,7 +2,7 @@ import validator from 'validator'
 import { buildInQuery } from '../meilisearch-queries'
 
 export function addUUIDFilters (filters: string[], uuids: string[]) {
-  if (!filters || filters.length === 0) return
+  if (!uuids || uuids.length === 0) return
 
   const result = {
     shortUUIDs: [] as string[],

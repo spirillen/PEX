@@ -22,6 +22,8 @@ type IgnoredVideoFields =
   | 'commentsPolicy'
 
 interface DBVideoShared {
+  primaryKey: string
+
   indexedAt: number
 
   createdAt: number

@@ -1,16 +1,25 @@
 import { exists } from '../../helpers/custom-validators/misc'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
-import { buildUrl } from '../../helpers/utils'
+import { buildUrl, sanitizeHttpUrl } from '../../helpers/utils'
 import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
 import { APIVideo, DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
-import { buildInQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
-import { addUUIDFilters } from './shared'
+import {
+  addConfigBlacklistFilter,
+  buildEqualQuery,
+  buildInQuery,
+  buildInValuesArray,
+  buildSort,
+  extractSearchQueryResult
+} from './meilisearch-queries'
+import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
 export async function queryVideos (search: VideosSearchQuery) {
   const filter: string[] = []
+
+  addConfigBlacklistFilter(filter)
 
   if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
     filter.push(`account.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
@@ -38,8 +47,8 @@ export async function queryVideos (search: VideosSearchQuery) {
     filter.push(`licence.id IN ${buildInValuesArray(search.licenceOneOf)}`)
   }
 
-  if (search.durationMin) filter.push(`duration >= ${search.durationMin}`)
-  if (search.durationMax) filter.push(`duration <= ${search.durationMax}`)
+  if (search.durationMin) filter.push(`duration >= ${parseInt(search.durationMin + '', 10)}`)
+  if (search.durationMax) filter.push(`duration <= ${parseInt(search.durationMax + '', 10)}`)
 
   if (search.nsfw === 'true') {
     let nsfwFilter = `nsfw = true`
@@ -67,8 +76,8 @@ export async function queryVideos (search: VideosSearchQuery) {
     }
   }
 
-  if (exists(search.isLive)) filter.push(`isLive = ${search.isLive}`)
-  if (search.host) filter.push(`host = '${search.host}'`)
+  if (exists(search.isLive)) filter.push(`isLive = ${search.isLive === true}`)
+  if (search.host) filter.push(buildEqualQuery('host', search.host))
   if (search.uuids) addUUIDFilters(filter, search.uuids)
 
   if (search.tagsOneOf && search.tagsOneOf.length !== 0) {
@@ -78,7 +87,7 @@ export async function queryVideos (search: VideosSearchQuery) {
 
   if (search.tagsAllOf && search.tagsAllOf.length !== 0) {
     const tagsAllOf = search.tagsAllOf.map(t => t.toLowerCase())
-    const clause = tagsAllOf.map(tag => `tags = '${tag}'`).join(' AND ')
+    const clause = tagsAllOf.map(tag => buildEqualQuery('tags', tag)).join(' AND ')
 
     filter.push(clause)
   }
@@ -118,17 +127,18 @@ export async function listVideosOfHost (options: {
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments({
     offset: start,
     limit,
-    filter: `host = ${host}`,
+    filter: buildEqualQuery('host', host),
     sort: buildSort(sort)
   })
 
   return result.results as DBVideoDetails[]
 }
 
-export async function getVideosUpdatedAt (uuids: string[]): Promise<{ updatedAt: number, uuid: string }[]> {
+export async function getVideosUpdatedAt (host: string, uuids: string[]): Promise<{ updatedAt: number, uuid: string }[]> {
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments({
     fields: [ 'updatedAt', 'uuid' ],
-    filter: [ buildInQuery('uuid', uuids) ]
+    filter: [ buildInQuery('uuid', uuids), buildEqualQuery('host', host) ],
+    limit: uuids.length
   })
 
   return result.results
@@ -147,42 +157,33 @@ export async function batchUpdateNSFW (): Promise<void> {
 
   const tasks: Promise<any>[] = []
 
-  // Update explicit video UUIDs
-  if (overrideVideos.length !== 0) {
-    tasks.push(
-      client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).updateDocuments(
-        overrideVideos.map(uuid => ({ uuid, nsfw: true })),
-        { primaryKey: 'uuid' }
-      )
-    )
+  const filters: string[] = []
+  if (overrideVideos.length !== 0) filters.push(buildInQuery('uuid', overrideVideos))
+  for (const accountHandle of overrideAccounts) {
+    filters.push(buildEqualQuery('account.handle', accountHandle))
   }
 
-  // Update videos by account handle
-  for (const accountHandle of overrideAccounts) {
+  for (const filter of filters) {
     let offset = 0
     const pageSize = 1000
-    let totalHits = pageSize // Enter loop at least once
 
-    while (offset < totalHits) {
-      const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).search('', {
+    while (true) {
+      const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments<Pick<DBVideo, 'primaryKey'>>({
         offset,
         limit: pageSize,
-        filter: `account.handle = '${accountHandle}'`,
-        attributesToRetrieve: [ 'uuid' ]
+        filter,
+        fields: [ 'primaryKey' ]
       })
 
-      const uuids = result.hits.map((h: any) => h.uuid)
-
-      if (uuids.length === 0) break
+      if (result.results.length === 0) break
 
       tasks.push(
         client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).updateDocuments(
-          uuids.map(uuid => ({ uuid, nsfw: true })),
-          { primaryKey: 'uuid' }
+          result.results.map(({ primaryKey }) => ({ primaryKey, nsfw: true })),
+          { primaryKey: 'primaryKey' }
         )
       )
 
-      totalHits = result.estimatedTotalHits
       offset += pageSize
     }
   }
@@ -200,6 +201,8 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
   const hotScore = buildHotScore(v)
 
   const video = {
+    primaryKey: buildDBVideoPrimaryKey(v),
+
     id: v.id,
     uuid: v.uuid,
     shortUUID: v.shortUUID,
@@ -239,7 +242,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
     // oxlint-disable-next-line typescript-eslint(no-deprecated)
     thumbnailPath: v.thumbnailPath,
-    thumbnails: v.thumbnails,
+    thumbnails: filterSafeFileUrls(v.thumbnails),
     // oxlint-disable-next-line typescript-eslint(no-deprecated)
     previewPath: v.previewPath,
     embedPath: v.embedPath,
@@ -262,8 +265,8 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     host: v.host,
     url: v.url,
 
-    account: formatActorForDB(v.account),
-    channel: formatActorForDB(v.channel),
+    account: formatActorForDB(v.account, { host: v.host, type: 'account' }),
+    channel: formatActorForDB(v.channel, { host: v.host, type: 'channel' }),
 
     aspectRatio: v.aspectRatio
   } satisfies DBVideo
@@ -322,6 +325,9 @@ function buildHotScore (video: IndexableVideo) {
 }
 
 export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVideo {
+  // Also filtered at indexation, but keep it for documents indexed before
+  const thumbnails = filterSafeFileUrls(v.thumbnails)
+
   return {
     id: v.id,
     uuid: v.uuid,
@@ -367,8 +373,8 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     previewPath: v.previewPath,
     previewUrl: buildUrl(v.host, v.previewPath),
 
-    thumbnails: v.thumbnails && v.thumbnails.length !== 0
-      ? v.thumbnails
+    thumbnails: thumbnails.length !== 0
+      ? thumbnails
       : [
         {
           aspectRatio: '16:9',
@@ -387,7 +393,7 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     embedPath: v.embedPath,
     embedUrl: buildUrl(v.host, v.embedPath),
 
-    url: v.url,
+    url: sanitizeHttpUrl(v.url),
 
     isLocal: !!fromHost && fromHost === v.host,
 
@@ -415,6 +421,10 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 }
 
 // ---------------------------------------------------------------------------
+
+export function buildDBVideoPrimaryKey (v: { uuid: string, host: string }) {
+  return buildDBPrimaryKey({ id: v.uuid, host: v.host })
+}
 
 export function isVideoDetails (video: IndexableVideo | IndexableVideoDetails): video is IndexableVideoDetails {
   return (video as IndexableVideoDetails).support !== undefined
@@ -451,7 +461,7 @@ function buildNSFWOverride (video: IndexableVideo | IndexableVideoDetails): bool
   if (overrideVideos.includes(video.uuid)) return true
 
   if (video.account) {
-    const accountHandle = video.account.name + '@' + video.account.host
+    const accountHandle = video.account.name + '@' + video.host
     if (overrideAccounts.includes(accountHandle)) return true
   }
 

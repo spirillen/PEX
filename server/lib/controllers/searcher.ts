@@ -1,5 +1,4 @@
 import { ResultList } from '@peertube/peertube-types'
-import { CONFIG } from '../../initializers/constants'
 import { CommonSearch } from '../../types/search-query/common-search.model'
 import { listFilteredInstanceHostsMemoized } from '../requests/instances-index'
 
@@ -11,14 +10,6 @@ export class Searcher<T extends CommonSearch, R, F> {
 
   async getResult (queryArg: T): Promise<ResultList<F>> {
     const query = { ...queryArg }
-
-    if (!Array.isArray(query.blockedHosts)) {
-      query.blockedHosts = []
-    }
-
-    if (CONFIG.API.BLACKLIST.ENABLED && Array.isArray(CONFIG.API.BLACKLIST.HOSTS)) {
-      query.blockedHosts = query.blockedHosts.concat(CONFIG.API.BLACKLIST.HOSTS)
-    }
 
     if (query.filterTag) {
       if (!Array.isArray(query.hosts)) query.hosts = []

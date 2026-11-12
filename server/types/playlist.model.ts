@@ -8,6 +8,8 @@ export interface IndexablePlaylist extends Omit<VideoPlaylist, 'videoChannel'>, 
 }
 
 export interface DBPlaylist extends Omit<VideoPlaylist, 'isLocal' | 'createdAt' | 'updatedAt' | 'ownerAccount' | 'videoChannel'> {
+  primaryKey: string
+
   indexedAt: number
   createdAt: number
   updatedAt: number

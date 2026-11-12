@@ -1,11 +1,11 @@
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
-import { buildUrl } from '../../helpers/utils'
+import { buildUrl, sanitizeHttpUrl } from '../../helpers/utils'
 import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { APIPlaylist, DBPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
-import { buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
-import { addUUIDFilters } from './shared'
+import { addConfigBlacklistFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
+import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
 export async function queryPlaylists (search: PlaylistsSearchQuery) {
@@ -13,7 +13,9 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
     'videosLength != 0'
   ]
 
-  if (search.host) filter.push(`host = '${search.host}'`)
+  addConfigBlacklistFilter(filter)
+
+  if (search.host) filter.push(buildEqualQuery('host', search.host))
 
   if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
     filter.push(`ownerAccount.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
@@ -57,7 +59,7 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
 
     isLocal: fromHost === p.host,
 
-    url: p.url,
+    url: sanitizeHttpUrl(p.url),
 
     displayName: p.displayName,
     description: p.description,
@@ -79,7 +81,7 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
     thumbnailPath: p.thumbnailPath,
     thumbnailUrl: buildUrl(p.host, p.thumbnailPath),
 
-    thumbnails: p.thumbnails,
+    thumbnails: filterSafeFileUrls(p.thumbnails),
 
     embedPath: p.embedPath,
     embedUrl: buildUrl(p.host, p.embedPath),
@@ -94,6 +96,8 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
 
 export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
   return {
+    primaryKey: buildDBPlaylistPrimaryKey(p),
+
     id: p.id,
     uuid: p.uuid,
     shortUUID: p.shortUUID,
@@ -111,7 +115,7 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
     videoChannelPosition: p.videoChannelPosition,
 
     thumbnailPath: p.thumbnailPath,
-    thumbnails: p.thumbnails,
+    thumbnails: filterSafeFileUrls(p.thumbnails),
 
     embedPath: p.embedPath,
 
@@ -126,7 +130,11 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
 
     videosLength: p.videosLength,
 
-    ownerAccount: formatActorForDB(p.ownerAccount),
-    videoChannel: formatActorForDB(p.videoChannel)
+    ownerAccount: formatActorForDB(p.ownerAccount, { host: p.host, type: 'account' }),
+    videoChannel: formatActorForDB(p.videoChannel, { host: p.host, type: 'channel' })
   }
+}
+
+export function buildDBPlaylistPrimaryKey (p: { uuid: string, host: string }) {
+  return buildDBPrimaryKey({ id: p.uuid, host: p.host })
 }

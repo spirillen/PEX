@@ -11,7 +11,7 @@ export async function listIndexInstancesHost (): Promise<string[]> {
     count: 5000
   }
 
-  const { body } = await doRequest<any>({ uri, qs })
+  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true })
 
   return body.data.map(o => o.host as string)
 }
@@ -43,11 +43,11 @@ export const listFilteredInstanceHostsMemoized = memoizee(async (filterTag: stri
     filterTag
   }
 
-  const { body } = await doRequest<any>({ uri, qs })
+  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true })
 
   const hosts = body.data.map(o => o.host as string)
 
   logger.info({ hosts }, 'Getting filtered instance hosts for tag ' + filterTag)
 
   return hosts
-}, { maxAge: 60000 }) // 1 minute
+}, { maxAge: 60000, max: 100, promise: true }) // 1 minute, bounded so arbitrary filter tags cannot exhaust memory

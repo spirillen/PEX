@@ -5,7 +5,7 @@ import { logger } from '../../../helpers/logger'
 import { client } from '../../../helpers/meilisearch'
 import { CONFIG, INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
-import { buildInValuesArray } from '../../meilisearch/meilisearch-queries'
+import { buildEqualQuery, buildInValuesArray } from '../../meilisearch/meilisearch-queries'
 
 // identifier could be an uuid, an handle or a url for example
 export type QueueParam = { host: string, identifier: string }
@@ -50,9 +50,23 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
   }
 
   async initIndex () {
-    const { results } = await client.getIndexes()
+    const { results } = await client.getIndexes({ limit: 1000 })
+    let existingIndex = results.find(r => r.uid === this.indexName)
 
-    if (!CONFIG.MEILISEARCH.FORCE_SETTINGS_UPDATE_AT_STARTUP && results.some(r => r.uid === this.indexName)) {
+    // The primary key of an existing index cannot be changed: recreate the index, it will be filled by the next indexation
+    if (existingIndex?.primaryKey && existingIndex.primaryKey !== this.primaryKey) {
+      logger.warn(
+        `Primary key of "${this.indexName}" index is "${existingIndex.primaryKey}" instead of "${this.primaryKey.toString()}". ` +
+        'Deleting the index so it can be recreated and reindexed.'
+      )
+
+      await this.waitForEnqueuedTask(client.deleteIndex(this.indexName))
+      existingIndex = undefined
+    }
+
+    if (!existingIndex) {
+      await this.waitForEnqueuedTask(client.createIndex(this.indexName, { primaryKey: this.primaryKey.toString() }))
+    } else if (!CONFIG.MEILISEARCH.FORCE_SETTINGS_UPDATE_AT_STARTUP) {
       logger.info(this.indexName + ' already exists, skipping configuration')
       return
     }
@@ -74,7 +88,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
 
   removeNotExisting (host: string, existingPrimaryKeys: Set<string>) {
     return client.index(this.indexName).deleteDocuments({
-      filter: `${this.primaryKey.toString()} NOT IN ${buildInValuesArray(Array.from(existingPrimaryKeys))} AND host = ${host}`
+      filter: `${this.primaryKey.toString()} NOT IN ${buildInValuesArray(Array.from(existingPrimaryKeys))} AND ${buildEqualQuery('host', host)}`
     })
   }
 
@@ -140,6 +154,14 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
   }
 
   // ---------------------------------------------------------------------------
+
+  private async waitForEnqueuedTask (enqueued: ReturnType<typeof client.deleteIndex>) {
+    const task = await enqueued.waitTask({ timeout: 1000 * 60 * 5 })
+
+    if (task.status !== 'succeeded') {
+      throw new Error(`Meilisearch task ${task.uid} (${task.type}) on index ${this.indexName} ended with status ${task.status}: ${task.error?.message}`)
+    }
+  }
 
   private waitForTask (taskId: number, interval?: number) {
     return client.index(this.indexName).tasks.waitForTask(taskId, { timeout: 1000 * 60 * 5, interval })

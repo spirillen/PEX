@@ -6,9 +6,11 @@ import { getVideo } from '../requests/peertube-instance'
 import { AbstractIndexer } from './shared'
 
 export class VideoIndexer extends AbstractIndexer<IndexableVideo, DBVideo> {
-  protected readonly primaryKey = 'uuid'
+  protected readonly primaryKey = 'primaryKey'
   protected readonly filterableAttributes = [
+    'primaryKey',
     'uuid',
+    'shortUUID',
     'host',
     'account.handle',
     'account.host',

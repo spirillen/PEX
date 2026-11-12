@@ -9,7 +9,8 @@ import { PlaylistIndexer } from '../indexers/playlist-indexer'
 import { VideoIndexer } from '../indexers/video-indexer'
 import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
 import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
-import { batchUpdateNSFW, getVideosUpdatedAt, listVideosOfHost } from '../meilisearch/meilisearch-videos'
+import { buildDBPlaylistPrimaryKey } from '../meilisearch/meilisearch-playlists'
+import { batchUpdateNSFW, buildDBVideoPrimaryKey, getVideosUpdatedAt, listVideosOfHost } from '../meilisearch/meilisearch-videos'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
 
@@ -95,7 +96,7 @@ export class IndexationScheduler extends AbstractScheduler {
       start += videos.length
 
       if (videos.length !== 0) {
-        const videosFromDB = await getVideosUpdatedAt(videos.map(v => v.uuid))
+        const videosFromDB = await getVideosUpdatedAt(host, videos.map(v => v.uuid))
 
         logger.debug('Indexing %d videos from %s.', videos.length, host)
         this.videoIndexer.addElementsToBulkIndex(videos)
@@ -113,8 +114,9 @@ export class IndexationScheduler extends AbstractScheduler {
       for (const video of videos) {
         channelsToSync.add(video.channel.name)
 
-        existingChannelsId.add(buildDBChannelPrimaryKey(video.channel))
-        existingVideosId.add(video.uuid)
+        // Local channel of the indexed host: don't trust the host sent by the remote instance
+        existingChannelsId.add(buildDBChannelPrimaryKey({ id: video.channel.id, host }))
+        existingVideosId.add(buildDBVideoPrimaryKey(video))
       }
     } while (videos.length === INDEXER_COUNT && start < INDEXER_LIMIT)
 
@@ -157,7 +159,7 @@ export class IndexationScheduler extends AbstractScheduler {
         }
 
         for (const playlist of playlists) {
-          existingPlaylistsId.add(playlist.uuid)
+          existingPlaylistsId.add(buildDBPlaylistPrimaryKey(playlist))
         }
       } while (playlists.length === INDEXER_COUNT && start < INDEXER_LIMIT)
     }
@@ -177,7 +179,7 @@ export class IndexationScheduler extends AbstractScheduler {
     do {
       results = await listVideosOfHost({ start, limit: 50, host, sort: '-rawHot' })
 
-      const updatedVideos: (Partial<DBVideo> & Pick<DBVideo, 'uuid'>)[] = []
+      const updatedVideos: (Partial<DBVideo> & Pick<DBVideo, 'primaryKey'>)[] = []
 
       for (const video of results) {
         const channelRank = channelCount[video.channel.id] || 0
@@ -188,7 +190,7 @@ export class IndexationScheduler extends AbstractScheduler {
         channelCount[video.channel.id] = channelRank + 1
         accountCount[video.account.id] = accountRank + 1
 
-        updatedVideos.push({ uuid: video.uuid, hot: video.rawHot * decay })
+        updatedVideos.push({ primaryKey: video.primaryKey, hot: video.rawHot * decay })
       }
 
       await this.videoIndexer.updateDocuments(updatedVideos)

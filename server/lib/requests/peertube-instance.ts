@@ -104,10 +104,13 @@ async function getPlaylistsOf (host: string, handle: string, start: number): Pro
   return res.body.data.map(v => preparePlaylistForDB(v, host))
 }
 
+// Never trust the URL sent by the remote instance: build it from the indexed host
+// Identifiers are encoded so they cannot alter the URL structure
+
 function prepareVideoForDB (video: any, host: string): IndexableDoc {
   return Object.assign(video, {
     host,
-    url: 'https://' + host + '/videos/watch/' + video.uuid
+    url: 'https://' + host + '/videos/watch/' + encodeURIComponent(video.uuid)
   })
 }
 
@@ -115,14 +118,14 @@ function prepareChannelForDB (channel: any, host: string, videosCount: number): 
   return Object.assign(channel, {
     host,
     videosCount,
-    url: 'https://' + host + '/video-channels/' + channel.name
+    url: 'https://' + host + '/video-channels/' + encodeURIComponent(channel.name)
   })
 }
 
 function preparePlaylistForDB (playlist: any, host: string): IndexablePlaylist {
   return Object.assign(playlist, {
     host,
-    url: 'https://' + host + '/videos/watch/playlist/' + playlist.uuid
+    url: 'https://' + host + '/videos/watch/playlist/' + encodeURIComponent(playlist.uuid)
   })
 }
 

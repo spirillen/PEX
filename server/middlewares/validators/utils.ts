@@ -17,7 +17,9 @@ function areValidationErrors (req: express.Request, res: express.Response) {
 
 function checkSort (sortableColumns: string[]) {
   return [
-    check('sort').optional().isIn(sortableColumns).withMessage('Should have correct sortable column'),
+    check('sort')
+      .optional()
+      .custom(v => typeof v === 'string' && sortableColumns.includes(v)).withMessage('Should have correct sortable column'),
 
     (req: express.Request, res: express.Response, next: express.NextFunction) => {
       if (areValidationErrors(req, res)) return
