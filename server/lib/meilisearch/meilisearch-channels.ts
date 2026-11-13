@@ -4,7 +4,7 @@ import { sanitizeHttpUrl } from '../../helpers/utils'
 import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { APIVideoChannel, DBChannel, IndexableChannel } from '../../types/channel.model'
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
-import { addConfigBlacklistFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
+import { addExcludedHostsFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
 import { buildDBPrimaryKey } from './shared/primary-key'
 import { buildLocalActorIdentity } from './shared/meilisearch-actor'
 import { formatActorImagesForAPI, formatActorImagesForDB } from './shared/meilisearch-avatar'
@@ -12,7 +12,7 @@ import { formatActorImagesForAPI, formatActorImagesForDB } from './shared/meilis
 export async function queryChannels (search: ChannelsSearchQuery) {
   const filter: string[] = [ 'videosCount != 0' ]
 
-  addConfigBlacklistFilter(filter)
+  addExcludedHostsFilter(filter)
 
   if (search.host) filter.push(buildEqualQuery('host', search.host))
 
@@ -59,9 +59,9 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
     createdAt: new Date(c.createdAt),
     updatedAt: new Date(c.updatedAt),
 
-    avatars: formatActorImagesForAPI(c.avatars),
+    avatars: formatActorImagesForAPI(c.avatars, c.host),
 
-    banners: formatActorImagesForAPI(c.banners),
+    banners: formatActorImagesForAPI(c.banners, c.host),
 
     displayName: c.displayName,
     description: c.description,
@@ -83,7 +83,7 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
       createdAt: new Date(c.ownerAccount.createdAt),
       updatedAt: new Date(c.ownerAccount.updatedAt),
 
-      avatars: formatActorImagesForAPI(c.ownerAccount.avatars)
+      avatars: formatActorImagesForAPI(c.ownerAccount.avatars, c.ownerAccount.host)
     }
   }
 }

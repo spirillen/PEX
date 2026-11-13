@@ -7,7 +7,7 @@ import { IndexablePlaylist } from '../../types/playlist.model'
 import { IndexableVideo } from '../../types/video.model'
 
 async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
-  const url = 'https://' + host + '/api/v1/videos/' + uuid
+  const url = 'https://' + host + '/api/v1/videos/' + encodePathSegment(uuid)
 
   const res = await doRequestWithRetries<VideoDetails>(
     {
@@ -21,7 +21,7 @@ async function getVideo (host: string, uuid: string): Promise<IndexableVideo> {
 }
 
 async function getChannel (host: string, name: string): Promise<IndexableChannel> {
-  const url = 'https://' + host + '/api/v1/video-channels/' + name
+  const url = 'https://' + host + '/api/v1/video-channels/' + encodePathSegment(name)
 
   const res = await doRequestWithRetries<VideoChannel>(
     {
@@ -37,7 +37,7 @@ async function getChannel (host: string, name: string): Promise<IndexableChannel
 }
 
 async function getChannelVideosCount (host: string, name: string): Promise<number> {
-  const url = 'https://' + host + '/api/v1/video-channels/' + name + '/videos'
+  const url = 'https://' + host + '/api/v1/video-channels/' + encodePathSegment(name) + '/videos'
 
   const res = await doRequestWithRetries<ResultList<Video>>(
     {
@@ -83,7 +83,7 @@ async function getVideos (host: string, start: number): Promise<IndexableVideo[]
 }
 
 async function getPlaylistsOf (host: string, handle: string, start: number): Promise<IndexablePlaylist[]> {
-  const url = 'https://' + host + '/api/v1/video-channels/' + handle + '/video-playlists'
+  const url = 'https://' + host + '/api/v1/video-channels/' + encodePathSegment(handle) + '/video-playlists'
 
   const res = await doRequestWithRetries<ResultList<VideoPlaylist>>(
     {
@@ -102,6 +102,15 @@ async function getPlaylistsOf (host: string, handle: string, start: number): Pro
   }
 
   return res.body.data.map(v => preparePlaylistForDB(v, host))
+}
+
+// Identifiers come from the remote instance: they must not alter the path or the query of the requested URL
+function encodePathSegment (value: string) {
+  if (typeof value !== 'string' || value === '' || value === '.' || value === '..') {
+    throw new Error(`Invalid identifier ${value} to build a request URL`)
+  }
+
+  return encodeURIComponent(value)
 }
 
 // Never trust the URL sent by the remote instance: build it from the indexed host

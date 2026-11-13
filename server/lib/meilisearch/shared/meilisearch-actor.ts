@@ -12,7 +12,7 @@ export function formatActorSummaryForAPI (actor: DBAccountSummary | DBChannelSum
     url: sanitizeHttpUrl(actor.url),
     host: actor.host,
 
-    avatars: formatActorImagesForAPI(actor.avatars)
+    avatars: formatActorImagesForAPI(actor.avatars, actor.host)
   }
 }
 

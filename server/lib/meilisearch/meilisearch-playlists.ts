@@ -1,10 +1,10 @@
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
-import { buildUrl, sanitizeHttpUrl } from '../../helpers/utils'
+import { buildUrl, sanitizeHttpUrl, sanitizePath } from '../../helpers/utils'
 import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { APIPlaylist, DBPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
-import { addConfigBlacklistFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
+import { addExcludedHostsFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
 import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
@@ -13,7 +13,7 @@ export async function queryPlaylists (search: PlaylistsSearchQuery) {
     'videosLength != 0'
   ]
 
-  addConfigBlacklistFilter(filter)
+  addExcludedHostsFilter(filter)
 
   if (search.host) filter.push(buildEqualQuery('host', search.host))
 
@@ -78,12 +78,12 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
       label: p.type.label
     },
 
-    thumbnailPath: p.thumbnailPath,
+    thumbnailPath: sanitizePath(p.thumbnailPath),
     thumbnailUrl: buildUrl(p.host, p.thumbnailPath),
 
-    thumbnails: filterSafeFileUrls(p.thumbnails),
+    thumbnails: filterSafeFileUrls(p.thumbnails, p.host),
 
-    embedPath: p.embedPath,
+    embedPath: sanitizePath(p.embedPath),
     embedUrl: buildUrl(p.host, p.embedPath),
 
     createdAt: new Date(p.createdAt),
@@ -115,7 +115,7 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
     videoChannelPosition: p.videoChannelPosition,
 
     thumbnailPath: p.thumbnailPath,
-    thumbnails: filterSafeFileUrls(p.thumbnails),
+    thumbnails: filterSafeFileUrls(p.thumbnails, p.host),
 
     embedPath: p.embedPath,
 

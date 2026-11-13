@@ -7,6 +7,7 @@ import { AbstractIndexer } from './shared'
 
 export class VideoIndexer extends AbstractIndexer<IndexableVideo, DBVideo> {
   protected readonly primaryKey = 'primaryKey'
+  protected readonly hostIdentifierAttribute = 'uuid'
   protected readonly filterableAttributes = [
     'primaryKey',
     'uuid',

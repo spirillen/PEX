@@ -8,8 +8,15 @@ function isNumberArray (value: any) {
   return isArray(value) && value.length <= MAX_FILTER_ARRAY_LENGTH && value.every(v => validator.isInt('' + v))
 }
 
-function isStringArray (value: any, maxLength = MAX_FILTER_ARRAY_LENGTH) {
-  return isArray(value) && value.length <= maxLength && value.every(v => typeof v === 'string' && v.length <= MAX_FILTER_STRING_LENGTH)
+// Single argument so it can be passed directly to express-validator .custom() (that calls it with (value, meta))
+function isStringArray (value: any) {
+  return isStringArrayOfMax(MAX_FILTER_ARRAY_LENGTH)(value)
+}
+
+function isStringArrayOfMax (maxLength: number) {
+  return (value: any) => {
+    return isArray(value) && value.length <= maxLength && value.every(v => typeof v === 'string' && v.length <= MAX_FILTER_STRING_LENGTH)
+  }
 }
 
 function isString (value: any, maxLength = MAX_FILTER_STRING_LENGTH) {
@@ -25,6 +32,7 @@ function isNSFWQueryValid (value: any) {
 export {
   isNumberArray,
   isStringArray,
+  isStringArrayOfMax,
   isString,
   isNSFWQueryValid
 }

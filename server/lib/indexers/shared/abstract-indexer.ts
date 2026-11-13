@@ -14,6 +14,9 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
   protected readonly indexQueue: QueueObject<QueueParam>
 
   protected abstract readonly primaryKey: keyof DB
+  // Filterable attribute identifying a document within its host, used to remove documents that no longer exist on a host
+  // Prefer it to the primary key (that includes a host hash) to keep removal filters small
+  protected abstract readonly hostIdentifierAttribute: keyof DB & string
   protected abstract readonly filterableAttributes: string[]
   protected abstract readonly sortableAttributes: string[]
   protected abstract readonly searchableAttributes: string[]
@@ -57,7 +60,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     if (existingIndex?.primaryKey && existingIndex.primaryKey !== this.primaryKey) {
       logger.warn(
         `Primary key of "${this.indexName}" index is "${existingIndex.primaryKey}" instead of "${this.primaryKey.toString()}". ` +
-        'Deleting the index so it can be recreated and reindexed.'
+          'Deleting the index so it can be recreated and reindexed.'
       )
 
       await this.waitForEnqueuedTask(client.deleteIndex(this.indexName))
@@ -86,9 +89,11 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
 
   // ---------------------------------------------------------------------------
 
-  removeNotExisting (host: string, existingPrimaryKeys: Set<string>) {
+  removeNotExisting (host: string, existingIdentifiers: Set<string>) {
     return client.index(this.indexName).deleteDocuments({
-      filter: `${this.primaryKey.toString()} NOT IN ${buildInValuesArray(Array.from(existingPrimaryKeys))} AND ${buildEqualQuery('host', host)}`
+      filter: `${this.hostIdentifierAttribute} NOT IN ${buildInValuesArray(Array.from(existingIdentifiers))} AND ${
+        buildEqualQuery('host', host)
+      }`
     })
   }
 
@@ -159,7 +164,9 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     const task = await enqueued.waitTask({ timeout: 1000 * 60 * 5 })
 
     if (task.status !== 'succeeded') {
-      throw new Error(`Meilisearch task ${task.uid} (${task.type}) on index ${this.indexName} ended with status ${task.status}: ${task.error?.message}`)
+      throw new Error(
+        `Meilisearch task ${task.uid} (${task.type}) on index ${this.indexName} ended with status ${task.status}: ${task.error?.message}`
+      )
     }
   }
 

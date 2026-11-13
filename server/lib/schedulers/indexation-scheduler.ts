@@ -9,8 +9,7 @@ import { PlaylistIndexer } from '../indexers/playlist-indexer'
 import { VideoIndexer } from '../indexers/video-indexer'
 import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
 import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
-import { buildDBPlaylistPrimaryKey } from '../meilisearch/meilisearch-playlists'
-import { batchUpdateNSFW, buildDBVideoPrimaryKey, getVideosUpdatedAt, listVideosOfHost } from '../meilisearch/meilisearch-videos'
+import { batchUpdateNSFW, getVideosUpdatedAt, listVideosOfHost } from '../meilisearch/meilisearch-videos'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
 
@@ -80,7 +79,7 @@ export class IndexationScheduler extends AbstractScheduler {
   private async indexHost (host: string) {
     const channelsToSync = new Set<string>()
     const existingChannelsId = new Set<string>()
-    const existingVideosId = new Set<string>()
+    const existingVideosUUID = new Set<string>()
 
     let videos: IndexableVideo[] = []
     let start = 0
@@ -116,7 +115,7 @@ export class IndexationScheduler extends AbstractScheduler {
 
         // Local channel of the indexed host: don't trust the host sent by the remote instance
         existingChannelsId.add(buildDBChannelPrimaryKey({ id: video.channel.id, host }))
-        existingVideosId.add(buildDBVideoPrimaryKey(video))
+        existingVideosUUID.add(video.uuid)
       }
     } while (videos.length === INDEXER_COUNT && start < INDEXER_LIMIT)
 
@@ -128,7 +127,7 @@ export class IndexationScheduler extends AbstractScheduler {
 
     logger.info('Removing non-existing channels and videos from ' + host)
     await this.channelIndexer.removeNotExisting(host, existingChannelsId)
-    await this.videoIndexer.removeNotExisting(host, existingVideosId)
+    await this.videoIndexer.removeNotExisting(host, existingVideosUUID)
 
     await this.indexPlaylists(host, Array.from(channelsToSync))
 
@@ -136,7 +135,7 @@ export class IndexationScheduler extends AbstractScheduler {
   }
 
   private async indexPlaylists (host: string, channelHandles: string[]) {
-    const existingPlaylistsId = new Set<string>()
+    const existingPlaylistsUUID = new Set<string>()
 
     logger.info('Adding playlist data from %s.', host)
 
@@ -159,14 +158,14 @@ export class IndexationScheduler extends AbstractScheduler {
         }
 
         for (const playlist of playlists) {
-          existingPlaylistsId.add(buildDBPlaylistPrimaryKey(playlist))
+          existingPlaylistsUUID.add(playlist.uuid)
         }
       } while (playlists.length === INDEXER_COUNT && start < INDEXER_LIMIT)
     }
 
     logger.info('Added playlist data from %s.', host)
 
-    await this.playlistIndexer.removeNotExisting(host, existingPlaylistsId)
+    await this.playlistIndexer.removeNotExisting(host, existingPlaylistsUUID)
   }
 
   private async rebuildVideosHostScore (host: string) {

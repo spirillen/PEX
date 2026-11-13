@@ -22,13 +22,16 @@ function getFormattedObjects<U, T extends FormattableToJSON<U>> (objects: T[], o
   } as ResultList<U>
 }
 
-function buildUrl (host: string, path: string) {
-  // Ensure a remote path cannot change the authority of the URL (for example "@evil.example/image.png")
-  const safePath = typeof path === 'string' && !path.startsWith('/')
-    ? '/' + path
-    : path
+// Ensure a remote path cannot change the authority of a URL built from it:
+// "@evil.example/image.png" or "//evil.example/image.png" become "/@evil.example/image.png" and "/evil.example/image.png"
+function sanitizePath<T> (path: T): T {
+  if (typeof path !== 'string') return path
 
-  return 'https://' + host + safePath
+  return '/' + path.replace(/^[/\\]+/, '') as T
+}
+
+function buildUrl (host: string, path: string) {
+  return 'https://' + host + sanitizePath(path)
 }
 
 // ---------------------------------------------------------------------------
@@ -49,6 +52,10 @@ function sanitizeHttpUrl (url: unknown): string {
     : ''
 }
 
+function isHttpsUrl (url: unknown): url is string {
+  return parseHttpUrl(url)?.protocol === 'https:'
+}
+
 function isHttpUrlOfHost (url: unknown, host: string): url is string {
   const parsed = parseHttpUrl(url)
   if (!parsed) return false
@@ -62,6 +69,8 @@ export {
   badRequest,
   getFormattedObjects,
   buildUrl,
+  sanitizePath,
   sanitizeHttpUrl,
+  isHttpsUrl,
   isHttpUrlOfHost
 }

@@ -6,7 +6,7 @@ import { waitMs } from './core-utils'
 
 const DEFAULT_TIMEOUT_MS = 10000
 const MAX_REDIRECTS = 5
-const MAX_BODY_BYTES = 10 * 1024 * 1024
+const DEFAULT_MAX_BODY_BYTES = 10 * 1024 * 1024
 
 // Non public addresses (loopback, private, link-local, CGNAT, multicast, reserved...)
 // IPv4 rules also match IPv4-mapped IPv6 addresses (::ffff:127.0.0.1)
@@ -30,9 +30,10 @@ for (
 }
 for (
   const [ network, prefix ] of [
-    [ '::', 128 ],
-    [ '::1', 128 ],
+    [ '::', 96 ], // Unspecified, loopback and deprecated IPv4-compatible addresses
     [ '64:ff9b::', 96 ], // NAT64, could reach private IPv4 addresses
+    [ '64:ff9b:1::', 48 ], // Local-use NAT64
+    [ '2002::', 16 ], // 6to4, could reach private IPv4 addresses
     [ 'fc00::', 7 ],
     [ 'fe80::', 10 ],
     [ 'ff00::', 8 ]
@@ -47,7 +48,13 @@ export interface RequestOptions {
   // Query string parameters, serialized with qs (same format as the former `request` library)
   qs?: object
 
+  // Defaults to GET. The response body of HEAD requests is not read
+  method?: 'GET' | 'HEAD'
+
   timeout?: number
+
+  // Defaults to DEFAULT_MAX_BODY_BYTES
+  maxBodyBytes?: number
 
   // Only for URLs set by the admin: requests to remote instances must not reach the internal network
   allowPrivateNetwork?: boolean
@@ -81,13 +88,21 @@ async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T>>
         'Accept': 'application/json',
         'User-Agent': `PeerTube search index (+${getWebserverUrl()})`
       },
+      method: options.method ?? 'GET',
       redirect: 'manual',
       signal
     })
 
     const location = response.headers.get('location')
     if (response.status < 300 || response.status >= 400 || !location) {
-      return { statusCode: response.status, body: parseBody<T>(await readBody(response, url)) }
+      if (options.method === 'HEAD') {
+        await response.body?.cancel()
+        return { statusCode: response.status, body: undefined as T }
+      }
+
+      const text = await readBody(response, url, options.maxBodyBytes ?? DEFAULT_MAX_BODY_BYTES)
+
+      return { statusCode: response.status, body: parseBody<T>(text) }
     }
 
     await response.body?.cancel()
@@ -96,8 +111,13 @@ async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T>>
 
     const nextUrl = new URL(location, url)
 
-    if (nextUrl.protocol !== 'https:') {
-      throw new Error(`Refusing to follow non HTTPS redirect from ${url} to ${nextUrl.href}`)
+    // URLs set by the admin may use HTTP (internal services), but remote instances must not downgrade to HTTP
+    const allowedProtocols = options.allowPrivateNetwork === true
+      ? [ 'https:', 'http:' ]
+      : [ 'https:' ]
+
+    if (!allowedProtocols.includes(nextUrl.protocol)) {
+      throw new Error(`Refusing to follow ${nextUrl.protocol} redirect from ${url} to ${nextUrl.href}`)
     }
 
     url = nextUrl.href
@@ -118,7 +138,7 @@ async function assertPublicUrl (url: string) {
   }
 }
 
-async function readBody (response: Response, url: string) {
+async function readBody (response: Response, url: string, maxBodyBytes: number) {
   if (!response.body) return ''
 
   const reader = response.body.getReader()
@@ -132,9 +152,9 @@ async function readBody (response: Response, url: string) {
     if (done) break
 
     size += value.byteLength
-    if (size > MAX_BODY_BYTES) {
+    if (size > maxBodyBytes) {
       await reader.cancel()
-      throw new Error(`Response body of ${url} exceeds ${MAX_BODY_BYTES} bytes`)
+      throw new Error(`Response body of ${url} exceeds ${maxBodyBytes} bytes`)
     }
 
     text += decoder.decode(value, { stream: true })

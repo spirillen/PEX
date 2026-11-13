@@ -13,6 +13,7 @@ import { apiRouter } from './server/controllers/api'
 import { logger } from './server/helpers/logger'
 import { API_VERSION, CONFIG, getWebserverUrl } from './server/initializers/constants'
 import { IndexationScheduler } from './server/lib/schedulers/indexation-scheduler'
+import { BrokenHostsRecheckScheduler } from './server/lib/schedulers/broken-hosts-recheck-scheduler'
 import { join } from 'path'
 import { readFile } from 'fs-extra'
 import { getConfig } from './server/controllers/api/config'
@@ -167,6 +168,7 @@ app.listen(CONFIG.LISTEN.PORT, async error => {
   }
 
   IndexationScheduler.Instance.enable()
+  BrokenHostsRecheckScheduler.Instance.enable()
 
   IndexationScheduler.Instance.execute()
     .catch(err => logger.error(err, 'Cannot run video indexer'))

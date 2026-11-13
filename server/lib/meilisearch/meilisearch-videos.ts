@@ -1,12 +1,12 @@
 import { exists } from '../../helpers/custom-validators/misc'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
-import { buildUrl, sanitizeHttpUrl } from '../../helpers/utils'
+import { buildUrl, sanitizeHttpUrl, sanitizePath } from '../../helpers/utils'
 import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
 import { APIVideo, DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
 import {
-  addConfigBlacklistFilter,
+  addExcludedHostsFilter,
   buildEqualQuery,
   buildInQuery,
   buildInValuesArray,
@@ -19,7 +19,7 @@ import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch
 export async function queryVideos (search: VideosSearchQuery) {
   const filter: string[] = []
 
-  addConfigBlacklistFilter(filter)
+  addExcludedHostsFilter(filter)
 
   if (search.blockedAccounts && search.blockedAccounts.length !== 0) {
     filter.push(`account.handle NOT IN ${buildInValuesArray(search.blockedAccounts)}`)
@@ -242,7 +242,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
     // oxlint-disable-next-line typescript-eslint(no-deprecated)
     thumbnailPath: v.thumbnailPath,
-    thumbnails: filterSafeFileUrls(v.thumbnails),
+    thumbnails: filterSafeFileUrls(v.thumbnails, v.host),
     // oxlint-disable-next-line typescript-eslint(no-deprecated)
     previewPath: v.previewPath,
     embedPath: v.embedPath,
@@ -326,7 +326,7 @@ function buildHotScore (video: IndexableVideo) {
 
 export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVideo {
   // Also filtered at indexation, but keep it for documents indexed before
-  const thumbnails = filterSafeFileUrls(v.thumbnails)
+  const thumbnails = filterSafeFileUrls(v.thumbnails, v.host)
 
   return {
     id: v.id,
@@ -367,10 +367,10 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 
     tags: v.tags,
 
-    thumbnailPath: v.thumbnailPath,
+    thumbnailPath: sanitizePath(v.thumbnailPath),
     thumbnailUrl: buildUrl(v.host, v.thumbnailPath),
 
-    previewPath: v.previewPath,
+    previewPath: sanitizePath(v.previewPath),
     previewUrl: buildUrl(v.host, v.previewPath),
 
     thumbnails: thumbnails.length !== 0
@@ -390,7 +390,7 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
         }
       ],
 
-    embedPath: v.embedPath,
+    embedPath: sanitizePath(v.embedPath),
     embedUrl: buildUrl(v.host, v.embedPath),
 
     url: sanitizeHttpUrl(v.url),

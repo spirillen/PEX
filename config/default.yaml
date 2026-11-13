@@ -59,6 +59,10 @@ api:
     # Array of hosts
     hosts: null
 
+  # Let external apps report broken hosts (instances that don't work correctly) with POST /api/v1/broken-hosts/report
+  broken_hosts:
+    enabled: true
+
   # Override NSFW flag for specific videos or channels
   override_nsfw:
     # Array of video UUIDs to force nsfw = true

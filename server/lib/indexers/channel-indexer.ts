@@ -7,6 +7,8 @@ import { AbstractIndexer } from './shared'
 
 export class ChannelIndexer extends AbstractIndexer<IndexableChannel, DBChannel> {
   protected readonly primaryKey = 'primaryKey'
+  // "id" is not a filterable attribute of existing channel indexes, and an instance has few channels
+  protected readonly hostIdentifierAttribute = 'primaryKey'
   protected readonly filterableAttributes = [ 'primaryKey', 'url', 'host', 'videosCount', 'ownerAccount.handle', 'handle' ]
   protected readonly sortableAttributes = SORTABLE_COLUMNS.CHANNELS_SEARCH
   // Keep the order, most important first

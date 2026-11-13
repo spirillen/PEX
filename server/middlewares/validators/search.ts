@@ -1,12 +1,12 @@
 import express from 'express'
 import { check } from 'express-validator'
 import { isDateValid, toArray, toIntOrNull } from '../../helpers/custom-validators/misc'
-import { isNSFWQueryValid, isNumberArray, isString, isStringArray } from '../../helpers/custom-validators/search-videos'
+import { isNSFWQueryValid, isNumberArray, isString, isStringArray, isStringArrayOfMax } from '../../helpers/custom-validators/search-videos'
 import { PAGINATION_COUNT } from '../../initializers/constants'
 import { logger } from '../../helpers/logger'
 import { areValidationErrors } from './utils'
 
-const isIdentifierArray = (value: any) => isStringArray(value, PAGINATION_COUNT.MAX)
+const isIdentifierArray = isStringArrayOfMax(PAGINATION_COUNT.MAX)
 
 const commonFiltersValidators = [
   check('search')
@@ -24,17 +24,17 @@ const commonFiltersValidators = [
   check('hosts')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid hosts array'),
+    .custom(isStringArray).withMessage('Should have a valid hosts array'),
 
   check('blockedAccounts')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid blockedAccounts array'),
+    .custom(isStringArray).withMessage('Should have a valid blockedAccounts array'),
 
   check('blockedHosts')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid hosts array'),
+    .custom(isStringArray).withMessage('Should have a valid hosts array'),
 
   check('filterTag')
     .optional()
@@ -43,7 +43,7 @@ const commonFiltersValidators = [
   check('filterTagAdditionalHosts')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid filterTagAdditionalHosts array'),
+    .custom(isStringArray).withMessage('Should have a valid filterTagAdditionalHosts array'),
 
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking commons filters query')
@@ -66,15 +66,15 @@ const commonVideosFiltersValidator = [
   check('languageOneOf')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid one of language array'),
+    .custom(isStringArray).withMessage('Should have a valid one of language array'),
   check('tagsOneOf')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid one of tags array'),
+    .custom(isStringArray).withMessage('Should have a valid one of tags array'),
   check('tagsAllOf')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid all of tags array'),
+    .custom(isStringArray).withMessage('Should have a valid all of tags array'),
   check('nsfw')
     .optional()
     .custom(isNSFWQueryValid).withMessage('Should have a valid NSFW attribute'),
@@ -108,7 +108,7 @@ const videosSearchValidator = [
   check('boostLanguages')
     .optional()
     .customSanitizer(toArray)
-    .custom(v => isStringArray(v)).withMessage('Should have a valid boostLanguages array'),
+    .custom(isStringArray).withMessage('Should have a valid boostLanguages array'),
 
   check('uuids')
     .optional()

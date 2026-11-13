@@ -1,5 +1,6 @@
 import { SearchResponse } from 'meilisearch'
 import { CONFIG } from '../../initializers/constants'
+import { BrokenHosts } from '../broken-hosts/broken-hosts'
 
 export function extractSearchQueryResult (result: SearchResponse<any, any>) {
   return {
@@ -58,9 +59,15 @@ export function buildInValuesArray (values: (string | number)[]) {
   return '[' + values.map(v => quoteFilterValue(v)).join(',') + ']'
 }
 
-export function addConfigBlacklistFilter (filter: string[]) {
-  if (!CONFIG.API.BLACKLIST.ENABLED) return
-  if (!Array.isArray(CONFIG.API.BLACKLIST.HOSTS) || CONFIG.API.BLACKLIST.HOSTS.length === 0) return
+// Hosts blacklisted in the configuration, and broken hosts until they work again
+export function addExcludedHostsFilter (filter: string[]) {
+  const hosts = new Set(BrokenHosts.Instance.getHosts())
 
-  filter.push(`host NOT IN ${buildInValuesArray(CONFIG.API.BLACKLIST.HOSTS)}`)
+  if (CONFIG.API.BLACKLIST.ENABLED && Array.isArray(CONFIG.API.BLACKLIST.HOSTS)) {
+    for (const host of CONFIG.API.BLACKLIST.HOSTS) hosts.add(host)
+  }
+
+  if (hosts.size === 0) return
+
+  filter.push(`host NOT IN ${buildInValuesArray(Array.from(hosts))}`)
 }

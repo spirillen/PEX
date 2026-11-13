@@ -3,6 +3,9 @@ import { doRequest } from '../../helpers/requests'
 import memoizee from 'memoizee'
 import { logger } from '../../helpers/logger'
 
+// The instances index is set by the admin and can return thousands of full instance objects
+const INSTANCES_INDEX_MAX_BODY_BYTES = 100 * 1024 * 1024
+
 export async function listIndexInstancesHost (): Promise<string[]> {
   const uri = CONFIG.INSTANCES_INDEX.URL
 
@@ -11,7 +14,7 @@ export async function listIndexInstancesHost (): Promise<string[]> {
     count: 5000
   }
 
-  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true })
+  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true, maxBodyBytes: INSTANCES_INDEX_MAX_BODY_BYTES })
 
   return body.data.map(o => o.host as string)
 }
@@ -43,7 +46,7 @@ export const listFilteredInstanceHostsMemoized = memoizee(async (filterTag: stri
     filterTag
   }
 
-  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true })
+  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true, maxBodyBytes: INSTANCES_INDEX_MAX_BODY_BYTES })
 
   const hosts = body.data.map(o => o.host as string)
 
