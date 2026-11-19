@@ -1,7 +1,14 @@
 import express from 'express'
 import { check } from 'express-validator'
-import { isDateValid, toArray, toIntOrNull } from '../../helpers/custom-validators/misc'
-import { isNSFWQueryValid, isNumberArray, isString, isStringArray, isStringArrayOfMax } from '../../helpers/custom-validators/search-videos'
+import { isDateValid, toArray, toIntArray, toIntOrNull } from '../../helpers/custom-validators/misc'
+import {
+  isAIUsageArrayValid,
+  isNSFWQueryValid,
+  isNumberArray,
+  isString,
+  isStringArray,
+  isStringArrayOfMax
+} from '../../helpers/custom-validators/search-videos'
 import { PAGINATION_COUNT } from '../../initializers/constants'
 import { logger } from '../../helpers/logger'
 import { areValidationErrors } from './utils'
@@ -67,6 +74,10 @@ const commonVideosFiltersValidator = [
     .optional()
     .customSanitizer(toArray)
     .custom(isStringArray).withMessage('Should have a valid one of language array'),
+  check('aiUsageOneOf')
+    .optional()
+    .customSanitizer(toIntArray)
+    .custom(isAIUsageArrayValid).withMessage('Should have a valid one of AI usage array'),
   check('tagsOneOf')
     .optional()
     .customSanitizer(toArray)

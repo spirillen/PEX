@@ -12,10 +12,22 @@ interface DBChannelShared {
   avatars: DBActorImage[]
 }
 
-type IgnoredChannelFields = 'ownerAccount' | 'isLocal' | 'createdAt' | 'updatedAt' | 'avatar' | 'avatars' | 'banner' | 'banners'
+type IgnoredChannelFields =
+  | 'ownerAccount'
+  | 'isLocal'
+  | 'createdAt'
+  | 'updatedAt'
+  | 'avatar'
+  | 'avatars'
+  | 'banner'
+  | 'banners'
+  | 'publicEmail'
 
 export interface DBChannel extends DBChannelShared, Omit<VideoChannel, IgnoredChannelFields> {
   indexedAt: number
+
+  // Undefined for documents indexed before this field was added
+  publicEmail?: string | null
 
   primaryKey: string
 

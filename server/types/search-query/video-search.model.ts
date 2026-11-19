@@ -6,4 +6,7 @@ export type VideosSearchQuery =
   & CommonSearch
   & {
     boostLanguages: string[]
+
+    // TODO: remove when PeerTube 9.0 types are published
+    aiUsageOneOf?: number[]
   }

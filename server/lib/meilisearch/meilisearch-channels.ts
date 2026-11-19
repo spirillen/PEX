@@ -1,7 +1,8 @@
+import validator from 'validator'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
 import { sanitizeHttpUrl } from '../../helpers/utils'
-import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
+import { CONFIG, PAGINATION_COUNT, REMOTE_CONSTRAINTS } from '../../initializers/constants'
 import { APIVideoChannel, DBChannel, IndexableChannel } from '../../types/channel.model'
 import { ChannelsSearchQuery } from '../../types/search-query/channel-search.model'
 import { addExcludedHostsFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
@@ -66,6 +67,7 @@ export function formatChannelForAPI (c: DBChannel, fromHost?: string): APIVideoC
     displayName: c.displayName,
     description: c.description,
     support: c.support,
+    publicEmail: c.publicEmail || undefined,
     isLocal: fromHost === c.host,
 
     videosCount: c.videosCount || 0,
@@ -118,6 +120,8 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined 
 
     description: c.description,
     support: c.support,
+    // Set to null to erase a previously indexed email the channel no longer exposes
+    publicEmail: isPublicEmailValid(c.publicEmail) ? c.publicEmail : null,
     videosCount: c.videosCount,
 
     handle: `${c.name}@${c.host}`,
@@ -144,4 +148,8 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined 
 
 export function buildDBChannelPrimaryKey (c: { id: number, host: string }) {
   return buildDBPrimaryKey({ id: c.id, host: c.host })
+}
+
+function isPublicEmailValid (value: unknown): value is string {
+  return typeof value === 'string' && value.length <= REMOTE_CONSTRAINTS.CHANNEL_PUBLIC_EMAIL_MAX_LENGTH && validator.isEmail(value)
 }

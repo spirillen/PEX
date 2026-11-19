@@ -2,7 +2,16 @@ import { exists } from '../../helpers/custom-validators/misc'
 import { logger } from '../../helpers/logger'
 import { client } from '../../helpers/meilisearch'
 import { buildUrl, sanitizeHttpUrl, sanitizePath } from '../../helpers/utils'
-import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
+import {
+  CONFIG,
+  PAGINATION_COUNT,
+  VIDEO_AI_USAGE_DEFAULT,
+  VIDEO_AI_USAGES,
+  VIDEO_COMMERCIAL_CONTENT_DEFAULT,
+  VIDEO_COMMERCIAL_CONTENTS,
+  VIDEO_RECOMMENDATION_SCOPE_DEFAULT,
+  VIDEO_RECOMMENDATION_SCOPES
+} from '../../initializers/constants'
 import { VideosSearchQuery } from '../../types/search-query/video-search.model'
 import { APIVideo, DBVideo, DBVideoDetails, IndexableVideo, IndexableVideoDetails } from '../../types/video.model'
 import {
@@ -96,11 +105,23 @@ export async function queryVideos (search: VideosSearchQuery) {
     filter.push(`host IN ${buildInValuesArray(search.hosts)}`)
   }
 
-  if (search.languageOneOf && search.languageOneOf.length !== 0) {
-    filter.push(`language.id IN ${buildInValuesArray(search.languageOneOf)}`)
-  } else if (search.boostLanguages && search.boostLanguages.length !== 0) {
-    // No linguistic content
-    filter.push(`language.id IN ${buildInValuesArray([ ...search.boostLanguages, 'zxx' ])} OR language.id IS NULL`)
+  if (search.aiUsageOneOf && search.aiUsageOneOf.length !== 0) {
+    let aiUsageFilter = `aiUsage.id IN ${buildInValuesArray(search.aiUsageOneOf)}`
+
+    // Documents indexed before this field was added are considered as not specified
+    if (search.aiUsageOneOf.includes(VIDEO_AI_USAGE_DEFAULT)) aiUsageFilter += ' OR aiUsage.id NOT EXISTS'
+
+    filter.push(aiUsageFilter)
+  }
+
+  const languageOneOf = (search.languageOneOf || []).filter(l => !!l)
+  const boostLanguages = (search.boostLanguages || []).filter(l => !!l)
+
+  if (languageOneOf.length !== 0) {
+    filter.push(buildLanguageOneOfFilter(languageOneOf))
+  } else if (boostLanguages.length !== 0) {
+    // Also include videos with no linguistic content (zxx) or without language (_unknown)
+    filter.push(buildLanguageOneOfFilter([ ...boostLanguages, 'zxx', '_unknown' ]))
   }
 
   logger.debug({ filter, search }, 'Will query Meilisearch for videos.')
@@ -268,7 +289,14 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     account: formatActorForDB(v.account, { host: v.host, type: 'account' }),
     channel: formatActorForDB(v.channel, { host: v.host, type: 'channel' }),
 
-    aspectRatio: v.aspectRatio
+    aspectRatio: v.aspectRatio,
+
+    aiUsage: buildConstantLabel(v.aiUsage, VIDEO_AI_USAGES, VIDEO_AI_USAGE_DEFAULT),
+    commercialContent: buildConstantLabel(v.commercialContent, VIDEO_COMMERCIAL_CONTENTS, VIDEO_COMMERCIAL_CONTENT_DEFAULT),
+    recommendationScope: buildConstantLabel(v.recommendationScope, VIDEO_RECOMMENDATION_SCOPES, VIDEO_RECOMMENDATION_SCOPE_DEFAULT),
+
+    // Only provided by the videos list endpoint: keep it undefined otherwise so the document update doesn't erase it
+    captionLanguages: sanitizeCaptionLanguages(v.captionLanguages)
   } satisfies DBVideo
 
   if (isVideoDetails(v)) {
@@ -412,6 +440,12 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
 
     aspectRatio: v.aspectRatio,
 
+    aiUsage: buildConstantLabel(v.aiUsage, VIDEO_AI_USAGES, VIDEO_AI_USAGE_DEFAULT),
+    commercialContent: buildConstantLabel(v.commercialContent, VIDEO_COMMERCIAL_CONTENTS, VIDEO_COMMERCIAL_CONTENT_DEFAULT),
+    recommendationScope: buildConstantLabel(v.recommendationScope, VIDEO_RECOMMENDATION_SCOPES, VIDEO_RECOMMENDATION_SCOPE_DEFAULT),
+
+    captionLanguages: v.captionLanguages || [],
+
     account: formatActorSummaryForAPI(v.account),
     channel: formatActorSummaryForAPI(v.channel),
 
@@ -428,6 +462,50 @@ export function buildDBVideoPrimaryKey (v: { uuid: string, host: string }) {
 
 export function isVideoDetails (video: IndexableVideo | IndexableVideoDetails): video is IndexableVideoDetails {
   return (video as IndexableVideoDetails).support !== undefined
+}
+
+// Same behaviour as PeerTube: match the video language or one of its caption languages:
+//  * "_unknown" matches videos without language
+//  * languageOneOf must not be empty, nor contain empty values
+function buildLanguageOneOfFilter (languageOneOf: string[]) {
+  const languages = languageOneOf.filter(l => l !== '_unknown')
+  const parts: string[] = []
+
+  if (languages.length !== 0) {
+    const values = buildInValuesArray(languages)
+
+    parts.push(`language.id IN ${values}`)
+    parts.push(`captionLanguages IN ${values}`)
+  }
+
+  if (languageOneOf.includes('_unknown')) parts.push('language.id IS NULL')
+
+  return parts.join(' OR ')
+}
+
+const CAPTION_LANGUAGES_MAX = 100
+// BCP 47 like language codes (en, fr, zh-Hans, pt-BR...)
+const CAPTION_LANGUAGE_REGEX = /^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8}){0,2}$/
+
+function sanitizeCaptionLanguages (captionLanguages: unknown): string[] | undefined {
+  if (!Array.isArray(captionLanguages)) return undefined
+
+  const result = new Set<string>()
+
+  for (const l of captionLanguages) {
+    if (result.size >= CAPTION_LANGUAGES_MAX) break
+    if (typeof l === 'string' && CAPTION_LANGUAGE_REGEX.test(l)) result.add(l)
+  }
+
+  return [ ...result ]
+}
+
+function buildConstantLabel (value: { id: number } | undefined, labels: Record<number, string>, defaultId: number) {
+  const id = typeof value?.id === 'number' && labels[value.id] !== undefined
+    ? value.id
+    : defaultId
+
+  return { id, label: labels[id] }
 }
 
 function nsfwFlagsToArray (nsfwFlags: number | undefined): number[] {

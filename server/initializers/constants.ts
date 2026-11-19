@@ -83,6 +83,34 @@ const SORTABLE_COLUMNS = {
   PLAYLISTS_SEARCH: [ '_rankingScore', 'match', 'displayName', 'createdAt' ]
 }
 
+// TODO: use @peertube/peertube-types constants when PeerTube 9.0 types are published
+const VIDEO_AI_USAGES: Record<number, string> = {
+  1: 'Not specified',
+  2: 'No AI-generated content',
+  3: 'Contains AI-generated content',
+  4: 'AI-generated'
+}
+const VIDEO_AI_USAGE_DEFAULT = 1
+
+const VIDEO_COMMERCIAL_CONTENTS: Record<number, string> = {
+  1: 'None',
+  2: 'Promotional content',
+  3: 'Paid partnership'
+}
+const VIDEO_COMMERCIAL_CONTENT_DEFAULT = 1
+
+const VIDEO_RECOMMENDATION_SCOPES: Record<number, string> = {
+  1: 'All videos',
+  2: 'Videos of the same platform',
+  3: 'Videos of the same account',
+  4: 'Videos of the same channel'
+}
+const VIDEO_RECOMMENDATION_SCOPE_DEFAULT = 1
+
+const REMOTE_CONSTRAINTS = {
+  CHANNEL_PUBLIC_EMAIL_MAX_LENGTH: 400
+}
+
 const PAGINATION_START = {
   MAX: 9000
 }
@@ -144,6 +172,13 @@ export {
   PAGINATION_COUNT,
   PAGINATION_START,
   SORTABLE_COLUMNS,
+  VIDEO_AI_USAGES,
+  VIDEO_AI_USAGE_DEFAULT,
+  VIDEO_COMMERCIAL_CONTENTS,
+  VIDEO_COMMERCIAL_CONTENT_DEFAULT,
+  VIDEO_RECOMMENDATION_SCOPES,
+  VIDEO_RECOMMENDATION_SCOPE_DEFAULT,
+  REMOTE_CONSTRAINTS,
   INDEXER_QUEUE_CONCURRENCY,
   SCHEDULER_INTERVALS_MS,
   BROKEN_HOSTS,

@@ -1,5 +1,6 @@
 import { isArray } from './misc'
 import validator from 'validator'
+import { VIDEO_AI_USAGES } from '../../initializers/constants'
 
 const MAX_FILTER_ARRAY_LENGTH = 100
 const MAX_FILTER_STRING_LENGTH = 1000
@@ -27,6 +28,12 @@ function isNSFWQueryValid (value: any) {
   return value === 'true' || value === 'false' || value === 'both'
 }
 
+function isAIUsageArrayValid (value: any) {
+  return isArray(value) &&
+    value.length <= Object.keys(VIDEO_AI_USAGES).length &&
+    value.every(v => Number.isInteger(v) && VIDEO_AI_USAGES[v] !== undefined)
+}
+
 // ---------------------------------------------------------------------------
 
 export {
@@ -34,5 +41,6 @@ export {
   isStringArray,
   isStringArrayOfMax,
   isString,
-  isNSFWQueryValid
+  isNSFWQueryValid,
+  isAIUsageArrayValid
 }

@@ -3,10 +3,18 @@ import { DBAccountSummary } from './account.model'
 import { DBChannelSummary } from './channel.model'
 import { IndexableDoc } from './indexable-doc.model'
 
-export interface IndexableVideo extends Video, IndexableDoc {
+interface IndexableVideoFields {
+  // TODO: Remove on peertube types upgrade to v9
+  captionLanguages?: string[]
+  aiUsage?: { id: number, label: string }
+  commercialContent?: { id: number, label: string }
+  recommendationScope?: { id: number, label: string }
 }
 
-export interface IndexableVideoDetails extends VideoDetails, IndexableDoc {
+export interface IndexableVideo extends Video, IndexableDoc, IndexableVideoFields {
+}
+
+export interface IndexableVideoDetails extends VideoDetails, IndexableDoc, IndexableVideoFields {
 }
 
 type IgnoredVideoFields =
@@ -42,6 +50,13 @@ interface DBVideoShared {
 
   nsfwFlagsArray: number[]
   nsfwSummary: string
+
+  aiUsage: { id: number, label: string }
+  commercialContent: { id: number, label: string }
+  recommendationScope: { id: number, label: string }
+
+  // Undefined if the video has only been indexed from its details endpoint, or if the instance does not provide it
+  captionLanguages?: string[]
 }
 
 export interface DBVideo extends Omit<Video, IgnoredVideoFields>, DBVideoShared {
@@ -63,6 +78,12 @@ export interface DBVideoDetails extends Omit<VideoDetails, IgnoredVideoFields>, 
 // Results from the search API
 export interface APIVideo extends Omit<Video, 'originallyPublishedAt'> {
   tags: VideoDetails['tags']
+
+  // TODO: remove on PeerTube types upgrade to v9
+  captionLanguages: string[]
+  aiUsage: { id: number, label: string }
+  commercialContent: { id: number, label: string }
+  recommendationScope: { id: number, label: string }
 
   originallyPublishedAt: string | Date | null
 

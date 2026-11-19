@@ -22,6 +22,8 @@ export class VideoIndexer extends AbstractIndexer<IndexableVideo, DBVideo> {
     'category.id',
     'licence.id',
     'language.id',
+    'captionLanguages',
+    'aiUsage.id',
     'tags',
     'duration',
     'isLive'
