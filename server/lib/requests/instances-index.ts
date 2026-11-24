@@ -37,6 +37,10 @@ export async function getMajorInstanceVersion (host: string): Promise<number> {
   }
 }
 
+// Last successful result per filter tag, used as a fallback when the instances index fails to answer
+const FILTERED_INSTANCE_HOSTS_MAX_FALLBACKS = 100
+const lastFilteredInstanceHosts = new Map<string, string[]>()
+
 export const listFilteredInstanceHostsMemoized = memoizee(async (filterTag: string) => {
   const uri = CONFIG.INSTANCES_INDEX.URL
 
@@ -46,11 +50,29 @@ export const listFilteredInstanceHostsMemoized = memoizee(async (filterTag: stri
     filterTag
   }
 
-  const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true, maxBodyBytes: INSTANCES_INDEX_MAX_BODY_BYTES })
+  try {
+    const { body } = await doRequest<any>({ uri, qs, allowPrivateNetwork: true, maxBodyBytes: INSTANCES_INDEX_MAX_BODY_BYTES })
 
-  const hosts = body.data.map(o => o.host as string)
+    const hosts = body.data.map(o => o.host as string)
 
-  logger.info({ hosts }, 'Getting filtered instance hosts for tag ' + filterTag)
+    logger.info({ hosts }, 'Getting filtered instance hosts for tag ' + filterTag)
 
-  return hosts
+    // Delete first so the entry moves to the end of the insertion order (most recently updated)
+    lastFilteredInstanceHosts.delete(filterTag)
+    lastFilteredInstanceHosts.set(filterTag, hosts)
+
+    if (lastFilteredInstanceHosts.size > FILTERED_INSTANCE_HOSTS_MAX_FALLBACKS) {
+      const oldestTag = lastFilteredInstanceHosts.keys().next().value!
+      lastFilteredInstanceHosts.delete(oldestTag)
+    }
+
+    return hosts
+  } catch (err) {
+    const lastHosts = lastFilteredInstanceHosts.get(filterTag)
+    if (!lastHosts) throw err
+
+    logger.warn({ err }, 'Cannot get filtered instance hosts for tag ' + filterTag + ', using last known result')
+
+    return lastHosts
+  }
 }, { maxAge: 60000, max: 100, promise: true }) // 1 minute, bounded so arbitrary filter tags cannot exhaust memory
