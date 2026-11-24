@@ -1,5 +1,5 @@
 import config from 'config'
-import { isDevInstance } from '../helpers/core-utils'
+import { isDevInstance, parseBytes } from '../helpers/core-utils'
 
 const API_VERSION = 'v1'
 
@@ -24,6 +24,17 @@ const CONFIG = {
   },
   LOG: {
     LEVEL: config.get<string>('log.level')
+  },
+  STORAGE: {
+    DATA_DIR: config.get<string>('storage.data')
+  },
+  IMAGES_PROXY: {
+    ENABLED: config.get<boolean>('images_proxy.enabled'),
+    SECRET: config.get<string>('images_proxy.secret'),
+    MAX_FILE_SIZE: parseBytes(config.get<string | number>('images_proxy.max_file_size')),
+    CACHE: {
+      MAX_SIZE: parseBytes(config.get<string | number>('images_proxy.cache.max_size'))
+    }
   },
   SEARCH_INSTANCE: {
     NAME: config.get<string>('search-instance.name'),
@@ -138,6 +149,19 @@ const BROKEN_HOSTS = {
   RECHECK_MAX_MS: 60000 * 60 * 24 // 24 hours
 }
 
+const IMAGES_PROXY = {
+  FETCH_TIMEOUT_MS: 15000,
+  MAX_CONCURRENT_FETCHES: 20,
+  MAX_CONCURRENT_FETCHES_PER_HOST: 4,
+  // Above these limits, the proxy answers 503
+  MAX_PENDING_FETCHES: 500,
+  MAX_FETCH_QUEUE_WAIT_MS: 10000,
+  // How long a failed fetch is remembered
+  FAILURE_CACHE_MS: 60000 * 5, // 5 minutes
+  // Remote image file names change when the image changes, so a proxied URL always serves the same image
+  HTTP_CACHE_MAX_AGE_S: 60 * 60 * 24 * 365 // 1 year
+}
+
 const INDEXER_COUNT = 20
 const INDEXER_LIMIT = 500000
 
@@ -182,6 +206,7 @@ export {
   INDEXER_QUEUE_CONCURRENCY,
   SCHEDULER_INTERVALS_MS,
   BROKEN_HOSTS,
+  IMAGES_PROXY,
   INDEXER_COUNT,
   INDEXER_LIMIT,
   REQUESTS

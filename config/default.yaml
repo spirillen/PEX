@@ -24,6 +24,11 @@ meilisearch:
 log:
   level: 'debug' # debug/info/warning/error
 
+# Paths are relative to the working directory of the search index process
+storage:
+  # Persistent data (generated secrets...)
+  data: 'storage/data/'
+
 search-instance:
   name: 'PeerTube Search Index'
 
@@ -69,6 +74,24 @@ api:
     video_uuids: null
     # Array of account handles to force nsfw = true
     account_handles: null
+
+# Serve remote images (video/playlist thumbnails, avatars, banners) through the search index
+# So search clients only request the search index, and not every indexed instance
+# The search index then fetches and caches these images
+images_proxy:
+  enabled: true
+
+  # Secret used to sign proxied image URLs, so the proxy only fetches images returned by the search index
+  # At least 32 characters. If null, a random secret is generated and stored in storage.data
+  secret: null
+
+  # Remote images bigger than this size are not proxied
+  max_file_size: '5MB'
+
+  # In memory cache. Use the nginx proxy cache (see support/nginx) for a persistent cache
+  cache:
+    # Least recently used images are evicted when the cache exceeds this size
+    max_size: '200MB'
 
 indexer:
   # How many hosts in parallel to index

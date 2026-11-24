@@ -58,17 +58,32 @@ export interface RequestOptions {
 
   // Only for URLs set by the admin: requests to remote instances must not reach the internal network
   allowPrivateNetwork?: boolean
+
+  // Defaults to 'json'
+  responseType?: 'json' | 'buffer'
+
+  // Defaults to application/json
+  accept?: string
+
+  // If set, redirects to another host are refused
+  allowedRedirectHost?: string
 }
+
+type JsonRequestOptions = RequestOptions & { responseType?: 'json' }
+type BufferRequestOptions = RequestOptions & { responseType: 'buffer' }
 
 export interface RequestResult<T> {
   statusCode: number
 
   // Parsed JSON body, or the raw text if the response is not valid JSON
+  // A Buffer if responseType is 'buffer'
   body: T
 }
 
 // Like the former `request` library, HTTP error status codes do not reject: callers check the body/status themselves
-async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T>> {
+function doRequest (options: BufferRequestOptions): Promise<RequestResult<Buffer>>
+function doRequest<T> (options: JsonRequestOptions): Promise<RequestResult<T>>
+async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T | Buffer>> {
   const query = options.qs
     ? qs.stringify(options.qs)
     : ''
@@ -85,7 +100,7 @@ async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T>>
 
     const response = await fetch(url, {
       headers: {
-        'Accept': 'application/json',
+        'Accept': options.accept ?? 'application/json',
         'User-Agent': `PeerTube search index (+${getWebserverUrl()})`
       },
       method: options.method ?? 'GET',
@@ -100,9 +115,12 @@ async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T>>
         return { statusCode: response.status, body: undefined as T }
       }
 
-      const text = await readBody(response, url, options.maxBodyBytes ?? DEFAULT_MAX_BODY_BYTES)
+      const buffer = await readBody(response, url, options.maxBodyBytes ?? DEFAULT_MAX_BODY_BYTES)
+      const body = options.responseType === 'buffer'
+        ? buffer
+        : parseBody<T>(buffer.toString('utf8'))
 
-      return { statusCode: response.status, body: parseBody<T>(text) }
+      return { statusCode: response.status, body }
     }
 
     await response.body?.cancel()
@@ -118,6 +136,10 @@ async function doRequest<T> (options: RequestOptions): Promise<RequestResult<T>>
 
     if (!allowedProtocols.includes(nextUrl.protocol)) {
       throw new Error(`Refusing to follow ${nextUrl.protocol} redirect from ${url} to ${nextUrl.href}`)
+    }
+
+    if (options.allowedRedirectHost && nextUrl.host !== options.allowedRedirectHost) {
+      throw new Error(`Refusing to follow cross host redirect from ${url} to ${nextUrl.href}`)
     }
 
     url = nextUrl.href
@@ -139,13 +161,11 @@ async function assertPublicUrl (url: string) {
 }
 
 async function readBody (response: Response, url: string, maxBodyBytes: number) {
-  if (!response.body) return ''
+  if (!response.body) return Buffer.alloc(0)
 
   const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-
+  const chunks: Uint8Array[] = []
   let size = 0
-  let text = ''
 
   while (true) {
     const { done, value } = await reader.read()
@@ -157,10 +177,10 @@ async function readBody (response: Response, url: string, maxBodyBytes: number) 
       throw new Error(`Response body of ${url} exceeds ${maxBodyBytes} bytes`)
     }
 
-    text += decoder.decode(value, { stream: true })
+    chunks.push(value)
   }
 
-  return text + decoder.decode()
+  return Buffer.concat(chunks)
 }
 
 function parseBody<T> (text: string): T {
@@ -174,7 +194,7 @@ function parseBody<T> (text: string): T {
 }
 
 async function doRequestWithRetries<T> (
-  options: RequestOptions,
+  options: JsonRequestOptions,
   maxRetries: number,
   msToWait: number,
   currentRetry = 0

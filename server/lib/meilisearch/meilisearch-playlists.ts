@@ -5,7 +5,8 @@ import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { APIPlaylist, DBPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
 import { addExcludedHostsFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
-import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls } from './shared'
+import { buildProxiedImageUrl } from '../images-proxy/images-proxy-url'
+import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls, proxyFileUrls } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
 export async function queryPlaylists (search: PlaylistsSearchQuery) {
@@ -79,9 +80,9 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
     },
 
     thumbnailPath: sanitizePath(p.thumbnailPath),
-    thumbnailUrl: buildUrl(p.host, p.thumbnailPath),
+    thumbnailUrl: buildProxiedImageUrl(buildUrl(p.host, p.thumbnailPath), p.host),
 
-    thumbnails: filterSafeFileUrls(p.thumbnails, p.host),
+    thumbnails: proxyFileUrls(filterSafeFileUrls(p.thumbnails, p.host), p.host),
 
     embedPath: sanitizePath(p.embedPath),
     embedUrl: buildUrl(p.host, p.embedPath),

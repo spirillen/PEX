@@ -17,9 +17,13 @@ import { BrokenHostsRecheckScheduler } from './server/lib/schedulers/broken-host
 import { join } from 'path'
 import { readFile } from 'fs-extra'
 import { getConfig } from './server/controllers/api/config'
+import { imagesProxyRouter } from './server/controllers/images-proxy'
+import { IMAGES_PROXY_ROUTE, initImagesProxyUrls } from './server/lib/images-proxy/images-proxy-url'
 
 const app = express()
 const url = getWebserverUrl()
+
+initImagesProxyUrls()
 
 // Default qs arrayLimit (20) is too low for filters like tagsOneOf/languageOneOf that can hold more values
 app.set('query parser', (str: string) => qs.parse(str, { arrayLimit: 500 }))
@@ -45,6 +49,8 @@ app.use(cors())
 
 const apiRoute = '/api/' + API_VERSION
 app.use(apiRoute, apiRouter)
+
+if (CONFIG.IMAGES_PROXY.ENABLED) app.use(IMAGES_PROXY_ROUTE, imagesProxyRouter)
 
 // Static client files
 app.use('/img/', express.static(join(__dirname, '../client/dist/img'), { maxAge: '30d' }))

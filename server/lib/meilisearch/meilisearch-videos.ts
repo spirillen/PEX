@@ -22,7 +22,8 @@ import {
   buildSort,
   extractSearchQueryResult
 } from './meilisearch-queries'
-import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls } from './shared'
+import { buildProxiedImageUrl } from '../images-proxy/images-proxy-url'
+import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls, proxyFileUrls } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
 export async function queryVideos (search: VideosSearchQuery) {
@@ -396,27 +397,30 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     tags: v.tags,
 
     thumbnailPath: sanitizePath(v.thumbnailPath),
-    thumbnailUrl: buildUrl(v.host, v.thumbnailPath),
+    thumbnailUrl: buildProxiedImageUrl(buildUrl(v.host, v.thumbnailPath), v.host),
 
     previewPath: sanitizePath(v.previewPath),
-    previewUrl: buildUrl(v.host, v.previewPath),
+    previewUrl: buildProxiedImageUrl(buildUrl(v.host, v.previewPath), v.host),
 
-    thumbnails: thumbnails.length !== 0
-      ? thumbnails
-      : [
-        {
-          aspectRatio: '16:9',
-          width: 280,
-          height: 157,
-          fileUrl: buildUrl(v.host, v.thumbnailPath)
-        },
-        {
-          aspectRatio: '16:9',
-          width: 850,
-          height: 480,
-          fileUrl: buildUrl(v.host, v.previewPath)
-        }
-      ],
+    thumbnails: proxyFileUrls(
+      thumbnails.length !== 0
+        ? thumbnails
+        : [
+          {
+            aspectRatio: '16:9',
+            width: 280,
+            height: 157,
+            fileUrl: buildUrl(v.host, v.thumbnailPath)
+          },
+          {
+            aspectRatio: '16:9',
+            width: 850,
+            height: 480,
+            fileUrl: buildUrl(v.host, v.previewPath)
+          }
+        ],
+      v.host
+    ),
 
     embedPath: sanitizePath(v.embedPath),
     embedUrl: buildUrl(v.host, v.embedPath),

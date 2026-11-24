@@ -193,6 +193,9 @@ importers:
       js-yaml:
         specifier: ^5.5.0
         version: 5.5.0
+      lru-cache:
+        specifier: ^11.5.3
+        version: 11.5.3
       meilisearch:
         specifier: ^0.62.0
         version: 0.62.0
