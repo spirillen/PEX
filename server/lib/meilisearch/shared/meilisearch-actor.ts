@@ -58,12 +58,13 @@ export function formatActorForDB (
     followingCount: (actor as Account).followingCount,
     followersCount: (actor as Account).followersCount,
 
+    // Not provided by actor summaries. Don't use a fallback date: the document must not change between indexations (content hash)
     createdAt: (actor as Account).createdAt
       ? new Date((actor as Account).createdAt).getTime()
-      : Date.now(),
+      : undefined,
 
     updatedAt: (actor as Account).updatedAt
       ? new Date((actor as Account).updatedAt).getTime()
-      : Date.now()
+      : undefined
   }
 }

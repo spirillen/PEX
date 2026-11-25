@@ -111,7 +111,6 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined 
 
     displayName: c.displayName,
 
-    indexedAt: new Date().getTime(),
     createdAt: new Date(c.createdAt).getTime(),
     updatedAt: new Date(c.updatedAt).getTime(),
 

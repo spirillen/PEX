@@ -1,21 +1,34 @@
 import { QueueObject, queue } from 'async'
+import { createHash } from 'crypto'
 import { EnqueuedTask } from 'meilisearch'
 import { inspect } from 'util'
 import { logger } from '../../../helpers/logger'
 import { client } from '../../../helpers/meilisearch'
-import { CONFIG, INDEXER_QUEUE_CONCURRENCY } from '../../../initializers/constants'
+import {
+  CONFIG,
+  INDEXER_HOST_DOCUMENTS_PAGE_SIZE,
+  INDEXER_QUEUE_CONCURRENCY,
+  INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE
+} from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
 import { buildEqualQuery, buildInValuesArray } from '../../meilisearch/meilisearch-queries'
 
-// identifier could be an uuid, an handle or a url for example
-export type QueueParam = { host: string, identifier: string }
+// Content hashes of documents already indexed, by primary key
+export type ContentHashes = Map<string, string | undefined>
 
-export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<string, any>> {
+export type BulkIndexOptions = {
+  // Compute a content hash of the documents and skip those that did not change since their last indexation
+  previousContentHashes?: ContentHashes
+}
+
+// identifier could be an uuid, an handle or a url for example
+export type QueueParam = { host: string, identifier: string, options?: BulkIndexOptions }
+
+export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { primaryKey: string, contentHash?: string }> {
   protected readonly indexQueue: QueueObject<QueueParam>
 
-  protected abstract readonly primaryKey: keyof DB
-  // Filterable attribute identifying a document within its host, used to remove documents that no longer exist on a host
-  // Prefer it to the primary key (that includes a host hash) to keep removal filters small
+  protected readonly primaryKey = 'primaryKey'
+  // Attribute identifying a document within its host, used to remove documents that no longer exist on a host
   protected abstract readonly hostIdentifierAttribute: keyof DB & string
   protected abstract readonly filterableAttributes: string[]
   protected abstract readonly sortableAttributes: string[]
@@ -23,11 +36,13 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
 
   protected readonly rankingRules: string[] = []
 
-  private elementsToBulkIndex: T[] = []
-  private bulkIndexationTimer: any
+  private documentsToBulkIndex: DB[] = []
+  private bulkIndexationTimer: ReturnType<typeof setTimeout> | undefined
+  private bulkIndexationSending: Promise<void> = Promise.resolve()
+  // Last bulk indexation task enqueued in Meilisearch
   private bulkProcessEnqueuedTask: EnqueuedTask | undefined
 
-  abstract indexSpecificElement (host: string, uuid: string): Promise<void>
+  abstract indexSpecificElement (host: string, identifier: string, options?: BulkIndexOptions): Promise<void>
 
   constructor (
     protected readonly indexName: string,
@@ -36,7 +51,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     // oxlint-disable-next-line typescript/strict-void-return
     this.indexQueue = queue<QueueParam>(async (task, cb) => {
       try {
-        await this.indexSpecificElement(task.host, task.identifier)
+        await this.indexSpecificElement(task.host, task.identifier, task.options)
 
         return cb()
       } catch (err) {
@@ -59,7 +74,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     // The primary key of an existing index cannot be changed: recreate the index, it will be filled by the next indexation
     if (existingIndex?.primaryKey && existingIndex.primaryKey !== this.primaryKey) {
       logger.warn(
-        `Primary key of "${this.indexName}" index is "${existingIndex.primaryKey}" instead of "${this.primaryKey.toString()}". ` +
+        `Primary key of "${this.indexName}" index is "${existingIndex.primaryKey}" instead of "${this.primaryKey}". ` +
           'Deleting the index so it can be recreated and reindexed.'
       )
 
@@ -68,7 +83,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
     }
 
     if (!existingIndex) {
-      await this.waitForEnqueuedTask(client.createIndex(this.indexName, { primaryKey: this.primaryKey.toString() }))
+      await this.waitForEnqueuedTask(client.createIndex(this.indexName, { primaryKey: this.primaryKey }))
     } else if (!CONFIG.MEILISEARCH.FORCE_SETTINGS_UPDATE_AT_STARTUP) {
       logger.info(this.indexName + ' already exists, skipping configuration')
       return
@@ -89,12 +104,43 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
 
   // ---------------------------------------------------------------------------
 
-  removeNotExisting (host: string, existingIdentifiers: Set<string>) {
-    return client.index(this.indexName).deleteDocuments({
-      filter: `${this.hostIdentifierAttribute} NOT IN ${buildInValuesArray(Array.from(existingIdentifiers))} AND ${
-        buildEqualQuery('host', host)
-      }`
-    })
+  // Documents of a host currently in the index, limited to the requested fields
+  // A nested field ("channel.id") only returns this nested attribute of the object, the other ones are undefined
+  async listDocumentsOfHost<K extends keyof DB & string> (host: string, fields: (K | `${K}.${string}`)[]) {
+    const documents: Pick<DB, K>[] = []
+    let offset = 0
+
+    while (true) {
+      const { results } = await client.index(this.indexName).getDocuments<Pick<DB, K>>({
+        filter: buildEqualQuery('host', host),
+        fields: fields as Extract<K, string>[],
+        offset,
+        limit: INDEXER_HOST_DOCUMENTS_PAGE_SIZE
+      })
+
+      for (const document of results) {
+        documents.push(document)
+      }
+
+      if (results.length < INDEXER_HOST_DOCUMENTS_PAGE_SIZE) break
+
+      offset += results.length
+    }
+
+    return documents
+  }
+
+  // Remove documents of a host that no longer exist on this host
+  async removeNotExisting (documentsOfHost: (Pick<DB, 'primaryKey'> & Partial<DB>)[], existingIdentifiers: Set<string>) {
+    const primaryKeys = documentsOfHost
+      .filter(d => !existingIdentifiers.has(d[this.hostIdentifierAttribute] as string))
+      .map(d => d.primaryKey)
+
+    if (primaryKeys.length === 0) return
+
+    logger.info('Removing %d non-existing documents from %s.', primaryKeys.length, this.indexName)
+
+    await client.index(this.indexName).deleteDocuments(primaryKeys)
   }
 
   removeFromHosts (existingHosts: string[]) {
@@ -105,57 +151,103 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
 
   // ---------------------------------------------------------------------------
 
-  scheduleParallelIndexation (host: string, identifier: string) {
-    this.indexQueue.push({ identifier, host })
+  scheduleParallelIndexation (host: string, identifier: string, options?: BulkIndexOptions) {
+    this.indexQueue.push({ identifier, host, options })
       .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
   }
 
+  // Send pending documents, then wait until Meilisearch has processed every document added to the bulk indexation so far
   async waitForBulkIndexation () {
+    await this.sendBulkIndexation()
+
     if (!this.bulkProcessEnqueuedTask) return
 
+    // Tasks of an index are processed in order: previous bulk indexations are processed too
     await this.waitForTask(this.bulkProcessEnqueuedTask.taskUid, 1000)
-
-    this.bulkProcessEnqueuedTask = undefined
   }
 
-  addElementsToBulkIndex (elements: T[]) {
-    this.elementsToBulkIndex = this.elementsToBulkIndex.concat(elements)
+  // Format elements and add them to the bulk indexation
+  // Unchanged documents are skipped when previousContentHashes is provided
+  addElementsToBulkIndex (elements: T[], options: BulkIndexOptions = {}) {
+    const { previousContentHashes } = options
+
+    const toIndex: DB[] = []
+
+    for (const element of elements) {
+      const document = this.formatterFn(element)
+      if (!document) continue
+
+      if (!previousContentHashes) {
+        toIndex.push(document)
+        continue
+      }
+
+      const contentHash = buildContentHash(document)
+      if (previousContentHashes.get(document.primaryKey) === contentHash) continue
+
+      toIndex.push({ ...document, contentHash })
+    }
+
+    this.addDocumentsToBulkIndex(toIndex)
+  }
+
+  private addDocumentsToBulkIndex (documents: DB[]) {
+    if (documents.length === 0) return
+
+    for (const document of documents) {
+      this.documentsToBulkIndex.push(document)
+    }
 
     this.scheduleBulkIndexationProcess()
   }
 
-  updateDocuments (documents: Partial<DB>[]) {
-    return client.index(this.indexName).updateDocuments(documents, { primaryKey: this.primaryKey.toString() })
+  // Documents are merged with the existing ones
+  // Only send partial documents for documents that exist in the index, otherwise Meilisearch creates incomplete documents
+  // Sent in chunks, one after the other so Meilisearch processes them in order. Return the last enqueued task
+  async updateDocuments (documents: Partial<DB>[]) {
+    let lastTask: EnqueuedTask | undefined
+
+    for (let i = 0; i < documents.length; i += INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE) {
+      const chunk = documents.slice(i, i + INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE)
+
+      lastTask = await client.index(this.indexName).updateDocuments(chunk, { primaryKey: this.primaryKey })
+    }
+
+    return lastTask
   }
 
   private scheduleBulkIndexationProcess () {
     if (this.bulkIndexationTimer) return
 
-    // oxlint-disable-next-line typescript/strict-void-return
-    this.bulkIndexationTimer = setTimeout(async () => {
-      const elements = this.elementsToBulkIndex
-      this.elementsToBulkIndex = []
-
-      try {
-        logger.info(`Bulk indexing ${elements.length} elements in ${this.indexName}`)
-
-        this.bulkProcessEnqueuedTask = await this.indexElements(elements)
-      } catch (err) {
-        logger.error({ err, elements }, 'Cannot schedule bulk indexation')
-      } finally {
-        this.bulkIndexationTimer = undefined
-      }
+    this.bulkIndexationTimer = setTimeout(() => {
+      void this.sendBulkIndexation()
     }, CONFIG.INDEXER.BULK_INDEXATION_INTERVAL_MS)
   }
 
-  private async indexElements (elements: T[]) {
-    const documents = elements.map(e => this.formatterFn(e))
-      .filter(e => !!e)
+  // Never rejects
+  private sendBulkIndexation () {
+    clearTimeout(this.bulkIndexationTimer)
+    this.bulkIndexationTimer = undefined
 
-    const result = await this.updateDocuments(documents)
-    logger.debug(result, `Indexed ${documents.length} documents in ${this.indexName}`)
+    const documents = this.documentsToBulkIndex
+    this.documentsToBulkIndex = []
 
-    return result
+    if (documents.length === 0) return this.bulkIndexationSending
+
+    // Send bulk indexations one after the other, so Meilisearch indexes documents in the order they were added
+    this.bulkIndexationSending = this.bulkIndexationSending.then(async () => {
+      try {
+        logger.info(`Bulk indexing ${documents.length} documents in ${this.indexName}`)
+
+        this.bulkProcessEnqueuedTask = await this.updateDocuments(documents)
+        logger.debug(this.bulkProcessEnqueuedTask, `Enqueued indexation of ${documents.length} documents in ${this.indexName}`)
+      } catch (err) {
+        // Don't log documents: there can be hundreds of thousands of them
+        logger.error({ err }, 'Cannot schedule bulk indexation of %d documents in %s', documents.length, this.indexName)
+      }
+    })
+
+    return this.bulkIndexationSending
   }
 
   // ---------------------------------------------------------------------------
@@ -173,4 +265,16 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends Record<
   private waitForTask (taskId: number, interval?: number) {
     return client.index(this.indexName).tasks.waitForTask(taskId, { timeout: 1000 * 60 * 5, interval })
   }
+}
+
+// ---------------------------------------------------------------------------
+
+export function buildContentHashes (documents: { primaryKey: string, contentHash?: string }[]): ContentHashes {
+  return new Map(documents.map(d => [ d.primaryKey, d.contentHash ]))
+}
+
+// Hash of the formatted document, so we don't send documents that did not change to Meilisearch
+// It also changes when the formatting code changes, so documents are reindexed when needed
+function buildContentHash (document: object) {
+  return createHash('md5').update(JSON.stringify(document)).digest('hex')
 }

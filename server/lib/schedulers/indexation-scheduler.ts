@@ -6,10 +6,11 @@ import { IndexablePlaylist } from '../../types/playlist.model'
 import { DBVideo, IndexableVideo } from '../../types/video.model'
 import { ChannelIndexer } from '../indexers/channel-indexer'
 import { PlaylistIndexer } from '../indexers/playlist-indexer'
+import { buildContentHashes } from '../indexers/shared'
 import { VideoIndexer } from '../indexers/video-indexer'
 import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
 import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
-import { batchUpdateNSFW, getVideosUpdatedAt, listVideosOfHost } from '../meilisearch/meilisearch-videos'
+import { batchUpdateNSFW } from '../meilisearch/meilisearch-videos'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
 
@@ -81,10 +82,15 @@ export class IndexationScheduler extends AbstractScheduler {
     const existingChannelsId = new Set<string>()
     const existingVideosUUID = new Set<string>()
 
+    // Videos of the host already indexed, to only send to Meilisearch videos that changed
+    const indexedVideos = await this.videoIndexer.listDocumentsOfHost(host, [ 'primaryKey', 'uuid', 'updatedAt', 'contentHash' ])
+    const indexedVideosByUUID = new Map(indexedVideos.map(v => [ v.uuid, v ]))
+    const videosContentHashes = buildContentHashes(indexedVideos)
+
     let videos: IndexableVideo[] = []
     let start = 0
 
-    logger.info('Adding video data from %s.', host)
+    logger.info('Adding video data from %s (%d videos already indexed).', host, indexedVideos.length)
 
     do {
       logger.debug('Getting video results from %s (from = %d).', host, start)
@@ -94,23 +100,16 @@ export class IndexationScheduler extends AbstractScheduler {
 
       start += videos.length
 
-      if (videos.length !== 0) {
-        const videosFromDB = await getVideosUpdatedAt(host, videos.map(v => v.uuid))
-
-        logger.debug('Indexing %d videos from %s.', videos.length, host)
-        this.videoIndexer.addElementsToBulkIndex(videos)
-
-        // Fetch complete video foreach created video (to get tags) if needed
-        for (const video of videos) {
-          const videoDB = videosFromDB.find(v => v.uuid === video.uuid)
-
-          if (!videoDB || videoDB.updatedAt !== new Date(video.updatedAt).getTime()) {
-            this.videoIndexer.scheduleParallelIndexation(host, video.uuid)
-          }
-        }
-      }
+      this.videoIndexer.addElementsToBulkIndex(videos, { previousContentHashes: videosContentHashes })
 
       for (const video of videos) {
+        // Fetch complete video foreach created video (to get tags) if needed
+        const videoDB = indexedVideosByUUID.get(video.uuid)
+
+        if (!videoDB || videoDB.updatedAt !== new Date(video.updatedAt).getTime()) {
+          this.videoIndexer.scheduleParallelIndexation(host, video.uuid)
+        }
+
         channelsToSync.add(video.channel.name)
 
         // Local channel of the indexed host: don't trust the host sent by the remote instance
@@ -121,21 +120,27 @@ export class IndexationScheduler extends AbstractScheduler {
 
     logger.info('Added video data from %s.', host)
 
+    const indexedChannels = await this.channelIndexer.listDocumentsOfHost(host, [ 'primaryKey', 'contentHash' ])
+    const channelsContentHashes = buildContentHashes(indexedChannels)
+
     for (const c of channelsToSync) {
-      this.channelIndexer.scheduleParallelIndexation(host, c)
+      this.channelIndexer.scheduleParallelIndexation(host, c, { previousContentHashes: channelsContentHashes })
     }
 
     logger.info('Removing non-existing channels and videos from ' + host)
-    await this.channelIndexer.removeNotExisting(host, existingChannelsId)
-    await this.videoIndexer.removeNotExisting(host, existingVideosUUID)
+    await this.channelIndexer.removeNotExisting(indexedChannels, existingChannelsId)
+    await this.videoIndexer.removeNotExisting(indexedVideos, existingVideosUUID)
 
     await this.indexPlaylists(host, Array.from(channelsToSync))
 
-    await this.rebuildVideosHostScore(host)
+    await this.updateVideosHotScore(host, existingVideosUUID)
   }
 
   private async indexPlaylists (host: string, channelHandles: string[]) {
     const existingPlaylistsUUID = new Set<string>()
+
+    const indexedPlaylists = await this.playlistIndexer.listDocumentsOfHost(host, [ 'primaryKey', 'uuid', 'contentHash' ])
+    const playlistsContentHashes = buildContentHashes(indexedPlaylists)
 
     logger.info('Adding playlist data from %s.', host)
 
@@ -152,7 +157,7 @@ export class IndexationScheduler extends AbstractScheduler {
         start += playlists.length
 
         if (playlists.length !== 0) {
-          this.playlistIndexer.addElementsToBulkIndex(playlists)
+          this.playlistIndexer.addElementsToBulkIndex(playlists, { previousContentHashes: playlistsContentHashes })
 
           logger.debug('Indexed %d playlists from %s.', playlists.length, host)
         }
@@ -165,39 +170,45 @@ export class IndexationScheduler extends AbstractScheduler {
 
     logger.info('Added playlist data from %s.', host)
 
-    await this.playlistIndexer.removeNotExisting(host, existingPlaylistsUUID)
+    await this.playlistIndexer.removeNotExisting(indexedPlaylists, existingPlaylistsUUID)
   }
 
-  private async rebuildVideosHostScore (host: string) {
-    let results: DBVideo[] = []
-    let start = 0
+  // Penalize videos of the same channel/account so a few channels don't monopolize trending videos
+  private async updateVideosHotScore (host: string, existingVideosUUID: Set<string>) {
+    // Wait for the video documents of this indexation, so we compute hot scores from up to date raw scores
+    await this.videoIndexer.waitForBulkIndexation()
 
-    const channelCount: Record<string, number> = {}
-    const accountCount: Record<string, number> = {}
+    // Only update documents that are in the index: a partial document would create an incomplete document
+    const videos = await this.videoIndexer.listDocumentsOfHost(host, [ 'primaryKey', 'uuid', 'rawHot', 'hot', 'channel.id', 'account.id' ])
 
-    do {
-      results = await listVideosOfHost({ start, limit: 50, host, sort: '-rawHot' })
+    const channelCount = new Map<number, number>()
+    const accountCount = new Map<number, number>()
 
-      const updatedVideos: (Partial<DBVideo> & Pick<DBVideo, 'primaryKey'>)[] = []
+    const updatedVideos: Pick<DBVideo, 'primaryKey' | 'hot'>[] = []
 
-      for (const video of results) {
-        const channelRank = channelCount[video.channel.id] || 0
-        const accountRank = accountCount[video.account.id] || 0
+    for (const video of videos.sort((a, b) => b.rawHot - a.rawHot)) {
+      // Removal of non-existing videos may not have been processed yet
+      if (!existingVideosUUID.has(video.uuid)) continue
 
-        const decay = 0.5 ** channelRank * 0.8 ** accountRank
+      const channelRank = channelCount.get(video.channel.id) || 0
+      const accountRank = accountCount.get(video.account.id) || 0
 
-        channelCount[video.channel.id] = channelRank + 1
-        accountCount[video.account.id] = accountRank + 1
+      const decay = 0.5 ** channelRank * 0.8 ** accountRank
 
-        updatedVideos.push({ primaryKey: video.primaryKey, hot: video.rawHot * decay })
-      }
+      channelCount.set(video.channel.id, channelRank + 1)
+      accountCount.set(video.account.id, accountRank + 1)
 
+      const hot = video.rawHot * decay
+      if (video.hot === hot) continue
+
+      updatedVideos.push({ primaryKey: video.primaryKey, hot })
+    }
+
+    if (updatedVideos.length !== 0) {
       await this.videoIndexer.updateDocuments(updatedVideos)
+    }
 
-      start += results.length
-    } while (results.length !== 0)
-
-    logger.info('Rebuilt videos hot score for %s.', host)
+    logger.info('Enqueued hot score update of %d videos of %s.', updatedVideos.length, host)
   }
 
   static get Instance () {

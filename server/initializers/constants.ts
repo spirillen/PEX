@@ -171,6 +171,12 @@ const INDEXER_LIMIT = 500000
 
 const INDEXER_QUEUE_CONCURRENCY = 3
 
+// Meilisearch skips the offset on each page: big pages are much faster to list all documents of a big host
+const INDEXER_HOST_DOCUMENTS_PAGE_SIZE = 10_000
+
+// Max documents sent to Meilisearch per request, to stay below its payload size limit (100MB by default)
+const INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE = 10_000
+
 const REQUESTS = {
   MAX_RETRIES: 10,
   WAIT: 10000 // 10 seconds
@@ -208,6 +214,8 @@ export {
   VIDEO_RECOMMENDATION_SCOPE_DEFAULT,
   REMOTE_CONSTRAINTS,
   INDEXER_QUEUE_CONCURRENCY,
+  INDEXER_HOST_DOCUMENTS_PAGE_SIZE,
+  INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE,
   SCHEDULER_INTERVALS_MS,
   BROKEN_HOSTS,
   IMAGES_PROXY,

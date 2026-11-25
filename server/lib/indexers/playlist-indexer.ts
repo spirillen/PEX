@@ -4,7 +4,6 @@ import { formatPlaylistForDB } from '../meilisearch/meilisearch-playlists'
 import { AbstractIndexer } from './shared'
 
 export class PlaylistIndexer extends AbstractIndexer<IndexablePlaylist, DBPlaylist> {
-  protected readonly primaryKey = 'primaryKey'
   protected readonly hostIdentifierAttribute = 'uuid'
   protected readonly filterableAttributes = [ 'primaryKey', 'uuid', 'shortUUID', 'host', 'ownerAccount.handle', 'ownerAccount.host', 'videosLength' ]
   protected readonly sortableAttributes = SORTABLE_COLUMNS.PLAYLISTS_SEARCH

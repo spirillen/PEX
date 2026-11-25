@@ -185,34 +185,6 @@ function isRelevanceSort (sort: string) {
   return sortKeys.length !== 0 && sortKeys.every(k => k === '_rankingScore:desc')
 }
 
-export async function listVideosOfHost (options: {
-  start: number
-  limit: number
-  host: string
-  sort: string
-}) {
-  const { start, limit, host, sort } = options
-
-  const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments({
-    offset: start,
-    limit,
-    filter: buildEqualQuery('host', host),
-    sort: buildSort(sort)
-  })
-
-  return result.results as DBVideoDetails[]
-}
-
-export async function getVideosUpdatedAt (host: string, uuids: string[]): Promise<{ updatedAt: number, uuid: string }[]> {
-  const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).getDocuments({
-    fields: [ 'updatedAt', 'uuid' ],
-    filter: [ buildInQuery('uuid', uuids), buildEqualQuery('host', host) ],
-    limit: uuids.length
-  })
-
-  return result.results
-}
-
 export async function batchUpdateNSFW (): Promise<void> {
   const overrideVideos = CONFIG.API.OVERRIDE_NSFW.VIDEO_UUIDS || []
   const overrideAccounts = CONFIG.API.OVERRIDE_NSFW.ACCOUNT_HANDLES || []
@@ -276,7 +248,6 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
     uuid: v.uuid,
     shortUUID: v.shortUUID,
 
-    indexedAt: new Date().getTime(),
     createdAt: new Date(v.createdAt).getTime(),
     updatedAt: new Date(v.updatedAt).getTime(),
     publishedAt: new Date(v.publishedAt).getTime(),

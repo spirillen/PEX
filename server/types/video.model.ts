@@ -32,7 +32,7 @@ type IgnoredVideoFields =
 interface DBVideoShared {
   primaryKey: string
 
-  indexedAt: number
+  contentHash?: string
 
   createdAt: number
   updatedAt: number

@@ -103,7 +103,6 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
     uuid: p.uuid,
     shortUUID: p.shortUUID,
 
-    indexedAt: new Date().getTime(),
     createdAt: new Date(p.createdAt).getTime(),
     updatedAt: new Date(p.updatedAt).getTime(),
 

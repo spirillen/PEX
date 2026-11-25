@@ -24,7 +24,7 @@ type IgnoredChannelFields =
   | 'publicEmail'
 
 export interface DBChannel extends DBChannelShared, Omit<VideoChannel, IgnoredChannelFields> {
-  indexedAt: number
+  contentHash?: string
 
   // Undefined for documents indexed before this field was added
   publicEmail?: string | null
