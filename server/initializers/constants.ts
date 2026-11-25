@@ -63,6 +63,10 @@ const CONFIG = {
     OVERRIDE_NSFW: {
       VIDEO_UUIDS: config.get<string[]>('api.override_nsfw.video_uuids'),
       ACCOUNT_HANDLES: config.get<string[]>('api.override_nsfw.account_handles')
+    },
+    BOOST_LANGUAGES: {
+      MATCHING_WEIGHT: config.get<number>('api.boost_languages.matching_weight'),
+      NEUTRAL_WEIGHT: config.get<number>('api.boost_languages.neutral_weight')
     }
   },
   INDEXER: {

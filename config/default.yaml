@@ -75,6 +75,14 @@ api:
     # Array of account handles to force nsfw = true
     account_handles: null
 
+  # When a search client sends boostLanguages and sorts videos by relevance,
+  # the relevance score of videos is multiplied by these weights (other videos keep a weight of 1)
+  boost_languages:
+    # Videos in one of the boosted languages, or with captions in one of them
+    matching_weight: 1.3
+    # Videos with no linguistic content (zxx) or without language
+    neutral_weight: 1.1
+
 # Serve remote images (video/playlist thumbnails, avatars, banners) through the search index
 # So search clients only request the search index, and not every indexed instance
 # The search index then fetches and caches these images

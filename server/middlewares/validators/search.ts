@@ -14,6 +14,8 @@ import { logger } from '../../helpers/logger'
 import { areValidationErrors } from './utils'
 
 const isIdentifierArray = isStringArrayOfMax(PAGINATION_COUNT.MAX)
+// Each boosted language is repeated in the filters of the multiple boosted search queries
+const isBoostLanguagesArray = isStringArrayOfMax(20)
 
 const commonFiltersValidators = [
   check('search')
@@ -119,7 +121,7 @@ const videosSearchValidator = [
   check('boostLanguages')
     .optional()
     .customSanitizer(toArray)
-    .custom(isStringArray).withMessage('Should have a valid boostLanguages array'),
+    .custom(isBoostLanguagesArray).withMessage('Should have a valid boostLanguages array (max 20 languages)'),
 
   check('uuids')
     .optional()

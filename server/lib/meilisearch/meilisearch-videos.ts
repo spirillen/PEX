@@ -118,24 +118,71 @@ export async function queryVideos (search: VideosSearchQuery) {
   const languageOneOf = (search.languageOneOf || []).filter(l => !!l)
   const boostLanguages = (search.boostLanguages || []).filter(l => !!l)
 
+  const offset = search.start || 0
+  const limit = search.count || PAGINATION_COUNT.DEFAULT
+  const sort = search.sort || '-match'
+
   if (languageOneOf.length !== 0) {
     filter.push(buildLanguageOneOfFilter(languageOneOf))
-  } else if (boostLanguages.length !== 0) {
-    // Also include videos with no linguistic content (zxx) or without language (_unknown)
-    filter.push(buildLanguageOneOfFilter([ ...boostLanguages, 'zxx', '_unknown' ]))
+  } else if (boostLanguages.length !== 0 && isRelevanceSort(sort)) {
+    // Boosting only makes sense when sorting by relevance. Other sorts ignore boostLanguages
+    return queryVideosWithBoostedLanguages({ search: search.search, filter, boostLanguages, offset, limit })
   }
 
   logger.debug({ filter, search }, 'Will query Meilisearch for videos.')
 
   const result = await client.index(CONFIG.MEILISEARCH.INDEXES.VIDEOS).search(search.search, {
-    offset: search.start || 0,
-    limit: search.count || PAGINATION_COUNT.DEFAULT,
-    sort: buildSort(search.sort || '-match'),
+    offset,
+    limit,
+    sort: buildSort(sort),
     showRankingScore: true,
     filter
   })
 
   return extractSearchQueryResult(result)
+}
+
+// Increase the relevance score of videos in boosted languages using multi search
+async function queryVideosWithBoostedLanguages (options: {
+  search?: string
+  filter: string[]
+  boostLanguages: string[]
+  offset: number
+  limit: number
+}) {
+  const { search, filter, boostLanguages, offset, limit } = options
+
+  const matchingFilter = `(${buildLanguageOneOfFilter(boostLanguages)})`
+  // Videos with no linguistic content (zxx) or without language (_unknown)
+  const neutralFilter = `(${buildLanguageOneOfFilter([ 'zxx', '_unknown' ])})`
+
+  const buckets = [
+    { filter: [ ...filter, matchingFilter ], weight: CONFIG.API.BOOST_LANGUAGES.MATCHING_WEIGHT },
+    { filter: [ ...filter, `NOT ${matchingFilter}`, neutralFilter ], weight: CONFIG.API.BOOST_LANGUAGES.NEUTRAL_WEIGHT },
+    { filter: [ ...filter, `NOT ${matchingFilter}`, `NOT ${neutralFilter}` ], weight: 1 }
+  ]
+
+  logger.debug({ buckets, search, boostLanguages }, 'Will query Meilisearch for videos with boosted languages.')
+
+  const result = await client.multiSearch({
+    federation: { offset, limit },
+    queries: buckets.map(b => ({
+      indexUid: CONFIG.MEILISEARCH.INDEXES.VIDEOS,
+      q: search,
+      filter: b.filter,
+      showRankingScore: true,
+      federationOptions: { weight: b.weight }
+    }))
+  })
+
+  return extractSearchQueryResult(result)
+}
+
+// '-match' and its '-_rankingScore' alias
+function isRelevanceSort (sort: string) {
+  const sortKeys = buildSort(sort)
+
+  return sortKeys.length !== 0 && sortKeys.every(k => k === '_rankingScore:desc')
 }
 
 export async function listVideosOfHost (options: {
@@ -362,7 +409,8 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     uuid: v.uuid,
     shortUUID: v.shortUUID,
 
-    score: v._rankingScore || 0,
+    // Keep the raw ranking score (between 0 and 1) even for boosted searches, so it can be compared with other results
+    score: v._rankingScore ?? 0,
 
     createdAt: new Date(v.createdAt),
     updatedAt: new Date(v.updatedAt),
