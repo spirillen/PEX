@@ -1,5 +1,4 @@
 import express from 'express'
-import { inspect } from 'util'
 import { logger } from '../../helpers/logger'
 import { handleBrokenHostReport } from '../../lib/broken-hosts/broken-hosts-reports'
 import { brokenHostReportValidator } from '../../middlewares/validators/broken-hosts'
@@ -23,7 +22,7 @@ function reportBrokenHost (req: express.Request, res: express.Response) {
 
   // The health check can take a while: answer immediately, without telling the result
   handleBrokenHostReport({ host, videoUUID })
-    .catch(err => logger.error({ err: inspect(err) }, 'Cannot handle broken host report of %s.', host))
+    .catch(err => logger.error({ err }, 'Cannot handle broken host report of %s.', host))
 
   return res.status(204).end()
 }

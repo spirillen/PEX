@@ -57,7 +57,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
         return cb()
       } catch (err) {
         logger.error(
-          { err: inspect(err) },
+          { err },
           'Error in index specific element %s of %s in index %s.',
           task.identifier,
           task.host,
@@ -154,7 +154,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
 
   scheduleParallelIndexation (host: string, identifier: string, options?: BulkIndexOptions) {
     this.indexQueue.push({ identifier, host, options })
-      .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
+      .catch(err => logger.error({ err }, 'Cannot schedule indexation of %s for %s', identifier, host))
   }
 
   // Send pending documents, then wait until Meilisearch has processed every write task enqueued so far

@@ -29,7 +29,7 @@ initImagesProxyUrls()
 app.set('query parser', (str: string) => qs.parse(str, { arrayLimit: 500 }))
 
 app.use(morgan('combined', {
-  stream: { write: logger.info.bind(logger) }
+  stream: { write: (line: string) => logger.info(line.trimEnd()) }
 }))
 
 app.use(bodyParser.json({
@@ -150,12 +150,7 @@ app.use(function (req, res, next) {
 })
 
 app.use(function (err, req, res, next) {
-  let error = 'Unknown error.'
-  if (err) {
-    error = err.stack || err.message || err
-  }
-
-  logger.error({ err: error }, 'Error in controller.')
+  logger.error({ err: err ?? 'Unknown error.' }, 'Error in controller.')
   return res.status(err.status || 500).end()
 })
 

@@ -1,5 +1,4 @@
 import Bluebird from 'bluebird'
-import { inspect } from 'util'
 import { logger } from '../../helpers/logger'
 import { CONFIG, INDEXER_COUNT, INDEXER_LIMIT, SCHEDULER_INTERVALS_MS } from '../../initializers/constants'
 import { IndexablePlaylist } from '../../types/playlist.model'
@@ -70,7 +69,7 @@ export class IndexationScheduler extends AbstractScheduler {
       try {
         await this.indexHost(host)
       } catch (err) {
-        logger.warn({ err: inspect(err) }, 'Cannot index videos from %s.', host)
+        logger.warn({ err }, 'Cannot index videos from %s.', host)
       }
     }, { concurrency: CONFIG.INDEXER.HOST_CONCURRENCY })
 
@@ -179,7 +178,7 @@ export class IndexationScheduler extends AbstractScheduler {
     try {
       await this.doUpdateVideosHotScore(host, existingVideosUUID)
     } catch (err) {
-      logger.error({ err: inspect(err) }, 'Cannot update hot score of videos of %s', host)
+      logger.error({ err }, 'Cannot update hot score of videos of %s', host)
     }
   }
 

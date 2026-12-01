@@ -1,6 +1,5 @@
 import { logger } from '../../helpers/logger'
 import Bluebird from 'bluebird'
-import { inspect } from 'util'
 
 export abstract class AbstractScheduler {
   protected abstract schedulerIntervalMs: number
@@ -32,7 +31,7 @@ export abstract class AbstractScheduler {
     try {
       await this.internalExecute()
     } catch (err) {
-      logger.error({ err: inspect(err) }, 'Cannot execute %s scheduler.', this.constructor.name)
+      logger.error({ err }, 'Cannot execute %s scheduler.', this.constructor.name)
     } finally {
       this.isRunning = false
     }
