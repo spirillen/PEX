@@ -177,6 +177,9 @@ const INDEXER_HOST_DOCUMENTS_PAGE_SIZE = 10_000
 // Max documents sent to Meilisearch per request, to stay below its payload size limit (100MB by default)
 const INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE = 10_000
 
+// Max time to wait for a Meilisearch write task. The task queue can be long (first indexation, many hosts indexed in parallel)
+const INDEXER_WAIT_TASK_TIMEOUT_MS = 1000 * 60 * 30
+
 const REQUESTS = {
   MAX_RETRIES: 10,
   WAIT: 10000 // 10 seconds
@@ -216,6 +219,7 @@ export {
   INDEXER_QUEUE_CONCURRENCY,
   INDEXER_HOST_DOCUMENTS_PAGE_SIZE,
   INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE,
+  INDEXER_WAIT_TASK_TIMEOUT_MS,
   SCHEDULER_INTERVALS_MS,
   BROKEN_HOSTS,
   IMAGES_PROXY,

@@ -174,9 +174,19 @@ export class IndexationScheduler extends AbstractScheduler {
   }
 
   // Penalize videos of the same channel/account so a few channels don't monopolize trending videos
+  // Errors are logged but not thrown: the host videos have already been indexed
   private async updateVideosHotScore (host: string, existingVideosUUID: Set<string>) {
+    try {
+      await this.doUpdateVideosHotScore(host, existingVideosUUID)
+    } catch (err) {
+      logger.error({ err: inspect(err) }, 'Cannot update hot score of videos of %s', host)
+    }
+  }
+
+  private async doUpdateVideosHotScore (host: string, existingVideosUUID: Set<string>) {
     // Wait for the video documents of this indexation, so we compute hot scores from up to date raw scores
-    await this.videoIndexer.waitForBulkIndexation()
+    // Also wait for the removal of non-existing videos, so documents are not removed while we list them
+    await this.videoIndexer.waitForPendingTasks()
 
     // Only update documents that are in the index: a partial document would create an incomplete document
     const videos = await this.videoIndexer.listDocumentsOfHost(host, [ 'primaryKey', 'uuid', 'rawHot', 'hot', 'channel.id', 'account.id' ])

@@ -8,7 +8,8 @@ import {
   CONFIG,
   INDEXER_HOST_DOCUMENTS_PAGE_SIZE,
   INDEXER_QUEUE_CONCURRENCY,
-  INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE
+  INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE,
+  INDEXER_WAIT_TASK_TIMEOUT_MS
 } from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
 import { buildEqualQuery, buildInValuesArray } from '../../meilisearch/meilisearch-queries'
@@ -39,8 +40,8 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
   private documentsToBulkIndex: DB[] = []
   private bulkIndexationTimer: ReturnType<typeof setTimeout> | undefined
   private bulkIndexationSending: Promise<void> = Promise.resolve()
-  // Last bulk indexation task enqueued in Meilisearch
-  private bulkProcessEnqueuedTask: EnqueuedTask | undefined
+  // Write tasks enqueued in Meilisearch that have not been awaited yet
+  private readonly pendingTaskUids = new Set<number>()
 
   abstract indexSpecificElement (host: string, identifier: string, options?: BulkIndexOptions): Promise<void>
 
@@ -140,7 +141,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
 
     logger.info('Removing %d non-existing documents from %s.', primaryKeys.length, this.indexName)
 
-    await client.index(this.indexName).deleteDocuments(primaryKeys)
+    this.trackTask(await client.index(this.indexName).deleteDocuments(primaryKeys))
   }
 
   removeFromHosts (existingHosts: string[]) {
@@ -156,14 +157,30 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
       .catch(err => logger.error({ err: inspect(err) }, 'Cannot schedule indexation of %s for %s', identifier, host))
   }
 
-  // Send pending documents, then wait until Meilisearch has processed every document added to the bulk indexation so far
-  async waitForBulkIndexation () {
+  // Send pending documents, then wait until Meilisearch has processed every write task enqueued so far
+  // Throw if one of these tasks failed
+  async waitForPendingTasks () {
     await this.sendBulkIndexation()
 
-    if (!this.bulkProcessEnqueuedTask) return
+    const taskUids = Array.from(this.pendingTaskUids).sort((a, b) => a - b)
+    if (taskUids.length === 0) return
 
-    // Tasks of an index are processed in order: previous bulk indexations are processed too
-    await this.waitForTask(this.bulkProcessEnqueuedTask.taskUid, 1000)
+    const failedTasks: string[] = []
+
+    const iterator = client.tasks.waitForTasksIter(taskUids, { timeout: INDEXER_WAIT_TASK_TIMEOUT_MS, interval: 1000 })
+
+    for await (const task of iterator) {
+      // Keep tasks we could not wait for (timeout): the next call will wait for them
+      this.pendingTaskUids.delete(task.uid)
+
+      if (task.status !== 'succeeded') {
+        failedTasks.push(`${task.uid} (${task.type}, ${task.status}): ${task.error?.message}`)
+      }
+    }
+
+    if (failedTasks.length !== 0) {
+      throw new Error(`Meilisearch tasks on index ${this.indexName} did not succeed: ${failedTasks.join(', ')}`)
+    }
   }
 
   // Format elements and add them to the bulk indexation
@@ -203,17 +220,27 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
 
   // Documents are merged with the existing ones
   // Only send partial documents for documents that exist in the index, otherwise Meilisearch creates incomplete documents
-  // Sent in chunks, one after the other so Meilisearch processes them in order. Return the last enqueued task
+  // Sent in chunks, one after the other so Meilisearch processes them in order
+  // A failing chunk doesn't prevent sending the next ones, but the function throws at the end
   async updateDocuments (documents: Partial<DB>[]) {
-    let lastTask: EnqueuedTask | undefined
+    const errors: string[] = []
 
     for (let i = 0; i < documents.length; i += INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE) {
       const chunk = documents.slice(i, i + INDEXER_UPDATE_DOCUMENTS_CHUNK_SIZE)
 
-      lastTask = await client.index(this.indexName).updateDocuments(chunk, { primaryKey: this.primaryKey })
+      try {
+        const task = await client.index(this.indexName).updateDocuments(chunk, { primaryKey: this.primaryKey })
+        this.trackTask(task)
+
+        logger.debug(task, `Enqueued update of ${chunk.length} documents in ${this.indexName}`)
+      } catch (err) {
+        errors.push(err instanceof Error ? err.message : inspect(err))
+      }
     }
 
-    return lastTask
+    if (errors.length !== 0) {
+      throw new Error(`Cannot enqueue ${errors.length} chunks of document updates in ${this.indexName}: ${errors.join(', ')}`)
+    }
   }
 
   private scheduleBulkIndexationProcess () {
@@ -239,8 +266,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
       try {
         logger.info(`Bulk indexing ${documents.length} documents in ${this.indexName}`)
 
-        this.bulkProcessEnqueuedTask = await this.updateDocuments(documents)
-        logger.debug(this.bulkProcessEnqueuedTask, `Enqueued indexation of ${documents.length} documents in ${this.indexName}`)
+        await this.updateDocuments(documents)
       } catch (err) {
         // Don't log documents: there can be hundreds of thousands of them
         logger.error({ err }, 'Cannot schedule bulk indexation of %d documents in %s', documents.length, this.indexName)
@@ -262,8 +288,8 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
     }
   }
 
-  private waitForTask (taskId: number, interval?: number) {
-    return client.index(this.indexName).tasks.waitForTask(taskId, { timeout: 1000 * 60 * 5, interval })
+  private trackTask (task: EnqueuedTask) {
+    this.pendingTaskUids.add(task.taskUid)
   }
 }
 
