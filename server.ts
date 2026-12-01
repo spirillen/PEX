@@ -52,7 +52,7 @@ app.use(cors())
 const apiRoute = '/api/' + API_VERSION
 app.use(apiRoute, apiRouter)
 
-if (CONFIG.IMAGES_PROXY.ENABLED) app.use(IMAGES_PROXY_ROUTE, imagesProxyRouter)
+app.use(IMAGES_PROXY_ROUTE, imagesProxyRouter)
 
 // Static client files
 app.use('/img/', express.static(join(__dirname, '../client/dist/img'), { maxAge: '30d' }))

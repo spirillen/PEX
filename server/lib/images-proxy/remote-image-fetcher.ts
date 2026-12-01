@@ -40,13 +40,15 @@ const IMAGE_TYPES: { contentType: string, matches: (b: Buffer) => boolean }[] = 
   }
 ]
 
-export async function fetchRemoteImage (url: string): Promise<RemoteImage> {
-  const host = new URL(url).host
+// host is the indexed host the image belongs to: fetch slots are limited per indexed host and not per image host,
+// so instances sharing the same object storage provider don't share their slots
+export async function fetchRemoteImage (options: { url: string, host: string }): Promise<RemoteImage> {
+  const { url, host } = options
 
   await acquireFetchSlot(host)
 
   try {
-    const buffer = await downloadImage(url, host)
+    const buffer = await downloadImage(url)
 
     const type = IMAGE_TYPES.find(t => t.matches(buffer))
     if (!type) throw new RemoteImageError(`${url} is not a supported image`, 502)
@@ -59,14 +61,14 @@ export async function fetchRemoteImage (url: string): Promise<RemoteImage> {
 
 // ---------------------------------------------------------------------------
 
-async function downloadImage (url: string, host: string) {
+async function downloadImage (url: string) {
   let res: RequestResult<Buffer>
 
   try {
     res = await doRequest({
       uri: url,
-      // Only images of the indexed host are signed: a redirect must not make the proxy fetch a third party URL
-      allowedRedirectHost: host,
+      // Only signed URLs are fetched: a redirect must not make the proxy fetch another host
+      allowedRedirectHost: new URL(url).host,
       accept: IMAGE_TYPES.map(t => t.contentType).join(', '),
       responseType: 'buffer',
       timeout: IMAGES_PROXY.FETCH_TIMEOUT_MS,

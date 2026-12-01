@@ -30,7 +30,6 @@ const CONFIG = {
     DATA_DIR: config.get<string>('storage.data')
   },
   IMAGES_PROXY: {
-    ENABLED: config.get<boolean>('images_proxy.enabled'),
     SECRET: config.get<string>('images_proxy.secret'),
     MAX_FILE_SIZE: parseBytes(config.get<string | number>('images_proxy.max_file_size')),
     CACHE: {

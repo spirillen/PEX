@@ -91,8 +91,6 @@ api:
 # So search clients only request the search index, and not every indexed instance
 # The search index then fetches and caches these images
 images_proxy:
-  enabled: true
-
   # Secret used to sign proxied image URLs, so the proxy only fetches images returned by the search index
   # At least 32 characters. If null, a random secret is generated and stored in storage.data
   secret: null

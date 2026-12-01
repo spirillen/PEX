@@ -10,13 +10,14 @@ const FAILURE_ENTRY_SIZE = 1024
 
 // In memory LRU cache of remote images and fetch failures
 // Concurrent requests of the same URL share the same fetch
-const cache = new LRUCache<string, CacheValue>({
+// The fetch context is the indexed host the image belongs to
+const cache = new LRUCache<string, CacheValue, string>({
   maxSize: CONFIG.IMAGES_PROXY.CACHE.MAX_SIZE,
   sizeCalculation: v => 'image' in v ? v.image.buffer.length : FAILURE_ENTRY_SIZE,
 
-  fetchMethod: async (url, _staleValue, { options }) => {
+  fetchMethod: async (url, _staleValue, { options, context }) => {
     try {
-      return { image: await fetchRemoteImage(url) }
+      return { image: await fetchRemoteImage({ url, host: context }) }
     } catch (err) {
       const error = err instanceof RemoteImageError
         ? err
@@ -34,8 +35,11 @@ const cache = new LRUCache<string, CacheValue>({
 })
 
 // Throws a RemoteImageError if the image cannot be fetched
-export async function getRemoteImage (url: string) {
-  const value = await cache.fetch(url)
+// host is the indexed host the image belongs to, that may differ from the image URL host (object storage, CDN...)
+export async function getRemoteImage (options: { url: string, host: string }) {
+  const { url, host } = options
+
+  const value = await cache.fetch(url, { context: host })
   if (!value) throw new RemoteImageError(`Cannot fetch ${url}`, 502)
 
   if ('error' in value) throw value.error

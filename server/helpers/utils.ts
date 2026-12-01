@@ -30,7 +30,10 @@ function sanitizePath<T> (path: T): T {
   return '/' + path.replace(/^[/\\]+/, '') as T
 }
 
-function buildUrl (host: string, path: string) {
+// Returns undefined if there is no path: PeerTube >= 9 doesn't provide paths of files stored in object storage
+function buildUrl (host: string, path: string | null | undefined) {
+  if (typeof path !== 'string' || !path) return undefined
+
   return 'https://' + host + sanitizePath(path)
 }
 
@@ -52,6 +55,10 @@ function sanitizeHttpUrl (url: unknown): string {
     : ''
 }
 
+function isHttpUrl (url: unknown): url is string {
+  return !!parseHttpUrl(url)
+}
+
 function isHttpsUrl (url: unknown): url is string {
   return parseHttpUrl(url)?.protocol === 'https:'
 }
@@ -71,6 +78,7 @@ export {
   buildUrl,
   sanitizePath,
   sanitizeHttpUrl,
+  isHttpUrl,
   isHttpsUrl,
   isHttpUrlOfHost
 }

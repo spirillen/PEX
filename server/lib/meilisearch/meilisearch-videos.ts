@@ -22,8 +22,8 @@ import {
   buildSort,
   extractSearchQueryResult
 } from './meilisearch-queries'
-import { buildProxiedImageUrl } from '../images-proxy/images-proxy-url'
-import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls, proxyFileUrls } from './shared'
+import { buildImageUrlForAPI } from '../images-proxy/images-proxy-url'
+import { addUUIDFilters, buildDBPrimaryKey, filterHttpFileUrls, findThumbnailFileUrl, formatFileUrlsForAPI } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
 export async function queryVideos (search: VideosSearchQuery) {
@@ -282,7 +282,7 @@ export function formatVideoForDB (v: IndexableVideo | IndexableVideoDetails): DB
 
     // oxlint-disable-next-line typescript-eslint(no-deprecated)
     thumbnailPath: v.thumbnailPath,
-    thumbnails: filterSafeFileUrls(v.thumbnails, v.host),
+    thumbnails: filterHttpFileUrls(v.thumbnails),
     // oxlint-disable-next-line typescript-eslint(no-deprecated)
     previewPath: v.previewPath,
     embedPath: v.embedPath,
@@ -372,8 +372,10 @@ function buildHotScore (video: IndexableVideo) {
 }
 
 export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVideo {
-  // Also filtered at indexation, but keep it for documents indexed before
-  const thumbnails = filterSafeFileUrls(v.thumbnails, v.host)
+  const thumbnails = formatFileUrlsForAPI(v.thumbnails, v.host)
+
+  const thumbnailUrl = findThumbnailFileUrl(thumbnails, 'smallest') ?? buildImageUrlForAPI(buildUrl(v.host, v.thumbnailPath), v.host)
+  const previewUrl = findThumbnailFileUrl(thumbnails, 'biggest') ?? buildImageUrlForAPI(buildUrl(v.host, v.previewPath), v.host)
 
   return {
     id: v.id,
@@ -416,30 +418,18 @@ export function formatVideoForAPI (v: DBVideoDetails, fromHost?: string): APIVid
     tags: v.tags,
 
     thumbnailPath: sanitizePath(v.thumbnailPath),
-    thumbnailUrl: buildProxiedImageUrl(buildUrl(v.host, v.thumbnailPath), v.host),
+    thumbnailUrl,
 
     previewPath: sanitizePath(v.previewPath),
-    previewUrl: buildProxiedImageUrl(buildUrl(v.host, v.previewPath), v.host),
+    previewUrl,
 
-    thumbnails: proxyFileUrls(
-      thumbnails.length !== 0
-        ? thumbnails
-        : [
-          {
-            aspectRatio: '16:9',
-            width: 280,
-            height: 157,
-            fileUrl: buildUrl(v.host, v.thumbnailPath)
-          },
-          {
-            aspectRatio: '16:9',
-            width: 850,
-            height: 480,
-            fileUrl: buildUrl(v.host, v.previewPath)
-          }
-        ],
-      v.host
-    ),
+    // Not provided by old PeerTube instances, nor by documents indexed before this field was added
+    thumbnails: thumbnails.length !== 0
+      ? thumbnails
+      : [
+        { aspectRatio: '16:9' as const, width: 280, height: 157, fileUrl: thumbnailUrl },
+        { aspectRatio: '16:9' as const, width: 850, height: 480, fileUrl: previewUrl }
+      ].filter((t): t is typeof t & { fileUrl: string } => t.fileUrl !== undefined),
 
     embedPath: sanitizePath(v.embedPath),
     embedUrl: buildUrl(v.host, v.embedPath),

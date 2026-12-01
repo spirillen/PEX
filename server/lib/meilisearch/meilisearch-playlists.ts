@@ -5,8 +5,8 @@ import { CONFIG, PAGINATION_COUNT } from '../../initializers/constants'
 import { APIPlaylist, DBPlaylist, IndexablePlaylist } from '../../types/playlist.model'
 import { PlaylistsSearchQuery } from '../../types/search-query/playlist-search.model'
 import { addExcludedHostsFilter, buildEqualQuery, buildInValuesArray, buildSort, extractSearchQueryResult } from './meilisearch-queries'
-import { buildProxiedImageUrl } from '../images-proxy/images-proxy-url'
-import { addUUIDFilters, buildDBPrimaryKey, filterSafeFileUrls, proxyFileUrls } from './shared'
+import { buildImageUrlForAPI } from '../images-proxy/images-proxy-url'
+import { addUUIDFilters, buildDBPrimaryKey, filterHttpFileUrls, findThumbnailFileUrl, formatFileUrlsForAPI } from './shared'
 import { formatActorForDB, formatActorSummaryForAPI } from './shared/meilisearch-actor'
 
 export async function queryPlaylists (search: PlaylistsSearchQuery) {
@@ -51,6 +51,8 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
   if (!p.privacy) return undefined
   if (!p.type) return undefined
 
+  const thumbnails = formatFileUrlsForAPI(p.thumbnails, p.host)
+
   return {
     id: p.id,
     uuid: p.uuid,
@@ -80,9 +82,9 @@ export function formatPlaylistForAPI (p: DBPlaylist, fromHost?: string): APIPlay
     },
 
     thumbnailPath: sanitizePath(p.thumbnailPath),
-    thumbnailUrl: buildProxiedImageUrl(buildUrl(p.host, p.thumbnailPath), p.host),
+    thumbnailUrl: findThumbnailFileUrl(thumbnails, 'smallest') ?? buildImageUrlForAPI(buildUrl(p.host, p.thumbnailPath), p.host),
 
-    thumbnails: proxyFileUrls(filterSafeFileUrls(p.thumbnails, p.host), p.host),
+    thumbnails,
 
     embedPath: sanitizePath(p.embedPath),
     embedUrl: buildUrl(p.host, p.embedPath),
@@ -115,7 +117,7 @@ export function formatPlaylistForDB (p: IndexablePlaylist): DBPlaylist {
     videoChannelPosition: p.videoChannelPosition,
 
     thumbnailPath: p.thumbnailPath,
-    thumbnails: filterSafeFileUrls(p.thumbnails, p.host),
+    thumbnails: filterHttpFileUrls(p.thumbnails),
 
     embedPath: p.embedPath,
 

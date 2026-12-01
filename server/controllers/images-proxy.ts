@@ -9,7 +9,7 @@ import { RemoteImageError } from '../lib/images-proxy/remote-image-fetcher'
 const imagesProxyRouter = express.Router()
 
 imagesProxyRouter.get(
-  '/:signature/:encodedUrl',
+  '/:signature/:encodedHost/:encodedUrl',
   asyncMiddleware(getProxiedImage)
 )
 
@@ -22,24 +22,31 @@ export { imagesProxyRouter }
 const BASE64URL_REGEX = /^[A-Za-z0-9_-]+$/
 
 async function getProxiedImage (req: express.Request, res: express.Response) {
-  const { signature, encodedUrl } = req.params as { signature: string, encodedUrl: string }
+  const { signature, encodedHost, encodedUrl } = req.params as { signature: string, encodedHost: string, encodedUrl: string }
 
-  if (!BASE64URL_REGEX.test(signature) || !BASE64URL_REGEX.test(encodedUrl) || encodedUrl.length > 4096) {
+  if (
+    !BASE64URL_REGEX.test(signature) ||
+    !BASE64URL_REGEX.test(encodedHost) || encodedHost.length > 512 ||
+    !BASE64URL_REGEX.test(encodedUrl) || encodedUrl.length > 4096
+  ) {
     return res.sendStatus(400)
   }
 
-  const url = decodeProxiedImageUrl(signature, encodedUrl)
-  if (!url) return res.sendStatus(403)
+  const decoded = decodeProxiedImageUrl({ signature, encodedUrl, encodedHost })
+  if (!decoded) return res.sendStatus(403)
 
-  // Signed URLs never expire: check the host is still allowed. Not cached, so the host is served again as soon as it is allowed
-  const host = URL.parse(url)?.host
-  if (!host || isExcludedHost(host)) {
+  const { url, host } = decoded
+
+  // Signed URLs never expire: check the indexed host (and the image host) are still allowed
+  // Not cached, so the host is served again as soon as it is allowed
+  const imageHost = URL.parse(url)?.host
+  if (!imageHost || isExcludedHost(host) || isExcludedHost(imageHost)) {
     res.set('Cache-Control', 'no-store')
     return res.sendStatus(403)
   }
 
   try {
-    const image = await getRemoteImage(url)
+    const image = await getRemoteImage({ url, host })
 
     res.set({
       'Content-Type': image.contentType,
