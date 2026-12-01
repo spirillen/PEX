@@ -3,7 +3,14 @@ import { CONFIG } from '../initializers/constants'
 
 const pino = Pino({
   level: CONFIG.LOG.LEVEL,
-  timestamp: Pino.stdTimeFunctions.isoTime
+  timestamp: Pino.stdTimeFunctions.isoTime,
+  formatters: {
+    level: label => {
+      return {
+        level: label
+      }
+    }
+  }
 })
 
 // ---------------------------------------------------------------------------
