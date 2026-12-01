@@ -2,7 +2,7 @@ import { isArray } from './misc'
 import validator from 'validator'
 import { VIDEO_AI_USAGES } from '../../initializers/constants'
 
-const MAX_FILTER_ARRAY_LENGTH = 100
+const MAX_FILTER_ARRAY_LENGTH = 300
 const MAX_FILTER_STRING_LENGTH = 1000
 
 function isNumberArray (value: any) {
