@@ -7,6 +7,10 @@ webserver:
   hostname: 'localhost'
   port: 3234
 
+# See https://expressjs.com/en/guide/behind-proxies.html
+trust_proxy:
+  - 'loopback'
+
 meilisearch:
   host: 'http://127.0.0.1:7700'
 

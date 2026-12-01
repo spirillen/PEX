@@ -12,6 +12,7 @@ const CONFIG = {
     HOSTNAME: config.get<string>('webserver.hostname'),
     PORT: config.get<number>('webserver.port')
   },
+  TRUST_PROXY: config.get<string[]>('trust_proxy'),
   MEILISEARCH: {
     HOST: config.get<string>('meilisearch.host'),
     API_KEY: config.get<string>('meilisearch.api_key'),

@@ -25,6 +25,8 @@ const url = getWebserverUrl()
 
 initImagesProxyUrls()
 
+app.set('trust proxy', CONFIG.TRUST_PROXY)
+
 // Default qs arrayLimit (20) is too low for filters like tagsOneOf/languageOneOf that can hold more values
 app.set('query parser', (str: string) => qs.parse(str, { arrayLimit: 500 }))
 
