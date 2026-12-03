@@ -41,8 +41,9 @@ export class BrokenHostsRecheckScheduler extends AbstractScheduler {
         return
       }
 
+      // Hosts are saved with 1 failed check (followed by a quick first recheck), so the backoff starts at RECHECK_BASE_MS
       const failedChecks = entry.failedChecks + 1
-      const delay = Math.min(BROKEN_HOSTS.RECHECK_BASE_MS * 2 ** (failedChecks - 1), BROKEN_HOSTS.RECHECK_MAX_MS)
+      const delay = Math.min(BROKEN_HOSTS.RECHECK_BASE_MS * 2 ** (failedChecks - 2), BROKEN_HOSTS.RECHECK_MAX_MS)
 
       logger.info({ reason: result.reason }, 'Broken host %s still does not work (%d failed checks).', entry.host, failedChecks)
 

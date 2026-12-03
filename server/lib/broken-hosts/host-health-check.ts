@@ -21,12 +21,15 @@ export async function checkHostHealth (host: string): Promise<HealthCheckResult>
   const base = 'https://' + host
 
   try {
-    const config = await request<{ serverVersion?: unknown }>(base + '/api/v1/config')
+    const [ config, videos ] = await Promise.all([
+      request<{ serverVersion?: unknown }>(base + '/api/v1/config'),
+      request<{ data?: unknown }>(base + '/api/v1/videos', { start: 0, count: 1 })
+    ])
+
     if (config.statusCode !== 200 || typeof config.body?.serverVersion !== 'string') {
       return unhealthy(`/api/v1/config answered with status ${config.statusCode}`)
     }
 
-    const videos = await request<{ data?: unknown }>(base + '/api/v1/videos', { start: 0, count: 1 })
     if (videos.statusCode !== 200 || !Array.isArray(videos.body?.data)) {
       return unhealthy(`/api/v1/videos answered with status ${videos.statusCode}`)
     }

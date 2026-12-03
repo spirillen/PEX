@@ -11,7 +11,8 @@ const lastCheckedAt = new Map<string, number>()
 const runningChecks = new Set<string>()
 
 // Someone reported that a host doesn't work correctly:
-//  * If the instance API fails twice, the host is excluded from search results until it works again
+//  * If the instance API fails, the host is immediately excluded from search results until it works again
+//    (checked again quickly by the BrokenHostsRecheckScheduler in case it was a temporary failure)
 //  * Otherwise, if the reported video is indexed and fails twice, only this video is removed from the index
 export async function handleBrokenHostReport (options: { host: string, videoUUID?: string }) {
   const { host, videoUUID } = options
@@ -50,19 +51,9 @@ export async function handleBrokenHostReport (options: { host: string, videoUUID
 // ---------------------------------------------------------------------------
 
 async function checkReportedHost (host: string) {
-  let result = await checkHostHealth(host)
+  const result = await checkHostHealth(host)
   if (result.healthy === true) {
     logger.info('Reported host %s is healthy.', host)
-    return false
-  }
-
-  logger.info({ reason: result.reason }, 'Health check of reported host %s failed, checking it again later.', host)
-
-  await waitMs(BROKEN_HOSTS.CONFIRMATION_DELAY_MS)
-
-  result = await checkHostHealth(host)
-  if (result.healthy === true) {
-    logger.info('Reported host %s is healthy on second check.', host)
     return false
   }
 
@@ -73,11 +64,16 @@ async function checkReportedHost (host: string) {
     reason: result.reason,
     brokenSince: checkedAt,
     lastCheckedAt: checkedAt,
-    nextCheckAt: checkedAt + BROKEN_HOSTS.RECHECK_BASE_MS,
+    nextCheckAt: checkedAt + BROKEN_HOSTS.FIRST_RECHECK_MS,
     failedChecks: 1
   })
 
-  logger.warn({ reason: result.reason }, 'Reported host %s is broken, excluding it from search results until it works again.', host)
+  logger.warn(
+    { reason: result.reason },
+    'Reported host %s is broken, excluding it from search results until it works again (next check in %d ms).',
+    host,
+    BROKEN_HOSTS.FIRST_RECHECK_MS
+  )
 
   return true
 }
@@ -94,7 +90,7 @@ async function checkReportedVideo (host: string, videoUUID: string) {
   if (result.status === 'broken') {
     logger.info({ reason: result.reason }, 'Reported video %s of %s is broken, checking it again later.', videoUUID, host)
 
-    await waitMs(BROKEN_HOSTS.CONFIRMATION_DELAY_MS)
+    await waitMs(BROKEN_HOSTS.VIDEO_CONFIRMATION_DELAY_MS)
 
     result = await checkVideoHealth(host, videoUUID)
   }

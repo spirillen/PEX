@@ -137,18 +137,18 @@ const PAGINATION_COUNT = {
 
 const SCHEDULER_INTERVALS_MS = {
   indexation: 60000 * 60 * 24, // 24 hours
-  brokenHostsRecheck: 60000 * 5 // 5 minutes
+  brokenHostsRecheck: 60000 // 1 minute
 }
 
 const BROKEN_HOSTS = {
   // Timeout of each HTTP request made by the health check
-  CHECK_TIMEOUT_MS: 15000,
+  CHECK_TIMEOUT_MS: 10000,
   // Minimum delay between two report-triggered health checks of the same host
   CHECK_COOLDOWN_MS: 60000 * 10, // 10 minutes
-  // A failed health check is run again after this delay before marking the host as broken
-  CONFIRMATION_DELAY_MS: 60000, // 1 minute
+  FIRST_RECHECK_MS: 60000, // 1 minute
+  VIDEO_CONFIRMATION_DELAY_MS: 15000, // 15 seconds
   MAX_CONCURRENT_CHECKS: 5,
-  // Re-check delay of a broken host, doubled after each failed check up to RECHECK_MAX_MS
+  // Re-check delay of a broken host after the first recheck failed, doubled after each failed check up to RECHECK_MAX_MS
   RECHECK_BASE_MS: 60000 * 30, // 30 minutes
   RECHECK_MAX_MS: 60000 * 60 * 24 // 24 hours
 }
@@ -195,10 +195,11 @@ function getWebserverUrl () {
 
 if (isDevInstance()) {
   SCHEDULER_INTERVALS_MS.indexation = 1000 * 60 * 5 // 5 minutes
-  SCHEDULER_INTERVALS_MS.brokenHostsRecheck = 1000 * 60 // 1 minute
+  SCHEDULER_INTERVALS_MS.brokenHostsRecheck = 1000 * 15 // 15 seconds
 
   BROKEN_HOSTS.CHECK_COOLDOWN_MS = 1000 * 30 // 30 seconds
-  BROKEN_HOSTS.CONFIRMATION_DELAY_MS = 1000 * 5 // 5 seconds
+  BROKEN_HOSTS.FIRST_RECHECK_MS = 1000 * 15 // 15 seconds
+  BROKEN_HOSTS.VIDEO_CONFIRMATION_DELAY_MS = 1000 * 5 // 5 seconds
   BROKEN_HOSTS.RECHECK_BASE_MS = 1000 * 60 // 1 minute
 }
 
