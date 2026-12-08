@@ -1,7 +1,8 @@
 import axios from 'axios'
-import { ResultList, VideoChannelsSearchQuery, VideoPlaylistsSearchQuery, VideosSearchQuery } from '@peertube/peertube-types'
+import { ResultList, VideoPlaylistsSearchQuery, VideosSearchQuery } from '@peertube/peertube-types'
 import { APIVideoChannel } from '../../../server/types/channel.model'
 import { APIPlaylist } from '../../../server/types/playlist.model'
+import { ChannelsSearchQuery } from '../../../server/types/search-query/channel-search.model'
 import { APIVideo } from '../../../server/types/video.model'
 import { buildApiUrl } from './utils'
 
@@ -22,7 +23,7 @@ function searchVideos (options: VideosSearchQuery) {
     .then(res => res.data)
 }
 
-function searchVideoChannels (options: VideoChannelsSearchQuery) {
+function searchVideoChannels (options: ChannelsSearchQuery) {
   const axiosOptions = {
     params: {
       ...options,

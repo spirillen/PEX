@@ -9,7 +9,7 @@ import { buildContentHashes } from '../indexers/shared'
 import { VideoIndexer } from '../indexers/video-indexer'
 import { buildDBChannelPrimaryKey } from '../meilisearch/meilisearch-channels'
 import { buildInstanceHosts } from '../meilisearch/meilisearch-instances'
-import { batchUpdateNSFW } from '../meilisearch/meilisearch-videos'
+import { batchUpdateNSFW, buildNSFWOverride } from '../meilisearch/meilisearch-videos'
 import { getPlaylistsOf, getVideos } from '../requests/peertube-instance'
 import { AbstractScheduler } from './abstract-scheduler'
 
@@ -77,7 +77,8 @@ export class IndexationScheduler extends AbstractScheduler {
   }
 
   private async indexHost (host: string) {
-    const channelsToSync = new Set<string>()
+    // NSFW information of the videos of each channel to sync, by channel name
+    const channelsToSync = new Map<string, { nonNSFWVideosCount: number, nsfwVideosFlags: number }>()
     const existingChannelsId = new Set<string>()
     const existingVideosUUID = new Set<string>()
 
@@ -109,7 +110,14 @@ export class IndexationScheduler extends AbstractScheduler {
           this.videoIndexer.scheduleParallelIndexation(host, video.uuid)
         }
 
-        channelsToSync.add(video.channel.name)
+        let channelToSync = channelsToSync.get(video.channel.name)
+        if (!channelToSync) {
+          channelToSync = { nonNSFWVideosCount: 0, nsfwVideosFlags: 0 }
+          channelsToSync.set(video.channel.name, channelToSync)
+        }
+
+        if (buildNSFWOverride(video)) channelToSync.nsfwVideosFlags |= video.nsfwFlags || 0
+        else channelToSync.nonNSFWVideosCount += 1
 
         // Local channel of the indexed host: don't trust the host sent by the remote instance
         existingChannelsId.add(buildDBChannelPrimaryKey({ id: video.channel.id, host }))
@@ -122,15 +130,19 @@ export class IndexationScheduler extends AbstractScheduler {
     const indexedChannels = await this.channelIndexer.listDocumentsOfHost(host, [ 'primaryKey', 'contentHash' ])
     const channelsContentHashes = buildContentHashes(indexedChannels)
 
-    for (const c of channelsToSync) {
-      this.channelIndexer.scheduleParallelIndexation(host, c, { previousContentHashes: channelsContentHashes })
+    for (const [ c, { nonNSFWVideosCount, nsfwVideosFlags } ] of channelsToSync) {
+      this.channelIndexer.scheduleParallelIndexation(host, c, {
+        previousContentHashes: channelsContentHashes,
+        nonNSFWVideosCount,
+        nsfwVideosFlags
+      })
     }
 
     logger.info('Removing non-existing channels and videos from ' + host)
     await this.channelIndexer.removeNotExisting(indexedChannels, existingChannelsId)
     await this.videoIndexer.removeNotExisting(indexedVideos, existingVideosUUID)
 
-    await this.indexPlaylists(host, Array.from(channelsToSync))
+    await this.indexPlaylists(host, Array.from(channelsToSync.keys()))
 
     await this.updateVideosHotScore(host, existingVideosUUID)
   }

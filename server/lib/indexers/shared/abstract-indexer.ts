@@ -23,10 +23,14 @@ export type BulkIndexOptions = {
 }
 
 // identifier could be an uuid, an handle or a url for example
-export type QueueParam = { host: string, identifier: string, options?: BulkIndexOptions }
+export type QueueParam<O extends BulkIndexOptions = BulkIndexOptions> = { host: string, identifier: string, options?: O }
 
-export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { primaryKey: string, contentHash?: string }> {
-  protected readonly indexQueue: QueueObject<QueueParam>
+export abstract class AbstractIndexer<
+  T extends IndexableDoc,
+  DB extends { primaryKey: string, contentHash?: string },
+  O extends BulkIndexOptions = BulkIndexOptions
+> {
+  protected readonly indexQueue: QueueObject<QueueParam<O>>
 
   protected readonly primaryKey = 'primaryKey'
   // Attribute identifying a document within its host, used to remove documents that no longer exist on a host
@@ -43,14 +47,14 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
   // Write tasks enqueued in Meilisearch that have not been awaited yet
   private readonly pendingTaskUids = new Set<number>()
 
-  abstract indexSpecificElement (host: string, identifier: string, options?: BulkIndexOptions): Promise<void>
+  abstract indexSpecificElement (host: string, identifier: string, options?: O): Promise<void>
 
   constructor (
     protected readonly indexName: string,
     protected readonly formatterFn: (o: T) => DB | undefined
   ) {
     // oxlint-disable-next-line typescript/strict-void-return
-    this.indexQueue = queue<QueueParam>(async (task, cb) => {
+    this.indexQueue = queue<QueueParam<O>>(async (task, cb) => {
       try {
         await this.indexSpecificElement(task.host, task.identifier, task.options)
 
@@ -152,7 +156,7 @@ export abstract class AbstractIndexer<T extends IndexableDoc, DB extends { prima
 
   // ---------------------------------------------------------------------------
 
-  scheduleParallelIndexation (host: string, identifier: string, options?: BulkIndexOptions) {
+  scheduleParallelIndexation (host: string, identifier: string, options?: O) {
     this.indexQueue.push({ identifier, host, options })
       .catch(err => logger.error({ err }, 'Cannot schedule indexation of %s for %s', identifier, host))
   }

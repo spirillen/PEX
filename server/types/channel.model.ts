@@ -4,6 +4,10 @@ import { DBActorImage } from './actor.model'
 import { IndexableDoc } from './indexable-doc.model'
 
 export interface IndexableChannel extends VideoChannel, IndexableDoc {
+  // Computed by the indexer from the indexed videos of the channel
+  nonNSFWVideosCount?: number
+  // Bitwise OR of the NSFW flags of the NSFW videos of the channel
+  nsfwVideosFlags?: number
 }
 
 interface DBChannelShared {
@@ -28,6 +32,11 @@ export interface DBChannel extends DBChannelShared, Omit<VideoChannel, IgnoredCh
 
   // Undefined for documents indexed before this field was added
   publicEmail?: string | null
+
+  // Undefined for documents indexed before these fields were added
+  nonNSFWVideosCount?: number
+  // NSFW flags of at least one NSFW video of the channel
+  nsfwVideosFlagsArray?: number[]
 
   primaryKey: string
 

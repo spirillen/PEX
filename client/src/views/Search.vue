@@ -159,10 +159,11 @@
   import Pagination from '../components/Pagination.vue'
   import SearchInput from '../components/SearchInput.vue'
   import SortButton from '../components/SortButton.vue'
-  import type { VideoChannelsSearchQuery, ResultList, VideosSearchQuery } from '@peertube/peertube-types'
+  import type { ResultList, VideosSearchQuery } from '@peertube/peertube-types'
   import Nprogress from 'nprogress'
   import { APIPlaylist } from '../../../server/types/playlist.model'
   import { PlaylistsSearchQuery } from '../../../server/types/search-query/playlist-search.model'
+  import { ChannelsSearchQuery } from '../../../server/types/search-query/channel-search.model'
 
   export default defineComponent({
     components: {
@@ -376,7 +377,7 @@
         } as VideosSearchQuery
       },
 
-      buildChannelSearchQuery (): VideoChannelsSearchQuery {
+      buildChannelSearchQuery (): ChannelsSearchQuery {
         const query = this.$route.query as SearchUrl
 
         const resultsPerPage = this.getResultTypeFilter() === 'channels'
@@ -388,6 +389,8 @@
         return {
           search: query.search,
           host: query.host || undefined,
+          // Don't return channels that only have NSFW videos
+          nsfw: (query.nsfw || 'false') as ChannelsSearchQuery['nsfw'],
           start,
           sort: query.sort,
           count

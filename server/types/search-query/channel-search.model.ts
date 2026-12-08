@@ -1,4 +1,4 @@
-import { VideoChannelsSearchQuery as PeerTubeChannelsSearchQuery } from '@peertube/peertube-types'
+import { VideoChannelsSearchQuery as PeerTubeChannelsSearchQuery, VideosCommonQuery } from '@peertube/peertube-types'
 import { CommonSearch } from './common-search.model'
 
-export type ChannelsSearchQuery = PeerTubeChannelsSearchQuery & CommonSearch
+export type ChannelsSearchQuery = PeerTubeChannelsSearchQuery & CommonSearch & Pick<VideosCommonQuery, 'nsfw' | 'nsfwFlagsIncluded'>

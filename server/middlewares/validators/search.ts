@@ -143,6 +143,13 @@ const videoChannelsSearchValidator = [
     .customSanitizer(toArray)
     .custom(isIdentifierArray).withMessage('Should have a valid handles array'),
 
+  check('nsfw')
+    .optional()
+    .custom(isNSFWQueryValid).withMessage('Should have a valid NSFW attribute'),
+  check('nsfwFlagsIncluded')
+    .optional()
+    .customSanitizer(toIntOrNull),
+
   (req: express.Request, res: express.Response, next: express.NextFunction) => {
     logger.debug({ query: req.query, body: req.body }, 'Checking video channels search query')
 

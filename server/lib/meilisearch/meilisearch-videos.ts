@@ -521,7 +521,7 @@ function buildConstantLabel (value: { id: number } | undefined, labels: Record<n
   return { id, label: labels[id] }
 }
 
-function nsfwFlagsToArray (nsfwFlags: number | undefined): number[] {
+export function nsfwFlagsToArray (nsfwFlags: number | undefined): number[] {
   if (!nsfwFlags) return []
 
   const flags: number[] = []
@@ -545,7 +545,7 @@ function arrayToNSFWFlags (nsfwFlags: number[]): number {
   return flags
 }
 
-function buildNSFWOverride (video: IndexableVideo | IndexableVideoDetails): boolean {
+export function buildNSFWOverride (video: IndexableVideo | IndexableVideoDetails): boolean {
   const overrideVideos = CONFIG.API.OVERRIDE_NSFW.VIDEO_UUIDS || []
   const overrideAccounts = CONFIG.API.OVERRIDE_NSFW.ACCOUNT_HANDLES || []
 

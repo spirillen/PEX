@@ -9,6 +9,7 @@ import { addExcludedHostsFilter, buildEqualQuery, buildInValuesArray, buildSort,
 import { buildDBPrimaryKey } from './shared/primary-key'
 import { buildLocalActorIdentity } from './shared/meilisearch-actor'
 import { formatActorImagesForAPI, formatActorImagesForDB } from './shared/meilisearch-avatar'
+import { nsfwFlagsToArray } from './meilisearch-videos'
 
 export async function queryChannels (search: ChannelsSearchQuery) {
   const filter: string[] = [ 'videosCount != 0' ]
@@ -31,6 +32,19 @@ export async function queryChannels (search: ChannelsSearchQuery) {
 
   if (search.blockedHosts && search.blockedHosts.length !== 0) {
     filter.push(`host NOT IN ${buildInValuesArray(search.blockedHosts)}`)
+  }
+
+  // Only return channels that have videos the video search would return (nsfw = false OR nsfwFlagsArray IN included)
+  if (search.nsfw === 'false') {
+    // Keep channels indexed before these attributes were added, until their next indexation
+    let nsfwFilter = 'nonNSFWVideosCount > 0 OR nonNSFWVideosCount NOT EXISTS'
+
+    const nsfwFlagsIncluded = nsfwFlagsToArray(search.nsfwFlagsIncluded)
+    if (nsfwFlagsIncluded.length !== 0) {
+      nsfwFilter += ` OR nsfwVideosFlagsArray IN ${buildInValuesArray(nsfwFlagsIncluded)}`
+    }
+
+    filter.push(nsfwFilter)
   }
 
   logger.debug({ filter, search }, 'Will query Meilisearch for channels.')
@@ -122,6 +136,10 @@ export function formatChannelForDB (c: IndexableChannel): DBChannel | undefined 
     // Set to null to erase a previously indexed email the channel no longer exposes
     publicEmail: isPublicEmailValid(c.publicEmail) ? c.publicEmail : null,
     videosCount: c.videosCount,
+    nonNSFWVideosCount: c.nonNSFWVideosCount,
+    nsfwVideosFlagsArray: c.nsfwVideosFlags === undefined
+      ? undefined
+      : nsfwFlagsToArray(c.nsfwVideosFlags),
 
     handle: `${c.name}@${c.host}`,
 
