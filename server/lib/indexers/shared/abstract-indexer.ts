@@ -13,6 +13,7 @@ import {
 } from '../../../initializers/constants'
 import { IndexableDoc } from '../../../types/indexable-doc.model'
 import { buildEqualQuery, buildInValuesArray } from '../../meilisearch/meilisearch-queries'
+import { buildNumberSynonyms } from '../../meilisearch/number-synonyms'
 
 // Content hashes of documents already indexed, by primary key
 export type ContentHashes = Map<string, string | undefined>
@@ -99,6 +100,7 @@ export abstract class AbstractIndexer<
     await client.index(this.indexName).updateSearchableAttributes(this.searchableAttributes)
     await client.index(this.indexName).updateFilterableAttributes(this.filterableAttributes)
     await client.index(this.indexName).updateSortableAttributes(this.sortableAttributes)
+    await client.index(this.indexName).updateSynonyms(buildNumberSynonyms())
     await client.index(this.indexName).updateFaceting({ maxValuesPerFacet: 10_000 })
     await client.index(this.indexName).updatePagination({ maxTotalHits: 10_000 })
 
